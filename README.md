@@ -12,4 +12,13 @@ The repo includes successful arguments as well as unsuccessful approaches, unres
 
 The materials are made publicly available for any lawful purpose, under specified licenses. Corrections, criticism, extension, and references to antecedent work are welcome.
 
+In the era of powerful AI, a home hobbyist like myself is empowered to become the blackboard-chewing crank he might always have secretly aspired to be.  My apologies, therefore, in advance to anyone whose time I will have wasted.
+
 **David S. Filippi, MD**
+
+## Navigation
+
+- [Research catalogue](CONTENTS.md)
+- [Revision history](HISTORY.md)
+- [Licensing](LICENSE.md)
+- [Research collaborator instructions](AGENTS.md)

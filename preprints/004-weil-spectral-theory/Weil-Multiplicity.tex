@@ -1,0 +1,2220 @@
+% Single-file paper. Run latexmk -pdf Weil-Multiplicity.tex, or pdfLaTeX three times.
+% No external font files, figures or bibliography database are needed.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1.03in,headheight=15pt,headsep=17pt,footskip=30pt]{geometry}
+\usepackage{booktabs,tabularx,array,enumitem,fancyhdr,xcolor,tikz}
+\definecolor{ink}{HTML}{17394F}
+\definecolor{refblue}{HTML}{116068}
+\definecolor{copper}{HTML}{9A4325}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=refblue,urlcolor=refblue,
+ pdfauthor={David S. Filippi, MD},pdftitle={Spectral multiplicity and first variation for the scalar Weil form}]{hyperref}
+\usepackage{bookmark}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand*\l@section[2]{\addpenalty\@secpenalty
+  \addvspace{.135em plus .06em}
+  \begingroup\@dottedtocline{1}{0em}{3.1em}{#1}{#2}\endgroup}
+\makeatother
+\setlist{leftmargin=*,itemsep=.25em,topsep=.4em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{ink}\small\scshape Spectral multiplicity and the scalar Weil form}
+\fancyhead[R]{\color{ink}\small\scshape Paper I}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.3em}
+\raggedbottom
+\allowdisplaybreaks[2]
+\widowpenalty=7000 \clubpenalty=7000
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dom}{\operatorname{Dom}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\dd}{\,d}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Arc}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\author{David S. Filippi, MD}
+\date{20-Dec-2026}
+\begin{document}
+\thispagestyle{plain}
+\makeatletter
+\begin{center}
+{\small\color{refblue}\scshape Paper I \quad $\cdot$ \quad Analytic number theory and spectral theory}\\[.88em]
+{\LARGE\bfseries\color{ink} Spectral multiplicity and first variation\\[.2em] for the scalar Weil form}\\[.65em]
+{\large Arithmetic probes and the Hilbert--P\'olya problem}\\[.75em]
+{\large\@author}\\[.3em]
+{\small\@date}
+\end{center}
+\makeatother
+\begin{abstract}
+Assume the Riemann hypothesis. On the scalar Weil space the order of a zero is a spectral weight. Each eigenspace of translations is one-dimensional. We retain this action on a reducing subspace and construct an extension by sampling the cumulative mass of compact exponential probes at half-integers. A reflected probe distinguishes the limiting states. A second construction uses the diagonal parts of factorial measures. Requiring the ordinary Hilbert--Schmidt norm to reproduce the Weil form fixes the spectral ranks in either construction.
+
+Our main estimate is a trace-class first variation of the sampled positive inverse squares, with no spacing hypothesis. Its trace vanishes on each eigenspace, while its trace norm detects every repeated zero. We identify the scalar trace deficit as a squared norm of this derivative and compute the leading truncation error in the Fredholm determinant. No estimate here establishes simplicity at all heights.
+\end{abstract}
+\begingroup\small
+\renewcommand{\contentsname}{Contents}
+\tableofcontents
+\endgroup
+\vfill
+\noindent\small\textit{Status.} The operator proof takes RH as an external input and uses neither the numerical experiments nor the separate investigation in Appendix A. No priority claim is made.\normalsize
+\clearpage
+
+% The collaboration disclosure is footnote 1 on the opening section,
+% following the convention of Tomlinson, Torrance and Black, arXiv:2305.03722.
+\section[What spectral mass determines]{What spectral mass determines\protect\footnotemark}\label{sec:intro}
+\footnotetext{I wrote this paper in collaboration with GPT-6.3 Astra Pro (OpenAI). The collaboration included developing and checking the mathematical arguments, reviewing the literature, running numerical tests, and drafting the manuscript.}
+Let $\xi(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)$ and put
+$\Xi(z)=\xi(1/2+iz)$. Write $\Gamma_0$ for its distinct zeros and $m_\gamma$ for their orders. Under RH the arithmetic Weil form on $\cD=C_c^\infty(\R,\C)$ is
+\begin{equation}\label{eq:input}
+ Q(f)=\int_{\R}|F|^2\dd\mu,\qquad
+ F(y)=\int_{\R} f(x)e^{iyx}\dd x,\qquad
+ \mu=\sum_{\gamma\in\Gamma_0}m_\gamma\delta_\gamma .
+\end{equation}
+The right side identifies the form. The definition in \S\ref{sec:weil} uses the primes, the poles and the gamma factor. A translate $U_s f=f(\cdot-s)$ has transform $e^{isy}F(y)$. In the completion $\cH_W$ the scalar generator $D_W$ has exactly one direction at each $\gamma$. Even an arbitrarily large weight can be removed by a scalar change of norm on that line.
+
+What does it take to make the order into a dimension? We impose the ordinary trace identity
+\begin{equation}\label{eq:ordinary}
+ \norm{F(D)}_{\HS}^2=\Tr\big(F(D)^*F(D)\big)=Q(f)\qquad(f\in\cD).
+\end{equation}
+Theorem~\ref{thm:normal} proves that this requirement is equivalent to prescribing the counting measure, even if discreteness is not assumed. A weighted trace on $\cH_W$ already gives the same numbers. The extension realizes these numbers as ordinary traces while preserving the scalar translations.
+
+\paragraph{Construction and main estimate.}
+For $b>0$ small we scan the Weil norm of a truncated decaying exponential in frequency, starting the integral at zero. Each half-integer crossing carries unit weight. A measurement against the reflected exponential distinguishes the $m$ branches converging to a single atom of mass $m$. They carry limiting marks $v^m=-1$. Powers of $v$ identify the resulting eigenspace with the nonzero diagonal degrees of a factorial measure construction. Both rules use the arithmetic form without a supplied list of zeros or orders.
+
+Let $D_+$ denote the positive restriction of the resulting generator. Set $T=D_+^{-2}$ and form $T_b$ from the ordered inverse squares of positive crossings through $R=b^{-2}$, with zeros appended. Theorems~\ref{thm:var} and~\ref{thm:deficit} give, in the indicated matching,
+\begin{align}
+ T_b&=T+bB+o_{\mathcal S_1}(b),\qquad \Tr B=0, \label{eq:lead}\\
+ \norm{B}_1&=2\sum_{\gamma>0}\frac{1}{\gamma^3}
+ \sum_{j=0}^{m_\gamma-1}\left|\cot\frac{\pi(j+1/2)}{m_\gamma}\right| . \label{eq:coefficient}
+\end{align}
+Here $\mathcal S_1$ denotes the trace class and the outer sum runs over distinct ordinates. Ordered matching minimizes trace distance over unitary identifications. Thus the coefficient in \eqref{eq:coefficient} depends on the sampling rule but can be read from the sampled spectra alone. It vanishes precisely under simplicity. Under the marked identification the derivative maps the scalar line into its orthogonal complement. The squared norm of that map measures the excess of spectral mass over scalar rank. Section~\ref{sec:det} explains why a determinant misses this linear variation and quantifies the finite cutoff error.
+
+\paragraph{Relation to prior work.}
+Meyer \cite{meyer} interprets orders as algebraic multiplicities on a nuclear Fr\'echet space. Connes, Consani and Moscovici \cite{ccmos} study localized Weil forms and spectral triples. The scalar Hilbert space and its simple spectrum are explicit in Suzuki \cite[\S6]{suzuki}. His interval approximations converge to the product over distinct ordinates \cite[Theorems 1.1--1.2]{suzconv}. In particular, his later local formula already recovers orders as limits of reciprocal kernel weights \cite[Proposition 2.3]{suzlocal}. See also Skelly \cite[\S5]{skelly} for an indefinite setting and the computational preprint \cite[\S5]{compress} for rounding weights of compressions to recover exponents.
+
+The infinite-length midpoint frequencies below are the shifted real-part zeros of Lagarias \cite[Theorem 2.1 and \S6]{lagarias}. The local cotangents occur already in the finite difference of a monomial \cite[Lemma 4.1]{ktv}. Factorial measures and their cycle expansions are classical \cite[\S3]{stirling}. The paired product and shifted sums have a long history \cite{voros}. Our focus is the joint marked limit, the global derivative with a moving arithmetic cutoff, and its relation to the original scalar embedding. We do not infer originality of any individual identity from this comparison.
+
+\section{The arithmetic form and its scalar generator}\label{sec:weil}
+Inner products are linear in the first argument. Put $\widetilde g(x)=\overline{g(-x)}$ and $C_{f,g}=f*\widetilde g$, with $C_f=C_{f,f}$. Thus
+\[
+ C_{f,g}(h)=\int f(x+h)\overline{g(x)}\dd x,\qquad
+ \widehat C_{f,g}(z)=F(z)\overline{G(\bar z)} .
+\]
+For the von Mangoldt function $\Lambda$ and Euler's constant $\gamma_E$, use the Weil distribution in the normalization of \cite[(1.2)--(1.3)]{suzlocal},
+\begin{align}
+ W(h)={}&\int_{\R}2\cosh(x/2)h(x)\dd x
+ -\sum_{n\ge2}\frac{\Lambda(n)}{\sqrt n}\{h(\log n)+h(-\log n)\}\notag\\
+ &-(\log(4\pi)+\gamma_E)h(0)
+ -\int_0^\infty\frac{h(x)+h(-x)-2e^{-x/2}h(0)}{e^x-e^{-x}}e^{x/2}\dd x .
+ \label{eq:W}
+\end{align}
+Define $\ip f g_W=W(C_{f,g})$ and $Q(f)=W(C_f)$. The prime sum is finite for a compact test. If the support lies in an interval of length $L$, $C_f(h)=0$ for $|h|\ge L$, including equality.
+
+\subsection{Normalization at the real place}
+With $\psi=\Gamma'/\Gamma$ and $w(t)=\Re\psi(1/4+it/2)-\log\pi$, one has
+\begin{align}
+ Q(f)&=A(f)-P(f),\qquad
+ P(f)=2\sum_{n\ge2}\frac{\Lambda(n)}{\sqrt n}\Re C_f(\log n),\label{eq:prime}\\
+ A(f)&=2\Re\big(F(i/2)\overline{F(-i/2)}\big)
+       +\int_{\R} w(t)|F(t)|^2\frac{dt}{2\pi}.\label{eq:real}
+\end{align}
+The two poles of the meromorphic completion give the first term in \eqref{eq:real}. The digamma integral \cite[(5.9.16)]{dlmf} gives
+\[
+ w(t)=-\gamma_E-\log\pi+
+ \int_0^\infty\frac{2e^{-2x}-2e^{-x/2}\cos(tx)}{1-e^{-2x}}\dd x .
+\]
+Fourier inversion of the cosine term averages the two lags. Replacing $2e^{-2x}$ by $2e^{-x}$ adds $2\int_0^\infty (e^x+1)^{-1}\dd x=\log4$, which must be subtracted from the constant. For lower cutoffs on the integral the bound $O(1+\log(2+|t|))$ is uniform, by integrating $\min(1,t^2x^2)/x$ near zero. This justifies the inversion and gives exactly \eqref{eq:W}.
+
+Compactly supported functions of bounded variation are admitted by mollification. Their transforms are $O((1+|t|)^{-1})$ on the real axis by integration against the variation measure. Smooth approximation on a common compact set with uniformly bounded variation and convergence in $L^1,L^2$ passes through the gamma integral by domination, through both poles by $L^1$, and through all correlations by $L^2$. Correlations are Lipschitz by the $L^1$ translation bound for bounded variation and boundedness of the second factor. This also justifies direct evaluation in \eqref{eq:W}. Polarization covers mixed probes.
+
+\subsection{Finite cells and the prime coordinates}
+For $1\le j\le N$ take $g_j(x)=e^{x/2}\ind_{[\log j,\log(j+1))}(x)$ and $f_c=\sum_j c_jg_j$. Substitution $u=e^x$ gives ordinary orthonormality. With $c_0=0$ and $(T_nc)_i=c_{\lfloor i/n\rfloor}$,
+\begin{equation}\label{eq:lag}
+ C_{f_c}(\log n)=n^{-1/2}\sum_{i=1}^N c_i\overline{c_{\lfloor i/n\rfloor}}
+                =n^{-1/2}\overline{c^*T_nc}.
+\end{equation}
+Indeed the unit interval starting at $i$ meets $[nj,n(j+1))$ in full length or zero length. The other lag gives the conjugate. Thus $P(f_c)=c^*(L_N+L_N^*)c$ with $L_N=\sum_{2\le n\le N}(\Lambda(n)/n)T_n$. The floor identity $T_mT_n=T_{mn}$ includes the zero operator when $mn>N$. Consequently
+\[
+ Z_N(s)=\sum_{n\le N}n^{-s}T_n=\prod_{p\le N}(I-p^{-s}T_p)^{-1},
+ \qquad L_N Z_N(1)=-Z_N'(1).
+\]
+The product is finite after expanding the nilpotent shifts. The derivative identity uses $\sum_{d\mid n}\Lambda(d)=\log n$.
+
+Write $c=Sd$ with $S_{ij}=\ind_{j\le i}$. Then $T_nS=SU_n^{\rm cell}$, where $U_n^{\rm cell}e_j=e_{nj}$ if $nj\le N$, and zero otherwise. Index $e_j$ by its prime exponents $0\le v_p(j)\le\lfloor\log N/\log p\rfloor$, keeping only products at most $N$. Each $U_p^{\rm cell}$ raises one exponent subject to that cutoff. In these coordinates the ordinary metric is $M=S^*S$, $M_{ij}=N+1-\max(i,j)$. With $L_0=S^{-1}L_NS$ the prime matrix becomes $ML_0+L_0^*M$.
+
+\begin{proposition}\label{prop:cells}
+Put $G_j(z)=((j+1)^{1/2+iz}-j^{1/2+iz})/(1/2+iz)$, using the removable value, and $\ell_j=\log(1+1/j)$. Define
+\[
+ (A_N)_{ij}=\ell_i+\ell_j+\int w(t)\overline{G_i(t)}G_j(t)\frac{dt}{2\pi},
+ \qquad C_N=A_N-L_N-L_N^* .
+\]
+Then $Q(f_c)=c^*C_N c$. Positivity on all smooth compact tests is equivalent to $C_N\ge0$ for all $N$. It suffices that $C_N\ge-\epsilon_N I$ along an unbounded subsequence with $\epsilon_N\to0$.
+\end{proposition}
+\begin{proof}
+The transform at $i/2$ is $\ell_j$ and at $-i/2$ is $1$. Equations \eqref{eq:real} and \eqref{eq:lag} prove the formula. Mollification gives one direction. Conversely, for $f\in\cD$ put $h(u)=u^{-1/2}f(\log u)$ on $u>0$, extended by zero. Then
+\[
+ f_r(x)=e^{x/2}h(\lfloor re^x\rfloor/r),\qquad
+ f_r(x-\log r)=r^{-1/2}\sum_{j\ge1} h(j/r)g_j(x).
+\]
+The unshifted $f_r$ converge in $L^1,L^2$ on a common compact set, with uniformly bounded variation by the variation of $h$ and the smooth prefactor. Translation preserves $C_f$. The approximation above applies. Finally every fixed matrix is a leading principal submatrix of all larger ones.
+\end{proof}
+This proposition reduces global positivity to an infinite family of inequalities. No finite check supplies its missing quantifier.
+
+\subsection{The point at which RH enters}
+Before assuming RH, the explicit formula \cite{suzlocal,screw} gives the summand $F(z_\rho)\overline{G(\bar z_\rho)}$ at $z_\rho=(\rho-1/2)/i$ for $C_{f,g}$. The opposite sign for all $z_\rho$ gives the same sum by reflection. We use the classical zero-location statement RH from here on. The pinned formal declaration and two checks of that external input are recorded in \cite{lean,mit,rubin}. They provide no verification of this paper.
+
+Now $z_\rho$ is real and the identity becomes \eqref{eq:input}, with its polarization. There is no central zero since the alternating eta series is positive at $1/2$ and $1-\sqrt2\ne0$. Write $N(t)=\sum_{0<\gamma\le t}m_\gamma$, extended by zero for $t<0$. We use \cite[Corollary 1.2]{count} in the form
+\begin{equation}\label{eq:rv}
+ N(t)=\frac{t}{2\pi}\left(\log\frac{t}{2\pi}-1\right)+O(\log(2+t))\quad(t\ge1).
+\end{equation}
+In particular the mass in each unit interval at height $t$ is $O(\log(2+|t|))$, and $\int(1+y^2)^{-1}\dd\mu(y)<\infty$. These estimates extend the zero sum to the bounded variation probes by the same domination as before.
+
+\begin{proposition}\label{prop:scalar}
+The scalar completion modulo the null space is $L^2(\mu)$ via $f\mapsto F$. The generator $D_W$ is multiplication by $y$ on $\{u:yu\in L^2(\mu)\}$. If $E_W$ is its projection-valued measure, then
+\begin{equation}\label{eq:recover}
+ d\mu(y)=|G_1(y)|^{-2}\dd\nu(y),\qquad
+ \nu(A)=\norm{E_W(A)g_1}_W^2 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+The isometry follows from \eqref{eq:input}. The first cell satisfies
+$|G_1(y)|^2=(3-2\sqrt2\cos(y\log 2))/(y^2+1/4)>0$ on $\R$. Orthogonality of $u$ to its translates makes the Fourier transform of the finite measure $u\overline{G_1}\mu$ vanish. Finiteness follows by Cauchy--Schwarz. Fourier uniqueness gives $u=0$, proving density. Strong continuity follows by domination, and the multiplication group has the stated generator \cite{neeb}. Its resolvent is compact by truncation. Finally $\widehat\nu(s)=\ip{U_sg_1}{g_1}_W$ is arithmetic, and division by $|G_1|^2$ is bounded on compact sets.
+\end{proof}
+The weighted measure is thus recoverable from a specified vector and translations. Its integrality comes from the orders in the explicit formula. The abstract generator by itself forgets these weights.
+
+
+\section{Ordinary trace, integer masses and factorial measures}\label{sec:factor}
+We first isolate the part of the construction that works for general measures. For a positive Radon measure $\sigma$ on $\R$ and $k\ge1$, define a locally finite signed measure by
+\begin{equation}\label{eq:factorial}
+ \cF_k(\Phi)=\frac1{k!}\sum_{\pi\in S_k}\operatorname{sgn}(\pi)
+ \int\Phi(y^\pi)\prod_{c\in\operatorname{cycles}(\pi)}d\sigma(y_c).
+\end{equation}
+The $j$th coordinate of $y^\pi$ is the variable of the cycle containing $j$. Use $\Phi\in C_c(\R^k)$. Each summand is locally finite since every variable occurs. This is the falling factorial measure divided by $k!$ \cite[(3.4), (3.11)--(3.12)]{stirling}.
+
+\begin{theorem}[Trace characterization]\label{thm:normal}
+Assume $\int(1+y^2)^{-1}\dd\sigma(y)<\infty$. The following are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\sigma$ is a locally finite counting measure, allowing repetitions.
+\item Every $\cF_k$ is nonnegative.
+\item Some self-adjoint $H$ satisfies $\norm{F(H)}_{\HS}^2=\int|F|^2\dd\sigma$ for every $f\in\cD$.
+\end{enumerate}
+Every such $H$ has $\operatorname{rank}E_H(A)=\sigma(A)$ for bounded Borel sets $A$. It suffices to impose \textup{(iii)} for one specified smooth test and its sums with rational translates, with coefficients $1$ and $i$ as below.
+\end{theorem}
+\begin{proof}
+At a tuple of atoms with $n_y$ entries at $y$ of mass $m_y$, only cycles internal to each group contribute. The signed cycle polynomial on $r$ letters is $(m)_r=m(m-1)\cdots(m-r+1)$. Indeed, inserting the last label as a singleton multiplies by $m$, while each of the $r-1$ insertions into a cycle reverses sign. Thus the tuple mass is
+\begin{equation}\label{eq:tuple}
+ \frac{1}{k!}\prod_{y:n_y>0}(m_y)_{n_y}.
+\end{equation}
+This proves (i) implies (ii). Conversely $2\cF_2=\sigma\otimes\sigma-\operatorname{diag}_*\sigma$. On the diagonal above any bounded set with its countable atoms removed, the product measure is zero by Fubini. Nonnegativity excludes a diffuse part. At a nonintegral atom of mass $m>0$, degree $\lfloor m\rfloor+2$ has negative diagonal mass. Hence (ii) implies (i).
+
+Under (i) take the closed subspace $\cK_k$ of $L^2(\cF_k)$ supported on the full diagonal. Its projection is the strong limit of multiplication by $\exp(-n\sum_{r<s}(y_r-y_s)^2)$ as $n\to\infty$, by dominated convergence. Form
+\[
+ \cK_{\rm fac}=\bigoplus_{k\ge1}\cK_k,\qquad
+ D_{\rm fac}u=(yu_k)_k,\qquad
+ \dom D_{\rm fac}=\left\{u\in\cK_{\rm fac}:\sum_k\norm{yu_k}^2<\infty\right\},
+\]
+where $y$ is the common coordinate. The diagonal mass at $y$ in degree $k$ is $\binom{m_y}{k}$. Exactly $m_y$ degrees survive, each contributing one direction. Real multiplication on the stated domain is self-adjoint, as testing the adjoint on individual coordinates shows. Finite rank on bounded intervals gives compact resolvent. Summing over the surviving degrees gives (iii). Degree one is $L^2(\sigma)$ with unchanged translation action. The contractions in \eqref{eq:factorial} precede diagonal selection. Exterior powers of a single eigenline would vanish for $k>1$.
+
+To prove the converse, choose $\phi\in\cD$ of integral one and write $\Phi_0=\widehat\phi$. Choose $\lambda>0$ outside the countable set of positive ratios of real zeros of $\Phi_0$, which is entire and nonzero at zero. Set
+\[
+ \phi_\lambda(x)=\lambda^{-1}\phi(x/\lambda),\quad
+ g=\phi*\widetilde\phi+\phi_\lambda*\widetilde{\phi_\lambda},\quad
+ G(y)=|\Phi_0(y)|^2+|\Phi_0(\lambda y)|^2>0 .
+\]
+Only $g$, $g+U_sg$ and $g+iU_sg$ for rational $s$ are needed. Translation preserves both norms since $e^{isH}$ is unitary. Subtracting the two individual squared norms in each sum recovers both parts of the cross term. Thus the finite measure
+$\nu_H(A)=\Tr(E_H(A)|G|^2(H))$ obeys
+\[
+ \int e^{isy}\dd\nu_H(y)=\int e^{isy}|G(y)|^2\dd\sigma(y)
+\]
+first at rational $s$, then everywhere by continuity. Fourier uniqueness and bounded division by $|G|^2$ on compact intervals give the rank assertion. On each such interval the spectral subspace is finite-dimensional, so its spectral measure is a finite sum of projections at points. Exhaustion proves (i) and excludes any residual spectrum outside those atoms. Matching orthonormal bases gives unitary equivalence including the multiplication domains.
+\end{proof}
+
+The last assertion also holds relative to any specified reducing scalar embedding by first matching the normalized scalar vectors in each eigenspace. The theorem fixes neither the other vectors nor an auxiliary observable. For example, double every fiber dimension and embed a scalar $u(y)$ as the constant $u(y)/\sqrt2$ in $2m_y$ coordinates. Its squared norm and all scalar translations are unchanged. The ordinary trace in \eqref{eq:ordinary} doubles. Thus the scalar isometry alone cannot select the extension.
+
+\section{A reflected probe and the marked limit}\label{sec:probe}
+Return to $\sigma=\mu$. Fix $0<b<1/4$, take $L=R=b^{-2}$, and for real $y$ put
+\begin{align}
+ g(x)&=e^{-(b+iy)x}\ind_{[0,L]}(x),\qquad
+ p_{b,L}(y)=\frac b\pi Q(g),\qquad A_{b,L}(y)=\int_0^y p_{b,L}(r)\dd r,\notag\\
+ v_{b,L}(y)&=-\frac{\ip{\widetilde g}g_W}{Q(g)} .\label{eq:probe}
+\end{align}
+The scalar norm and the mixed probe are arithmetic tests by \eqref{eq:W}. The mixed correlation reaches length $2L$ from zero, so prime powers through $e^{2L}$ suffice. This is a finite prime range for each $b$, with a considerable cost as $b$ decreases. We make no assertion of efficient numerical resolution of the crossings.
+
+Write $Y_b$ for the points of $[-R,R]$ at which $A_{b,L}$ takes a value in $\Z+1/2$. For a polynomial $P(y,v)=\sum_{d=0}^q f_d(y)v^d$ with $f_d\in\cD$ in the frequency variable, set
+\begin{align}
+ \mathcal B_b(P)&=\sum_{y\in Y_b}|P(y,v_{b,L}(y))|^2 ,\label{eq:discrete}\\
+ \mathcal B_b^{\rm tent}(P)&=\int_{-R}^R |P(y,v_{b,L}(y))|^2
+ H_b(A_{b,L}(y))p_{b,L}(y)\dd y,\notag\\
+ H_b(a)&=b^{-1}\sum_{n\in\Z}(1-|a-n-1/2|/b)_+ .\notag
+\end{align}
+Each tent has area one in cumulative mass. The use of one sample per unit of mass implements the choice \eqref{eq:ordinary}.
+
+\subsection{Local analysis}
+Let $h_\gamma=(b+i(y-\gamma))^{-1}$. The transform of $g$ at $\gamma$ is $h_\gamma(1-e^{-L(b+i(y-\gamma))})$, and reflection conjugates this value. Thus the density is strictly positive and even, $A_{b,L}$ is odd, and $|v_{b,L}|\le1$. Write $p_b,A_b,v_b$ for the expressions obtained by dropping the exponential cutoff in the zero sum. Then
+\begin{equation}\label{eq:uncut}
+ p_b(y)=\frac1\pi\sum_\gamma \frac{m_\gamma b}{b^2+(y-\gamma)^2},\qquad
+ A_b(y)=\int_0^y p_b(r)\dd r,\qquad
+ v_b(y)=-\frac{\sum_\gamma m_\gamma\overline{h_\gamma}^{\,2}}
+                    {\sum_\gamma m_\gamma|h_\gamma|^2}.
+\end{equation}
+Here and below an unrestricted $\gamma$ includes both signs. The sums converge locally uniformly for fixed $b$ by \eqref{eq:rv}. With $\epsilon=e^{-bL}$ and $\delta=2\epsilon+\epsilon^2$, direct comparison gives
+\begin{equation}\label{eq:cut}
+ |p_{b,L}-p_b|\le\delta p_b,\quad
+ |A_{b,L}-A_b|\le\delta|A_b|,\quad
+ |v_{b,L}-v_b|\le 2\delta/(1-\epsilon)^2 .
+\end{equation}
+For the last bound estimate the two numerator and denominator errors by $\delta\sum m_\gamma|h_\gamma|^2$ and use $|v_b|\le1$.
+
+\begin{lemma}\label{lem:local}
+Let $\gamma$ be interior to a compact interval $I$ containing no other ordinate and excluding zero. Put $m=m_\gamma$,
+\[
+ U(t)=\tfrac12+\pi^{-1}\arctan t,\qquad u(t)=e^{2\pi i U(t)}=-\frac{1+it}{1-it}.
+\]
+Uniformly on $I$ and, for the second formula, on every fixed $|t|\le M$ as $b\downarrow0$,
+\begin{align}
+ A_{b,L}(y)&=k_\gamma+mU((y-\gamma)/b)+O_I(b),\label{eq:local}\\
+ v_{b,L}(\gamma+bt)&=u(t)+O_{I,M}(b^2).\label{eq:mark}
+\end{align}
+For $\gamma>0$, $k_\gamma=N(\gamma-)$ and $k_{-\gamma}=-k_\gamma-m$.
+\end{lemma}
+\begin{proof}
+The integrated summand at $\gamma$ is $m(U((y-\gamma)/b)-U(-\gamma/b))$. All other bounded-height summands are within $O_I(b)$ of their integer steps. Distant ordinates contribute $O_I(b\sum_{|\eta|\ {\rm large}}m_\eta/\eta^2)$ by integrating over the bounded segment from zero. This also proves uniform convergence to the integer counting step on compact sets disjoint from the spectrum. The choice of origin and oddness give the offsets. At $y=\gamma+bt$ the dominant denominator is $m/(b^2(1+t^2))$. Other summands in numerator and denominator are bounded. The leading quotient is $-\overline{h_\gamma}/h_\gamma=u(t)$. Equation \eqref{eq:cut} costs less than any power of $b$.
+\end{proof}
+
+\begin{theorem}[Marked realization]\label{thm:marked}
+The discrete form \eqref{eq:discrete} and its tent version have the same limit
+\begin{equation}\label{eq:limit}
+ \mathcal B(P)=\sum_{\gamma\in\Gamma_0}\ \sum_{v^{m_\gamma}=-1}|P(\gamma,v)|^2
+\end{equation}
+with error $O_P(b)$. In the resulting Hilbert space $\cK$ the closure $D$ of multiplication by $y$ is self-adjoint with compact resolvent. Its spectrum is $\Gamma_0$, with $\dim\ker(D-\gamma I)=m_\gamma$, and it satisfies \eqref{eq:ordinary}. There is a reducing isometry $J:\cH_W\to\cK$ intertwining translations. The pair $(D,J)$ is unitarily equivalent to the factorial realization with its degree-one embedding.
+\end{theorem}
+\begin{proof}
+Strict monotonicity and \eqref{eq:local} give exactly $m$ crossings in $I$ for small $b$. For $0\le j<m$ the crossing at level $k_\gamma+j+1/2$ satisfies
+\begin{equation}\label{eq:branches}\begin{aligned}
+ y&=\gamma+bt_{m,j}+O_\gamma(b^2),\qquad
+ t_{m,j}=-\cot\frac{\pi(j+1/2)}m,\\
+ v_{b,L}(y)&=v_{m,j}+O_\gamma(b),\quad
+ v_{m,j}=e^{2\pi i(j+1/2)/m}.\end{aligned}
+\end{equation}
+Indeed the target fractions lie strictly inside $(0,1)$, so the inverse of $U$ is uniformly Lipschitz near those finitely many fractions. The same bounds apply throughout the corresponding tents, since they have half-width $b$ in $A_{b,L}$. Changing variable to $a=A_{b,L}(y)$ gives unit weight to each complete tent. Cover the frequency support by a larger compact interval with endpoints off the spectrum. Isolate its finitely many atoms as above. The remaining compact set eventually meets no tent and no crossing. Smoothness of the coefficients proves the error bound and polarization gives the limiting inner product.
+
+A smooth bump isolates an ordinate and interpolation prescribes arbitrary values at its distinct marks. Thus the image is exactly the finite sequences on the marked set. Truncation in graph norm and coordinate testing of the adjoint give the maximal self-adjoint domain
+\[
+ \dom D=\{a\in\cK:\ \sum_{\gamma,v}\gamma^2|a(\gamma,v)|^2<\infty\}.
+\]
+Only finitely many states have bounded frequency. The embedding $(JF)(\gamma,v)=F(\gamma)$ is isometric, and its range projection averages over $v$ at each $\gamma$. It commutes with every spectral projection. In particular $e^{isD}J=Je^{isD_W}$.
+
+Finally, at a mass $m$ map the normalized indicator of the diagonal atom in degree $k$ to the function supported at this ordinate with value
+\begin{equation}\label{eq:unitary}
+ \frac{\ind_{\{(\gamma,\ldots,\gamma)\}}}{\sqrt{\binom{m}{k}}}
+ \ \longmapsto\ e_k(v)=\frac{v^{k-1}}{\sqrt m},\qquad 1\le k\le m .
+\end{equation}
+These are orthonormal bases by \eqref{eq:tuple} and the finite geometric sum. Their direct sum preserves the domain and agrees in degree one with $J$. Multiplication by the mark is unitary, and its powers on the scalar range generate all of $\cK$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small]
+\begin{scope}[x=0.77cm,y=1.42cm]
+\draw[->,thin,ink] (-4,0)--(4.25,0) node[right] {$t$};
+\draw[->,thin,ink] (-4,0)--(-4,2.23) node[above] {$2U(t)$};
+\foreach \y/\labela in {0.5/{1/2},1/1,1.5/{3/2},2/2}{
+\draw[ink!23] (-4,\y)--(4,\y);
+\node[left] at (-4,\y) {$\labela$};}
+\draw[refblue,very thick] plot[domain=-4:4,samples=101] (\x,{1+atan(\x)/90});
+\foreach \x/\y in {-1/0.5,1/1.5}{
+\draw[dashed,copper] (\x,0)--(\x,\y);
+\fill[copper] (\x,\y) circle (2.3pt);
+\node[below] at (\x,0) {$\x$};}
+\node[below] at (0,0) {$0$};
+\end{scope}
+\begin{scope}[shift={(6.25,1.44)},scale=1.29]
+\draw[->,ink!60] (-1.35,0)--(1.35,0) node[right] {$\Re v$};
+\draw[->,ink!60] (0,-1.26)--(0,1.31);
+\draw[very thick,refblue] (0,0) circle (1);
+\draw[->,very thick,refblue] (35:1) arc (35:53:1);
+\draw[->,very thick,refblue] (215:1) arc (215:233:1);
+\foreach \y/\s in {1/{+i},-1/{-i}}{\fill[copper] (0,\y) circle (1.8pt);
+\node[right] at (.28,{1.12*\y}) {$\s$};}
+\node[below left] at (-1.04,-.025) {$-1$};
+\node[below right] at (1.04,-.025) {$1$};
+\end{scope}
+\end{tikzpicture}
+\caption{Exact limiting profile for mass two. At $t=-1,1$ the levels are $1/2,3/2$ and the marks are $i,-i$. The scalar vector $(1,1)$ and the mark vector $(i,-i)$ are orthogonal.}\label{fig:two}
+\end{figure}
+
+\subsection{Why the counting rule has the stated trace}
+One can see the trace normalization before identifying the marked fibers. For the probe in \eqref{eq:probe}, direct integration gives
+\[
+ C_g(x)=\frac{e^{-iyx-b|x|}}{2b}\big(1-e^{-2b(L-|x|)}\big)_+ .
+\]
+For $\varphi=|F|^2$, Fourier inversion therefore gives
+\[
+ \int_\R\varphi(y)p_{b,L}(y)\dd y
+ =W\big(C_f(x)e^{-b|x|}(1-e^{-2b(L-|x|)})_+\big)\longrightarrow Q(f).
+\]
+At fixed $b,L$ the subtracted numerator at zero is bounded by $C_{b,L}(1+|y|)|x|$ locally, allowing interchange against the rapidly decreasing $\varphi$. On the fixed support of $C_f$ the multipliers converge uniformly to one with bounded Lipschitz constants, giving domination in \eqref{eq:W}.
+
+Write $A=A_{b,L}$ and $J_b=\lfloor A+1/2\rfloor$. The derivative of $J_b$ puts unit mass at each crossing on the whole line. Integration by parts gives
+\[
+ \int\varphi\dd J_b-\int\varphi\dd A=-\int\varphi'(y)(J_b(y)-A(y))\dd y\longrightarrow0 .
+\]
+Indeed $|J_b-A|\le1/2$ and the difference tends to zero off the ordinates. The uniform growth $|A(y)|\ll (1+|y|)\log(2+|y|)$ from Lemma~\ref{lem:window} below and \eqref{eq:cut} justifies the boundary terms and removal of $|y|>R$. This shows how unit counting recovers \eqref{eq:ordinary}. In contrast, using $H_b(2A)$ gives $2m$ tents each of weight $1/2$ near a mass $m$. The $2m$ distinct marks then solve $v^{2m}=-1$. This realizes the doubling example of \S\ref{sec:factor} within the same probe family.
+
+
+\section{Global splitting without a spacing bound}\label{sec:variation}
+We first prove a counting estimate that uses only symmetry, absence of a central atom and the unit-interval bound. In particular no local logarithmic derivative estimate for zeta is needed here.
+
+\begin{lemma}[Counting window]\label{lem:window}
+For $y\ge1$, $0<h\le1$ and $0<b<1/4$,
+\begin{equation}\label{eq:window}
+ N(y-h)-E\le A_b(y)\le N(y+h)+E,\qquad
+ E=C b\left(\frac{\log(2+y)}h+\log^2(2+y)\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Pairing positive and negative ordinates gives
+\[
+ A_b(y)=\sum_{\gamma>0}m_\gamma
+ \big\{U((y-\gamma)/b)-U((-y-\gamma)/b)\big\}.
+\]
+Each expression in braces belongs to $[0,1]$. For $\gamma\le2y$ at distance at least $h$ from $y$, the error from its step is bounded by
+$(b/\pi)(|y-\gamma|^{-1}+(y+\gamma)^{-1})$. The terms of distance at most one outside the window cost $O(b\log(2+y)/h)$. The remaining unit shells through $2y$ cost $O(b\log^2(2+y))$ by the harmonic sum. For $\gamma>2y$ integrate the kernel from $-y$ to $y$ to bound the braces by $O(by/\gamma^2)$. Summation costs $O(b\log(2+y))$. Leaving the near terms between zero and one proves both bounds. Bounded $y$ in $[0,1]$ gives $A_b(y)\le A_b(1)$.
+\end{proof}
+
+List the positive ordinates with repetitions as $\gamma_1\le\gamma_2\le\cdots$. Write $y_{b,n}$ for the positive crossing at level $n-1/2$ if it occurs through $R$, and $M_b$ for the number of these crossings. In this section repeated indices within an atom follow the increasing $t_{m,j}$ of \eqref{eq:branches}. In the marked space they correspond to the point basis at $v_{m,j}$.
+
+\begin{lemma}\label{lem:move}
+For small $b$ every index with $\gamma_n\le R/2$ occurs and
+\begin{equation}\label{eq:move}
+ |y_{b,n}-\gamma_n|\le C_0 b\log(2+\gamma_n).
+\end{equation}
+Every retained point with $\gamma_n>R/2$ exceeds $R/4$, and $M_b=O(R\log R)$.
+\end{lemma}
+\begin{proof}
+Equations \eqref{eq:window} with $h=1$ and \eqref{eq:cut} give a uniform cutoff error $O(e^{-1/b}R\log R)=o(b)$ through $R$. For $2\le\gamma_n\le R/2$, take $h=C_1b\log(2+\gamma_n)$ and evaluate \eqref{eq:window} at $\gamma_n\pm2h$. Uniformly $h<1$ for small $b$. Choose $C_1$ large and then $b$ small, so the total error is less than $1/4$ since $b\log^2(2+R)\to0$. At the left point $N(\gamma_n-h)\le n-1$ and at the right $N(\gamma_n+h)\ge n$, including repeated indices. Monotonicity gives the claim. The finitely many smaller ordinates are covered by Lemma~\ref{lem:local}. For the tail use the upper bound at $R/4$ with $h=1$, where $N(R/4+1)\le n-1$ for every index in question. The count follows at $R$.
+\end{proof}
+
+\begin{theorem}[First variation]\label{thm:var}
+Define $T_b$ to be diagonal with entries $y_{b,n}^{-2}$ for $n\le M_b$ and zero thereafter. Then
+\begin{equation}\label{eq:deriv}
+ \frac{T_b-T}{b}\longrightarrow B,\qquad
+ \frac{2(T_b-T_{b/2})}{b}\longrightarrow B
+ \quad\text{in }\mathcal S_1,\qquad
+ B_{\gamma,j}=\frac{2}{\gamma^3}\cot\frac{\pi(j+1/2)}{m_\gamma}
+\end{equation}
+in the marked point basis. Consequently \eqref{eq:coefficient} equals both $\lim b^{-1}\norm{T_b-T}_1$ and $\lim 2b^{-1}\norm{T_b-T_{b/2}}_1$. Each distance is the minimum over unitary matchings.
+\end{theorem}
+\begin{proof}
+There is a first positive ordinate and $T$ is trace class by \eqref{eq:rv}. On each fixed coordinate \eqref{eq:branches} gives the indicated derivative. On the growing set $\gamma_n\le R/2$ we have $y_{b,n}\ge\gamma_n/2$ for sufficiently small $b$, uniformly in $n$. By the mean value theorem,
+\[
+ \ind_{\{\gamma_n\le R/2\}}\frac{|y_{b,n}^{-2}-\gamma_n^{-2}|}{b}
+ \ll \frac{\log(2+\gamma_n)}{\gamma_n^3}.
+\]
+Interpret the left side as zero outside that set. The right side is summable by the unit count. Dominated convergence applies to the restricted difference quotients extended by zero. On the complement the unscaled trace error is bounded by
+\[
+ \sum_{\gamma_n>R/2}\gamma_n^{-2}+\frac{16M_b}{R^2}
+ \ll\frac{\log R}{R}=o(b).
+\]
+Here partial summation bounds the first term and Lemma~\ref{lem:move} bounds the second. This proves the first limit including the unmatched tail. Subtraction at the two scales gives the second one. Opposite velocities cancel in the trace. The norm sums their absolute values and vanishes exactly when every $m_\gamma=1$.
+
+For positive trace-class operators $A,C$ with descending eigenvalues $a_n,c_n$, put $H=A-C$. Both $A$ and $C$ are dominated by $C+H_+$. The min--max principle gives
+$(a_n-c_n)_+\le\lambda_n(C+H_+)-c_n$. Summation and interchange of $A,C$ yield
+$\sum_n|a_n-c_n|\le\Tr H_++\Tr H_-=\norm{A-C}_1$. In our comparisons ordered diagonal alignment attains equality, including the zero tails.
+\end{proof}
+
+For both signs, the diagonal resolvent at $i$ of the sampled frequencies, extended by zero on unused coordinates, differs from $(D-i)^{-1}$ by $O(b)$ in operator norm. On the core this follows from \eqref{eq:move} and the two resolvent denominators, and off it from the $O(R^{-1})$ bound. This is a comparison of compressed resolvents. Zero extension is not itself a resolvent on the full space. We have made no assumption about convergence of eigenvectors in a fixed space of arithmetic tests.
+
+\subsection{The derivative in the factorial basis}
+Let $J_+$ be the positive part of the scalar embedding, $P=J_+J_+^*$ and $D_{W,+}$ the scalar positive restriction. The following identity relates two distinct meanings of the weight at a spectral point.
+\begin{theorem}[Scalar trace deficit]\label{thm:deficit}
+In the normalized degree basis \eqref{eq:unitary} on the fiber at $\gamma>0$,
+\begin{equation}\label{eq:matrix}
+ B_{k\ell}=\frac{2i}{\gamma^3}\operatorname{sgn}(\ell-k),\qquad 1\le k,\ell\le m_\gamma .
+\end{equation}
+In particular $PBP=0$. For $F=\widehat f$ with $f\in\cD$,
+\begin{equation}\label{eq:deficit}
+ \int_{(0,\infty)} |F|^2\dd\mu-\norm{F(D_{W,+})}_{\HS}^2
+ =\frac14\norm{B J_+ D_{W,+}^{3} F(D_{W,+})}_{\HS}^2 .
+\end{equation}
+Moreover,
+\begin{equation}\label{eq:leak}
+ \lim_{b\downarrow0}\frac{\norm{(I-P)T_bP}_{\HS}^2}{b^2}
+ =4\sum_{\gamma>0}\frac{m_\gamma-1}{\gamma^6}
+ =4\big(\Tr D_+^{-6}-\Tr D_{W,+}^{-6}\big).
+\end{equation}
+\end{theorem}
+\begin{proof}
+On the fiber $v^m=-1$ one has
+\[
+ \cot\frac{\pi(j+1/2)}m=i\frac{v+1}{v-1}=-i\sum_{d=1}^{m-1}v^d
+ \quad(v=v_{m,j}).
+\]
+Multiplication by $v$ shifts $e_\ell$ forward, sending $e_m$ to $-e_1$. The powers give \eqref{eq:matrix}, first on finite fibers and then by Theorem~\ref{thm:var}. No globally bounded inverse of $I-v$ is assumed. The first column has zero diagonal and squared norm $4(m-1)/\gamma^6$. Since $e_1$ is the normalized scalar vector, both sides of \eqref{eq:deficit} are $\sum_{\gamma>0}(m_\gamma-1)|F(\gamma)|^2$. The composite involving $D_{W,+}^3$ is defined on the whole scalar space by rapid decay of $F$. Finally $(I-P)TP=0$ and trace-norm convergence implies Hilbert--Schmidt convergence. This proves \eqref{eq:leak}.
+\end{proof}
+On each fiber the velocities are distinct and $e_1$ has nonzero component on every marked point. Thus $e_1,Be_1,\ldots,B^{m-1}e_1$ span that fiber by the Vandermonde determinant. The derivative itself generates the additional directions from the scalar line, with the matching specified above. For $m=2$ its eigenvalues are $2/\gamma^3$ and $-2/\gamma^3$, although its scalar compression is zero.
+
+\paragraph{Which features depend on the midpoint?}
+For a fixed $0<\alpha<1$ take positive levels $n-1+\alpha$, reflecting the points for the negative half. In the proof of Lemma~\ref{lem:move} choose the error below $\min(\alpha,1-\alpha)/2$. The proof gives \eqref{eq:deriv} with $\alpha$ replacing $1/2$ in the cotangent. On positive fibers $v^m=\eta=e^{2\pi i\alpha}$. The reflected negative fibers have $v^m=\bar\eta$. On the positive side, writing $a=\cot(\pi\alpha)$ gives
+\[
+ i\frac{v+1}{v-1}=a+(a-i)\sum_{d=1}^{m-1}v^d,\qquad
+ \eta(a-i)=a+i .
+\]
+Identifying the degree bases as in \eqref{eq:unitary}, the derivative matrix is
+$2\gamma^{-3}(a+i\operatorname{sgn}(\ell-k))_{k,\ell}$, the cotangent matrix of Ejsmont and Lehner \cite[Lemma 2.1]{el} up to scale. The change on each fiber is a multiple of the all-ones matrix. The midpoint is the unique fixed fraction with zero scalar compression. In particular the simplicity criterion is specific to this centering. A unitary rotation of a multiple fiber can also change its relation to a fixed scalar vector. The norm minimum in Theorem~\ref{thm:var} is independent of that rotation.
+
+\paragraph{Reading the derivative on tests.}
+For two frequency polynomials $P_1,P_2$ in \eqref{eq:discrete}, take on each positive sampled point their ordinary values at $(y_{b,n},v_{b,L}(y_{b,n}))$, padding by zero. These evaluation vectors converge in $\ell^2$ to their positive marked values. Lemma~\ref{lem:window} bounds the number of indices up to the right endpoint of their supports, and Lemma~\ref{lem:local} applies to each fixed index. Pairing them against $2(T_b-T_{b/2})/b$ consequently gives the limiting matrix coefficient of $B$. The finite expression needs just the two ordered lists and the first list's marks. These coefficients can be recovered without following individual arithmetic eigenvectors across scales.
+
+
+\section{The determinant and the finite height cutoff}\label{sec:det}
+The normalized determinant is classical once the spectral ranks have been fixed. For the finite approximants the omitted tail contributes an explicit logarithmic term.
+
+\begin{theorem}\label{thm:det}
+Let $H(z)=\Xi(z)/\Xi(0)$ and $\Delta_b(z)=\det(I-z^2T_b)$. Then
+\begin{equation}\label{eq:det}
+ \det(I-z^2T)=H(z)=\prod_{\gamma>0}(1-z^2/\gamma^2)^{m_\gamma}.
+\end{equation}
+For every compact $K\subset\C$, uniformly for $z\in K$ as $b\downarrow0$, with $R=b^{-2}$,
+\begin{align}
+ \Delta_b(z)={}&H(z)+z^2H(z)\frac{\log(R/(2\pi))+1}{2\pi R}\notag\\
+ &+\frac{b^2}{2}\{H(z)H''(0)-H''(z)\}
+ +O_K\big(b^4\log^2(1/b)\big).\label{eq:bias}
+\end{align}
+The formula holds also at zeros of $H$.
+\end{theorem}
+\begin{proof}
+The function $\Xi$ is even of order one \cite{dlmf,voros}. In the Hadamard product the genus-one exponentials of a pair $\gamma,-\gamma$ cancel. The residual exponential $e^{a+cz}$ has $c=0$ by evenness, and evaluation at zero removes $e^a$. Absolute local uniform convergence follows from \eqref{eq:rv}. This is the ordinary Fredholm determinant \cite[\S3]{born}, counting the positive restriction only. Using both signs would square the answer.
+
+\emph{Uncut crossings.} Put $X(w)=\xi(1/2+w)$ and $K_0=X'/X$. Pairing gives
+\begin{equation}\label{eq:logder}
+ K_0(w)=\sum_{\gamma>0}\frac{2m_\gamma w}{w^2+\gamma^2},\qquad
+ p_b(y)=\pi^{-1}\Re K_0(b+iy),\qquad
+ v_b(y)=\frac{b\,\overline{K_0'(b+iy)}}{\Re K_0(b+iy)} .
+\end{equation}
+The series and its derivative converge normally off the poles. Since $X(b)>0$, continuation from $y=0$ gives $A_b(y)=\arg X(b+iy)/\pi$. The positive half-levels $r_{b,n}$ of $A_b$ are the positive zeros of
+\begin{equation}\label{eq:lagfunction}
+ H_b^*(z)=\frac{\Xi(z+ib)+\Xi(z-ib)}{2\Xi(ib)} .
+\end{equation}
+They are simple because $p_b>0$. To see completeness directly, for $\Im z>0$ each real zero is farther from $z+ib$ than from $z-ib$. In the paired product every distance ratio is greater than one, giving a strict modulus inequality (immediate if the denominator vanishes). The reverse holds below the axis. Thus \eqref{eq:lagfunction} has no nonreal zeros, as in \cite{lagarias}. It is even, of order at most one and normalized at zero. The same paired factorization gives $H_b^*=\prod_n(1-z^2/r_{b,n}^2)$.
+
+\emph{Tail.} The uncut positive counting function is
+$M_b^*(x)=\lfloor A_b(x)+1/2\rfloor=N(x)+O(\log^2(2+x))$
+uniformly for $x\ge1$ by \eqref{eq:window} with $h=1$. Consequently
+\begin{align}
+ \sum_{r_{b,n}>R}r_{b,n}^{-2}
+ &=-\frac{M_b^*(R)}{R^2}+2\int_R^\infty\frac{M_b^*(x)}{x^3}\dd x\notag\\
+ &=\frac{\log(R/(2\pi))+1}{2\pi R}
+   +O\left(\frac{\log^2 R}{R^2}\right).\label{eq:tail}
+\end{align}
+Indeed the derivative of the main term of \eqref{eq:rv} is $\log(x/(2\pi))/(2\pi)$. The sum of inverse fourth powers over this tail is $O(\log R/R^3)$. On $K$ only the tail product needs inversion, and for large $R$ its reciprocal is $1+z^2(\log(R/(2\pi))+1)/(2\pi R)+O_K(\log^2 R/R^2)$ by expanding its logarithm.
+
+\emph{Time cutoff.} By \eqref{eq:cut} the two counts at $R$ differ by at most one for small $b$. Each shared level moves by at most
+\begin{equation}\label{eq:time}
+ C\epsilon R\log R\, (1+R^2)/b ,
+\end{equation}
+since one fixed atom gives $p_b(y)\gg b/(1+R^2)$ on $[0,R]$. The first crossing stays bounded away from zero in both lists, by Lemma~\ref{lem:local} and its uncut proof. For an unmatched last level, \eqref{eq:rv} and \eqref{eq:window} imply its position exceeds $R/2$ for small $b$ by comparing both counts there to those at $R$. It contributes $O_K(R^{-2})$ to the product error. For the common levels sum \eqref{eq:time} over $O(R\log R)$ indices. Telescoping the products costs a bounded factor, since both sums of inverse squares are uniformly bounded by the count estimate and the first-crossing bound. The resulting error is smaller than every power of $b$ for $\epsilon=e^{-1/b}$.
+
+Finally Taylor expansion in \eqref{eq:lagfunction} gives
+$H_b^*(z)=H(z)+b^2(H(z)H''(0)-H''(z))/2+O_K(b^4)$.
+Multiplying by the inverse tail proves \eqref{eq:bias} without division by $H(z)$.
+\end{proof}
+
+\begin{corollary}[Shorter time support]\label{cor:short}
+Keeping $R=b^{-2}$, all preceding convergence and variation statements, including \eqref{eq:bias}, hold for $L=13b^{-1}\log(1/b)$ as $b\downarrow0$.
+\end{corollary}
+\begin{proof}
+Now $\epsilon=b^{13}$. The local errors in \eqref{eq:cut} retain the required orders, and the cumulative error through $R$ is $O(b^{11}\log(1/b))$. After summing \eqref{eq:time} the bound is $O(\epsilon R^4\log^2 R/b)=O(b^4\log^2(1/b))$, within the remainder of \eqref{eq:bias}. All other bounds are unchanged.
+\end{proof}
+The support constant is sufficient, with no optimality claim. The prime range remains exponential in $L$.
+
+\subsection{Scalar determinants and arithmetic moments}
+On the original positive scalar space the ordinary determinant of $I-z^2D_{W,+}^{-2}$ includes each factor in \eqref{eq:det} once. It gives $H$ exactly under simplicity. On positive scalar multipliers the weight $\tau(h)=\int_{(0,\infty)}h\dd\mu$ gives the full product by exponentiating $\tau(\log(1-z^2/y^2))$ near zero and continuing analytically. A nonlinear scalar pencil with entries $(1-z^2/y^2)^{m_y}$ also gives $H$ by ordinary determinant. Its difference from the identity is locally trace class by $|(1+w)^m-1|\le m|w|e^{m|w|}$. Its kernel at a root still has dimension one. These comparisons separate the order of an analytic zero from the rank of a spectral projection.
+
+For $a>1/2$ let $B_a=(D_+^2+a^2 I)^{-1}$, $p_j=\Tr(B_a^j)$. For $u$ near zero take $h=\sqrt{a^2-u}$ with $h(0)=a$, $\Re h>1/2$, and $s=1/2+h$. The Euler product and \eqref{eq:logder} give
+\begin{equation}\label{eq:moments}
+ \sum_{j\ge1}p_ju^{j-1}
+ =\frac{K_0(h)}{2h}
+ =\frac1{2h}\left(\frac1s+\frac1{s-1}-\frac{\log\pi}{2}
+ +\frac{\psi(s/2)}2-\sum_{n\ge2}\frac{\Lambda(n)}{n^s}\right).
+\end{equation}
+The series on the right converges absolutely there. With $x(y)=(a^2+y^2)^{-1}$ use all tuples in the positive orthant of \eqref{eq:factorial}, not just its diagonal. Then
+\[
+ e_0=1,\qquad e_k=\int_{(0,\infty)^k}\prod_{i=1}^k x(y_i)\dd\cF_k(y),
+ \qquad ke_k=\sum_{j=1}^k(-1)^{j-1}p_j e_{k-j}.
+\]
+A cycle of length $j$ containing the first label has $(k-1)!/(k-j)!$ choices and contributes $(-1)^{j-1}p_j$. The remaining signed sum is $(k-j)!e_{k-j}$. All terms converge by $p_1<\infty$. Equivalently $e_k$ is the elementary symmetric sum over the repeated eigenvalues of $B_a$, by finite truncation and \eqref{eq:tuple}. Thus
+\[
+ \mathcal D_a(u)=\det(I-uB_a)=\sum_{k\ge0}(-1)^k e_k u^k,\qquad
+ \frac{\mathcal D_a(a^2+z^2)}{\mathcal D_a(a^2)}=H(z).
+\]
+The denominator is a positive product since $\sum_{\gamma>0} m_\gamma/\gamma^2<\infty$ and zero is absent. The series tail after degree $n$ is bounded by $\sum_{k>n}(|u|p_1)^k/k!$ from $0\le e_k\le p_1^k/k!$. This route recovers the entire function without resolving neighboring frequencies.
+
+
+\section{Independent simplicity criteria and finite checks}\label{sec:tests}
+These tests concern when the scalar space alone suffices. They are independent of the construction above. Throughout this section RH remains in force. None of the limiting identities supplies the additional estimate needed to exclude every multiple zero.
+
+\subsection{Intervals and a mean square}
+Write $s(x)=\sinc x=\sin(x)/x$ with $s(0)=1$. For $T>0$ put
+\[
+ f_{T,y}=T^{-1}e^{-iyx}\ind_{[0,T]}(x),\qquad
+ S_T(y)=Q(f_{T,y})=\sum_\gamma m_\gamma s(T(\gamma-y)/2)^2.
+\]
+If $V=e^{-iyT}U_T$, then $f_{2T,y}=(I+V)f_{T,y}/2$. The parallelogram identity gives
+$S_T-S_{2T}=\norm{(I-V)f_{T,y}}_W^2/4\ge0$ pointwise. For fixed $y$ the limit is $\mu(\{y\})$, by domination in the distant tail. The same tail bound on compact bands gives continuity for fixed $T$. Thus for each finite $R>0$
+\begin{equation}\label{eq:interval}
+ \text{all ordinates in }[0,R]\text{ are simple}
+ \quad\Longleftrightarrow\quad
+ \exists k\ge0:\ \max_{0\le y\le R} S_{3\cdot2^k}(y)<2 .
+\end{equation}
+Indeed the closed superlevel sets at two are nested along these scales. If none were empty, compactness would give a point of limiting mass at least two.
+
+Let $c_\gamma=m_\gamma/(\gamma^2+1/4)$, $\mathcal J(t)=\sum_\gamma c_\gamma e^{it\gamma}$ and $p=\sum_\gamma m_\gamma/(\gamma^2+1/4)^2$. Absolute convergence permits termwise integration,
+\begin{align}
+ &\frac1T\int_{-T}^T(1-|t|/T)|\mathcal J(t)|^2\dd t-p\notag\\
+ &\quad=\sum_\gamma\frac{m_\gamma(m_\gamma-1)}{(\gamma^2+1/4)^2}
+  +\sum_{\gamma\ne\eta}c_\gamma c_\eta s(T(\gamma-\eta)/2)^2 .\label{eq:meansq}
+\end{align}
+The last term tends to zero by dominated convergence. The first is precisely the obstruction to simplicity.
+
+\subsection{Removing near coincidences by segment averaging}
+For $R\ge1$ set $w(y)=s(y/(16R))^{32}$ and let
+\[
+ C_j(t)=\int e^{ity}w(y)^j\dd\mu(y),\qquad
+ H_j(z)=\int\frac{w(y)^j}{z-iy}\dd\mu(y)\quad(j=1,2,\ \Re z>0).
+\]
+The weight is the squared transform of the convolution of sixteen centered probability boxes of width $1/(8R)$. Let $U_{\gamma\eta}$ be uniform probability on the line segment with endpoints $\gamma,\eta$, a point mass when they coincide. With $h_{\gamma\eta}=m_\gamma m_\eta-\ind_{\gamma=\eta}m_\gamma$,
+\[
+ Z(t)=\int_0^1 C_1(ut)C_1((1-u)t)\dd u-C_2(t)
+ =\widehat\nu(t),\qquad
+ \nu=\sum_{\gamma,\eta}h_{\gamma\eta}w(\gamma)w(\eta)U_{\gamma\eta}.
+\]
+This finite positive measure has an integrable density away from its atomic summands, however short the nondegenerate segments may be. Indeed their $L^1$ norms sum to at most $(\int w\dd\mu)^2$. The Laplace transform of $tZ(t)$ on positive times is $G_R=H_1^2+H_2'$ by convolution and differentiation. Plancherel yields
+\begin{equation}\label{eq:coinc}
+ \lim_{b\downarrow0}\frac{2b^3}{\pi}\int_{\R}|G_R(b+iy)|^2\dd y
+ =\sum_\gamma\big(m_\gamma(m_\gamma-1)w(\gamma)^2\big)^2 .
+\end{equation}
+In fact the prelimit averages $|Z(t)|^2$ against $4b^3t^2e^{-2bt}\dd t$ on $t>0$. The density part of $\nu$ has transform tending to zero. For the atomic part the cross factors $(2b/(2b-i(\gamma-\eta)))^3$ tend to zero for distinct ordinates and have modulus at most one. Summability proves the formula. Vanishing for every $R$ is equivalent to simplicity since $w(\gamma)\to1$ as $R\to\infty$ at fixed $\gamma$.
+
+There is a direct absolute-moment variant. With $K(x)=s(x)^2+s'(x)^2$,
+\[
+ p_T(t)=\frac{2}{3T}(1-|t|/T)_+^2(2+|t|/T),\qquad
+ \widehat p_T(x)=K(Tx/2),\qquad L_R(T)=\int p_T(t)|Z(t)|\dd t .
+\]
+Indeed weight two independent uniform variables $r,v$ on $[-1,1]$ by $1-rv$ and take the law of $T(r+v)/2$. Integrating along $r+v$ gives the displayed density, and differentiating $s$ gives its transform. For a repeated $\eta$ in $[-R,R]$, $w(\eta)\ge11/12$ by $s(x)\ge1-x^2/6$ there in the scaled variable. Since $K\ge0$ and $K(0)=1$,
+\[
+ L_R(T)\ge\left|\int p_T(t) Z(t)e^{-it\eta}\dd t\right|
+ =\int K(T(x-\eta)/2)\dd\nu(x)\ge2(11/12)^2>1.
+\]
+Under simplicity $Z(t)\to0$ at infinity, so $L_R(T)\to0$ for each $R$ by dilation. Thus $\forall R\ge1\ \exists T>0:\ L_R(T)<1$ is equivalent to simplicity. A bound on $\int p_T\log\cosh|Z|$ below $(\log2)/2$ would suffice by Jensen since $\log\cosh1>(\log2)/2$. This implication requires no spin model.
+
+\subsection{A dyadic criterion using the full arithmetic square}
+For $\Re s>1$,
+\[
+ F_0(s)=\frac{\zeta''(s)}{\zeta(s)}
+ =\sum_{n\ge1}\frac{\Lambda_2(n)}{n^s},\qquad
+ \Lambda_2(n)=\Lambda(n)\log n+\sum_{ab=n}\Lambda(a)\Lambda(b).
+\]
+This follows by differentiating $\zeta'/\zeta$ and adding its square. Thus $\sum_{d\mid n}\Lambda_2(d)=\log^2 n$. In particular the matrix $(\log^2\gcd(a,b))_{a,b\le Y}$ equals $P\operatorname{diag}(\Lambda_2(n))P^\top$ with $P_{an}=\ind_{n\mid a}$. At a zero of order $m$ the double-pole coefficient of $F_0$ is $m(m-1)$.
+
+Let $L_0=\log2$, $X_j=2^j$, $T_0(v)=\max(0,\min(2-v,2v-1))$ and $S_j^*=\sum_n\Lambda_2(n)T_0(X_j/n)$. For $j\ge4$ put
+\begin{equation}\label{eq:five}
+ r_j=\frac{4S_{j-2}^*-12S_{j-1}^*+13S_j^*-6S_{j+1}^*+S_{j+2}^*}
+ {\sqrt{X_j}\log X_j},\qquad
+ V(z)=\frac{(3-2\sqrt2\cosh(L_0z))^3}{1/4-z^2}.
+\end{equation}
+\begin{proposition}\label{prop:dyadic}
+For the full $\Lambda_2$ sum,
+\[
+ r_j=\sum_\gamma b_\gamma e^{ijL_0\gamma}+o(1),\qquad
+ b_\gamma=m_\gamma(m_\gamma-1)V(i\gamma)\ge0 .
+\]
+All zeros are simple if and only if $\liminf_{J\to\infty}J^{-1}\sum_{j=4}^J(r_j)_+=0$.
+\end{proposition}
+\begin{proof}
+The even compact kernel $C(u)=(2e^{-|u|/2}-e^{|u|/2})_+$ satisfies $T_0(e^u)=e^{u/2}C(u)$. Integrating separately on $[-L_0,0]$ and $[0,L_0]$ gives its bilateral transform $\int C(u)e^{-zu}\dd u=(3-2\sqrt2\cosh(L_0z))/(1/4-z^2)$. Apply $(3-\sqrt2(E+E^{-1}))^2$ to $S_j^*/\sqrt{X_j}$, with $E$ the forward shift. Expanding gives $t\,r_j$ for $t=jL_0$ and replaces $C$ by a kernel $v$ supported on $[-3L_0,3L_0]$ with transform $V$. Thus by absolute convergence on $\Re z=1$,
+\[
+ t\,r_j=\frac1{2\pi i}\int_{\Re z=1} e^{tz}V(z)F_0(1/2+z)\dd z .
+\]
+The apparent poles of $V$ at $\pm1/2$ are zeros of order two, killing the pole at $s=1$ in the product. Both $V$ and $V'$ are $O((1+|\Im z|)^{-2})$ on the strip used below.
+
+Group nearby poles by the meromorphic sum over ordered pairs
+\[
+ M(z)=\sum_{|\gamma-\eta|\le1}\frac{h_{\gamma\eta}}{(z-i\gamma)(z-i\eta)} .
+\]
+Their total weight with $\gamma\in[k,k+1)$ is $O(\log^2(2+|k|))$ by the unit count. This gives normal convergence off the poles. To justify the contour move, for $z=x+iy$, $-1/12\le x\le1$ and $|y|\ge2$, we have
+\begin{equation}\label{eq:localder}
+ K_0(z)=\sum_{|\eta-y|\le1}\frac{m_\eta}{z-i\eta}+O(\log(2+|y|)).
+\end{equation}
+Subtract $K_0(1+iy)$ in \eqref{eq:logder}. The distant differences are $O(|y-\eta|^{-2})$ per occurrence, summable with the stated bound, and the near comparison terms cost the same. The comparison value is $O(\log(2+|y|))$ by the Euler product and Stirling's formula. The same estimate holds for $(\zeta'/\zeta)(1/2+z)$ by removing the completing factors.
+
+Near $i\gamma$ write $-(\zeta'/\zeta)(1/2+z)=-\sum_{|\eta-\gamma|\le1}m_\eta/(z-i\eta)+R_\gamma(z)$ with the quotient evaluated at $1/2+z$. The regular value $R_\gamma(i\gamma)$ is $O(\log(2+|\gamma|))$ by \eqref{eq:localder} with the center fixed at $\gamma$. Bounded heights cost a constant. Squaring this negative logarithmic derivative and subtracting its derivative gives $F_0$. The double poles and all cross terms involving $\gamma$ and a neighbor cancel against $M$. The remaining residues are $-2m_\gamma R_\gamma(i\gamma)$, absolutely summable after weighting by $V(i\gamma)$.
+
+Move only $V(z)(F_0(1/2+z)-M(z))$ with the exponential to $\Re z=-1/12$. On this line the expression inside parentheses is $O(\log^2(2+|y|))$. In each high unit interval omit radii $c/\log(2+|y|)$ around ordinates, choosing $c>0$ small enough by the unit count. On the remaining horizontal edges the bound is $O(\log^4(2+|y|))$. Indeed the near part of \eqref{eq:localder} is then $O(\log^2(2+|y|))$, its derivative is bounded by the absolutely summed squared denominators in the differentiated paired series, and $M$ obeys the stated bounds by its unit weights and the quadratic tail. Thus the horizontal integrals vanish for fixed $t$. The new vertical integral and the weighted residues together cost $O(1)$ before division by $t$.
+
+On the original line the terms of $M$ may be integrated separately, since the sum of absolute fractions is $O(\log^2(2+|y|))$. The inverse Laplace transform of a pair denominator at positive time is $t\int e^{itx}\dd U_{\gamma\eta}(x)$ by convolution. For $t>3L_0$ convolution with $v$ replaces the integrand by $e^{itx}(tV(ix)+V'(ix))$. The derivative terms are absolutely summable by the unit weights and decay. After division by $t$, the unequal pairs in the leading term give the Fourier transform of an $L^1$ density, again by the unit weights. It tends to zero. This proves the expansion.
+
+If $\eta>0$ is repeated, the Ces\`aro mean of $(1+\cos(jL_0\eta))r_j$ tends to at least $b_\eta>0$ by absolute convergence, geometric summation and symmetry. Any coincidences of phases contribute with nonnegative coefficients. The multiplier lies in $[0,2]$, so the liminf in question is positive. Under simplicity $r_j\to0$.
+\end{proof}
+This criterion uses the entire arithmetic square, including powers and both factors in the convolution. No bound on its positive parts is deduced from the Gram identity.
+
+\subsection{What can be certified on a finite band}
+For probes $g_i$ write $C_{ij}=\ip{g_i}{g_j}_W$ and $w(y)=(\widehat g_i(y))_i$ as a column. At an ordinate $C\ge m_\gamma w(\gamma)w(\gamma)^*$. If $C$ is invertible and $w(\gamma)\ne0$, conjugation by $C^{-1/2}$ gives
+\begin{equation}\label{eq:gram}
+ m_\gamma\le\big(w(\gamma)^* C^{-1}w(\gamma)\big)^{-1}.
+\end{equation}
+For $n$ translates at $jh$, $0\le j<n$, of $e^{x/2}\ind_{[0,h]}(x)$, let $h=\ell\log(2)/n$, $q=e^h$. Then
+\[
+ w_j(y)=e^{ijhy}\frac{\sqrt q e^{ihy}-1}{1/2+iy},\qquad
+ C_{ij}=(q+1)\mathcal J(kh)-\sqrt q\{\mathcal J((k-1)h)+\mathcal J((k+1)h)\},
+ \quad k=|i-j|.
+\]
+The last identity follows directly by expanding $w_i\overline w_j$ in \eqref{eq:input}. The corrected explicit formula of Ramar\'e \cite[Lemma 2.1]{ramare}, multiplied by $Y$ with $\sum_{d\le Y}\Lambda(d)$ subtracted, gives for $Y=e^{|t|}>1$
+\begin{align}
+ \sqrt Y\mathcal J(t)
+ & =\sum_{d\le Y}\Lambda(d)(Y/d-1)-Y\log Y+(1+\gamma_E)Y-\log(2\pi)\notag\\
+ &\quad+1-\tfrac12\log(1-Y^{-2})-Y\operatorname{arctanh}(1/Y).\label{eq:ramp}
+\end{align}
+Here $-\rho(\rho-1)=\gamma^2+1/4$ under RH. The last line is $\sum_{j\ge1}Y^{-2j}/(2j(2j+1))$, giving $\mathcal J(0)=2+\gamma_E-\log(4\pi)$ by continuity. Endpoint prime powers have zero ramp.
+
+For a threshold $c>0$, subtract $c(1/4+y^2)$ from the cosine polynomial $(1/4+y^2)w^*C^{-1}w=\sum_{k=0}^n a_k\cos(khy)$. The second derivative of the difference is bounded in modulus by $M=2c+\sum_k|a_k|(kh)^2$. Both endpoint margins exceeding $Md^2/8$ on an interval of length $d$ prove strict positivity throughout by interpolation. The following certified ball computations used a verified inverse, dyadic bisection and 180-bit precision. Positive semidefiniteness comes from \eqref{eq:input}.
+\begin{center}
+\small
+\begin{tabular}{rrrrrr}
+\toprule
+$n$ & $\ell$ & Largest prime power & Band & $c$ & Pieces\\
+\midrule
+64 & 1 & none & $[0,28]$ & $0.540$ & 34\\
+512 & 3 & 7 & $[0,100]$ & $0.540$ & 564\\
+512 & 5 & 31 & $[0,200]$ & $0.504$ & 1,071\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last row gives $m_\gamma<125/63<2$ through height 200. The finite proof uses the global positivity input. Its purpose is to record the arithmetic support needed for this particular certificate.
+
+For a separate calibration, replace $\Xi$ by $\Xi^2$ so the form doubles and the mark stays unchanged. At $b=1/4096$ the \emph{uncut} formula \eqref{eq:logder} gives two bracketed crossings in $(14,15)$, rounding to $14.134481$ and $14.134969$. The 190-bit enclosure of $|v_1-v_2|^2$ is $3.99999993545\pm2.74\cdot10^{-12}$. This checks a deliberately doubled order. It neither counts all crossings in the interval nor gives evidence for a multiple zero of $\Xi$.
+
+\paragraph{Conclusion.}
+The arithmetic form specifies a scalar measure and a translation action. The ordinary trace specifies how many directions each mass must represent. The reflected observation separates those directions in a concrete limiting procedure. Its centered derivative gives the scalar deficit \eqref{eq:deficit}, while the finite determinant obeys \eqref{eq:bias}. Proving that the derivative vanishes would require further arithmetic information. Appendix A concerns a different use of the form, in which locations of selected vectors matter in addition to the spectrum.
+
+\clearpage
+\setcounter{section}{0}
+\renewcommand{\thesection}{A.\arabic{section}}
+\renewcommand{\theHsection}{appA.\arabic{section}}
+\fancyhead[L]{\color{ink}\small\scshape Appendix A\quad$\cdot$\quad Spectral criteria for prime pairs}
+\section*{Appendix A. Detecting and forcing prime pairs}
+\addcontentsline{toc}{section}{Appendix A. Detecting and forcing prime pairs}
+\noindent This retrospective follows the use of specified Weil vectors in a separate investigation. The exact tests below distinguish detection of an existing pair from an estimate forcing pairs in arbitrarily large windows. Long asymptotic estimates quoted from the internal working notes retain their hypotheses and provisional status. Page numbers in those citations refer to the archived versions. Symbols are local to this appendix.
+% BEGIN APPENDIX A
+
+\section{The questions and the status of the eight tests}\label{sec:overview}
+For an integer $X$ define $E_X=(2X/3,X)\cap\mathbb Z$. Write
+\[
+ r_X=\sum_{n\in\mathbb Z} {\bf1}_{\mathbb P\cap E_X}(n)
+                          {\bf1}_{\mathbb P\cap E_X}(n+2).
+\]
+Here $\mathbb P$ denotes the rational primes. Later we take $X=6N$,
+$I=(4N,6N)$, $L=\log N$, and $r=r_{6N}$. Endpoints matter throughout.
+Every sufficiently large twin start $p$ lies with $p+2$ in such a window
+by taking $N$ nearest to $p/5$. Conversely the left endpoints tend to
+infinity. Thus $r>0$ for unbounded $N$ is exactly the twin prime conjecture.
+
+\begin{center}
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.23\linewidth}>{\raggedright\arraybackslash}p{.30\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Construction} & \textbf{Target} & \textbf{Outcome}\\
+\midrule
+Prime-gap pencil, \S\ref{sec:pencil}
+ & $\lambda_X>5/4$ & Exact two-dimensional blocks detect each pair.\\
+\addlinespace[5pt]
+Residue statistic, \S\ref{sec:residue-history}
+ & $(U_X)$ fails to be Cauchy & Equivalent to recurrence. The ratio $R_X/W_X$ tends to zero.\\
+\addlinespace[5pt]
+Squared increments, \S\ref{sec:residue-history}
+ & $\sum_X|U_X-U_{X-1}|^2=\infty$ & Equivalent. The dyadic lower bound was summable.\\
+\addlinespace[5pt]
+Arithmetic tensors, \S\ref{sec:tensor}
+ & Strict gain over zero overlap & The marked value detects a pair. Local and global values coincide.\\
+\addlinespace[5pt]
+Distinguished vectors, \S\S\ref{sec:transfer}, \ref{sec:longcoupling}
+ & A prescribed matrix coefficient exceeds $1/2$ after normalization & The transfer error permits rounding. Norm bounds allow zero overlap.\\
+\addlinespace[5pt]
+Spectral excess, \S\S\ref{sec:longcoupling}, \ref{sec:angularbias}
+ & $\Delta_G>1/6$ or $P_N>1/2+N^{-3/2}/L$ & Two one-pair tests. Fluctuation bounds do not locate the center.\\
+\addlinespace[5pt]
+Goldbach reflections, \S\ref{sec:reflections}
+ & $\operatorname{tr}(S^3)>0$ & An oriented trace detects a common label. Separate singular values can lose this information.\\
+\addlinespace[5pt]
+Signed Fourier correlation, \S\ref{sec:fourier}
+ & $S_{\mathbb T}(D)>-B_N$ & Exact identity. The sign on the complementary arcs remains open.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\paragraph{How to read the table.} The strict inequalities in the table are sought at arbitrarily large
+cutoffs. The tensor comparison is a failed means of obtaining a strict gain.
+Its strictness is \emph{not} a necessary condition for twins. We write
+$e(t)=\exp(2\pi i t)$ and use angular frequency explicitly where appropriate.
+Matrix letters are local to each construction.
+
+\paragraph{The distinction that matters.} An error below $1/2$ in a
+real-valued reconstruction of the integer count permits exact rounding.
+The same accuracy in an upper estimate for a nonnegative norm need
+not give a positive lower bound for the corresponding correlation.
+For each method we identify the specific inequality needed to cross
+that boundary.
+
+
+\section{From zero counts to marked vectors}\label{sec:origin}
+\subsection{Three different spectral objects}
+Let $\rho=1/2+i\gamma$ be a nontrivial zero, of order $m_\gamma$.
+With $F(t)=\int f(x)e^{itx}\,dx$, the scalar Weil form under RH is
+\[
+ Q(f)=\sum_{\gamma\ {\rm distinct}}m_\gamma |F(\gamma)|^2 .
+\]
+We use RH as the analytic input to this representation. The arithmetic
+form contains the prime powers, gamma term, and pole terms independently
+of this identification. Signs of the Fourier convention may be reversed
+together because the ordinates are symmetric. The scalar translation
+generator has one line per distinct ordinate \cite{suzuki}. The construction in \S\S\ref{sec:factor}--\ref{sec:det} (see also the earlier draft \cite[pp.~9--21]{unified}) retains that space and prescribes one
+state per unit of spectral mass in an extension. Its target normalization is
+$\|F(D)\|_{\rm HS}^2=Q(f)$ and its determinant is
+\[
+ \det(1-z^2D_+^{-2})=\Xi(z)/\Xi(0),\qquad
+ \Xi(z)=\xi(1/2+iz).
+\]
+The positive part $D_+$ avoids counting both signs twice. The present
+argument does not use any assertion that all zeros are simple.
+
+There are two further objects. Restricting the form to a logarithmic
+interval and comparing it with ordinary $L^2$ gives a small-eigenvalue
+problem. Evaluating the form on \emph{specified} vectors and forming a new
+pair of Gram matrices gives the prime-gap problem. Unitary conjugation preserves the spectrum but can change
+matrix coefficients when the probe vectors are held fixed. This distinction explains why an upper bound in the first problem
+cannot simply be inserted as a lower bound in the second.
+
+\subsection{What the counting estimates actually required}
+For the first problem, count eigenvalues below $\tau$ on an interval of
+length $\ell=\log X$ by $K_\tau(X)$. A heuristic edge near $2X-7/4$
+suggested an exact count. The continuum lower certificate
+$K_{1/4}(100)\ge202$ already exceeds $\lfloor 200-7/4\rfloor=198$.
+The finite trial space proves a lower count by the min--max principle.
+It cannot supply an upper count without a bound on its complement
+\cite{audit,upper}. The weaker target became
+$K_{1/X}(X)\le 2X+O(\ell^2)$.
+
+For clarity, set $Y=2\pi X$, $\omega_k=2\pi k/\ell$. In a centered window
+under RH the sampling entries are
+\[
+ \frac{2\sin((\gamma-\omega_k)\ell/2)}
+      {\sqrt\ell\,(\gamma-\omega_k)}
+\]
+with the continuous value at equality. Keep repeated rows. Split rows
+and columns at absolute frequency $Y$ and call the inner and outer
+diagonal blocks $A$ and $B$. Use the inherited form domain $\int \log(2+|t|)|F(t)|^2\,dt<\infty$ for the exterior block. If the inner dimensions are $m$ rows and $d$
+columns, let $I_0(s)=n_{<s^2}(AA^*)$ and
+$O_0(s)=n_{<s^2}(B^*B)$. The working reduction
+\cite[pp.~2, 14--15]{sampling} is
+\[
+ R(s-\eta)-O_a(\ell^2)\le K_{s^2}(X)\le R(s+\eta)+O_a(\ell^2),
+ \quad R(s)=d-m+I_0(s)+O_0(s)
+\]
+for $\eta=X^{-a}<s$ with fixed $a>0$. Here $d-m=2X+O(\ell)$ by
+zero counting. The off-diagonal blocks admit a separated geometric series
+on dyadic distance strips, costing $O_a(\ell)$ terms on each of $O(\ell)$
+strips. Thus the sufficient estimates concern the two defect counts at
+$s=X^{-1/2}$ with a small allowance. The attempted bounds by inversion
+of prime translations and by local Gram matrices left both a
+M\"obius inversion estimate and an exterior estimate open. Filtering out
+close zeros before estimating an inverse can omit exactly the rows in
+question. This is an earlier, distinct obstruction.
+
+The auxiliary simplicity calculations also involved
+$\Lambda_2=\Lambda*\Lambda+\Lambda\log$ in the convention of
+\cite{lambda2}, where $*$ is Dirichlet convolution and $(\Lambda\log)(n)=
+\Lambda(n)\log n$. They studied coincidence and near-coincidence of
+ordinates. Neither a product of prime powers nor a bound averaged over
+additive shifts specifies a pair at distance two. The later pencil imposes
+that distance explicitly. Heuristic inversions of pair correlation, such
+as \cite{ks}, involve further information about error terms.
+
+\section{The Hermitian pencil and its exact threshold}\label{sec:pencil}
+\subsection{Removing proper powers}
+Write $\ell=\log X$ and let $A_\ell$ denote the archimedean and pole
+part of the explicit formula. With $v_{\ell,t}=\ell^{-1/2}e^{itx}
+{\bf1}_{[0,\ell]}(x)$ one has
+\[
+ R_X^{\rm W}(t)=(A_\ell-Q_\ell)(v_{\ell,t})
+ =2\sum_{p^j<X}\frac{\log p}{p^{j/2}}
+   \left(1-\frac{j\log p}{\ell}\right)\cos(jt\log p).
+\]
+The triangular weight is the relative overlap of two translates. The
+windowed exponential is obtained by smoothing and taking a limit.
+Let $\mathcal P_h$ have angular multiplier $\exp(-h|\omega|)$. Then
+\[
+ C_X(t)=\sum_{k\le\ell/\log2}\mu(k)
+        (\mathcal P_{(k-1)/2} R_{X^{1/k}}^{\rm W})(kt)
+       =2\sum_{p<X} a_p\cos(t\log p),\qquad
+ a_p=\frac{\log p}{\sqrt p}\left(1-\frac{\log p}{\ell}\right).
+\]
+Indeed the multiplier and dilation make the coefficient at exponent $j k$
+independent of the factorization of $jk$, except for $\mu(k)$. Its divisor
+sum kills every exponent greater than one. All sums here are finite.
+
+\subsection{A complete eigenvalue calculation}
+Set $f_j(t)=C_X(t+j/\ell)$ for $0\le j<2X$. Define
+\[
+ K_u(t)=\frac{u}{2\pi}\left(\frac{\sin(ut/2)}{ut/2}\right)^2,\qquad
+ (G_u)_{jk}=\int_{\mathbb R}K_u(t)\overline{f_j(t)}f_k(t)\,dt .
+\]
+Put $a=\log(1+2/X)$, $b=\log(1+4/X)$ and take the largest generalized
+eigenvalue $\lambda_X$ of $(G_b,G_a)$ on the quotient by their common
+kernel. Write $T_X$ for the number of twins with $X/2<p<p+2<X$.
+\begin{proposition}\label{prop:pencil}
+For all sufficiently large integers $X$,
+\[
+ \operatorname{rank}(G_b-G_a)=4T_X,\qquad
+ n_+(G_b-\tfrac54G_a)=2r_X,\qquad 1\le\lambda_X<3/2.
+\]
+In particular $r_X>0$ if and only if $\lambda_X>5/4$. Infinitely many
+twins are equivalent to $\limsup_X\lambda_X=3/2$.
+\end{proposition}
+\begin{proof}
+The nodes $\exp(i\omega/\ell)$, $\omega=\pm\log p$, are distinct.
+A Vandermonde minor and the nonzero coefficients show that the translates
+span the entire signed frequency space. On that quotient, Fourier
+transformation gives congruent matrices
+$H_u(\omega,\nu)=(1-|\omega-\nu|/u)_+$.
+Opposite signs cannot interact. Within one sign $H_a=\mathrm{Id}$,
+and at width $b$ an edge requires $0<q-p<4p/X<4$. For large $X$ the
+prime $2$ cannot participate. Thus $q=p+2$ and $p>X/2$.
+No two such edges share an endpoint, since one of $p,p+2,p+4$ is
+divisible by three. Each pair gives two copies of
+\[
+ \begin{pmatrix}1&\theta_p\\\theta_p&1\end{pmatrix},\qquad
+ \theta_p=1-\frac{\log(1+2/p)}{b}\in(0,1/2).
+\]
+The larger eigenvalue exceeds $5/4$ precisely when
+\[
+ p> h_X=\frac{2}{(1+4/X)^{3/4}-1}
+       =\frac{2X+1}{3}-\frac{7}{18X}+O(X^{-2}).
+\]
+Since $2X/3<h_X<(2X+1)/3$ for large $X$, this is exactly $3p>2X$
+on the integers. Congruence preserves inertia and the rank of the
+difference. Along $X=p+3$ the larger eigenvalue tends to $3/2$.
+With finitely many pairs, eventually $H_b=H_a$.
+\end{proof}
+The distinction between $T_X$ and $r_X$ matters. The rank test has a
+larger window than the strict pencil test. Moreover the distance from
+$h_X$ to the nearest integer is $\gg X^{-1}$ and $\theta'_p\asymp X^{-1}$
+in this range, so $|\lambda_X-5/4|\gg X^{-2}$ \cite{twin,lower}.
+
+For the original vector alone,
+\[
+ \int (K_b-K_a)C_X^2=4\sum_{\substack{X/2<p<p+2<X\\p,p+2\in\mathbb P}}
+                       a_p a_{p+2}\theta_p,\qquad
+ \int K_a C_X^2\sim \ell^2/6 .
+\]
+Partial summation gives the second estimate. The first sum is $O(1/\ell)$
+by $a_p\ll X^{-1/2}$ on its support and the prime number theorem. Its
+relative excess is $O(\ell^{-3})$. Maximization removes this loss, but
+exhibiting a successful vector by selecting two prime frequencies already
+requires the pair. Positivity of either Gram matrix permits equality of
+the two forms.
+
+\section{Two bands of zeros and the cost of retaining the labels}\label{sec:transfer}
+
+\subsection{A conditional change of coordinates}
+Does a gap in the prime frequencies require a gap hypothesis for the
+zeros? The transfer in \cite{lower,transfer} separates those issues.
+Take the two multisets $Z_k$ of ordinates, with multiplicity, in
+\[
+ \mathcal I_3=2\pi X[1/2,5],\qquad \mathcal I_{16}=2\pi X[6,20].
+\]
+All cross-band pairs are separated by at least $2\pi X$. Put
+$a(t)=\Re(\Gamma'/\Gamma)(1/4+it/2)-\log\pi$ and
+$v_k=(\sqrt{a(\gamma)})_{\gamma\in Z_k}$. Both bands have $a>0$ for
+large $X$. On RH, the claims used from \cite[pp.~1--5]{transfer} are
+\begin{equation}\label{eq:two-bands}
+ \|S_k^*S_k-1\|_{\rm op}\ll_A X^{-A},\qquad
+ \|S_k^*v_k+\Lambda|_{E_X}\|_2\ll_A X^{-A}
+\end{equation}
+for every fixed $A>0$, where $S_k:\ell^2(E_X)\to\ell^2(Z_k)$.
+The first statement covers arbitrary vectors. The second specifies
+which vector carries the arithmetic labels.
+
+Here are the ingredients needed to interpret the error. Choose a
+Schwartz function $\phi$ with $\phi(j)={\bf1}_{j=0}$ at integers and
+orthonormal integer translates. With the $e(-ux)$ convention its
+transform can be taken to vanish outside $[-1,1]$. On $[0,1]$ prescribe
+\[
+ \widehat\phi(u)=\tfrac12(1+e^{i\vartheta(u)}),\quad
+ \widehat\phi(u-1)=\tfrac12(1-e^{i\vartheta(u)}).
+\]
+The phase rises smoothly from $0$ to $\pi$, constant near both endpoints,
+with $\vartheta(1-u)=\pi-\vartheta(u)$. Periodizing the transform gives
+one, and periodizing its squared modulus also gives one. Taking Fourier
+coefficients proves the two requirements. With a smooth real cutoff
+$\chi$ supported in $(3/5,11/10)$ equal to one on $[13/20,21/20]$, set
+\[
+ \Phi_{k,n}(t)=\int_0^\infty
+ x^{1/2+it}\chi(x/X)e(-kx)\phi(x-n)\frac{dx}{x},\qquad
+ (S_k)_{\gamma n}=\frac{\overline{\Phi_{k,n}(\gamma)}}{\sqrt{a(\gamma)}} .
+\]
+The explicit formula \cite[Lemma~5]{ccm}, extended by complex linearity using Schwarz reflection to split an analytic test into two tests real on the line, gives $-\Lambda(n)$ in the
+linear test because modulation is one at each integer. After the first
+digamma term cancels a pole, the remaining polar and trivial-zero terms
+decay by integration by parts. For $x=Xy$ and $|u|\le1$, stationarity
+requires $t/(2\pi X)=(k-u)y$. The compact support puts this inside
+the chosen band with room to spare. Outside, repeated integration gives
+$O_M(\sqrt X(X+|t|)^{-M})$. Unit interval zero counts suffice to sum
+the tails, including repeated zeros.
+
+The quadratic test has angular Fourier support in
+$[-\log(11/6),\log(11/6)]$. To account for $1/a(t)$ the transfer
+draft first localizes its reciprocal smoothly to the band, then cuts its
+angular Fourier transform off within $(-\delta,\delta)$ for
+$\delta<\log(12/11)$. This keeps the enlarged support inside
+$(-\log2,\log2)$, where the prime terms vanish. Mellin Plancherel and
+orthonormality of translates then give the first estimate in
+\eqref{eq:two-bands}. The smooth replacement and its uniformity in the
+test vector are essential in this argument.
+
+\subsection{Rounding, polar decomposition, and a control by permutation}
+On $E_X$ let $D_0(n)$ equal $1/\log n$ except at proper powers, where
+it is zero. Then $b_k=-D_0 S_k^*v_k$ differs from
+$f={\bf1}_{\mathbb P\cap E_X}$ by $O_A(X^{-A})$ in $\ell^2$.
+For $Tg(n)=g(n+2)$ with zero extension,
+\[
+ \Re\langle b_3,Tb_{16}\rangle=r_X+O_A(X^{-A}).
+\]
+The exponent can absorb $\|f\|_2\le\sqrt X$. This proves a test at
+$1/2$. The related real symmetric matrix in \cite[p.~5]{lower} puts
+the recovered products on the corresponding gap-two edges with the
+weights of Proposition~\ref{prop:pencil}. The perturbation is smaller
+than the $X^{-2}$ margin. Either calculation allows accurate detection.
+A lower bound for the designated coefficient is still required.
+
+Write $S_k=U_k(S_k^*S_k)^{1/2}$. Then $U_3BU_{16}^*$ has exactly the
+nonzero singular values of $B$ for every matrix $B$ on the integer
+coordinates. Replacing $U_k$ by $U_k\Pi^*$ for a common permutation
+preserves this property. In fact \cite[p.~6]{transfer} chooses $\Pi$
+of bounded displacement, preserving all residues modulo a fixed $M$
+and fixing proper powers, that sends the prime positions into a set
+with no distance-two pair. Choose an odd prime $q\nmid M$ and squarefree
+$Q$ containing $q$, coprime to $M$, with $\varphi(Q)/Q<q^{-2}$. Within
+each sufficiently long block in each residue class, swap candidates
+coprime to $Q$ that are not proper powers with distinct positions
+$q\bmod q^2$. There are enough destinations by periodicity. Their
+$q$-adic valuation is one. All large primes in the window are candidates.
+Since $D_0$ need not commute with $\Pi$, a moved prime at $\sigma(p)$
+has leading weight $\log p/\log\sigma(p)$. Its new support still has zero
+overlap at distance two. The new labels have lost the explicit formula,
+even though the singular values survive. For $M_te_n=(n/X)^{it}e_n$, the perturbation of
+$M_t$ is $O_M(|t|/X)$. This prompted the test at $|t|\asymp X$.
+
+\section{Arithmetic tensors, phase accuracy, and a parity remainder}\label{sec:tensor}
+
+\subsection{The marked value and the zero difference between places}
+Put $J=E_X\cup(E_X-2)$, $d=|J|$, $m=\sum f$ and $r=r_X$ in this section.
+For $n\in J$ retain both bits $f(n+2),f(n)$. The draft \cite{marked}
+uses columns $W_n$ approximating samples of $(n/X)^{it}$, with two phase
+indices and a third index containing the ordered mark. Its tensor is
+\[
+ \mathcal T=\sum_{n\in J}W_{n+2}\otimes\overline{W_n}
+             \otimes(e_{f(n+2)}\otimes e_{f(n)}).
+\]
+The phase lift assigns nearby cyclotomic phases to prime coordinates.
+For a product of two sufficiently large distinct primes as conductor,
+the offsets are chosen to separate each pair of nodes modulo both primes.
+The ratio of two distinct nodes then has order equal to the conductor.
+The value of its cyclotomic polynomial at one is one, so differences
+of nodes are units. A square Vandermonde block yields an integral left
+inverse. Approximation at the chosen complex embedding is used for the
+raw samples only. No continuity of rank under rounding is needed.
+
+After inversion the sizes of the four blocks are
+\[
+ n_{00}=d-2m+r,\qquad n_{01}=n_{10}=m-r,\qquad n_{11}=r .
+\]
+For the placed tensor functionals used in \cite[pp.~3--5]{marked},
+place the sites at $0,1,2$ on a line. The first two share an index at distance one. Omit empty blocks. Each block of size $s>0$ has value $\log s$ and the four-way direct sum has width two. The
+normalization and direct sum rule of \cite{atg} therefore give, both
+geometrically and at every local place,
+\[
+ e^{H(\mathcal T)/2}=\sqrt{d-2m+r}+2\sqrt{m-r}+\sqrt r .
+\]
+With $B_0=\sqrt{d-2m}+2\sqrt m$ this exceeds $B_0$ by at least
+$(3-2\sqrt2)\sqrt r$, since disjointness gives $r\le m/2$.
+But if $P$ is the corresponding local value, $H-P=0$ for every
+possible $r$. Tensor powers multiply this difference by their degree.
+Applying a nonvanishing theorem to the $11$ slice alone requires that
+slice to be nonzero at the outset.
+
+There is a second exact check. Align the two selected indices, write
+$Z=\operatorname{diag}(f(n)f(n+2))_{n\in J}$ and $Y=1_d$ for the
+identity matrix. For all $k,q\ge1$,
+\[
+ \min_{G\in 2^q\mathbb Z^{d^k\times d^k}}
+ \frac{\|Y^{\otimes k}-Z^{\otimes k}-G\|_F^2}
+      {\|Y^{\otimes k}\|_F^2}=1-(r/d)^k.
+\]
+Each missing diagonal entry leaves an odd residual, and $G=0$ attains
+the minimum. Even the preliminary requirement of relative error below
+one already assumes the desired strictness. These are exact limits of
+these two implementations.
+
+\subsection{Resolving a mask versus bounding its size}
+Write $F_A(t)=\sum_{n\in A}(n/X)^{it}$ for $A\subset E_X$ and
+$T_0=2\pi X$. The phase comparison \cite[pp.~8--9]{marked} gives
+\[
+ \frac23|A\triangle B|
+ \le\int_{\mathbb R}\left(1-\frac{|t-2T_0|}{T_0}\right)_+
+             |F_A(t)-F_B(t)|^2\frac{dt}{T_0}
+ \le\frac43|A\triangle B|.
+\]
+The Gram diagonal is one. The off-diagonal moduli are bounded by
+$1/(\pi^2(n-m)^2)$, with row sum at most $1/3$. Thus complex phase data
+at adequate accuracy retain the labels. Under RH the single prime sum
+satisfies $|F_{\mathbb P\cap E_X}(t)|\ll\sqrt X\log X$ on
+$X\le |t|\le65X$. That upper bound also accommodates artificial masks
+of size $m$ with zero and $\lfloor m/2\rfloor$ pairs. The construction
+selects blocks of length eight avoiding proper powers and uses offsets
+$\{1,5\}$ or $\{1,3\}$. Concentration controls the centered sums on a
+mesh and a derivative bound fills the gaps. The control concerns the
+size estimate alone.
+
+\subsection{A positive mean with a competing contribution}
+A second arithmetic argument used unitary divisors $d\parallel n$,
+meaning $\gcd(d,n/d)=1$. Let $\omega$ count distinct prime factors,
+$\sigma(n)=(-1)^{\omega(n)}$, and
+\[
+ U(n)=\sum_{d\parallel n}\sigma(d)\log^+(\sqrt n/d),
+ \qquad \log^+ v=\max(0,\log v).
+\]
+For $n>1$ complementing $d$ and differentiating
+$\prod_{p^j\parallel n}(1-p^{js})$ at zero gives
+\[
+ (1-\sigma(n))U(n)=(\log n){\bf1}_{\omega(n)=1}.
+\]
+Here $\sigma$ concerns distinct primes. The Liouville function used
+below counts factors with multiplicity. The two agree on squarefree
+arguments.
+
+Let $J_X=(3X/4,7X/8]$, $P_X=|\mathbb P\cap J_X|$, and sum over primes
+$p\in J_X$ for which $n=p+2$ has no prime factor $\le z$. With
+$4\log\ell\le\log z=o(\sqrt\ell)$ and $\ell=\log X$, let
+$M_z=\sum_p U(n)$ and $E_z=\sum_{p:\sigma(n)=1} U(n)$. The identity yields
+\[
+ 2(M_z-E_z)=
+ \sum_{\substack{p\in J_X\\p,p+2\in\mathbb P}}\log(p+2)
+ +O(\sqrt X\,\ell^2).
+\]
+The omitted contribution is nonnegative and supported on proper prime
+powers. The mean calculation of \cite[pp.~6--9]{lower} reports
+$M_z=(\mathfrak S_2+o(1))P_X$, where
+$\mathfrak S_2=2\prod_{p>2}(1-(p-1)^{-2})$.
+It splits squarefree divisors near $\sqrt X$, uses distribution in
+progressions below and near this boundary \cite{taosieve} and \cite[Theorem~1.2]{fiorilli} with fixed residue $-2$,
+and pairs complementary divisors. A symmetric tent centered at $\sqrt n$
+has total $o(P_X)$ and permits removal of the innermost range
+$\sqrt n/z\le d\le\sqrt n$ after adjustment of the adjacent weights.
+The remaining even part $E_z$ could still absorb the mean. A bound
+$E_z\le(\mathfrak S_2-\delta)P_X$ for fixed $\delta>0$ along an unbounded
+sequence would give $\gg_\delta X/\ell^2$ pairs there. Infinitude alone
+does not require this density.
+
+The sizes of the terms explain the shortfall.
+Let $f_X$ be the indicator of positive integers with no prime factor
+$\le\sqrt X$, including $1$. This completely multiplicative function
+detects exactly primes on $J_X+2$.
+For $0<\eta<1/2$ and $w=\ell^C$ with $C$ sufficiently large, put $Q=\prod_{p\le w}p$
+and $W=Q/\varphi(Q)$. The estimate invoked in \cite[p.~10]{lower}
+from \cite[Theorem~3]{hughes} has the form
+\[
+ \sum_{p\in J_X}(\log p)f_X(p+2)
+ =W\sum_{\substack{n\in J_X\\(n,Q)=1}} f_X(n+2)
+       +O_\eta(X\ell^{-1/2+\eta}).
+\]
+The model term has order $X/\ell$, smaller than the error allowance.
+Moreover a uniform $o(X/\ell)$ comparison over bounded completely
+multiplicative weights would be false. Set $f_X(q)=0$ additionally at
+primes $q$ with $q-2$ prime in $J_X$ and extend multiplicatively.
+This kills the true sum. The upper bound $O(X/\ell^2)$ for the number
+of modified primes changes the model by $O(WX/\ell^2)=o(X/\ell)$.
+The example says nothing about a sharper estimate for the single original
+weight.
+
+\section{Residue energies and the moving interval}
+\label{sec:residue-history}
+
+\subsection{A Cauchy criterion with the direction reversed}
+
+For integer $X$ let $A_X=\{(p-1)/2:p\in\mathbb P\cap E_X\}$, let $m=|A_X|$,
+and let $C_h$ count unordered pairs in $A_X$ at distance $h>0$. Thus
+$C_1=r_X$. Choose the least $Y\geq\lceil X/6\rceil+1$ with
+$Y\equiv 2\pmod 4$, so all relevant $h+1$ are at most $Y$.
+Write $c_q(b)$ for the number of elements of $A_X$ congruent to $b$ modulo $q$.
+The residue statistic of \cite[pp.~2--4]{rigidity} is
+\[
+ D_q=\tfrac12\sum_{b\bmod q}(c_q(b)-c_q(b-1))^2-m,\qquad
+ \Delta_X=\sum_{p^j\leq Y}(\log p) D_{p^j},\qquad
+ U_X=-\frac{\Delta_X}{W_X},
+\]
+where $W_X=\Psi(Y)+\log 2$ and $\Psi(Y)=\sum_{p^j\leq Y}\log p$,
+with $p$ prime and $j\geq1$. An unordered pair contributes
+$2\mathbf 1_{q\mid h}-\mathbf 1_{q\mid h-1}-\mathbf 1_{q\mid h+1}$
+to $D_q$. The logarithmic divisor sum equals $\log n$ for $1\leq n\leq Y$
+and $\Psi(Y)$ at $n=0$. Thus
+\begin{equation}
+ U_X=r_X-\frac{R_X}{W_X},\qquad
+ R_X=\sum_{h\geq2} C_h K(h),\qquad K(h)=-\log(1-h^{-2}).
+ \label{eq:res-history}
+\end{equation}
+The product for $\sum_{h\geq2}K(h)=\log 2$ telescopes. Since $C_h\leq m$,
+$0\leq R_X\leq m\log 2$. By the prime number theorem,
+$m\sim X/(3\log X)$ and $W_X\sim X/6$. Rounding recovers $r_X$ for large $X$.
+In particular $\Delta_X<0$ detects a pair exactly then.
+
+\begin{proposition}
+Write $d_X=U_X-U_{X-1}$. The following are equivalent for this sequence.
+\begin{enumerate}
+\item There are infinitely many twin primes.
+\item The sequence $(U_X)$ fails the Cauchy criterion.
+\item $\limsup_{X\to\infty}|d_X|=1$.
+\item $\sum_X |d_X|^2=\infty$, even if restricted to $X\equiv 2\pmod 3$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+At most one point enters and one leaves in a step. Each changes $R_X$ by
+at most $2\log 2$. Since $Y$ moves by at most four, $W_X$ changes by
+$O(\log X)$. Subtraction in \eqref{eq:res-history} gives
+\[
+ d_X=J_X+O(X^{-1}),\qquad J_X=r_X-r_{X-1}\in\{0,1,-1\}.
+\]
+A twin starting at $p>7$ enters when $X=p+3$ and leaves when $X=(3p+1)/2$.
+Both cutoffs are $2\bmod 3$. In coordinates $v=X-8$ join these endpoints by
+an edge $p-5\longrightarrow 3(p-5)/2$. There is at most one incoming and
+one outgoing edge. At a shared vertex the jumps cancel. Every starting vertex $p-5$ avoids
+$0$ and $2\bmod 7$, since otherwise $7$ divides $p+2$ or $p$. Multiplication by
+$3/2$ cycles through all six nonzero residues modulo seven. Hence each path
+has at most five edges and two uncancelled endpoints. Infinitely many edges
+force infinitely many unit jumps. With finitely many edges, eventually
+$r_X=0$, $U_X\to0$ and $d_X=O(X^{-1})$. These alternatives prove all assertions.
+\end{proof}
+
+For a finite collection of $t$ such edges, its signed incidence vector $J$
+satisfies $2t/5\leq\|J\|_2^2\leq2t$. Even arbitrary real edge weights have
+a stable inverse on these paths. The incidence Gram matrix of a $k$-edge path
+has diagonal $2$ and adjacent entries $-1$, hence smallest eigenvalue
+$2-2\cos(\pi/(k+1))\geq2-\sqrt3$. This bounds the loss from cancellation
+given an input of known size. The argument supplies no edges.
+
+\subsection{Reweighting the remainder and reading determinants}
+
+The draft \cite[pp.~5--12]{rigidity} studies the residual when $r_X=0$.
+Its bounds are
+\[
+ \frac1{Y^2}\sum_{j=1}^{m-1}\frac{(m-j)^3}{j^2}
+ \leq \Delta_X \leq m\log(\pi/\sqrt6).
+\]
+For the lower estimate, the $m-j$ spacings of rank difference $j$ sum
+to at most $jY$. Apply Jensen's inequality to $h^{-2}\leq K(h)$.
+The upper estimate uses the two permitted classes modulo three.
+The ratio of the bounds grows on the order of $(\log X)^2$.
+
+Replacing $\log p$ by weights $w_q$ on prime powers gives the kernel
+$K_w(h)=2F(h)-F(h-1)-F(h+1)$, with $F(n)=\sum_{q\mid n,\ 2\leq q\leq Y} w_q$.
+For $\sum_q w_q=\Psi(Y)$ and $K_w(h)\geq0$ throughout $2\leq h<Y$,
+the draft obtains $\max_{1\leq n\leq Y}|F(n)-\log n|\ll_\epsilon Y^{-1+\epsilon}$
+and $\sum_{2\leq h<Y}|K_w(h)-K(h)|\ll_\epsilon Y^{-1/2+\epsilon}$.
+The latter changes the remainder by $o(m^3/Y^2)$ for sufficiently small
+$\epsilon$. Allowing both signs while using only the separate bounds
+$0\leq C_h\leq m$ still costs $m\sum_h\max(K_w(h),0)$, where the sum over
+$2\le h<Y$ is at least $\log2-O_\epsilon(Y^{-1+\epsilon})$.
+Allowing \emph{all} moduli eliminates the remainder. Euler's identity gives
+$F(n)=n-1$ for $w_q=\varphi(q)$ and positive $n\leq Y$, so
+\[
+ \sum_{q=2}^Y\varphi(q) D_q=-r_X\sum_{q=1}^Y\varphi(q).
+\]
+Equality in the resulting nonpositivity bound is still permissible.
+
+Two determinant routes in \cite[pp.~13--18]{rigidity} quantify detection.
+For $A_X=\{a_i\}$ and $l=\operatorname{lcm}(1,\ldots,Y)$, clear the denominators of
+$1/(z+(a_i-a_j+1)/l)$ by multiplying every entry by
+$z\prod_{b=1}^Y(1-(lz/b)^2)$. The Cauchy formula gives order $m-r_X$ at zero
+for the resulting determinant and logarithm $m\Psi(Y)+\Delta_X$ for the gcd
+of its integer coefficients. The Hermitian variant, with $z=\beta^2>0$, gives
+\[
+ G(z)=-\log\det\left[\frac{\beta}{\beta-i(a_s-a_t)}\right]_{s,t}
+ =\sum_{h\geq1} C_h\log(1+z/h^2).
+\]
+Its signed $k$th derivative at zero divided by $(k-1)!$ is
+$(-1)^{k+1}G^{(k)}(0)/(k-1)!=r_X+O(m4^{-k})$ for $k\geq2$.
+Increasing $k$ enables rounding, provided the derivative is known accurately.
+For fixed $Z>0$, the draft further estimates the smallest uniform separation
+$\rho_m$ on $[0,Z]$ between curves for two $m$-element integer sets of
+diameter at most $5m$ with different adjacency counts. It gives
+\[
+ \log(1/\rho_m)=\big(\operatorname{arsinh}(1/\sqrt Z)+o(1)\big)
+   \frac{\log m}{\log\log m}.
+\]
+This is a precision estimate over general integer sets. It gives no positive
+lower bound on the count for the primes.
+
+\subsection{Positive energy in the absence of jumps}
+
+On a block $N\leq X<2N$ without jumps,
+$\sum |d_X|^2\ll1/(N\log N)$, since only $O(N/\log N)$ changes of prime
+labels or prime-power thresholds occur. One jump contributes at least
+$1-O(1/N)$. The lower bound obtained in \cite[pp.~3--5]{increments} was
+\[
+ \sum_{\substack{N\leq X<2N,\ X\equiv2\ (3)\\J_X=0}} |d_X|^2
+ \gg \frac{1}{N(\log N)^5}.
+\]
+Indeed, set $X=(3p+1)/2$ for a prime $p\equiv7\pmod{12}$.
+Only $p$ leaves, no prime enters, $3\mid p+2$, and $W_X$ stays fixed.
+A positive proportion of these primes have a successor in that progression
+within $12\log N$, by summing consecutive spacings and using the prime
+number theorem in the progression. Each such loss contributes
+$d_X\gg 1/(N(\log N)^2)$. The lower estimate is summable over dyadic blocks.
+It proves divergence after weighting by $X(\log X)^4$ even using only
+nonjumps. For comparison, the error remains square summable with weight
+$X^\theta$ for $0\leq\theta<1$.
+
+For positive integers $k_X=o(X^2)$ with $k_X\log X/X\to\alpha$,
+the same comparison and the root test give the radius of
+$\sum_{X\equiv2\ (3)} |d_X|^{2k_X} z^X$. It is $1$ for infinitely many twins
+and $\exp(2\alpha)$ for finitely many. Every fixed degree has $\alpha=0$.
+At $k_X=\lceil X/\log X\rceil$ the radii differ, but choosing between
+them requires the unresolved lower estimate.
+
+\subsection{A mean term lost under centering}
+
+Set $X=6N$ and let $x_a=\log(2a+1)$ if $2a+1\in I\cap\mathbb P$, and zero
+otherwise. Put $M=\sum_a x_a$, $B(h)=\sum_a x_ax_{a+h}$, $T_N=B(1)$
+and $u_q(b)=\sum_{a\equiv b\ (q)}x_a$. With cyclic indices,
+\begin{equation}
+ H_q=\sum_{b\bmod q}u_q(b)u_q(b+1)-M^2/q
+ = T_N+\sum_{j\ne0}B(1+jq)-M^2/q.
+ \label{eq:res-moving}
+\end{equation}
+For $D=L^a$, fixed $a>0$, average uniformly over primes $N/D\leq q\leq2N/D$.
+Writing $C_2=\prod_{p>2}(1-(p-1)^{-2})$, the estimates of
+\cite[pp.~6--15]{increments} are
+\[
+ \mathbb E_q H_q=T_N-4C_2N+O_\epsilon(ND^{-1+\epsilon}),\qquad
+ \operatorname{Var}_q H_q\asymp N^2/D.
+\]
+The derivation uses a mean-square estimate over moving shifts. Each
+$|1+jq|$ with $j\ne0$ occurs with multiplicity $O(D)$ in the relevant range.
+The term with $j=0$ occurs for every modulus. Centering in $q$ removes
+$T_N$ exactly. A fixed positive fraction with $H_q\geq(-4C_2+\eta)N$,
+for fixed $\eta>0$, would give $T_N\geq\eta N/2$ eventually along that same subsequence by Chebyshev's
+inequality. Positive variance supplies no such placement of the mean.
+Even the limiting covariance of the centered statistics at two fixed
+dilations $s,t>0$ is unchanged on deleting the twin counts at both scales.
+Its dependence on $\min(s,t)$ does not justify a limit with a refining
+partition \cite[p.~15]{increments}.
+
+The complementary-modulus calculation under Dirichlet GRH
+\cite[pp.~16--17]{increments} takes $Q=N^{3/4}$ and averages over all
+integer moduli with smooth nonnegative $w$ supported in $(1,2)$ of integral one.
+For $\sigma(q)=\prod_{p\mid q,\ p>2}(1-(p-1)^{-2})$ it yields
+\[
+ \frac1Q\sum_q w(q/Q)\left(H_q+(1-\sigma(q))\frac{M^2}{q}\right)
+ =T_N-4C_2N+O_{w,\epsilon}(N^{3/4+\epsilon}).
+\]
+Here too the fixed term remains separate. A single pair contributes only
+$O(L^2)$ to $T_N$.
+
+\subsection{What the amplified tail would have required}
+
+Specialize to $D=L$ and put $Y_q=\sqrt L((H_q-T_N)/(4N)+C_2)$.
+For each fixed $b>0$ the analysis in \cite[pp.~2--11]{amplification}
+gives a $c_b>0$ such that for all sufficiently large $N$, separately for each sign,
+\[
+ \Pr_q(\pm Y_q\geq c_b\sqrt{\log L})\geq L^{-b}.
+\]
+The calculation models the moving shifts by local unit classes
+$-q^{-1}\bmod p$ at small odd primes. It conditions on smaller coordinates,
+compares moments of a normalized block through degree $4k$ with Gaussian
+moments for $k$ a small multiple of $\log L$, and reweights by its $2k$th power.
+Returning by Cauchy--Schwarz costs a probability factor of order $4^{-k}$,
+from the squared $2k$th Gaussian moment divided by the $4k$th.
+The gain persists after the entire twin term has been subtracted.
+
+For any fixed $\delta,c,A>0$ the same draft bounds
+$\Pr_q(|Y_q|\geq cL^\delta)\ll_{A,c,\delta}L^{-A}$ by higher moments.
+Its adaptive version keeps the moduli fixed and permits the endpoints to vary
+over all intervals $(4n,6n)$ with $N\leq n\leq2N$, subtracting $T_n$ each time.
+For $0<\delta<1/2$ put $a_N=NL^{-1/2+\delta}$.
+Thus for fixed $0<\eta<1$ the event $H_q+4C_2N\geq a_N$ has probability
+$O_A(L^{-A})$ if $T_N\leq(1-\eta)a_N$ and at least $1-O_A(L^{-A})$
+if $T_N\geq(1+\eta)a_N$, allowing constants to depend on $\eta,\delta$.
+Consequently a lower bound $L^{-b}$ for this event infinitely often,
+for some fixed $b,\delta$ in these ranges, is equivalent to
+\[
+ \limsup_{N\to\infty}
+ \frac{\log((1+r_{6N})/N)}{\log\log N}>-\frac52 .
+\]
+Indeed $T_N$ lies between $r_{6N}\log^2(4N)$ and $r_{6N}\log^2(6N)$.
+In the reverse direction choose $2\delta$ smaller than the strict surplus in
+the limsup \cite[p.~21]{amplification}. This route demands many pairs along a
+subsequence. Sparse recurrence alone would suffice for the original pencil.
+
+\section{Long translations and the two distinguished vectors}
+\label{sec:longcoupling}
+
+Put $X=6N$, $I=(4N,6N)$ and $L=\log N$. Let $f$ indicate the primes in $I$, with zero extension, $m=\sum f$ and $r=\sum_p f(p)f(p+2)$. The two bands of \cite{transfer} supply specified vectors $v_k$ and maps $S_k$, $k=3,16$. Under RH the recovery statement used here is
+\[
+ S_k^*v_k=-(\Lambda(n))_{n\in I\cap\mathbb Z}+O_{\ell^2,J}(X^{-J})
+ \qquad(J>0).
+\]
+Negate, erase proper powers, divide by $\log n$ and round the real parts to recover $f$ in both roles. The subsequent finite identities also make sense with $f$ as direct input. No lower bound on gaps between zeros is used.
+
+\subsection{The information in the middle index}
+
+On $2N\le i,j\le3N$ set $A_i=f(2i-1)$, $B_j=f(2j+1)$ and $K_{ij}=A_iB_j\mathbf1_{|i-j|\ge G}$. This $K$ is local to the present section. Each entry uses a separation at least $2G-2$. Nevertheless,
+\[
+ (K^2)_{ih}=A_i B_h
+    \sum_{\substack{|i-j|\ge G\\ |h-j|\ge G}} A_j B_j,
+ \qquad \sum_j A_jB_j=r .
+\]
+A column index becomes a row index, changing its prime label by two. This identifies exactly where the short shift returns.
+
+Write $\sigma=\|K\|_{\rm op}$ and $\Delta_G=\lambda_{\max}(K+K^*)-\sigma$. For $G=\lfloor N/100\rfloor$, the maximum number $d$ of excluded marks in any row or column is at most $(.02+o(1))m$ by the prime number theorem. Testing on the normalized marks gives $m-d\le\sigma\le m$. For nonnegative unit singular vectors $Kv=\sigma u$, $K^*u=\sigma v$, every marked component in its respective support lies between
+\[
+ (1-dm/\sigma^2)/\sqrt m \quad\text{and}\quad \sqrt m/\sigma .
+\]
+Indeed the upper bound follows from Cauchy--Schwarz. The sum of the components of $v$ is at least $\sigma/\sqrt m$, from which each row loses at most $d\sqrt m/\sigma$. The column argument is identical. With $s=\langle u,v\rangle$, testing on $u+v$ gives
+\[
+ \Delta_G\ge\frac{\sigma s+\langle v,Ku\rangle}{1+s}\ge r/3.
+\]
+For $r=0$ the supports are orthogonal and the symmetric block matrix has largest eigenvalue $\sigma$. Thus $\Delta_G>1/6$ detects one pair. For $G=o(m)$ the refined estimate in \cite[pp.~3--4]{coupling} is $\Delta_G=r(1+O(G/m))$. The proof uses the overlap itself to bound $s$.
+
+An attempted tensor rank argument encountered the same issue \cite[p.~2]{excess}. In prime coordinates connect two allowed edges by $q\mapsto q+h$ in a cyclic group of prime order exceeding $12N$. Every nonzero translation is a single cycle. For $h=1$ the connected tensor vanishes by parity. Some even $h=O(L)$ occurs as a consecutive gap $\gg m/L$ times, by summing the gaps and pigeonholing. For that $h$ many middle labels survive the connection. The spectrum of the connecting permutation alone cannot select $h=2$. Even a sharp exponent for unrestricted matrix multiplication gives no such lower bound after this restriction.
+
+\subsection{A coupling before subtraction of the common term}
+
+For symmetric $W$ with zero diagonal and independent uniform circle variables $z_i$, put $P_M(z)=\sum_{ij}M_{ij}z_i\overline{z_j}$. Only directed triangles survive phase averaging, so
+\[
+ C(W)=\tfrac12\mathbb E[P_K(z)^2P_W(z)]
+     =\operatorname{tr}(WK^2)
+     =\sum_j A_j B_j\sum_{i,h\in O_j} A_i B_h W_{hi},
+ \quad O_j=\{i:|i-j|\ge G\}.
+\]
+With the preceding binary marks take $W_{hi}=\mathbf1_{h\ne i}(1/3-\mathbf1_{h\equiv i\bmod 3})$. The possible row and column residues are respectively $\{0,1\}$ and $\{0,2\}$. Their two counts in residue zero sum to at most $m$, so the inner sum is at least $(m-d)^2/3-m^2/4$. Consequently
+\[
+ \frac{m^2r}{20}\le C(W)\le\frac{m^2r}{3},
+ \qquad
+ \mathbb E[|P_K|^2P_W]\le -m^3/4.
+\]
+The last estimate comes from $\operatorname{tr}(WKK^*)+\operatorname{tr}(WK^*K)$. A line containing $a$ ones in two residue classes contributes at most $-a^2/6+2a/3$. The absolute square changes the orientation of one edge. Its large magnitude cannot prove $C(W)>m^2/40$ \cite[pp.~5, 9--10]{coupling}.
+
+For the fluctuation test multiply each mark by the logarithm of its prime label, take $G=\lfloor N/L^6\rfloor$ and write $M=\sum A_i=\sum B_i$, $T=\sum A_iB_i$. For prime $q\in[N/L,2N/L]$ put
+\[
+ R_q=\sum_{\substack{i\ne h\\i\equiv h\bmod q}}A_iB_h-M^2/q,\qquad
+ C_q=C\big((\mathbf1_{i\ne h}(\mathbf1_{i\equiv h\bmod q}-1/q))_{hi}\big).
+\]
+Here $H_q=R_q+T$ is the adjacent-class statistic. The unrestricted inner sum is $R_q+T/q$. The extra $T/q$ is absorbed below since $T\ll NL$. Before averaging, removing the forbidden rows and columns costs $O(GL^3)$ in each inner sum, whence $C_q=TR_q+O(TN/L^3)$. The moving-shift mean square and conditioning on $-q^{-1}$ modulo one prime in $(4L,8L)$ give $s_N=(\operatorname{Var}_q R_q)^{1/2}\gg N/L$ in \cite[pp.~6--8]{coupling}. Thus
+\[
+ \operatorname{Cov}_q(C_q,R_q)=Ts_N^2(1+O(L^{-2})).
+\]
+The required lower bound on this covariance divided by $s_N^2$ was $\tfrac12\log^2(4N)$. For a prime $\ell_0\in(4L,8L)$ let $z$ be the least positive residue of
+$-q^{-1}\bmod\ell_0$. The draft also obtains
+\[
+ \mathbb E[C_q\mid 1\le z\le L/4]-
+ \mathbb E[C_q\mid 3L/2\le z\le 2L]\gg TN/L .
+\]
+A difference above $N$ suffices. Both vanish at $T=0$. A control in \cite[p.~11]{coupling} keeps one of $6j-1,6j+1$ at random in each cell and doubles its weight. Some realization kills $T$ while changing every $R_q$ by $O(\sqrt N L^4)=o(s_N)$. This changes the amplitudes of the recovered vectors and limits the inference from fluctuations alone.
+
+\section{Angular moments, sign bias and a finite energy}
+\label{sec:angularbias}
+
+The second approach used RH and two applications of the explicit formula. Fix $N$ first. Write $\delta=\gamma'-\gamma$ for a difference of positive zero ordinates counted with multiplicity, $u=2\gamma/\delta$ and
+$\theta=\gamma\log\gamma-\gamma'\log\gamma'+\delta\log(\delta/2)$.
+Let $\phi$ be the autocorrelation of a real nonnegative smooth unit $L^2$ function supported in $(-1/200,1/200)$ and use the angular transform $\widehat\phi(w)=\int\phi(v)e^{-iwv}\,dv$. A smooth mask $\eta$ supported in $(4N,6N-2)$ equals one at interior integers except where either endpoint is a proper power, where it vanishes. The construction in \cite[pp.~3--6]{excess} uses narrow holes of radius $1/4$. For $k=1,2$ set
+\[
+ Z_k(B)=e^{-i\pi/4}\!\!\sum_{|\delta-B|\le B^{1/10}}
+ \sqrt{8\pi/\delta}\ \widehat\phi(\delta-B)
+ \frac{\eta(u)\sqrt{2u(u+2)}}{\log u\log(u+2)} e^{ik\theta},
+\]
+restricting to the support of the mask. The stationary point of the integral with phase $\gamma\log t-\gamma'\log(t+1)$ is $t=\gamma/\delta$. For fixed $N$, its error $O_N(B^{-3/2})$ per retained pair is summable over $O_N(B^{11/10}\log^2 B)$ relevant pairs with total $o_N(1)$ as $B\to\infty$. The first harmonic tends to $\sum_{p,p+2\in I\cap\mathbb P}\sqrt{2p(p+2)}$. The second gives
+\[
+ Z_2(B)=U+iV=r+\sum_j c_j e^{2iBv_j}+o_N(1).
+\]
+Here $j$ ranges over the contributing prime powers $a<b$, $d=\sqrt b-\sqrt a$, $v_j=\log(d/2)\ne0$, $x=2\sqrt a/d$, and
+\[
+ c_j=\frac{\Lambda(a)\Lambda(b)\eta(x)e^{-2v_j}\phi(2v_j)}
+                {\log x\log(x+2)} .
+\]
+At $d=2$, $\sqrt a=(b-a-4)/4$ must be integral. The mask then gives exactly one unit per twin pair. This explains the unknown constant in the expansion.
+
+\subsection{The difference between oscillation and a displacement of the center}
+
+Let $\langle\cdot\rangle$ denote the limiting uniform average for $B\in[Y,2Y]$ as $Y\to\infty$, still at fixed $N$. The refined argument of \cite[pp.~2--5]{bias} obtains independence of the moving angles by excluding integer relations among the $v_j$. In a putative relation, conjugate the square roots of the underlying primes and take logarithms of absolute values. The coefficient of a product of two conjugation signs isolates a pair with two nonsquare endpoints. A nonsquare with two square partners requires a separate argument comparing the denominators of quadratic traces \cite[pp.~3--4]{bias}. This independence concerns an averaging parameter, without a random-zero hypothesis.
+
+Write $W=\sum c_j e^{i\Theta_j}$ for the corresponding independent uniform angles. Its law is rotation invariant. The two drafts obtain
+\begin{align*}
+ S^2&=\langle V^2\rangle=\tfrac12\sum c_j^2
+       \sim \frac{1216}{3}\left(\int_{\mathbb R}\phi^2\right)\frac{N^3}{L^2},\\
+ \langle UV^2\rangle&=r S^2,\qquad
+ \sqrt{2\pi}\,S(P_N-\tfrac12)=r+o(1),
+ \qquad P_N=\langle\mathbf1_{U>0}\rangle .
+\end{align*}
+The first asymptotic uses a short-interval mean square at scale $N$ near $N^2$ and a change of variables. The last estimate originally used a normal approximation \cite[pp.~7--10]{excess}. For sufficiently large $N$ at least one coefficient is nonzero, so the real projection has no atoms. Conditioning on $|W|$ gives a sharper equality test without that approximation,
+\[
+ P_N-\tfrac12=\pi^{-1}\mathbb E\arcsin\!\left(\min\{1,r/|W|\}\right)
+ \ge \frac{r}{\pi\sqrt{r^2+2S^2}} .
+\]
+The inequality follows by comparison with $r/\sqrt{r^2+|W|^2}$ and Jensen's inequality. Hence $P_N=1/2$ at $r=0$, whereas one pair gives an excess $\gg L/N^{3/2}$. The proposed threshold $1/(N^{3/2}L)$ separates the cases. Large excursions of either sign occur even for a centered law. The mixed moment must exceed $S^2/2$ to pass its test, and a lower bound on $S$ alone permits exact cancellation.
+
+\paragraph{What the first norm certifies.}
+The test $\langle UV^2\rangle=r S^2$ is a particularly sharp example.
+Cauchy--Schwarz gives
+$|\langle UV^2\rangle|\le\langle U^2\rangle^{1/2}\langle V^4\rangle^{1/2}$.
+It bounds the magnitude from above even after the first factor has been
+estimated independently. Write $Y=U-r$. Rotation invariance gives
+$\langle Y\rangle=\langle Y^3\rangle=0$ and
+$\langle Y^2\rangle=S^2$. If $M$ is an eventual upper bound for $Y$, then
+\[
+ 0\le\langle(M-Y)(S+Y)^2\rangle=2S^2(M-S).
+\]
+Applying the same argument to $-Y$ forces excursions at least $S$ in
+both directions in the limiting sense. Since $r=O(N/L)=o(S)$, even
+large positive excursions are compatible with no twins. A change of
+weights or a factorization of logarithms in the two norms leaves the
+direction of this inequality unchanged \cite[pp.~7--8]{excess}.
+
+\subsection{A control with the same nonnegative weights}
+
+A distinct finite construction in \cite[pp.~6--14]{bias} fixes $B=N^3$ and varies $k=1+s/L$ with $s$ drawn from a smooth probability density $w$ supported on $(-\epsilon,\epsilon)$, where $0<\epsilon<1/100$ is small enough that $\phi\ge1/2$ on $[-2\epsilon,2\epsilon]$. Take $\eta_N$ constant near each integer with each fixed derivative bounded uniformly in $N$. The phase of the sum is $k(\theta-\delta\beta)-\pi/4$. The amplitude in \cite[p.~6]{bias} normalizes surviving prime pairs to unit modulus and is independent of $\beta$. Denote the sum by $Z_\beta^{\rm fin}(s)$ and its integrated squared modulus by $E_\beta$. The draft's uniform stationary-phase expansion and integration in $s$ give, using only ordinates below $5N^4$,
+\[
+ E_0=r+O(r^2/N^3)+O_A(N^{-A}),\qquad
+ E_{\log(1/2)}+E_{\log(0.30/N)}=O_A(N^{-A}).
+\]
+The controls select gap one, killed by parity and the proper-power mask, and a range containing no positive integer gap. Thus $E_0>N^{-10}$ infinitely often would suffice.
+
+In the expanded energy let $J_\beta$ be the sum of the integrated squared row and column sums indexed by zero occurrences, and $Q_\beta$ the terms with four distinct occurrences. Repeated edges cancel on subtraction and crossed edges contribute $o(1)$. For $\beta_1=\log(1/2)$ and $\kappa=(\int\phi^2)(\int w(s)/\phi(s)^2\,ds)$ the calculation yields
+\[
+ r=J_0-J_{\beta_1}+Q_0-Q_{\beta_1}+o(1),\qquad
+ J_0-J_{\beta_1}=(32\kappa\log 2+o(1))N/L^3 .
+\]
+The first difference is positive. A nonnegative second difference on an unbounded sequence would force the stronger conclusion $r\gg N/L^3$ there. The control shows that the four-index terms can cancel a large shared-index contribution. For a more direct control put $\beta'=\beta_1+1/100$. Both phases still
+select only the forbidden gap one. The analogous subtraction in
+\cite[p.~14]{bias} gives
+\[
+ Q_{\beta'}-Q_{\beta_1}=-(32\kappa/100+o(1))N/L^3.
+\]
+Thus a nondecreasing dependence of the four-index term on the modulation parameter
+would fail even locally here. No estimate excluded cancellation to
+within one unit at the target shift.
+
+\section{Goldbach reflections and the loss of a common label}
+\label{sec:reflections}
+
+\subsection{The two orientations of a representation}
+
+For $I=(4N,6N)$ and $L=\log N$, put
+\[
+ a_i=\mathbf 1_{\mathbb P\cap I}(6i-1),\qquad
+ b_i=\mathbf 1_{\mathbb P\cap I}(6i+1),\qquad
+ T=\{i:a_ib_i=1\}.
+\]
+Then $r=|T|$ counts all twins in $I$. Extend arrays by zero. A representation
+of $6k$ by primes of $I$ has two orientations, recorded by
+$U_{ki}=a_i b_{k-i}$ and $V_{ki}=b_i a_{k-i}$. Thus
+\[
+ \operatorname{tr}(U^\top V)=r^2,\qquad
+ UV^\top=\sum_{i\in T}(b_{k-i})_k(a_{\ell-i})_\ell^\top,\qquad
+ \operatorname{rank}(UV^\top)=r .
+\]
+The trace sums $a_ib_i a_{k-i}b_{k-i}$ over $i,k$. The rank follows
+because distinct translates of a nonzero finite sequence are independent,
+by multiplication of Laurent polynomials. In contrast, replacing
+$a_i,b_i$ by $a_{i-d},b_{i+d}$ for arbitrary binary arrays preserves
+both $UU^\top$ and $VV^\top$ while changing the overlap to
+$\sum_i a_i b_{i+2d}$. An external anchor fixing both starting indices
+can remove this ambiguity \cite[pp.~2, 12]{reflection}.
+
+A second limitation concerns the selection of offsets. Three translates
+at $h,h+2,h+4$ exhaust the classes modulo three. The distance-two
+edges of an admissible tuple therefore form a matching. A subset of at
+least half its vertices can avoid all such edges. Even many simultaneous
+representations at unspecified offsets can miss the desired pair.
+
+\subsection{Deleting short comparisons}
+
+Multiply $U_{ki},V_{ki}$ by $\mathbf 1_{|k-2i|\ge G}$ to form $U_G,V_G$.
+For $G=\lfloor N/L\rfloor$ or $\lceil N/96\rceil$, define
+\begin{align*}
+ K_{ij}&=\mathbf 1_{|j-i|\ge G}(U_G^\top V_G)_{ij}=a_i b_j P_{ij},\\
+ P_{ij}&=\mathbf 1_{|j-i|\ge G}\sum_{\ell}a_\ell b_{\ell+j-i}
+ \mathbf 1_{|\ell-j|\ge G}\mathbf 1_{|\ell+j-2i|\ge G}.
+\end{align*}
+The four differences between opposite classes, in index units and up
+to sign, are $j-i,j-i,\ell-j,\ell+j-2i$. Each monomial therefore uses
+only opposite-class separations of at least $6G-2$ in the original
+integers. Row and column indices still refer to the same sites.
+
+Write $S=K+K^\top$, $\sigma=\|K\|_{\rm op}$ and
+$\Delta=\lambda_{\max}(S)-\sigma$. For $\sigma>0$, take nonnegative unit
+left and right singular vectors $u,v$ at $\sigma$. With
+$\tau=\langle u,v\rangle$, a Rayleigh quotient gives
+\[
+ \Delta\ \ge\
+ \frac{\sigma\tau+\langle v,Ku\rangle}{1+\tau}\ \ge\ 0 .
+\]
+When $T$ is empty, $S$ has disjoint off-diagonal blocks $K$ and $K^\top$
+on the active supports, so $\Delta=0$. The converse requires control
+at every possible common site.
+
+The analysis in \cite[pp.~4--10]{reflection} gives, with $m=N/L$,
+$H=N/L^2$ and $\rho=r/m=o(1)$,
+\[
+ \sigma\asymp mH,\qquad
+ \Delta=\sigma\tau+O(\sigma\rho^{3/2}),\qquad
+ \tau=m^{-1}\sum_{i\in T} f(3i/N-2)^2+o(\rho)
+ \quad (r>0).
+\]
+Here $f$ is the positive unit leading eigenfunction for the limiting
+kernel of allowed lengths in $P_{ij}$, bounded above and away from zero.
+For $G=o(N)$ this kernel is $1-|x-y|$ on $[0,1]^2$. The draft obtains
+$\Delta>rH$ for the first cutoff when $r>0$, and $\Delta\asymp rH$
+for the second. These estimates use prime exponential sums, mean
+square control over moving shifts and a relative spectral gap from
+positivity of the two-step kernel. Specifically, the unit vector parallel
+to $u+v$ has residual $O(\sigma\rho)$ about its Rayleigh quotient.
+The gap makes the resulting eigenvalue error $O(\sigma\rho^2)$.
+Separate leading asymptotics for the two large terms in $\Delta$ would
+lose a single pair. The unresolved lower bound is $\Delta>0$ for
+arbitrarily large $N$.
+
+\subsection{The cubic trace and arithmetic parity}
+
+Let $D_B=\operatorname{diag}(b_i)$ and $J=\mathrm{Id}-2D_B$. If
+$r=0$ then $JSJ=-S$, so the spectrum is symmetric about zero.
+For the reverse direction, the first useful odd trace is cubic. Indeed,
+$\operatorname{tr}S=0$ by masking, whereas cyclicity gives
+\begin{align*}
+ \operatorname{tr} S^3
+   &=2\operatorname{tr}K^3+6\operatorname{tr}(K^2K^\top),\\
+ \operatorname{tr}(K^2K^\top)
+   &=\sum_{i,s,j} K_{is}K_{sj}K_{ij}=\sum_s a_s b_s F_s,\qquad
+ F_s=\sum_{i,j}a_i b_j P_{is}P_{sj}P_{ij}.
+\end{align*}
+Both traces on the right are nonnegative. The two consecutive factors
+of $K$ use site $s$ first as a column and then as a row. Any cyclic word
+with two successive equal orientations exposes a common label this way.
+An alternating word of length $2d$ yields only $\sum_j s_j(K)^{2d}$,
+where $s_j$ are the singular values.
+
+The quantitative step is to show that $F_s$ is uniformly positive even
+after setting $a_s=b_s=0$ \emph{inside the coefficient}. This deletion
+costs $O(N^4)$, since each affected summand satisfies one extra equation
+in five variables. The remaining eight arguments are
+\[
+\begin{gathered}
+6i-1,\quad 6j+1,\quad 6\ell-1,\quad 6(\ell+s-i)+1,\\
+6m'-1,\quad 6(m'+j-s)+1,\quad 6n-1,\quad 6(n+j-i)+1.
+\end{gathered}
+\]
+Their linear parts are pairwise nonproportional. Leng's affine-forms
+estimate \cite[Theorem~5]{leng} applies on the convex pieces of the
+mask. The local densities have normalized factors $1+O(p^{-2})$ at
+$p\ge5$ and the allowed volume is comparable to $N^5$, uniformly in
+eligible $s$. Partial summation supplies eight logarithmic denominators.
+The resulting estimate and the additional bound on $\operatorname{tr}K^3$
+in \cite[pp.~3--5]{parity} give
+\[
+ F_s\asymp N^5/L^8,\qquad
+ \operatorname{tr}S^3\asymp r N^5/L^8 .
+\]
+Thus, for sufficiently large $N$, the failure of spectral symmetry,
+a positive cubic trace, and $r>0$ are equivalent. The affine-forms
+estimate cannot evaluate the exposed factors $a_s,b_s$, whose slopes
+are equal.
+
+To connect the grading to arithmetic parity, write
+$\lambda(n)=(-1)^{\Omega(n)}$ with prime factors counted with multiplicity.
+Let $R_s$ indicate that $6s+1\in I$ has no prime divisor at most
+$(6N)^{1/3}$. A survivor has at most two prime factors, whence
+$b_s=R_s(1-\lambda(6s+1))/2$. Consequently
+\[
+ 2\operatorname{tr}(K^2K^\top)
+   =\sum_s a_sR_sF_s-\sum_s a_sR_sF_s\lambda(6s+1).
+\]
+Equality of the two sums means every site of positive weight has
+sign $+1$, including the vacuous case of empty support. We could
+not exclude equality. Bipartiteness is a statement about supports. The
+factorization cutoff is what gives the grading an arithmetic meaning.
+
+A companion operator makes the cost of taking absolute values exact
+\cite[p.~6]{parity}. On the $d$ sites with $a_s R_s=1$, form the matrix
+$X$ with columns $(b_{k-s})_k$ and let $Y=(XX^\top)^{-1/2}X$, using
+the inverse on the range. Independence of the translates gives
+$Y^\top Y=\mathrm{Id}$. Then
+\[
+ W=Y\operatorname{diag}(\lambda(6s+1))Y^\top,\qquad
+ \dim\ker(W^{\otimes k}+\mathrm{Id})=\frac{d^k-(d-2r)^k}{2}.
+\]
+On its range $W$ is an involution with $r$ negative signs. All singular
+values there are one. The tensor formula follows by taking the trace
+and counting the total dimension. This construction explicitly uses
+the signs that the masked matrix detects indirectly.
+
+\subsection{How much agreement can coexist with different pair counts?}
+
+The first comparison in \cite[pp.~11--15]{reflection} fixes the two
+marginal probabilities in each cell $\{6i-1,6i+1\}$. One law forbids
+joint selection and the other selects independently. Distinct cells
+are independent in both. The stronger comparison of
+\cite[pp.~7--16]{parity} uses $z=\exp((\log L)^2)$,
+$c_z=\prod_{p\le z}(1-1/p)^{-1}$,
+$R_z(n)=\mathbf 1_{\{p\mid n\Rightarrow p>z\}}$ and
+$\Lambda_z=c_zR_z$. The marginal for $n\in I$ is
+\[
+ w(n)=\frac{\Lambda_z(n)}{\log n}(1-\lambda(n))\mu(n)^2 ,
+\]
+with $\mu$ the M\"obius function. Set $w=0$ elsewhere. Every selected
+integer has $\mu=\lambda=-1$, yet products of three distinct large
+primes remain eligible.
+
+Use a fixed number of integral affine forms in $d'$ variables on convex
+regions in $[-CN,CN]^{d'}$, with outputs in $I$, offsets $O(N)$ and
+bounded, nonzero, pairwise nonproportional linear parts. Then two outputs falling in the same cell cost only $O(N^{d'-1})$ tuples.
+The draft uses uniformity estimates \cite[Theorem~7]{leng},
+\cite[Theorem~2.5]{taot} and concentration to compare these counts
+to prime counts with errors $O_A(N^{d'}L^{-A})$ for each fixed $A>0$.
+Expanding squared differences of the separate row Gram matrices uses
+six nonparallel forms. Approximating the exterior mask by interval
+blocks then gives, for the matrix $K_Z$ of a comparison set $Z$,
+\[
+ \max_j |s_j(K_Z)-s_j(K)|\ll_A N^2 L^{-A}.
+\]
+For fixed tensor degree $k$, telescoping gives the corresponding
+absolute bound $O_{k,A}(N^{2k}L^{-A})$. This gives neither relative
+accuracy for small singular values nor alignment of singular vectors.
+
+For the stronger family, evaluating $\sum_i w(6i-1)w(6i+1)$ requires
+a separate two-point input. With the estimates of \cite{hughes} as
+external hypotheses, the draft obtains counts of zero and
+$(4C_2+o(1))N/L^2$, where $C_2=\prod_{p\ge3}(1-(p-1)^{-2})$.
+One can use the same exclusive choices in both arrays within
+$\lfloor\sqrt L\rfloor$ of genuine primes and vary the remaining
+joint probabilities, then edit $O(\sqrt N L)$ cells to prescribe
+the count down to zero versus one. In the mixed comparison on
+\cite[p.~15]{parity}, one correction is necessary. The factor
+$R_z(1-\lambda)\mu^2/2$ is generally not multiplicative. Apply
+\cite[Theorem~3]{hughes} separately to $R_z\mu^2$ and $R_z\mu$,
+then take half the difference. The models vary with $N$ and allow
+composites. They test only the specified information.
+
+There is also an exact obstruction to a uniform absolute bound.
+Let $P=\mathbf 1_{\mathbb P\cap I}$, $I'=(4N,6N-2)$ and
+$M=\sum_{n\in I'}\Lambda_z(n)P(n+2)$. Take the supremum $\mathcal W$
+of
+\[
+ \left|\sum_{n\in I'}(P(n)\log n-\Lambda_z(n))f(n+2)\right|
+\]
+over multiplicative $f$ bounded by one and vanishing on integers
+having a prime factor at most $\sqrt{6N}$. Every surviving $n+2$
+is prime, so its sign can be chosen separately. Summing the absolute
+discrepancies gives
+\[
+ \mathcal W-M
+   =\sum_{\substack{n\in I'\\P(n)P(n+2)=1}}(\log n-2c_z)\ \ge\ 0
+\]
+for large $N$ \cite[p.~14]{parity}. The draft obtains
+$M\sim 4C_2N/L$ by Bombieri--Vinogradov after truncating the divisor
+expansion. For the specific $f$ equal to the indicator of integers
+surviving this last cutoff, the signed sum must exceed $-M$ to detect
+a pair. The proposed sufficient bound $\mathcal W<M$ is impossible.
+
+\section{The signed Fourier coefficient and the final tests with Weil vectors}
+\label{sec:fourier}
+
+\subsection{An exact boundary for cancellation}
+
+Return to $I=(4N,6N)$ and $L=\log N$. Extend all arrays by zero outside $I$.
+Put $P(n)=\mathbf{1}_{I\cap\mathbb P}(n)$ and $C(f,g)=\sum_n f(n)g(n+2)$.
+For $U\subseteq\mathbb T=\mathbb R/\mathbb Z$ write
+\[
+ \widehat f(\alpha)=\sum_n f(n)e(n\alpha),\qquad
+ S_U(f)=\int_U|\widehat f(\alpha)|^2\cos(4\pi\alpha)\,d\alpha .
+\]
+For the comparison weight in
+\cite[pp.~7, 17]{parity}, let $z=\exp((\log L)^2)$,
+$c_z=\prod_{p\le z}(1-1/p)^{-1}$ and, on $I$, set
+\[
+ w(n)=\frac{c_z}{\log n}\,
+ \mathbf{1}_{\{p\mid n\ \Rightarrow\ p>z\}}
+ \bigl(\mu(n)^2-\mu(n)\bigr),\qquad D=P-w ,
+\]
+where $\mu$ denotes the M\"obius function. Orthogonality selects the two
+shifts $\pm2$ with equal weight. Since $D$ is real, each gives $C(D,D)$.
+Consequently
+\begin{equation}\label{eq:fourier-boundary}
+ B_N=C(P,w)+C(w,P)-C(w,w),\qquad
+ r=B_N+S_{\mathbb T}(D).
+\end{equation}
+This is an integer identity. Equality in $S_{\mathbb T}(D)\ge -B_N$
+means precisely that the interval contains no pair. Strictness for
+arbitrarily large $N$ is equivalent to infinitely many twins, since
+a large twin starting at $p$ occurs in the window with $N$ nearest to $p/5$.
+
+The prime number theorem and $c_z\ll(\log L)^2$ yield
+$\|D\|_2^2\sim 2N/L$ by bounding $\|w\|_2^2\ll Nc_z^2/L^2$.
+The additional inputs from \cite[Theorems 1 and 3]{hughes} used in
+\cite[pp.~10, 15, 17]{parity} give
+$B_N\sim 4C_2 N/L^2$, where $C_2=\prod_{p>2}(1-(p-1)^{-2})$.
+Only this interpretation of the scale uses those inputs here.
+Substitution of the asymptotic for $B_N$ in the strict test could hide
+a single pair. Even a bound $S_{\mathbb T}(D)\ge -B_N-o(1)$ allows equality.
+
+\subsection{A test with absolute error below one pair}
+
+Under RH the two prescribed vectors on the bands
+$\mathcal I_3=2\pi(6N)[1/2,5]$ and $\mathcal I_{16}=2\pi(6N)[6,20]$
+have entries
+\[
+ v_k(t)=\left(\Re\frac{\Gamma'}{\Gamma}(1/4+it/2)-\log\pi\right)^{1/2}
+\]
+at the zero ordinates, counted with multiplicity. The cardinal interpolation
+and removal of proper powers in \cite[pp.~2--5]{transfer} give recovered
+arrays $b_k$ with $\|b_k-P\|_2\ll_A N^{-A}$ for each fixed $A>0$.
+For $Tf(n)=f(n+2)$ truncated to $I$, $\|T\|\le1$. Applying Cauchy--Schwarz
+with a larger initial exponent gives \cite[p.~3]{weilphase}
+\[
+ B_N+\Re\langle b_3-w,T(b_{16}-w)\rangle=r+O_A(N^{-A}).
+\]
+At large $N$, a value exceeding $1/2$ detects a pair. Expansion cancels
+the mixed background terms to the same accuracy. Counting $B_N$ again
+as an independent positive contribution would double count them.
+
+A second calculation uses one band and a smooth window $0\le W=W_N\le1$
+supported inside $(4,6)$, equal to one on $[4.7,5.3]$. Define
+$\ell(x)=W(x/N)/\log x$ on the support and zero elsewhere,
+$a_n=\ell(n)\Lambda(n)$ with $\Lambda$ the von Mangoldt function, and
+$q_n=a_n\mathbf 1_{\{n\text{ a proper power}\}}$. Then
+\[
+ E_W=C(q,a)+C(a,q)-C(q,q),\qquad r_W=C(a-q,a-q)=C(a,a)-E_W.
+\]
+The subtraction removes the higher powers exactly. Here $0\le r_W\le r$.
+For a fixed $k\in\{3,16\}$, choose $h=h_N$ smooth inside $(k-1,k+1)$ satisfying
+\[
+ \sum_{j\in\mathbb Z}h(u+j)=\cos(4\pi u),\qquad
+ \int h(u)\log u\,du=0 .
+\]
+Both $W_N$ and the partitions use the smoothing procedure below. The construction mixes two smoothed unit intervals, starting at
+$k-1/2$ and $k-1/4$, after multiplication by $\cos(4\pi u)$.
+Their logarithmic moments have opposite signs. Write
+\[
+ F_t(u)=\int_0^\infty \ell(x)x^{-1/2+it}e(-ux)\,dx,\qquad
+ J(t,s)=\int_0^\infty \ell(x)^2 x^{i(t-s)}
+ h\!\left(\frac{t+s}{4\pi x}\right)\frac{dx}{x}.
+\]
+The explicit formula gives $\sum_{t\in\mathcal I_k}F_t(u)
+=-\sum_n a_ne(-un)+O_A(N^{-A})$ on the support of $h$.
+Integration of the squared modulus against $h$ therefore recovers $C(a,a)$.
+The short sum obtained in \cite[pp.~4--8]{weilphase} is
+\begin{equation}\label{eq:fourier-short}
+ \sum_{\substack{t,s\in\mathcal I_k\ \text{distinct occurrences}\\
+                  |t-s|\le C_0 L}}
+ J(t,s)-E_W=r_W+O(L^{-1})
+\end{equation}
+for a sufficiently large fixed $C_0$. Distinct occurrences at the same
+ordinate are included. No spacing assumption enters this statement.
+
+Three estimates explain the precision. Expanding the double integral for
+$\int h F_t\overline{F_s}$ at the midpoint of its two spatial variables
+cancels the linear amplitude error. Integration by parts in the logarithm
+of the midpoint bounds the error in replacing this integral by $J(t,s)$
+by $O((1+|t-s|)^{-3}/(N^2 L^2))$, hence $O(N^{-1})$ in total.
+Smoothing $W$ and the two partitions with $\lfloor L\rfloor$ small
+convolutions gives derivative bounds $O((CL)^j)$ through that order.
+Repeated integration by parts then bounds the omitted terms individually
+by $O(N^{-6})$. Finally, partial summation of the zero count gives
+\[
+ \sum_{t\in\mathcal I_k} h(t/(2\pi x))
+ =x\int h(u)\log(xu)\,du+O(L).
+\]
+The two moments vanish, so the occurrence diagonal costs $O(1/L)$.
+Thus a crossing of $1/2$ in \eqref{eq:fourier-short} on an unbounded
+sequence suffices and is necessary for infinitely many pairs, using the
+plateau near $p/5$. The smooth and sharp tests need not agree at each $N$.
+
+The refinements in \cite[pp.~9, 18--22]{weilphase} sharpen the distinction
+between precision and sign. Calibrating the exact kernel against the gamma
+factor gives error $O_A(N^{-A})$ with cutoff $C_A L$. For the midpoint kernel with the even mollifier and sufficiently small fixed smoothing of \cite[pp.~18, 20, 22]{weilphase}, the draft bounds $\sum_{m\le t-s\le5m}|J(t,s)|$
+from below by $N\exp(-Cm)$ up to a constant for integers $m\to\infty$,
+$m=o(L)$. This limits absolute tail estimates. With heights in
+$2\pi[3KN,7KN]$, $N\le K\le2N$, a separate modulation moves the same
+test to $\bigl||t-s|-4\pi K\bigr|\le C_1 L$. The vector itself matters.
+A relative tilt of order $1/L$ proportional to $(t/(2\pi N))^2$ on an
+original band can change the uncorrected energy by order $N/L^2$ even
+after restoring the norm. Such a tilt alters the prescribed explicit formula.
+Also, varying the two unit partitions changes the diagonal by order
+$N/L^2$ while periodization keeps the total fixed to arbitrary inverse
+powers. The other terms compensate. Neither a favorable diagonal nor the
+positivity of two energies orders their difference.
+
+\subsection{The part of the additive spectrum that could be evaluated}
+
+Fix $1/3<\theta<1/2$ and $Q=N^\theta$. On the circle let
+\[
+ \mathfrak M=\bigcup_{q\le Q}\ \bigcup_{\substack{a\bmod q\\(a,q)=1}}
+ \left\{a/q+\beta:\ |\beta|\le Q/(qN)\right\},\qquad
+ \mathfrak m=\mathbb T\setminus\mathfrak M .
+\]
+The arcs are disjoint for large $N$ and have total measure $O(Q^2/N)$.
+Under Dirichlet GRH the profiles from \cite[pp.~10--15]{weilphase} are
+\[
+ \begin{pmatrix}\widehat P\\ \widehat D\end{pmatrix}(a/q+\beta)
+ =\frac{\mu(q)}{\varphi(q)}
+ \left(\int_{4N}^{6N}\frac{e(\beta x)}{\log x}\,dx\right)
+ \begin{pmatrix}1\\ \mathbf1_{\{P^+(q)>z\}}\end{pmatrix}
+ +\begin{pmatrix}E_P\\ E_D\end{pmatrix}.
+\]
+Both error terms have $L^2(\mathfrak M)$ norm $\ll_A \sqrt N L^{-A}$.
+Here $\varphi$ is Euler's totient and $P^+(q)$ is
+the largest prime factor, with $P^+(1)=1$. Character orthogonality
+followed by additive Parseval over the numerators bounds the squared
+prime error by $Q^2N^{o(1)}$. In the model weight the unsigned divisibility
+sum reproduces the principal coefficient exactly for smooth denominators.
+The signed Liouville part has no principal pole. A truncation of the
+divisor expansion controls the remaining error in mean square.
+
+The unsigned main term sums $\mu(q)^2/\varphi(q)$ up to $Q$, giving
+$\log Q+O(1)$. In the signed sum the reduced numerators instead contribute
+the Ramanujan sum $c_q(2)$ of modulus at most two. For $D$ only $q>z$
+remain and $\sum_{q>z}2/\varphi(q)^2\ll z^{-1+o(1)}$. Thus
+\begin{align*}
+ \int_{\mathfrak M}|\widehat D|^2&=(\theta+o(1))\|D\|_2^2,
+ \qquad S_{\mathfrak M}(D)=O_A(N L^{-A}),\\
+ S_{\mathfrak M}(P)&=2C_2\int_{4N}^{6N-2}\frac{dx}{\log x\log(x+2)}
+ +O_A(N L^{-A}).
+\end{align*}
+The cancellation uses complete groups of numerators. On $\mathfrak m$
+a separate estimate bounds the energy on any set of measure at most
+$N^{-1/2-\epsilon}$ by $O_{A,\epsilon}(N L^{-A})$ for fixed $\epsilon>0$.
+It leaves open cancellation distributed over larger sets.
+
+\subsection{What the complex profile recovers and what remains}
+
+A useful converse in \cite[p.~16]{weilphase} requires no hypothesis on
+zeros. If $0\le Z\le1$ is supported in $I$ on integers with an odd
+number of prime factors counted with multiplicity, then for disjoint
+arcs with $Q\ge(6N)^{1/3}$,
+\[
+ \|Z-P\|_1\ll\sqrt N\log\log N\,
+       \|\widehat Z-\widehat P\|_{L^2(\mathfrak M)} .
+\]
+Indeed let $F(n)=\sum_{p\le(6N)^{1/3}}\mathbf1_{\{p\mid n\}}$.
+It vanishes on the primes of $I$ and is positive on every allowed
+composite, since such a composite has at least three factors.
+Hence $(Z-P)(2F-1)\ge |Z-P|$ pointwise. Average $e(n\beta)$ over
+$|\beta|\le1/(100N)$ to give a real multiplier bounded below on $I$.
+The rational Fourier coefficients of $2F-1$ have Euclidean norm
+$O(\log\log N)$, with values $2/p$ at nonzero reduced fractions $a/p$.
+The averaging intervals are disjoint inside the arcs.
+Cauchy--Schwarz gives the claim. Pair counts differ by at most
+$2\|Z-P\|_1$. At $Q=2N^{1/3}$, matching the prime profile to its GRH
+precision $N^{1/3+o(1)}$ forces discrepancy at most $N^{5/6+o(1)}$.
+This excludes variation on the predicted main scale. Deleting a single
+label costs just $|\mathfrak M|^{1/2}$ in the profile norm.
+
+Finally set $M_N=S_{\mathfrak M}(D)$,
+$V_N=\int_{\mathfrak m}|\widehat D|^2$ and
+$d\nu=|\widehat D|^2d\alpha/V_N$ on $\mathfrak m$.
+The outstanding test \cite[p.~17]{weilphase} is exactly
+\[
+ \int_{\mathfrak m}\cos(4\pi\alpha)\,d\nu
+ >-\frac{B_N+M_N}{V_N}.
+\]
+Here $V_N=(2(1-\theta)+o(1))N/L$ under Dirichlet GRH.
+The margin above equality is $r/V_N$. Even if the right side is
+asymptotic to $-2C_2/((1-\theta)L)$, that accuracy cannot resolve the
+margin $1/V_N$. A stronger sufficient estimate would be
+$-S_{\mathfrak m}(P)\le (1-\delta)4C_2N/L^2$ for fixed $\delta>0$
+along an unbounded sequence. It would give a positive fraction of the
+predicted count there. Neither the strict comparison nor this stronger
+saving was obtained.
+
+\section{Fixed even differences, consecutive gaps, and Goldbach}\label{sec:related}
+The programme brief \cite{brief} proposed extending the gap-two pencil.
+To separate its algebraic content from the analytic work actually done,
+let $P$ be projection onto prime labels in a finite interval and let
+$T_d e_n=e_{n+d}$, dropping out-of-range coordinates. Then
+$\|PT_dP\|_{\rm HS}^2$ counts prime pairs at difference $d$. If $R_M$
+is reflection $n\mapsto M-n$ on $\{1,\dots,M-1\}$, the analogous
+$\|PR_MP\|_{\rm HS}^2$ counts ordered representations of $M$. These are
+partial permutation matrices. Nonvanishing is equivalent to operator
+norm one in each case. The prime projection contains the information
+needed to evaluate both expressions.
+
+\subsection{A narrow band for a fixed difference}
+Fix even $d\ge2$ and restrict both primes to the shell
+$\alpha_d X<p<X$, where $\alpha_d=d/(d+1/4)$. Compare the two
+nonnegative kernels $K_u(t)$ and $K_u(t)(1+\cos(vt))$ at
+$u=1/(2X)$ and $v=d/X$. In the signed logarithmic frequency basis the
+central band gives the identity. The added translates of the triangle
+have half the height. For $p<q$ in the shell,
+\[
+ \frac{q-p}{X}<\log(q/p)<\frac{q-p}{\alpha_d X}.
+\]
+The interval for $q-p=d$ lies between $v$ and $v+u/2$. For
+$q-p\le d-2$ its upper endpoint is below $v-u$, and for $q-p\ge d+2$
+its lower endpoint is above $v+u$. Opposite signs are excluded for
+large $X$. The added matrix $A_{d,X}$ therefore has exactly the edges
+at difference $d$, with weights
+\[
+ w_{p,q}=\frac12\left(1-\frac{|\log(q/p)-v|}{u}\right)\in(1/4,1/2].
+\]
+One edge gives a Rayleigh quotient greater than $5/4$ for the modified
+form relative to the original. Without an edge the ratio is one.
+Conversely any sufficiently large pair is captured at $X=p+d+1$.
+If $3\nmid d$, reduction modulo three still excludes shared endpoints for large $X$. For $3\mid d$ that exclusion is lost, so the block rank formula from
+Proposition~\ref{prop:pencil} need not hold. If $T_d(X)$ counts the
+pairs, both signs together give
+\[
+ \tfrac14 T_d(X)\le\operatorname{tr}(A_{d,X}^2)
+ =4\sum_{\rm pairs}w_{p,q}^2\le T_d(X).
+\]
+
+\subsection{The additional condition in de Polignac's conjecture}
+For the prime indicator $P(n)$ on the shell, the exact count of consecutive
+pairs has the additional factor
+\[
+ \sum_n P(n)P(n+d)\prod_{j=1}^{d-1}(1-P(n+j)).
+\]
+At $d=2$ the intervening integer is even for the relevant primes. In
+general one must remove pairs containing an intermediate prime. For each
+fixed $0<j<d$ the standard upper bound for the three linear forms
+$n,n+j,n+d$ is $O_d(X/\log^3 X)$, or bounded in the inadmissible case
+\cite[Exercise~24]{taosieve}. The union bound over the finitely many
+$j$ now suffices. Thus a lower bound
+$\operatorname{tr}(A_{d,X}^2)\gg_d X/\log^2 X$ along an unbounded
+sequence for each fixed even $d$ would prove the stated consecutive-gap
+conjecture. More generally it suffices that the trace dominate
+$X/\log^3 X$ by a factor tending to infinity on a subsequence.
+The mere recurrence of a nonzero trace does not provide this subtraction.
+No such quantitative lower bound was obtained. The band construction and
+the proposed subtraction are the extent of the generalization in the brief.
+
+\subsection{One target at a time for binary Goldbach}
+For even $M\ge4$ relabel $\pm\log p$ as $\pm p$ for $p<M$ and use the
+integer Fourier basis on $[0,2\pi]$. This relabeling changes the
+translation action. Against normalized Lebesgue measure the weights $1$
+and $1+\cos(Mt)$ give $1$ and $1+A_M/2$ as operators, with
+\[
+ (A_M)_{\omega\nu}={\bf1}_{|\omega-\nu|=M}.
+\]
+The links go from $+p$ to $-q$ with $p+q=M$. Each vertex has at most
+one partner. The diagonal representation $M=2p$ also gives one link
+between two different signed labels. For the ordered representation
+count $R(M)$ one obtains
+\[
+ \operatorname{rank} A_M=2R(M),\qquad
+ \lambda_{\max}(1+A_M/2)=
+ \begin{cases}3/2,&R(M)>0,\\1,&R(M)=0.\end{cases}
+\]
+The bound $>5/4$ is required for every even $M\ge4$, or eventually
+with a separate exhaustive verification of the finite remainder.
+A result for infinitely many targets, or even for density one, leaves
+this statement undecided. Section~\ref{sec:reflections} instead used
+\emph{many} Goldbach targets to study a fixed difference. The latter
+calculation never furnished the former uniform lower bound.
+
+\subsection{External comparisons and the quantifier they leave open}
+The bounded-gap arguments of Maynard and the Polymath project
+\cite{maynard,polymath} give a useful comparison. With a finite set
+of possible even differences, infinitely many successful windows
+force at least one recurring difference by pigeonholing. This conclusion
+cannot prescribe which one. For the analogous question inside a
+Goldbach set $\mathbb P\cap(M-\mathbb P)$, the target $M$ is an
+additional parameter \cite{akeno}. Finding two nearby members produces
+two prime pairs at the same separation by reflection, possibly the same
+pair reversed. A bound on that separation still permits a value other
+than two. This is why \S\ref{sec:reflections} kept the representation
+labels when combining different targets.
+
+Another possible input was more than sufficient. The conditional
+calculation of Gou, Wang and Xu \cite[Hypothesis~2.4 and Proposition~A.2]{gwx}
+assumes both RH and an additional ratios hypothesis. In a smooth fixed-shift
+asymptotic with a positive main term of order $N$, the contribution
+with at least one proper-power endpoint is $O(\sqrt N\log^2 N)$, since
+there are $O(\sqrt N)$ such endpoints in a fixed scaled window and
+each product of von Mangoldt weights is $O(\log^2 N)$. The shift-two
+case would thus give prime pairs. Our working estimates did not supply
+that additional hypothesis. The one-prime excess exploited in the
+tensor argument for RH \cite{rhguide} is a linear statistic. Its
+amplification does not by itself estimate the product of indicators at
+a fixed separation.
+
+\section{What the negative results establish}\label{sec:conclusion}
+The single integer $r$ explains why apparently small losses mattered.
+The normalized tests ask for distinct types of accuracy. In the
+two-band coefficient an absolute error $o(1)$ is enough to distinguish
+zero from one once the coefficient has been evaluated. In the last
+minor-arc probability measure the difference is $1/V_N$, of order
+$L/N$ for fixed $\theta$. In the sign probability it is of order at
+least $L/N^{3/2}$ in the one-pair case under the indicated variance
+estimate. A relative approximation to a leading term on the scale
+$N/L^2$ need not separate the two integers. On the other hand, a
+strict fixed-fraction saving in a suitable one-sided estimate could
+prove a great deal more than a single pair.
+
+There are three logically different reasons for the absence of a proof.
+\begin{enumerate}
+\item \emph{An identity can settle the proposed argument adversely.}
+The difference between the local and geometric tensor values is exactly
+zero. The supremum over the unrestricted test family in
+\S\ref{sec:reflections} is at least the very quantity it was supposed
+to beat. Improving constants cannot change either result.
+\item \emph{An observation can admit incompatible answers.}
+The separate spectra in the permutation example, and the approximate
+spectra in the arithmetic comparison examples, illustrate distinct
+losses. The former is exact but changes the labelled formula. The latter
+has a stated absolute precision, a restricted test family and a model
+class allowing composites. Neither produces an alternative prime sequence
+satisfying the full explicit formula.
+\item \emph{An estimate can simply be missing.}
+The labelled complex vectors, the oriented trace and the signed Fourier
+coefficient still see the overlap. The available estimates allow the
+equality case. No impossibility statement for these richer data follows
+from the preceding examples.
+\end{enumerate}
+
+The connection with arithmetic parity is literal in the restricted
+Liouville identity of \S\ref{sec:reflections}. In the remaining tests it
+is necessary to identify the precise symmetry or loss of labels before
+calling an obstruction a parity problem. Related approaches through
+entropy, spectral expansion and limitations of specific arithmetic
+estimates appear in \cite{taoentropy,hr,fm}. Nothing here establishes a
+general lower bound for computational complexity, decides what follows
+from RH alone, or rules out other uses of arithmetic tensor geometry.
+
+\subsection*{Reading and verification}
+The arguments reproduced in detail can be checked from their definitions.
+For longer estimates, particularly the distributional comparisons, the
+stationary-phase remainders and the estimates uniform in the modulus,
+the numbered working notes give the derivations under review. All
+asymptotic claims imported from them are reported with that status.
+The proofs of the external results are outside this survey. RH and
+Dirichlet GRH denote the usual analytic hypotheses where used, regardless
+of the verification status of any separate formal proof. The estimate
+from Hughes is a separate preprint input. The internal notes are
+unpublished, and the page references identify the versions supplied
+in the original archive.
+
+% END APPENDIX A
+\clearpage
+\fancyhead[L]{\color{ink}\small\scshape References and working notes}
+\clearpage
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2.4pt}
+\addcontentsline{toc}{section}{References and working notes}
+\bibitem{suzuki} M. Suzuki, \emph{On the Hilbert space derived from the Weil distribution}, \Arc{2301.00421}.
+\bibitem{suzconv} M. Suzuki, \emph{Spectral convergence associated with Weil's quadratic form}, \Arc{2610.32704}.
+\bibitem{suzlocal} M. Suzuki, \emph{The local Weil explicit formula and related structures}, \Arc{2611.33001}, especially (1.2)--(1.3) and Proposition 2.3.
+\bibitem{screw} M. Suzuki, \emph{Weil's quadratic form via the screw function}, \Arc{2606.09096}.
+\bibitem{ccmos} A. Connes, C. Consani and H. Moscovici, \emph{Zeta spectral triples}, \Arc{2511.22755}.
+\bibitem{meyer} R. Meyer, \emph{A spectral interpretation for the zeros of the Riemann zeta function}, \Arc{math/0412277}.
+\bibitem{skelly} B. M. Skelly, \href{https://www.alphaxiv.org/abs/2611.localized-weil-spectral-edge}{\emph{Localized Weil operators across the spectral edge}}, preprint, November 2026, \S5.
+\bibitem{compress} \emph{Arithmetic Weil compressions realize a positive proportion of Riemann zero coordinates with logarithmic support}, \href{https://hexagonmath.org/pdf/2611.00996v4}{Hexagon 2611.00996v4}, AI-generated preprint, December 2026, Theorem 5.1. Cited for comparison.
+\bibitem{lagarias} J. C. Lagarias, \emph{Zero spacing distributions for differenced $L$-functions}, \Arc{math/0601653}.
+\bibitem{ktv} O. Katkova, M. Tyaglov and A. Vishnyakova, \emph{Hermite--Poulain theorems for linear finite difference operators}, \Arc{1901.06398}, Lemma 4.1.
+\bibitem{el} W. Ejsmont and F. Lehner, \emph{The trace method for cotangent sums}, J. Combin. Theory Ser. A \textbf{177} (2021), 105324. \Arc{2002.06052}.
+\bibitem{stirling} D. Finkelshtein, Y. Kondratiev, E. Lytvynov and M. J. Oliveira, \emph{Stirling operators in spatial combinatorics}, \Arc{2007.01175}.
+\bibitem{voros} A. Voros, \href{https://www.numdam.org/article/AIF_2003__53_3_665_0.pdf}{\emph{Zeta functions for the Riemann zeros}}, Ann. Inst. Fourier \textbf{53} (2003), 665--699.
+\bibitem{dlmf} NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/5.9.E16}{\S5.9, (5.9.16)} and \href{https://dlmf.nist.gov/25.4}{\S25.4}.
+\bibitem{count} E. Hasanalizade, Q. Shen and P.-J. Wong, \emph{Counting zeros of the Riemann zeta function}, \Arc{2107.06506}.
+\bibitem{neeb} K.-H. Neeb, \href{https://www.math.fau.de/wp-content/uploads/2024/01/rep14.pdf}{\emph{Unitary representation theory}}, lecture notes, 2024, Theorem 6.2.5.
+\bibitem{born} F. Bornemann, \emph{On the numerical evaluation of Fredholm determinants}, \Arc{0804.2543}, \S\S3--4.
+\bibitem{ramare} O. Ramar\'e, \href{https://doi.org/10.4064/aa220605-11-10}{Corrigendum to \emph{Explicit estimates for the summatory function of $\Lambda(n)/n$ from the one of $\Lambda(n)$}}, Acta Arith. \textbf{211} (2023), 93--96. \href{https://ramare-olivier.github.io/Maths/Corrigendum-PsiTildeSimple-Acta-02.pdf}{Corrected Lemma 2.1}.
+\bibitem{lean} OpenAI, \emph{The extended Riemann hypothesis for Dedekind zeta functions}, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Main.lean\#L14-L25}{Lean source, lines 14--25} (\texttt{riemannHypothesis}), \texttt{openai/math}, revision \texttt{0a7d702ba75d}, 12 December 2026.
+\bibitem{mit} A. Sutherland, \href{https://math.mit.edu/~drew/erh/}{\emph{The extended Riemann hypothesis}}, MIT verification report, 14 December 2026.
+\bibitem{rubin} M. Rubinstein, \href{https://mrubinst.github.io/openai-erh-lean-check/}{\emph{An independent check of the Lean proof of the extended Riemann hypothesis in openai/math}}, 12 December 2026.
+\par\medskip\noindent\textbf{Additional sources for Appendix A}\par\smallskip
+\bibitem{ccm} E. Carneiro, V. Chandee and M. B. Milinovich,
+\emph{Bounding $S(t)$ and $S_1(t)$ on the Riemann hypothesis},
+\href{https://arxiv.org/abs/1309.1526}{arXiv:1309.1526}.
+\bibitem{ks} J. P. Keating and D. J. Smith,
+\emph{Twin prime correlations from the pair correlation of Riemann zeros},
+\href{https://arxiv.org/abs/1903.07057}{arXiv:1903.07057}.
+\bibitem{atg} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex}{\emph{Simultaneous adelic comparison and arithmetic tensor geometry}},
+14 December 2026. See also the source links in \cite[p.~10]{marked}.
+\bibitem{taosieve} T. Tao, \href{https://terrytao.wordpress.com/2015/01/21/254a-notes-4-some-sieve-theory/}{\emph{254A, Notes 4. Some sieve theory}}, 2015.
+\bibitem{fiorilli} D. Fiorilli, \emph{On a theorem of Bombieri, Friedlander and Iwaniec},
+\href{https://arxiv.org/abs/1108.0439}{arXiv:1108.0439}.
+\bibitem{hughes} S. D. Hughes, \emph{Two-point Chowla and multiplicative functions at shifted primes},
+\href{https://arxiv.org/abs/2612.15815}{arXiv:2612.15815}, preprint, 2026.
+\bibitem{leng} J. Leng, \emph{Efficient equidistribution of nilsequences},
+\href{https://arxiv.org/abs/2312.10772}{arXiv:2312.10772}.
+\bibitem{taot} T. Tao and J. Ter\"av\"ainen,
+\emph{Quantitative bounds for Gowers uniformity of the M\"obius and von Mangoldt functions},
+\href{https://arxiv.org/abs/2107.02158}{arXiv:2107.02158}.
+\bibitem{taoentropy} T. Tao, \emph{The logarithmically averaged Chowla and Elliott conjectures for two-point correlations},
+\href{https://arxiv.org/abs/1509.05422}{arXiv:1509.05422}.
+\bibitem{hr} H. A. Helfgott and M. Radziwi\l\l, \emph{Expansion, divisibility and parity},
+\href{https://arxiv.org/abs/2103.06853}{arXiv:2103.06853}.
+\bibitem{fm} K. Ford and J. Maynard, \emph{On the theory of prime producing sieves},
+\href{https://arxiv.org/abs/2407.14368}{arXiv:2407.14368}.
+
+\bibitem{maynard} J. Maynard, \emph{Small gaps between primes},
+\href{https://arxiv.org/abs/1311.4600}{arXiv:1311.4600}.
+\bibitem{polymath} D. H. J. Polymath, \emph{Variants of the Selberg sieve, and bounded intervals containing many primes},
+\href{https://arxiv.org/abs/1407.4897}{arXiv:1407.4897}.
+\bibitem{akeno} M. Akeno, \emph{Small gaps between Goldbach primes},
+\href{https://arxiv.org/abs/2508.02769}{arXiv:2508.02769}.
+\bibitem{gwx} H. Gou, V. Y. Wang and M. W. Xu, \emph{Landau's problems through ratios of $L$-functions}, \href{https://arxiv.org/abs/2611.18825}{arXiv:2611.18825}.
+\bibitem{rhguide} M. Rubinstein (host), \href{https://www.math.uwaterloo.ca/~mrubinst/openai_erh/}{\emph{A guide to reading the OpenAI proof of the Riemann Hypothesis}}, December 2026.
+
+% WORKING DOCUMENTS
+\par\medskip\noindent\textbf{Internal working notes, December 2026}\par\smallskip
+\bibitem{unified} \emph{From the Weil form to a Hilbert--P\'olya operator}. Working note, 29 pp.
+\bibitem{lambda2} \emph{Prime pairs and the scalar Weil norm}. Working note, 14 pp.
+\bibitem{audit} \emph{Review of the Weil spectra}. Working note, 7 pp.
+\bibitem{upper} \emph{Counting small Weil eigenvalues}. Working note, 9 pp.
+\bibitem{sampling} \emph{Sampling the Weil form}. Working note, 15 pp.
+\bibitem{twin} \emph{Twin primes and the Weil form}. Working note, 6 pp.
+\bibitem{lower} \emph{The five-fourths bound}. Working note, 12 pp.
+\bibitem{transfer} \emph{Weil transfer for additive operators}. Working note, 6 pp.
+\bibitem{marked} \emph{Marked phases and the five-fourths bound}. Working note, 10 pp.
+\bibitem{rigidity} \emph{Rigidity of the residue test}. Working note, 20 pp.
+\bibitem{increments} \emph{Squared increments and prime correlations}. Working note, 18 pp.
+\bibitem{amplification} \emph{Amplifying the prime correlation}. Working note, 21 pp.
+\bibitem{coupling} \emph{Coupling the Weil vectors}. Working note, 12 pp.
+\bibitem{excess} \emph{Forcing the spectral excess}. Working note, 12 pp.
+\bibitem{bias} \emph{Exact symmetry and the prime pair bias}. Working note, 15 pp.
+\bibitem{reflection} \emph{Goldbach reflections and the spectral excess}. Working note, 16 pp.
+\bibitem{parity} \emph{Parity and the Goldbach matrix}. Working note, 18 pp.
+\bibitem{weilphase} \emph{Weil vectors and the signed correlation}. Working note, 23 pp.
+\bibitem{brief} \emph{Weil forms and arithmetic tensor geometry. A unified research programme for twin primes, de Polignac and Goldbach}. Research brief, 20 December 2026, \S\S3--6.
+\end{thebibliography}
+\endgroup
+\end{document}

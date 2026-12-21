@@ -1,0 +1,894 @@
+% Self-contained manuscript. Run pdfLaTeX three times, or use latexmk -pdf.
+% The numerical checks in Section 11 are independent of compilation.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1.04in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{booktabs,enumitem,fancyhdr,xcolor,tabularx}
+\definecolor{ink}{HTML}{17394F}
+\definecolor{refblue}{HTML}{116068}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=refblue,urlcolor=refblue,
+ pdfauthor={David S. Filippi, MD},
+ pdftitle={A survival-energy characterization of the Collatz conjecture},
+ pdfsubject={Parity records, uniform spectral identities and arithmetic tensor geometry},
+ pdfkeywords={Collatz conjecture, parity sequence, trace, entropy, arithmetic tensor geometry}]{hyperref}
+\usepackage{bookmark}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlist{leftmargin=*,itemsep=.16em,topsep=.3em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{ink}\small\scshape Survival energies and the Collatz conjecture}
+\fancyhead[R]{\color{ink}\small\scshape David S. Filippi}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parindent}{1.3em}
+\raggedbottom
+\widowpenalty=9000 \clubpenalty=9000
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Arc}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\DOI}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\e}{\varepsilon}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\lo}{\log_2}
+\newcommand{\pr}{\mathbb{P}}
+\newcommand{\lam}{\lambda}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\sref}[1]{Section~\ref{#1}}
+\title{A survival-energy characterization of the Collatz conjecture}
+\author{David S. Filippi, MD}
+\date{21 December 2026}
+\begin{document}
+\thispagestyle{plain}
+\makeatletter
+\begin{center}
+{\LARGE\bfseries\color{ink} A survival-energy characterization\\[.15em]
+of the Collatz conjecture}\\[.65em]
+{\large\@author}\\[.27em]
+{\small\@date}
+\end{center}
+\makeatother
+\begin{abstract}
+We count positive integers in dyadic intervals whose Collatz parity records
+remain above a linear boundary. At the critical entropy exponent the weighted
+count is finite and converges. Its limit is zero exactly when the Collatz
+conjecture holds. After normalization the surviving vectors fail the Cauchy
+criterion exactly when their successive differences have infinite squared
+sum, and either assertion is equivalent to the conjecture. We prove a uniform
+spectral identity, construct long surviving trajectories, and evaluate the
+adelic comparison for tensors of complete histories. A construction forces
+a genuine first descent at every time offset. The resulting lower bound
+for the relative loss is summable. Divergence of the actual sum remains open.
+\end{abstract}
+\section[Parity records and first exits]{Parity records and first exits\protect\footnotemark}\label{intro}
+\footnotetext{I wrote this paper in collaboration with ChatGPT-6.2 and ChatGPT-6.3
+(OpenAI) on proofs, literature review, computational checks, and drafting.
+I take sole responsibility for the paper. This disclosure follows Tomlinson,
+Torrance and Black~\cite[p.~2, n.~1]{TTB}.}
+Write $F(n)=n/2$ for even $n$ and $F(n)=(3n+1)/2$ for odd $n$. This shortcut combines an odd step of the ordinary Collatz map with the
+forced division by two. Reaching $1$ is equivalent for the two maps. Put
+$x_i=F^i(n)$, $\e_i=x_i\bmod 2$ and $s_j=\sum_{i<j}\e_i$, starting at $i=0$.
+For $m\ge1$ set $X=2^m$, $I_m=[X,2X)\cap\Z$ and $q_X=\ln 2/\ln(3+X^{-1})$.
+Define
+\begin{equation}\label{filter}
+ S_m(k)=\{n\in I_m:s_j\ge q_X(j-1)\text{ for }1\le j\le k\},
+ \qquad R_m(k)=|S_m(k)|.
+\end{equation}
+If $x_j\ge X$ through step $k$, then $x_j\le n(3+X^{-1})^{s_j}2^{-j}$
+there. Thus a failed test certifies an earlier or simultaneous descent
+below $X$. The converse can fail. Every even start leaves $I_m$ downwards
+in one step, while both first bits pass~\eqref{filter}.
+
+On $\ell^2(\{2,3,\ldots\})$ let $\HH_t$ project onto the union of
+$S_m(m+1+t)$ over $m\ge1$, for integer $t\ge0$. Put $D_t=\HH_t-\HH_{t+1}$.
+\begin{theorem}[Uniform first-exit identity]\label{isom}
+For every vector $u$ and integer $T\ge0$,
+\begin{equation}\label{isometry}
+ \boxed{\quad\sum_{t<T}\norm{D_tu}_2^2+\norm{\HH_Tu}_2^2
+              =\norm{\HH_0u}_2^2.\quad}
+\end{equation}
+\end{theorem}
+\noindent
+Indeed, the disjoint first-exit sets and the final surviving set partition
+the initial support. The final term is essential at every finite cutoff.
+
+\paragraph{Why start the clock at $m+1$?}
+Each integer in $I_m$ has $m+1$ binary digits. Its first $m$ parity bits
+run through all possibilities as the start varies. The next bit depends
+on the leading one in the starting integer. We count the additional steps
+from this point. Theorem~\ref{equiv} gives a counterpart to the Cauchy
+criterion for twin primes in~\cite[Thm.~2.1]{Twin}. Table~\ref{parallel}
+compares the two arguments. The role of the leading bit is made precise
+in \sref{precision}.
+\clearpage
+\section{The critical trace and the equivalence}\label{equivsec}
+Let $a=\log_3 2$, $h=H_2(a)$, where
+$H_2(p)=-p\lo p-(1-p)\lo(1-p)$. Give every surviving start in $I_m$ weight
+$2^{-hm}$. Write
+\begin{equation}\label{trace}
+ Z_t=\sum_{m\ge1}2^{-hm}R_m(m+1+t),\qquad
+ w_t(n)=2^{-hm/2}\ind_{S_m(m+1+t)}(n)\quad(n\in I_m).
+\end{equation}
+Thus $Z_t=\norm{w_t}_2^2$ is the trace of the product of $\HH_t$ and the diagonal
+operator with entries $2^{-hm}$ on $I_m$. By Theorem~\ref{count} below,
+$0<Z_t<\infty$ at every finite $t$ and the tail past $m=M$ is
+$O(M^{-1/2})$ uniformly in $t$. Define
+\[
+ v_t=\frac{w_t}{\sqrt{Z_t}},\qquad
+ d_t=\frac{Z_t-Z_{t+1}}{Z_t},\qquad
+ \mathcal E(T)=\sum_{0\le t<T}\norm{v_{t+1}-v_t}_2^2.
+\]
+
+\begin{theorem}[Equivalence]\label{equiv}
+The following assertions are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Every positive integer reaches $1$ under iteration of $F$.
+\item Every $m\ge1$ admits $k$ with $S_m(k)=\varnothing$.
+\item $Z_t\longrightarrow0$.
+\item The sequence $(v_t)$ fails the Cauchy criterion in $\ell^2$.
+\item $\displaystyle\sum_{t\ge0}\norm{v_{t+1}-v_t}_2^2=\infty$.
+\item $\displaystyle\sum_{t\ge0}d_t=\infty$.
+\end{enumerate}
+In all cases $(w_t)$ and $(Z_t)$ converge. For every $T$,
+\begin{equation}\label{comp}
+  \sum_{t<T} d_t\ \le\ \mathcal E(T)\ \le\ 2\sum_{t<T} d_t .
+\end{equation}
+\end{theorem}
+\begin{proof}
+An orbit reaching $1$ eventually alternates between $1$ and $2$. Its limiting
+odd frequency $1/2$ is less than $q_X$ for $X\ge2$. Each finite shell
+therefore empties under (i). Conversely, (ii) implies descent below $X$ for
+each member of $I_m$, and induction on $m$ proves (i). The exclusion of
+$m=0$ matters here.
+
+By domination by $|w_0|^2$, $w_t$ converges in norm to its restriction to
+the permanent survivors. Each survivor has positive weight. Nested finite
+sets with empty intersection eventually empty, proving (ii)$\Leftrightarrow$(iii).
+For $u\ge t$, nesting gives
+\begin{equation}\label{dist}
+ \langle v_t,v_u\rangle=\sqrt{Z_u/Z_t},\qquad
+ \norm{v_u-v_t}_2^2=2(1-\sqrt{Z_u/Z_t}).
+\end{equation}
+If the limit is positive the normalized vectors converge. If it is zero the
+squared diameter of every tail is $2$. Taking $u=t+1$ gives~\eqref{comp}
+by rationalization. Finally $Z_T=Z_0\prod_{t<T}(1-d_t)$ with $0\le d_t<1$.
+This product tends to zero exactly when $\sum d_t$ diverges, by
+$1-x\le e^{-x}$ and $-\ln(1-x)\le2x$ for $0\le x\le1/2$.
+\end{proof}
+
+\clearpage
+\section{Recovery of the count and its increments}\label{recovery}
+Induction on $j$ gives the affine identity
+\begin{equation}\label{affine}
+ 2^j x_j=3^{s_j}n+B_j,\qquad
+ B_j=\sum_{0\le i<j}\e_i 2^i3^{s_j-s_{i+1}} .
+\end{equation}
+The length-$k$ parity word is a bijective function of $n\bmod 2^k$
+\cite{Roz}. Indeed, replacing $n$ by $n+2^j$ preserves the first $j$
+parities and changes $x_j$ by the odd integer $3^{s_j}$. The two lifts give
+opposite next bits. The inverse residue is $-3^{-s_k}B_k\bmod 2^k$.
+
+\begin{proposition}[Exact recovery]\label{recover}
+For $k\ge m+1$ let $P$ project onto the words from $I_m$ and $Q$ onto the
+words satisfying~\eqref{filter}, on the coordinate space of all $2^k$ words.
+Then $H_{X,k}=PQP=PQ$ and
+\begin{equation}\label{binary}
+ \Tr H_{X,k}=\rk H_{X,k}=R_m(k),\qquad
+ \norm{H_{X,k}}=\ind_{\{R_m(k)>0\}} .
+\end{equation}
+With $k=k_m(t)=m+1+t$, put $E_{m,k}=\{n\in S_m(k):s_k<q_X k\}$.
+The trace decrement is
+\begin{equation}\label{signed}
+ Z_t-Z_{t+1}=\frac12\sum_{m\ge1}2^{-hm}
+ \left(|E_{m,k}|+\sum_{n\in E_{m,k}}(-1)^{(3^{s_k}n+B_k)/2^k}\right).
+\end{equation}
+\end{proposition}
+\begin{proof}
+The projections are diagonal in the same basis, and the starts give distinct
+words. Only members of $E_{m,k}$ can fail next. For them a zero bit fails
+and a one bit passes, since $q_X<1$. The failure indicator is
+$(1+(-1)^{x_k})/2$. Apply~\eqref{affine} and sum. The absolute sums are
+bounded by $Z_t$ after the factor $1/2$.
+\end{proof}
+
+\begin{table}[h]
+\centering\small
+\caption{Corresponding results in the two manuscripts. The left column
+uses the numbering of the twin prime paper~\cite{Twin}.}\label{parallel}
+\vspace{4pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X@{\hspace{1.6em}}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Twin primes} & \textbf{Collatz}\\
+\midrule
+\textbf{Theorem 1.1.} The incidence energy lies between $2-\sqrt3$ and
+$2+\sqrt3$ times the input energy.
+& \textbf{Theorem~\ref{isom}.} First exits and the final surviving vector
+give an isometry on the initial support.\\[4pt]
+\textbf{Theorem 2.1.} Infinitely many pairs are equivalent to non-Cauchy
+$U_X$ and infinite squared variation.
+& \textbf{Theorem~\ref{equiv}.} Universal descent is equivalent to non-Cauchy
+$v_t$ and infinite squared variation. The scalar $Z_t$ always converges.\\[4pt]
+\textbf{Proposition 3.1.} The residue statistic recovers the count up to
+a vanishing error. Increment errors are square summable.
+& \textbf{Proposition~\ref{recover}.} Rank recovers the filtered count exactly.
+One parity bit determines the sign in the increment.\\[4pt]
+\textbf{Lemma 4.1.} A congruence modulo seven limits a cancellation
+chain to five edges.
+& \textbf{Theorem~\ref{long}.} True survival times grow without bound.
+No fixed number of steps clears all shells.\\[4pt]
+\textbf{Theorem 5.1.} Truncation retains a positive uniform lower bound.
+& \textbf{Proposition~\ref{flip}.} Omitting the last bit can reverse
+the verdict on every remaining start.\\[4pt]
+\textbf{Proposition 7.1.} Variation occurs even on blocks restricted to cutoffs without a jump.
+& \textbf{Theorem~\ref{every}.} A genuine first exit occurs at every offset. The lower bound on its weight is summable.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\clearpage
+\section{The entropy exponent and the trace tail}\label{ballot}
+For $q_2\le p\le a$ and $b\ge0$ let $L_N(p,b)$ count binary strings of
+length $N$ for which $b+s_j-pj\ge0$ throughout. Here $q_2=\ln2/\ln(7/2)>1/2$.
+The following estimate uses probability only to change counting weights.
+
+\begin{lemma}[Ballot estimate]\label{bal}
+For $N\ge1$ and $\theta_p=\ln(p/(1-p))$ one has
+\begin{equation}\label{balest}
+ cN^{-3/2}2^{NH_2(p)}\le L_N(p,b)
+ \le C (1+b)e^{\theta_p b}N^{-3/2}2^{NH_2(p)}
+\end{equation}
+with absolute constants $c,C>0$.
+\end{lemma}
+\begin{proof}
+
+For the lower bound rotate a word of weight $r=\lceil pN\rceil$ just after a
+minimum of $s_j-rj/N$. Each output has at most $N$ preimages, so at least $\binom{N}{r}/N$ words stay above the chord. Apply Stirling's bounds.
+
+For the upper bound take independent Bernoulli($p$) bits. The variance is bounded
+away from zero throughout the specified range. The centered walk $Y_j=b+s_j-pj$
+stays nonnegative for $l$ steps with probability $\ll(1+b)/\sqrt l$. To see this,
+for $b<\sqrt l$ stop on exiting $[0,\sqrt l]$ or at $l$, whichever occurs first.
+The chance of upper exit is at most $(b+1)/\sqrt l$ by the mean martingale and the
+unit overshoot bound. Also $\E Y_\tau^2\le 1+(\sqrt l+1)(b+1)$, so
+$\E\tau\ll(1+b)\sqrt l$ by the variance martingale. This controls $\pr(\tau=l)$ as
+well. The same proof works for negated increments.
+
+Split into thirds. For a given final height $y\ge0$, the first third must survive
+from $b$ and the reversed last third with negated increments must survive from $y$.
+Conditional on these independent pieces the middle third must realize one
+particular weight, of probability $O(N^{-1/2})$ by Stirling. The joint probability
+is $O((1+b)(1+y)N^{-3/2})$. Each word ending there has inverse probability
+$2^{NH_2(p)}e^{\theta_p(b-y)}$. Sum over $y$ spaced one apart to
+prove~\eqref{balest}, enlarging constants for small $N$.
+
+\end{proof}
+
+For $n\in I_m$ impose, respectively, the coefficient test and the actual
+survival test
+\[
+ A_m(k)=\{n\in I_m:3^{s_j}\ge 2^j\ (1\le j\le k)\},\qquad
+ B_m^*(k)=\{n\in I_m:x_j\ge X\ (1\le j\le k)\}.
+\]
+By~\eqref{affine}, membership in $A_m(k)$ ensures $x_j\ge n$, and hence
+$A_m(k)\subseteq B_m^*(k)\subseteq S_m(k)$.
+
+\begin{theorem}[Critical exponent]\label{count}
+For fixed $t\ge0$ and $k=m+1+t$, as $m\to\infty$,
+\begin{equation}\label{sharpcount}
+ |A_m(k)|\asymp_t|B_m^*(k)|\asymp_t R_m(k)\asymp_t 2^{hm}m^{-3/2}.
+\end{equation}
+At exponent $h$ the trace tail past $M$ is $O(M^{-1/2})$ uniformly in $t$.
+Replacing $h$ by a smaller exponent gives divergence for every fixed $t$.
+\end{theorem}
+\begin{proof}
+Every $m$-bit word occurs once in $I_m$. For the upper bound use
+Lemma~\ref{bal} with $N=m$ and $p=b=q_X$, noting that
+$m|q_X-a|=O(m2^{-m})$. For the lower bound rotate the first $m$ bits at
+weight $r=\lfloor ak\rfloor+1\le m$ for large $m$. The chord lies above
+$aj$ through $m$, and the accumulated ones suffice through $k$ for any
+continuation. At least $\binom mr/m$ starts qualify. Stirling's bounds
+apply since $r-am=O_t(1)$. Summing at $t=0$ and using monotonicity gives
+the uniform tail. The lower bound proves the assertion at smaller exponents.
+\end{proof}
+
+\paragraph{A quantitative lower bound.}
+Use all sufficiently large $m\ge(t+2)^2$ in this last construction.
+Taylor's formula gives
+$mH_2(r/m)\ln2=mh\ln2-a\theta_a t+O(1)$ uniformly. Summing yields
+$Z_t\gg (1+t)^{-1}\exp(-a\theta_a t)$.
+
+\clearpage
+\section{The information in the last parity bit}\label{precision}
+View $Q$ from Proposition~\ref{recover} as a function $f$ on $\Z/2^k\Z$
+by the parity bijection. Let $f_l$ be its mean over the lifts of a residue
+modulo $2^l$, $1\le l\le k$. This keeps precisely the Fourier characters
+of conductor dividing $2^l$. Write $M_l(I)=\operatorname{diag}(f_l(n):n\in I)$
+for a finite integer interval $I$. Then $M_k(I_m)$ is the restriction
+of $H_{X,k}$ to the starting coordinates.
+
+\begin{theorem}[Cost of specifying a lift]\label{cost}
+Put $N=k-l>0$. Uniformly in $m,k,l$ and $I$ one has
+\begin{equation}\label{lift}
+ 0\preceq M_k(I)\preceq C N^{3/2}2^{(1-H_2(q_X))N}M_l(I).
+\end{equation}
+The factor is optimal up to absolute constants for unrestricted individual lifts.
+\end{theorem}
+\begin{proof}
+A failed prefix has $f_l=0$. For a passing prefix put $b=s_l-q_X(l-1)$.
+Its continuation bits over all lifts are exactly uniform by the parity
+bijection, whence $f_l=2^{-N}L_N(q_X,b)$. The lower bound
+in~\eqref{balest} implies~\eqref{lift} entry by entry. Conversely take the prefix
+with $s_j=\lceil q_X(j-1)\rceil$ through $l$ and extend by ones.
+It has $0\le b<1$ and $f_k=1$, while the upper bound in~\eqref{balest}
+makes $f_l$ at most a constant times the reciprocal factor.
+\end{proof}
+
+\begin{proposition}[Last-bit reversal]\label{flip}
+Suppose $K$ is the first depth with $S_m(K)=\varnothing$. Translate
+$I_m$ by $2^{K-1}$ while keeping the original filter. The two intervals
+have identical conditional observations through level $K-1$.
+Every surviving prefix at that level passes its final test in the translated
+interval and fails it in $I_m$.
+\end{proposition}
+\begin{proof}
+The start $2^{m+1}-1$ has $m+1$ consecutive odd inputs, so $K>m+1$.
+A survivor at $K-1$ must be in $E_{m,K-1}$ and have final bit zero.
+Translation preserves the preceding bits and flips this one by~\eqref{affine}.
+The two conditional means at level $K-1$ are both $1/2$ on this support.
+The translation compares lifts of the same residues, without redefining $X$.
+\end{proof}
+
+\paragraph{The smallest shell.}
+Take $I_1=\{2,3\}$. The start $2$ has failed by depth three. The start
+$3$ gives $3,5,8,4,2,1$ and the five-bit word $11000$, whose last test
+fails. Its translate $3+16=19$ gives $19,29,44,22,11,17$ and the word
+$11001$, which passes. The first four parities and the conditional chance
+of passage agree. The actual outcomes differ.
+
+\begin{proposition}[Identification with halving]\label{half}
+If $2k^{14.3}\le 3X$, membership in $S_m(k)$ is equivalent to each of the
+conditions $3^{s_j}\ge2^{j-1}$ throughout and $x_j\ge n/2$ throughout.
+\end{proposition}
+\begin{proof}
+Either membership or failure to fall below $n/2$ gives
+$(j-1)\ln2-s_j\ln3\le2j/(3X)$, strictly if $s_j>0$. For the latter use
+$x_i\ge n/2$ to bound each odd multiplier by $(3+2/X)/2$.
+A positive gap is at least $j^{-13.3}$ by Rhin's bound
+\cite[Prop.~6.3]{RT} when $\max(j-1,s_j)\ge2$.
+This contradicts the stated range, and the small cases follow directly.
+The inequality $3^{s_j}\ge2^{j-1}$ implies both other tests by~\eqref{affine}
+and $q_X<a$.
+\end{proof}
+In particular the identification holds for any fixed polynomial depth
+in $m$ once $m$ is sufficiently large. The preceding example concerns
+small $m$ and uses the defining filter directly.
+
+\clearpage
+\section{Survival beyond the initial odd steps}\label{beyond}
+Put $\rho=\lo 3$ and $L=\ln m/\ln\ln m$. The start $2^{m+1}-1$ survives
+the coefficient test through $\lfloor\rho(m+1)\rfloor$. The following
+construction gives many starts and an unbounded additional time.
+
+\begin{theorem}[Long survival in every large shell]\label{long}
+For $0\le\delta<1$ and $K=\lfloor\rho(m+\delta L)\rfloor$,
+\begin{equation}\label{longest}
+ \liminf_{m\to\infty}\frac{\ln |A_m(K)|\,\ln\ln m}{(\ln m)^2}
+ \ge\frac{(1-\delta)^2}{4}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+
+Fix $0<\kappa<1-\delta$, $0<\eta<1-\kappa-\delta$. Set $d=\lfloor m^\kappa\rfloor$,
+$M=m-d$, and take $n=u2^M-1$ with $u$ odd in $[2^d,2^{d+1})$. All starts lie in
+$I_m$ and their first $M$ inputs are odd. Put $y=F^M(n)=u3^M-1$. Modulo $2^d$ these
+$y$ run through all even residues exactly once. Thus the first $d$ parities of $y$
+can be prescribed arbitrarily except for a mandatory initial zero. Prescribe
+exactly $b=\lfloor(1-\kappa-\delta-\eta)L\rfloor$ zeros, giving $\binom{d-1}{b-1}$
+choices for large $m$.
+
+\smallskip
+Let $R=\lfloor M/3\rfloor$. Write $1\le t_1<\cdots<t_v<R$ for the odd-input
+positions in the first $R$ steps starting at $y$, numbered from zero. Set $t_0=0$,
+$t_{v+1}=R$. For $0\le i\le v$,
+\[
+ G_i=3^i-\sum_{l=1}^i3^{i-l}2^{t_l},\qquad
+ 2^{t_{i+1}}F^{t_{i+1}}(y)=u3^{M+i}-G_i>0.
+\]
+Every $G_i$ is odd and $\ln\max(u,|G_i|)\ll d+t_i+1$ since $i\le t_i$. The two-adic
+logarithm bound of Yu~\cite{Yu}, in the form of~\cite[Lemma~3.1]{BHLP}, at fixed
+prime 2 for the units $3,u/G_i$, with exponents $M+i,1$, gives
+\[
+ t_{i+1}\le v_2\big(3^{M+i}u/G_i-1\big)\le C(d+t_i+1)\ln m.
+\]
+The expression is nonzero by positivity. Here the rational logarithmic height of
+$u/G_i$ is bounded by $\ln\max(u,|G_i|)$, and all field and prime parameters are
+fixed.
+
+Starting at $i_0=d-b$ with $t_{i_0}<d$, iteration gives $R\le 2(d+1)(C'\ln
+m)^{v-i_0+1}$. Hence $v-i_0\ge(1-\kappa-o(1))L$ and $M+v\ge m+\delta L$ for large
+$m$. Through $M+R$ the initial $M$ ones suffice since $4/3<\rho$. Thereafter the
+accumulated ones suffice through $K$. Finally
+$\ln\binom{d-1}{b-1}\sim\kappa(1-\kappa-\delta-\eta)(\ln m)^2/\ln\ln m$. Let $\eta$
+decrease to zero and choose $\kappa=(1-\delta)/2$.
+
+\end{proof}
+\begin{corollary}[Restriction on exponential bounds]\label{rate}
+Suppose $\norm{H_{X,k}}\le C X^\alpha e^{-\beta k}$ for all $m\ge1$ and
+$k\ge m+1$, where $\beta>0$. Then
+\begin{equation}\label{slope}
+ \frac{\alpha\ln 2}{\beta}>\lo 3.
+\end{equation}
+\end{corollary}
+\begin{proof}
+For fixed $0<\delta<1$, Theorem~\ref{long} and~\eqref{binary}
+give norm one at $K$ for large $m$. If $\alpha\ln2\le\beta\rho$, the bound
+there is at most $Ce^{\beta-\beta\rho\delta L}\to0$.
+\end{proof}
+The strict inequality uses the extra time in Theorem~\ref{long}. The
+all-odd prefix alone would only exclude smaller slopes. Any bound of the
+displayed exponential form would impose an extinction time linear in $m$,
+a stronger quantitative demand than the eventual extinction in Theorem~\ref{equiv}.
+
+\clearpage
+\section{A genuine first exit at every offset}\label{drops}
+The last bit can be controlled for a family of positive starts by choosing
+the order of adjacent pairs of bits. This gives a lower bound for the
+quantity in~\eqref{signed}.
+
+\begin{theorem}[Strict loss at every step]\label{every}
+For each integer $t\ge0$ there are infinitely many $m$ admitting a start
+$n\in I_m$ whose first descent below $X$ and first failure
+of~\eqref{filter} both occur at $K=m+2+t$. In fact
+\begin{equation}\label{point}
+ Z_t-Z_{t+1}\gg e^{-8t},\qquad d_t\gg e^{-8t}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Set $d=40+\lceil t/\lo(4/3)\rceil$ and let $L$ be any positive multiple of
+$2^{2d-2}$. Choose $c\in\{1,\ldots,5\}$ so $s=L-c$ satisfies
+$\delta=\{\rho s\}\in[0.65,0.90]$, where braces denote fractional part.
+Indeed the five points $\{c\rho\}$ have circular gaps below $1/4$.
+Their increasing order is $2,4,1,3,5$ in the index $c$, and the gaps
+are $2\rho-3$ or $5-3\rho$, using $1.5849<\rho<1.5850$.
+Put
+\[
+ K=\lfloor\rho s\rfloor+2,\qquad m=K-2-t,\qquad p=K-2d.
+\]
+Choose a $p$-bit prefix of weight $s-d$ above its chord. Such prefixes
+number at least $\binom{p}{s-d}/p$ and
+$s-d-ap=(2a-1)d-a(2-\delta)>0$.
+Append $d$ pairs, each $10$ or $01$, fixing the rightmost three as $10$.
+All words are written in chronological order.
+
+With $r$ bits left, $1\le r\le2d$, the number $b_r$ of remaining ones is
+$\lfloor r/2\rfloor$ for $r\le6$ and at most $\lceil r/2\rceil$ otherwise.
+Thus
+\[
+ \rho s_{K-r}-(K-r)=r-2+\delta-\rho b_r\ge0.65-\rho>-0.94.
+\]
+For $r\le6$ the minimum bound occurs at $r=2$, and for $r\ge7$ use
+$b_r\le(r+1)/2$. The prefix has nonnegative excess. Every test through
+$K-1$ passes. At $K$ the deficit $K-1-\rho s=1-\delta\ge0.1$ exceeds
+$s\lo(1+1/(3X))$, since $m>s$ and $s\ge 2^{78}-5$. Hence the last test fails.
+
+It remains to place the inverse residue in $[1.94X,1.96X]$. Begin with all
+free pairs equal to $01$. Repeated squaring gives $3^L\equiv1\pmod{2^{2d}}$.
+Switching pair $j$ from the right to $10$, $4\le j\le d$, decreases
+$B_K$ by $2^{K-2j}3^{j-1}$. Since $3^{-s}\equiv3^c\pmod{2^{2d}}$, the
+inverse residue divided by $2^K$ increases modulo one by
+\[
+ b'_j=3^c3^{j-1}/4^j.
+\]
+The infinite sum from $j=4$ is $3^c(3/4)^3>1$. Target the displacement
+in $[0,1)$ from the initial fraction to $1.96\cdot2^{-2-t}$. Use each term if it does not exceed the
+remaining displacement. The infinite tail beyond the current term bounds the residual,
+since each term is one quarter of the tail beginning there.
+After $d$ the error is at most $3^c(3/4)^d<0.005\cdot 2^{-t}$.
+This places $n$ as required. By~\eqref{affine},
+$x_j\ge1.94X\,2^{-0.94}>X$ for $j<K$. Final failure forces $x_K<X$.
+Distinct prefixes yield distinct starts.
+
+Varying $L$ gives infinitely many shells. Take the least $L$, so $p\asymp4^d$. Stirling and Taylor expansion at $a$,
+using $d^2/p=O(1)$, give
+\[
+ Z_t-Z_{t+1}\ge 2^{-hm}\binom{p}{s-d}/p
+ \gg 2^{ht}\bigl(a(1-a)/8\bigr)^d\gg e^{-8t}.
+\]
+Here $2h\ln2+(2a-1)\theta_a=-\ln(a(1-a))$ and
+$\ln(8/(a(1-a)))/\lo(4/3)-h\ln2<8$.
+Divide by $Z_t\le Z_0$ to finish.
+\end{proof}
+
+\clearpage
+\section{Arithmetic tensor geometry of complete histories}\label{geometry}
+For a nonempty finite set $S$ of starting labels, nonzero integers $c_n$,
+and a deterministic map $F$, place the complete state at time $j$ at a point
+$z_j$ of the plane. Form
+\[
+ T_c=\sum_{n\in S}c_n\,e_n\otimes e_{F(n)}\otimes\cdots\otimes e_{F^k(n)}.
+\]
+Use the geometric and local functionals in~\cite[Defs.~1.1--1.2, Thm.~1.3]{ATG}.
+Write $W_j$ for half the perimeter of the convex hull of $z_0,\ldots,z_j$,
+with segment width equal to length. Integral maps at a site cannot increase
+the value. Tensor products add values. The direct sum of tensors with
+values $u_i$ at width $w$ has value
+\begin{equation}\label{var}
+ \max_{\nu}\left(\sum_i\nu_i u_i+w\mathcal H(\nu)\right)
+ =\begin{cases}
+ w\ln\sum_i e^{u_i/w},&w>0,\\
+ \max_i u_i,&w=0,
+ \end{cases}
+\end{equation}
+where $\nu$ ranges over probability laws and $\mathcal H$ is entropy in nats.
+The adelic comparison bounds the sum over primes of expected differences
+between geometric and local values by $\lambda\ln\norm{T_c}_{\rm F}$,
+where $\lambda>0$ is the scale.
+
+\begin{theorem}[Evaluation on deterministic histories]\label{atg}
+For a law $\mu$ on $S$ write $X_j=F^j(n)$ with $n\sim\mu$ and set
+\[
+ J(\mu)=\sum_{j=1}^k(W_j-W_{j-1})\mathcal H(X_j).
+\]
+The geometric value $G$ and every local realization $P_{p,\lambda}$ satisfy
+\begin{equation}\label{atgval}
+ G(T_c)=\max_\mu J(\mu),\qquad
+ P_{p,\lambda}(T_c)=\max_\mu\left[J(\mu)-\lambda\sum_n\mu_n v_p(c_n)\ln p\right].
+\end{equation}
+In particular every local loss is zero when all coefficients are units in $\Z$.
+\end{theorem}
+\begin{proof}
+Group histories by terminal state. Distinct terminal states occupy disjoint
+sets of basis vectors at every earlier time, since matching once forces
+matching thereafter. Discard unused coordinates by integral projections
+with integral inverse on the support. In each summand remove its fixed last
+vector by projection, reversible by insertion. Repeat the direct sum over
+predecessor states. Coincident sites are handled by grouping their coordinates.
+
+The entropy contributions in~\eqref{var} are $W_k\mathcal H(X_k)$ and
+$W_j\mathcal H(X_j\mid X_{j+1})$ for $0\le j<k$. They telescope to $J$ by
+determinism. Every initial law arises from these backward conditionals.
+Scalar costs are zero geometrically and $-\lambda v_p(c_n)\ln p$ locally,
+independent of the realization for rational integers.
+\end{proof}
+\paragraph{Integer weights.}
+Insert a maximizer $\mu^*$ of $J$ at each prime. The product formula
+and the log-sum inequality give
+\[
+ \sum_p\E[G-P_{p,\lambda}]\le\lambda\sum_n\mu_n^*\ln |c_n|
+ \le\lambda\ln\norm{T_c}_{\rm F}-\tfrac{\lambda}{2}\mathcal H(\mu^*).
+\]
+Indeed $\norm{T_c}_{\rm F}^2=\sum_n|c_n|^2$ by the starting labels.
+For a singleton the comparison reduces to the scalar product formula.
+It cannot preclude the survival of one history.
+
+\clearpage
+\section{Splitting the parity record}\label{cuts}
+\paragraph{A placement constraint.}
+If every site in a nonempty set $A$ carries a complete injective label of
+the surviving start and the remaining sites $B$ carry deterministic
+functions of it, the unweighted tensor of $r\ge1$ starts has value between
+$W(A)\ln r$ and $W(A\cup B)\ln r$ for every functional of~\cite{ATG}.
+Here $W$ is half the perimeter of the convex hull. Erasing the auxiliary
+labels gives the lower bound. Relabelling a shared index at every site
+gives the upper bound. Both maps are integral. If $B$ is inside the
+convex hull of $A$, even separate digit and carry records there give zero loss.
+
+\begin{proposition}[A two-site bound]\label{smith}
+Place a zero-one matrix with $N$ ones at two sites a unit distance apart.
+If its rank is $r>0$ and its nonzero Smith factors are $d_1,\ldots,d_r$,
+the sum of its local losses satisfies
+\begin{equation}\label{smithbound}
+ \sum_p\ln\frac{r}{\sum_{i=1}^r|d_i|_p^\lambda}
+ \le\frac{\lambda}{r}\ln\prod_i d_i
+ \le\frac{\lambda}{2}\ln(N/r).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Unimodular row and column transformations and~\eqref{var} give the stated
+loss, with $|d|_p=p^{-v_p(d)}$. Use arithmetic--geometric mean at each
+prime and sum. The product of the nonzero Smith factors divides each
+maximal nonzero minor. By Cauchy--Binet it is at most the product of the
+nonzero singular values, bounded by $(N/r)^{r/2}$ since their squares sum
+to $N$.
+\end{proof}
+\paragraph{Two nonzero losses.}
+
+For $X=256,k=10$ there are 31 members of $B_8^*(10)$. Arrange the parity strings
+with rows indexed by bits $\{3,5,8,9\}$ and columns by the other bits, numbering
+the first bit zero. Place a 1 at each observed pair. This $16\times64$ matrix has
+ten nonzero Smith factors equal to 1 and one equal to 2. At unit distance the loss
+at 2 is
+\[
+ \ln\!\frac{11}{10+2^{-\lambda}}>0.
+\]
+For the relaxed test, $X=256,k=9$ and row bits $\{0,3,5,8\}$ give the same nonzero
+Smith factors from 51 words. Both cuts were found by finite search and checked by
+integer Smith reduction.
+
+Thus splitting a state can produce positive loss. Yet~\eqref{smithbound}
+already improves on the general comparison for $r>1$.
+Every cut of a single word has just one unit factor.
+
+\paragraph{An offset invisible to Smith factors.}
+
+For a word $w$ with $s$ ones form
+$M_w=\left(\begin{smallmatrix}3^s&B_k\\0&2^k\end{smallmatrix}\right)$. Its Smith
+factors are $1,2^k3^s$, independent of $B_k$. For $X=4,k=4$, words $1110$ and
+$1011$ both pass~\eqref{filter}. Their offsets are 19 and 29, and their residues
+are 7 and 9 modulo 16. Only 7 lies in $[4,8)$. More generally, for a passing word,
+moving all ones to the front keeps it passing and minimizes $B_k$
+in~\eqref{affine}. This cannot increase its Frobenius norm and leaves the local
+losses fixed. For $s\ge m+2$ the new residue is at least $2^s-1>2X$.
+
+\paragraph{Precision of approximation.}
+The approximation regime in~\cite{ATG11} permits a relative Frobenius
+error tending to zero. Deleting a specified entry from the diagonal of
+the identity matrix of order $X$ costs only $X^{-1/2}$ in this metric.
+Such a tolerance alone gives no certificate for that entry. These
+calculations concern the encodings above. They impose no restriction on
+a different tensor that records the location of the inverse residue.
+
+\clearpage
+\section{A Cauchy test for an individual orbit}\label{orbit}
+Write $D'_j=s_j-aj$. There is another sequence, defined for a single
+positive start and without averaging over shells,
+\begin{equation}\label{orbitformula}
+ U_j=\frac{B_j}{3^{s_j}}=\sum_{i<j}\frac{\e_i 2^i}{3^{s_{i+1}}},\qquad
+ n+U_j=\frac{2^j x_j}{3^{s_j}}=n\prod_{i<j}\left(1+\frac{\e_i}{3x_i}\right).
+\end{equation}
+The identities follow from~\eqref{affine} and multiplication of the step
+ratios. We first bound visits to intervals, a question related to
+\cite{GT,Weaver}. The proof uses only Lemma~\ref{bal} and its endpoint estimate.
+
+\begin{lemma}[Interval visits]\label{visits}
+A finite segment of distinct positive states of one orbit visits any
+interval of $2^m$ consecutive integers at most $C2^{hm}(1+m)^{-3/2}$ times,
+uniformly in $m\ge0$, the segment and the interval.
+\end{lemma}
+\begin{proof}
+
+Discard the last $m$ positions, or the whole segment if shorter. Put
+$r_j=\min(j,m-j)$, $b_j=L_0+2\log_3(1+r_j)$ with $L_0$ a large fixed constant.
+First count starts for which $D'_j\ge-b_j$ for all $0\le j\le m$. Their $m$-bit
+words are distinct. Under Bernoulli($a$), split at a minimum time $j$, writing
+$D'_j=-u$, $D'_m-D'_j=v$, so $0\le u\le b_j$ and $v\ge0$. The reversed, negated
+first piece and the second piece stay nonnegative. The endpoint estimate in
+Lemma~\ref{bal} together with the inverse probability weight bounds the count for
+fixed $j,u,v$ by
+\[
+ C2^{hm}\frac{(1+u)(1+v)\exp(\theta(u-v))}
+ {(1+j)^{3/2}(1+m-j)^{3/2}},\qquad \theta=\ln(a/(1-a)).
+\]
+Since $v-u=D'_m\ge-L_0$, summing over the unit-spaced $u,v$ costs $O_{L_0}((1+b_j)^3)$. Summing over $j$ gives $O_{L_0}(2^{hm}(1+m)^{-3/2})$.
+
+For the other starts, fix a failing $j$ and value $s_j$. The images are distinct
+and by~\eqref{affine} lie in an interval of length at most $2^m 3^{D'_j}+(3/2)^m$,
+since the largest additive offset occurs for all ones. For $3^{D'_j}\ge 2^{-m/3}$
+this fits a dyadic \emph{length} at most $4\cdot 2^m3^{D'_j}$, of exponent between
+$2m/3$ and $m-1$ for large $m$. Inducting with constant $C_*$, then summing first
+over $s_j$ and then $j$, costs at most
+\[
+ C_* C'\,2^{hm}(1+m)^{-3/2}3^{-h L_0}\sum_{j=0}^m (1+r_j)^{-2h}.
+\]
+Choose $L_0$ so this uses less than half the induction budget. The remaining
+$O(m^2)$ cases each fit length $2^{\lceil2m/3\rceil+2}$ and cost exponentially less
+by induction. Enlarge $C_*$ for bounded $m$. This closes the induction. Summing
+over dyadic shells gives $\sum x_i^{-h}<\infty$ uniformly on distinct paths, hence
+also $\sum 1/x_i<\infty$.
+
+\end{proof}
+
+\begin{theorem}[Two completions]\label{individual}
+The sequence $U_j$ always converges to $-n$ in $\Z_2$. In the real metric
+it is Cauchy exactly when $x_j\to\infty$.
+\end{theorem}
+\begin{proof}
+The denominator in~\eqref{orbitformula} is odd, so $v_2(n+U_j)\ge j$.
+If a state repeats, a cycle follows. Each cycle contains an odd input,
+so a factor greater than one repeats indefinitely and the real product
+diverges. Otherwise distinct positive states tend to infinity and the product
+converges by the reciprocal sum in Lemma~\ref{visits}.
+\end{proof}
+
+On an escaping orbit \eqref{orbitformula} forces
+$s_j-aj=\log_3(x_j/(n+U_j))\to+\infty$. A tail starting at a global minimum of
+$D'_j$ therefore passes the coefficient test forever. Conversely, a permanent
+coefficient survivor cannot eventually cycle because the multiplier of each
+positive cycle is strictly below one in~\eqref{affine}. This separates the
+divergent case from nontrivial cycles.
+
+\clearpage
+\section{Exact finite checks}\label{numerics}
+The following counts use integer arithmetic for every start $2\le n<2^{27}$,
+a total of $134{,}217{,}726$ starts. Let $K_A,K_B,K_S$ be the least depths
+at which $A_m(k), B_m^*(k), S_m(k)$, respectively, are empty. A witness
+in the last column survives the relaxed test through $K_S-1$ and fails at
+$K_S$. These computations illustrate the filter and are independent of the
+asymptotic proofs.
+
+\begin{table}[h]
+\centering\small
+\caption{First empty depths in selected shells, using the shortcut map.}\label{tabdata}
+\vspace{4pt}
+\renewcommand{\arraystretch}{1.1}
+
+\begin{tabular}{rrrrrr}
+\toprule
+$m$ & $R_m(m+1)$ & $K_A$ & $K_B$ & $K_S$ & Witness\\
+\midrule
+4&7&59&65&66&27\\
+8&51&40&41&44&275\\
+12&601&77&77&87&5,673\\
+16&5,871&124&128&152&91,463\\
+20&77,047&224&226&231&1,859,241\\
+22&264,963&246&304&304&6,649,279\\
+24&824,213&298&299&304&17,895,561\\
+25&1,648,485&376&380&380&63,728,127\\
+26&2,995,865&368&377&377&95,592,191\\
+\bottomrule
+\end{tabular}
+
+\end{table}
+
+\paragraph{The last transition.}
+For $m=26$, the relaxed rank is $2{,}995{,}865$ at step 27 and three at
+step 376. The norm is one at both depths and zero at 377. The three starts
+at depth 376 are $95{,}592{,}191$, $127{,}456{,}254$ and $127{,}456{,}255$.
+Only the last is still in $B_{26}^*(376)$. Each has even $F^{376}(n)$.
+Adding $2^{376}$ flips that parity while preserving the previous bits, as
+in Proposition~\ref{flip}.
+
+\paragraph{Reproducible tests.}
+For a start $n$ and its shell endpoint $X$, the following Python 3 function
+returns the three first failure depths if the tests fail within the cap.
+The cap is a safeguard. Reaching it produces an exception.
+\begin{small}
+\begin{verbatim}
+def first_failures(n, X, cap=2048):
+    x, s = n, 0
+    A = B = None
+    for j in range(1, cap + 1):
+        bit = x & 1
+        s += bit
+        x = (3*x + 1)//2 if bit else x//2
+        if A is None and 3**s < 2**j:
+            A = j
+        if B is None and x < X:
+            B = j
+        if (3*X + 1)**s < 2**(j-1) * X**s:
+            assert A <= B <= j
+            return A, B, j
+    raise ArithmeticError("increase the step cap")
+\end{verbatim}
+\end{small}
+The exhaustive scan precomputes the two integer thresholds and uses
+arbitrary precision when necessary. A separate check verified every witness,
+all ranks through $m=14$, and the two Smith forms in \sref{cuts}. Lifting
+low-bit residues one bit at a time reproduced every relaxed rank in the
+last shell from depth 26 through 377.
+
+\clearpage
+\section{The remaining estimate}\label{open}
+Formula~\eqref{signed} separates two questions. How often are survivors
+within one step of the boundary, and how often do their next bits vanish?
+Define the two weighted quantities, with $k=m+1+t$, by
+\[
+ B(t)=\sum_m 2^{-hm}|E_{m,k}|,\qquad
+ C(t)=\sum_m 2^{-hm}\sum_{n\in E_{m,k}}(-1)^{F^k(n)} .
+\]
+Then $|C(t)|\le B(t)\le Z_t$. Theorem~\ref{every} gives $B(t)>0$ at every
+$t$. By Theorem~\ref{equiv} the outstanding assertion is precisely
+\begin{equation}\label{unresolved}
+ \boxed{\quad\sum_{t\ge0}\frac{B(t)}{Z_t}
+            \left(1+\frac{C(t)}{B(t)}\right)=\infty.\quad}
+\end{equation}
+A lower bound $B(t)/Z_t\ge c/(1+t)$ together with
+$C(t)/B(t)\ge-1+\eta$ for all large $t$, for some fixed $c,\eta>0$,
+would suffice. These are sufficient conditions only. In particular, the
+summable lower bound~\eqref{point} proves strict decrease at every step
+without deciding~\eqref{unresolved}.
+
+\paragraph{What the comparison with twin primes establishes.}
+In~\cite[Thm.~5.1]{Twin}, a positive lower bound survives the omission
+of the last exit row. Here every vector in the range of $\HH_T$ is
+annihilated by every $D_t$ with $t<T$. This space is nonzero for every
+finite $T$ by Theorem~\ref{count}. Formula~\eqref{isometry} therefore loses
+its lower bound if the terminal term is discarded. Moreover,
+$\sum_{t<T}\norm{w_{t+1}-w_t}_2^2=Z_0-Z_T$ is always bounded. Division by
+the surviving norm in Theorem~\ref{equiv} is the reason the squared variation
+can detect extinction.
+
+\paragraph{A stronger sufficient condition.}
+Let $r(w)$ be the least positive representative of $-3^{-s_k}B_k$ modulo
+$2^k$, representing zero by $2^k$. Suppose some $c>0$ gives $r(w)\ge2^{ck}$
+for all sufficiently long words satisfying $s_j\ge a(j-1)$ throughout.
+Choose $k\ge m+1$ linear in $m$ with $ck>m+1$. Proposition~\ref{half}
+then excludes every survivor in all sufficiently large shells. One would
+still have to check the remaining finite range. Rozier's lower bound
+hypothesis~\cite[Hypotheses 2.2--2.3]{LBH} would yield this estimate
+for any $c<1-h$ since $s_k/k\ge a-O(1/k)$. The hypothesis is unproved.
+
+\paragraph{Counting results and scope.}
+For background see Lagarias~\cite{Lag}. Tao's result~\cite{Tao} on
+almost all starts in logarithmic density does not control the conditioned
+signs above. The unrefereed estimate~\cite[Eq.~(P5)]{Weaver}, combined with
+Proposition~\ref{half}, would give $R_m(m+\lfloor m/8\rfloor)\ll X^{h-\gamma}$
+for some $\gamma>0$. Nashida~\cite{Nash} reports a power saving for
+long coefficient and first-drop times. Neither preprint is needed for our
+proofs. A power saving on these counts is compatible with a surviving
+coordinate of norm one. The Collatz conjecture remains open.
+
+\clearpage
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{.45em}
+\bibitem{BHLP} A. B\'erczes, L. Hajdu, F. Luca and I. Pink,
+\emph{Additive Diophantine equations with binary recurrences,
+$\mathcal S$-units and several factorials}, Results Math. \textbf{78} (2023),
+116. \DOI{10.1007/s00025-023-01871-0}.
+
+\bibitem{Twin} D. S. Filippi, \emph{A residue-energy characterization of the
+twin prime conjecture}, companion manuscript, 21 December 2026.
+
+\bibitem{GT} M. V. P. Garcia and F. A. Tal, \emph{A note on the generalized
+$3n+1$ problem}, Acta Arith. \textbf{90} (1999), 245--250.
+\DOI{10.4064/aa-90-3-245-250}.
+
+\bibitem{Lag} J. C. Lagarias, \emph{The $3x+1$ problem: An overview}, in
+\emph{The Ultimate Challenge: The $3x+1$ Problem}, American Mathematical
+Society, 2010, 3--29. \Arc{2111.02635}.
+
+\bibitem{Weaver} lyapunov\_weaver,
+\href{https://rstation.ai/problems/collatz/papers/28}{\emph{A power improvement
+for uniform Collatz interval compression}}, rStation, paper 28, version 3,
+26 October 2026. Unrefereed preprint.
+
+\bibitem{Nash} H. Nashida,
+\href{https://github.com/harappa/collatz-terras-bound-improvement}{\emph{A strict
+improvement of the Terras-type bound for integers with long Collatz stopping
+times}}, preprint, 2026. \DOI{10.5281/zenodo.22986641}.
+
+\bibitem{ATG11} OpenAI,
+\href{https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026}{\emph{Arithmetic tensor geometry}},
+preprint, 11 December 2026.
+
+\bibitem{ATG} OpenAI,
+\href{https://github.com/openai/math/tree/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026}{\emph{Simultaneous adelic comparison and arithmetic tensor geometry}},
+preprint, 14 December 2026.
+
+\bibitem{LBH} O. Rozier, \emph{The $3x+1$ problem: A lower bound hypothesis}.
+\Arc{1510.01610}.
+
+\bibitem{Roz} O. Rozier, \emph{Parity sequences of the $3x+1$ map on the
+2-adic integers and Euclidean embedding}, Integers \textbf{19} (2019), A8.
+\Arc{1805.00133}.
+
+\bibitem{RT} O. Rozier and C. Terracol, \emph{Paradoxical behavior in
+Collatz sequences}, Discrete Math. \textbf{349} (2026), 115167.
+\Arc{2502.00948}.
+
+\bibitem{Tao} T. Tao, \emph{Almost all orbits of the Collatz map attain
+almost bounded values}, Forum Math. Pi \textbf{10} (2022), e12.
+\Arc{1909.03562}.
+
+\bibitem{TTB} B. Tomlinson, A. W. Torrance and R. W. Black, \emph{ChatGPT
+and Works Scholarly: Best Practices and Legal Pitfalls in Writing with AI},
+4 May 2023. \Arc{2305.03722}.
+
+\bibitem{Yu} K. Yu, \emph{$p$-adic logarithmic forms and group varieties II},
+Acta Arith. \textbf{89} (1999), 337--378.
+\href{https://hdl.handle.net/1783.1/25504}{Publication record}.
+\end{thebibliography}
+\endgroup
+\end{document}

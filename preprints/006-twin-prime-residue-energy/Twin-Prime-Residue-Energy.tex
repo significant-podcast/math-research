@@ -1,0 +1,489 @@
+% Self-contained manuscript. Compile with latexmk -pdf or run pdfLaTeX three times.
+% The short Python 3 verification in Section 4 is optional and is never run by TeX.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1.04in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{booktabs,enumitem,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{17394F}
+\definecolor{refblue}{HTML}{116068}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=refblue,urlcolor=refblue,
+ pdfauthor={David S. Filippi, MD},
+ pdftitle={A residue-energy characterization of the twin prime conjecture},
+ pdfsubject={Sharp spectral bounds for the incidence operator of a moving interval},
+ pdfkeywords={twin primes, residue classes, incidence operator, spectral inequality}]{hyperref}
+\usepackage{bookmark}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlist{leftmargin=*,itemsep=.18em,topsep=.35em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{ink}\small\scshape Residue energies and twin primes}
+\fancyhead[R]{\color{ink}\small\scshape David S. Filippi}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parindent}{1.3em}
+\raggedbottom
+\widowpenalty=9000 \clubpenalty=9000
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Arc}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\DOI}[1]{\href{https://doi.org/#1}{doi:#1}}
+\title{A residue-energy characterization of the twin prime conjecture}
+\author{David S. Filippi, MD}
+\date{21 December 2026}
+\begin{document}
+\thispagestyle{plain}
+\makeatletter
+\begin{center}
+{\LARGE\bfseries\color{ink} A residue-energy characterization\\[.15em]
+of the twin prime conjecture}\\[.65em]
+{\large\@author}\\[.27em]
+{\small\@date}
+\end{center}
+\makeatother
+\begin{abstract}
+A twin pair entering a moving interval can conceal the simultaneous departure
+of another pair. We show that at most five pairs can occur in a chain of such
+cancellations. The resulting incidence operator has squared singular values in $[2-\sqrt3,2+\sqrt3]$ on a graph
+specified by congruences alone.
+A chain of five actual twin pairs attains both bounds. We construct a sequence
+$U_X$ from the cyclic differences of prime counts modulo prime powers.
+Infinitely many twin primes exist if and only if $(U_X)$ fails the Cauchy
+criterion, or equivalently if its first differences have infinite squared
+sum. The estimates quantify cancellation for any given collection of pairs.
+The infinitude of the collection remains open.
+\end{abstract}
+
+\section[The moving interval]{The moving interval\protect\footnotemark}
+\footnotetext{I wrote this paper in collaboration with ChatGPT-6.2 and ChatGPT-6.3
+(OpenAI) on proofs, literature review, computational checks, and drafting.
+I take sole responsibility for the paper. This disclosure follows Tomlinson,
+Torrance and Black~\cite[p.~2, n.~1]{TTB}.}
+For an integer $X\geq3$, let $r_X$ count the pairs of primes $p,p+2$ that lie
+in the open interval $E_X=(2X/3,X)$. The pair is present exactly when
+$p+2<X<3p/2$. For $p>7$ the pair therefore contributes for
+$s(p)\leq X<t(p)$, with entry and exit cutoffs
+\begin{equation}\label{times}
+  s(p)=p+3,\qquad t(p)=\frac{3p+1}{2}.
+\end{equation}
+The pairs starting at $3$ and $5$ never fit for integral $X$. Every larger
+twin start is $5\bmod 6$ and avoids $0,-2\bmod 7$. This suggests studying
+all possible transitions on the larger index set
+\[
+ \cA=\{a\in\N:a>7,\ a\equiv5\pmod6,\ 7\nmid a(a+2)\}.
+\]
+Join $s(a)$ to $t(a)$ by a directed edge. For finitely supported complex
+edge weights $w$, define the signed incidence operator by
+\[
+ Bw=\sum_{a\in\cA}w_a(\delta_{s(a)}-\delta_{t(a)}),
+\]
+where $\delta_x$ is the unit vector at cutoff $x$. Equal weights cancel at
+a shared vertex.
+
+\begin{theorem}[Sharp uniform spectral inequality]\label{main}
+For every such $w$,
+\begin{equation}\label{sharp}
+ \boxed{\ (2-\sqrt3)\norm{w}_2^2\ \leq\ \norm{Bw}_2^2\ \leq (2+\sqrt3)\norm{w}_2^2.\ }
+\end{equation}
+Both constants are optimal even when the support is restricted to actual
+twin starts. The bounds extend to $\ell^2(\cA)$.
+\end{theorem}
+The proof in Section~\ref{paths} identifies the role of $7$ and gives an
+explicit extremal component. Section~\ref{trunc} treats incomplete observations.
+
+\clearpage
+\section{The residue statistic and the equivalence}\label{residue}
+Write $\PP$ for the primes. The map $p\mapsto(p-1)/2$ takes the odd primes in
+$E_X$ to the integer set
+\[
+ A_X=\{(p-1)/2:p\in E_X\cap\PP\},\qquad m_X=|A_X|.
+\]
+Thus $r_X$ is the number of adjacent pairs in $A_X$. Let $Y=Y_X$ be the
+least integer $\geq\lceil X/6\rceil+1$ congruent to $2\bmod4$. Then
+$Y=X/6+O(1)$ and $Y_X-Y_{X-1}\in\{0,4\}$. Every positive distance $h$
+in $A_X$ satisfies $h<X/6$, so $h+1\leq\lceil X/6\rceil<Y$.
+
+For $q\geq2$ let $c_q(b)=\#\{a\in A_X:a\equiv b\pmod q\}$, with the
+dependence on $X$ implicit. Form the cyclic difference energy with the
+diagonal contribution removed,
+\begin{equation}\label{D}
+ D_q(X)=\frac12\sum_{b\bmod q}\big(c_q(b)-c_q(b-1)\big)^2-m_X .
+\end{equation}
+For the von Mangoldt function $\Lambda$, put $\Psi(y)=\sum_{q\leq y}\Lambda(q)$.
+Our statistic and its first difference are
+\begin{align}
+ W_X&=\Psi(Y)+\log 2, &
+ \Delta_X&=\sum_{2\leq q\leq Y}\Lambda(q)D_q(X),\notag\\
+ U_X&=-\Delta_X/W_X, &
+ d_X&=U_X-U_{X-1}\quad(X\geq4).\label{U}
+\end{align}
+All logarithms are natural. Only prime powers occur in $\Delta_X$.
+For the shift $(S_qc)(b)=c(b-1)$, the quantity $D_q+m_X$ is the
+quadratic form of $I-(S_q+S_q^*)/2$ evaluated at $c_q$. This cyclic
+Laplacian has eigenvalues $1-\cos(2\pi j/q)$, $0\leq j<q$. The
+incidence operator in Theorem~\ref{main} acts on the entry and exit times.
+
+\begin{theorem}[Equivalence]\label{equiv}
+The following assertions are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item There are infinitely many primes $p$ for which $p+2$ is prime.
+\item The sequence $(U_X)_{X\geq3}$ fails the Cauchy criterion.
+\item $\displaystyle\limsup_{X\to\infty}|d_X|=1$.
+\item $\displaystyle\sum_{X\geq4}|d_X|^2=\infty$.
+\item $\displaystyle\sum_{\substack{X\geq4\\ X\equiv2\, (3)}}|d_X|^2=\infty$.
+\end{enumerate}
+If there are only finitely many twin primes, then $U_X\to0$.
+\end{theorem}
+
+\paragraph{Relation to earlier work.}
+Gallagher's larger sieve~\cite[proof of Theorem~1]{Gal} weights congruence
+collisions by $\Lambda(q)$. Expanding~\eqref{D} introduces the same collisions
+and those with a translate by one. At distance one a translated difference
+vanishes, so every modulus contributes. Section~\ref{recovery} evaluates this
+term exactly. The variation here concerns successive cutoffs at a fixed gap.
+For related questions about the variance of prime counts in short intervals
+see Montgomery and Soundararajan~\cite{MS}. Keating and Smith~\cite{KS}
+study a heuristic inversion for Hardy--Littlewood correlations from zeta
+zeros. Theorem~\ref{equiv} requires no hypothesis on zeros or on the density
+of twin pairs. Its proof is in Section~\ref{proof}.
+
+\clearpage
+\section{Recovery of the count and its increments}\label{recovery}
+Let $C_h$ count unordered pairs in $A_X$ at distance $h\geq1$. Then
+$C_1=r_X$. Write $J_X=r_X-r_{X-1}$ for $X\geq4$.
+
+\begin{proposition}\label{recover}
+With $K(h)=-\log(1-h^{-2})$ for $h\geq2$, one has
+\begin{equation}\label{remainder}
+ U_X=r_X-\frac{R_X}{W_X},\qquad
+ R_X=\sum_{h\geq2}C_h K(h),\qquad 0\leq R_X\leq m_X\log2.
+\end{equation}
+In particular,
+\begin{equation}\label{error}
+ 0\leq r_X-U_X\ll(\log X)^{-1},\qquad
+ e_X:=d_X-J_X=O(X^{-1}).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Expansion gives $D_q=\sum_b c_q(b)^2-\sum_b c_q(b)c_q(b-1)-m_X$.
+The diagonal in the first sum cancels $m_X$. The two orientations of a
+pair at distance $h$ give
+\[
+ 2\,\ind_{\{q\mid h\}}-\ind_{\{q\mid h-1\}}-\ind_{\{q\mid h+1\}}.
+\]
+This also counts both orientations when $q=2$. For arbitrary weights $w_q$
+set $F(n)=\sum_{2\leq q\leq Y,\ q\mid n}w_q$, including all $q$ when $n=0$.
+It follows that
+\begin{equation}\label{universal}
+ \sum_{q=2}^Y w_qD_q
+ =\sum_{h\geq1}C_h\big(2F(h)-F(h-1)-F(h+1)\big).
+\end{equation}
+For $w_q=\Lambda(q)$, unique factorization gives $F(n)=\log n$ for
+$1\leq n\leq Y$, while $F(0)=\Psi(Y)$. Thus $h=1$ contributes $-W_X$
+per pair and $h\geq2$ contributes $\log(h^2/(h^2-1))$. Since $C_h\leq m_X$,
+the bound follows from
+\[
+ \prod_{h=2}^{H}\frac{h^2}{(h-1)(h+1)}=\frac{2H}{H+1},
+ \qquad \sum_{h\geq2}K(h)=\log2 .
+\]
+Chebyshev's bounds give $m_X\ll X/\log X$ and $W_X\asymp X$
+\cite[Ch.~4]{Apo}. At most one prime enters and one leaves in a step.
+Each affects $R_X$ by at most $2\log2$, since at most two points lie at
+any given distance from it. Also $|W_X-W_{X-1}|\leq4\log Y$. Hence
+\[
+ |e_X|\leq\frac{4\log2}{W_X}
+ +\frac{R_{X-1}|W_X-W_{X-1}|}{W_XW_{X-1}}\ll X^{-1}.
+ \qedhere
+\]
+\end{proof}
+For all sufficiently large $X$, rounding $U_X$ recovers $r_X$ and
+$\Delta_X<0$ is equivalent to $r_X>0$. The prime number theorem gives
+the more explicit bound $r_X-U_X\leq(2\log2+o(1))/\log X$.
+
+\paragraph{An exact variant.}
+Taking $w_q=\varphi(q)$ in~\eqref{universal} gives $F(n)=n-1$ for
+$1\leq n\leq Y$ by the totient divisor identity~\cite[Ch.~2]{Apo}. Thus
+\[
+ \sum_{q=2}^Y\varphi(q)D_q(X)=-r_X\sum_{q=1}^Y\varphi(q).
+\]
+Even a single $q\geq Y$ gives $D_q=-r_X$, since $h+1<Y$ for every
+distance present. Neither identity by itself forces strict negativity.
+
+\clearpage
+\section{The sharp uniform spectral inequality}\label{paths}
+\begin{lemma}\label{length}
+Every component containing an edge of the graph on cutoffs defined in
+Section~1 is a directed path of at most five edges.
+\end{lemma}
+\begin{proof}
+Both endpoint maps are injective and $t(a)>s(a)$. At a shared cutoff,
+$t(a)=s(b)$ gives $b=(3a-5)/2$. In the coordinate $v=X-8$ each edge is
+\[
+      a-5\ \longrightarrow\ \tfrac32(a-5).
+\]
+Starting vertices avoid $0$ and $2$ modulo $7$, since $a+2$ and $a$,
+respectively, would then be multiples of $7$. Modulo $7$ the multiplier
+is $5$ and its cycle on nonzero residues is
+\[
+   3\ \longrightarrow\ 1\ \longrightarrow\ 5\ \longrightarrow\
+   4\ \longrightarrow\ 6\ \longrightarrow\ 2\ \longrightarrow\ 3.
+\]
+At most five successive vertices can start edges. This excludes cycles
+and infinite paths as well.
+\end{proof}
+
+Primitive-root restrictions on affine prime chains occur in
+Lehmer~\cite{Leh} and Stones~\cite[Theorem~2]{Sto}. Here the affine
+multiplier is rational, and the second member of each candidate pair
+excludes the fixed residue $v=0$. Integrality alone would give
+$2^k\mid v$ for a path of $k$ edges starting at $v$. That argument proves
+termination but leaves the bound dependent on $v$.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+On a path of $k$ edges write the weights in increasing order and put
+$w_0=w_{k+1}=0$. At the $j$th vertex the incidence value is
+$w_j-w_{j-1}$ for $1\leq j\leq k+1$. The contribution to the squared norm is
+\begin{equation}\label{dirichlet}
+ \sum_{j=1}^{k+1}|w_j-w_{j-1}|^2
+ =2\sum_{j=1}^k|w_j|^2-2\operatorname{Re}
+   \sum_{j=1}^{k-1}\overline{w_j}w_{j+1}.
+\end{equation}
+The Gram matrix is tridiagonal with diagonal $2$ and adjacent entries $-1$.
+With $u_0=u_{k+1}=0$ the
+eigenvalue equation is $2u_j-u_{j-1}-u_{j+1}=\lambda u_j$. Its $k$
+independent solutions are the standard sine modes~\cite[Sec.~2]{NPR},
+\[
+ u_j^{(b)}=\sin\frac{jb\pi}{k+1},\qquad
+ \lambda_b=2-2\cos\frac{b\pi}{k+1},\quad 1\leq b\leq k.
+\]
+Lemma~\ref{length} places the spectrum in $[2-\sqrt3,2+\sqrt3]$.
+Summing over components proves~\eqref{sharp}, and continuity gives the
+extension. In particular, $B$ has closed range and the inverse on that
+range has norm at most $(2-\sqrt3)^{-1/2}$.
+
+To see sharpness, set $M=2\,096\,515\,707$ and $p_j=5+b_jM$, where
+\[
+ (b_1,b_2,b_3,b_4,b_5)=(32,48,72,108,162).
+\]
+Since $b_{j+1}=3b_j/2$, the five edges link consecutively. All ten numbers $p_j,p_j+2$ are prime. The following
+Python 3 calculation verifies this by exhaustive trial division.
+\begin{small}
+\begin{verbatim}
+from math import isqrt
+M = 2096515707
+for a in (32, 48, 72, 108, 162):
+    for n in (5 + a*M, 7 + a*M):
+        assert all(n % d for d in range(2, isqrt(n) + 1))
+\end{verbatim}
+\end{small}
+The largest divisor tested is $582\,782$. The path is a full component by
+Lemma~\ref{length}. Its first and fifth modes attain the lower and upper
+bounds, respectively.
+\end{proof}
+
+\clearpage
+\section{Observation through a finite cutoff}\label{trunc}
+The lower bound in~\eqref{sharp} uses both endpoints of every selected
+edge. An observation that ends before the last exit misses its row.
+For an integer $T\geq4$ put $\cA_T=\{a\in\cA:s(a)\leq T\}$ and define
+\[
+ (B_Tw)_X=\sum_{a\in\cA_T}w_a
+       \big(\ind_{X=s(a)}-\ind_{X=t(a)}\big),\qquad 4\leq X\leq T.
+\]
+An edge outside $\cA_T$ contributes nothing at these cutoffs.
+
+\begin{theorem}[Sharp bound through time $T$]\label{prefix}
+Uniformly in $T$ and $w\in\mathbb C^{\cA_T}$,
+\begin{equation}\label{truncbound}
+ \left(2-2\cos\frac{\pi}{11}\right)\norm{w}_2^2
+ \ \leq\ \norm{B_Tw}_2^2\ \leq\ (2+\sqrt3)\norm{w}_2^2 .
+\end{equation}
+Both endpoints are attained by weights supported on actual twin starts.
+\end{theorem}
+\begin{proof}
+Deleting rows preserves the upper bound. A complete path retains its
+original lower bound. After $k$ entrances and before the $k$th exit,
+the observed part of~\eqref{dirichlet} is
+\[
+   |w_1|^2+\sum_{j=2}^k|w_j-w_{j-1}|^2.
+\]
+The last diagonal entry of the Gram matrix is now $1$. The boundary
+conditions become $u_0=0$ and $u_{k+1}=u_k$. Substitution of
+$u_j=\sin(j\theta)$ gives $\cos((2k+1)\theta/2)=0$ for $0<\theta<\pi$.
+The $k$ distinct eigenvalues are
+\[
+  2-2\cos\frac{(2b-1)\pi}{2k+1},\qquad 1\leq b\leq k.
+\]
+The smallest possible value occurs at $b=1$, $k=5$. The component in
+Section~\ref{paths} realizes this case at the last entrance,
+$T=339\,635\,544\,542$. Once the final exit is included, its fifth
+Dirichlet mode attains the upper bound.
+\end{proof}
+
+\paragraph{The extremal component.}
+The columns $t(p_j)$ and $s(p_{j+1})$ agree at all four interior vertices.
+With unit weights, only the first entrance and last exit are visible.
+\begin{center}\small
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+$j$ & $p_j$ & $p_j+2$ & $s(p_j)$ & $t(p_j)$\\
+\midrule
+1 & $67\,088\,502\,629$ & $67\,088\,502\,631$ & $67\,088\,502\,632$ & $100\,632\,753\,944$\\
+2 & $100\,632\,753\,941$ & $100\,632\,753\,943$ & $100\,632\,753\,944$ & $150\,949\,130\,912$\\
+3 & $150\,949\,130\,909$ & $150\,949\,130\,911$ & $150\,949\,130\,912$ & $226\,423\,696\,364$\\
+4 & $226\,423\,696\,361$ & $226\,423\,696\,363$ & $226\,423\,696\,364$ & $339\,635\,544\,542$\\
+5 & $339\,635\,544\,539$ & $339\,635\,544\,541$ & $339\,635\,544\,542$ & $509\,453\,316\,809$\\
+\bottomrule
+\end{tabular}
+\end{center}
+If $y=B_Tw+\eta$ and $\widehat w$ is the least-squares estimate, then
+\[
+ \norm{\widehat w-w}_2\leq
+ \frac{\norm{\eta}_2}{2\sin(\pi/22)}.
+\]
+Indeed the pseudoinverse has norm at most the reciprocal of the least
+singular value in~\eqref{truncbound}. The candidate graph is determined
+by congruences before any primality tests are made.
+
+\clearpage
+\section{The equivalence and a quantitative comparison}\label{proof}
+Let $\cP=\{p>7:p,p+2\in\PP\}$. The window condition~\eqref{times} gives
+the pointwise formula
+\begin{equation}\label{jumps}
+ J_X=\sum_{p\in\cP}\big(\ind_{X=s(p)}-\ind_{X=t(p)}\big)
+ \in\{-1,0,1\}.
+\end{equation}
+At most two summands are nonzero. Both times are $2\bmod3$. Write
+\[
+ A(T)=\#\{p\in\cP:s(p)\leq T\},\quad
+ Q(T)=\sum_{X=4}^{T}|J_X|^2,\quad
+ \cE(T)=\sum_{X=4}^{T}|d_X|^2.
+\]
+With $w^{(T)}=\ind_{\cP\cap\cA_T}$, identity~\eqref{jumps} gives
+$(d_X)_{X=4}^T=B_T w^{(T)}+(e_X)_{X=4}^T$. Since $\norm{e}_2<\infty$
+by~\eqref{error}, the triangle inequality and Theorem~\ref{prefix} yield
+\begin{equation}\label{bridge}
+ 2\sin(\pi/22)\sqrt{A(T)}-\norm{e}_2
+ \ \leq\ \sqrt{\cE(T)}\ \leq\
+ \sqrt{2+\sqrt3}\sqrt{A(T)}+\norm{e}_2.
+\end{equation}
+Thus the uniform spectral bound gives the divergence criterion directly.
+Unit weights permit an even more precise count.
+
+\begin{proposition}[Unit weights]\label{ones}
+For any finite set $S\subset\cA$ of $m$ edges one has
+$\frac25 m\leq\norm{B\ind_S}_2^2\leq2m$. For observation through $T$,
+\begin{equation}\label{Q}
+ \tfrac15 A(T)\leq Q(T)\leq 2A(T).
+\end{equation}
+More precisely, if $H(T)$ counts the components of the graph of actual twin
+edges whose first entrance is at most $T$, then $Q(T)=2H(T)-r_T$.
+\end{proposition}
+\begin{proof}
+In the selected subgraph each path contributes two unit endpoints and uses
+one to five edges. Through $T$ each path already entered contributes one
+or two endpoints. Precisely the paths with one observed endpoint still
+contain a pair in the window at $T$, one pair per path. This gives the
+identity and both inequalities. On the five edges of Section~\ref{paths} alone the full ratio is $2/5$
+and the ratio just before the last exit is $1/5$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{equiv}]
+If $\cP$ is finite, eventually $r_X=J_X=0$. Proposition~\ref{recover}
+gives $U_X\to0$ and $d_X=O(X^{-1})$, so both series converge and
+$|d_X|\to0$. If $\cP$ is infinite, then $A(T)\to\infty$. By~\eqref{Q}
+there are infinitely many nonzero jumps, all of magnitude one and all at
+$X\equiv2\pmod3$. Along these cutoffs $|d_X|\to1$, while
+$|d_X|\leq1+O(X^{-1})$ everywhere. Both series diverge. A Cauchy
+sequence has successive differences tending to zero, so $(U_X)$ fails
+the Cauchy criterion.
+\end{proof}
+
+\paragraph{The accumulated error has a limit.}
+In fact $\cE(T)=2H(T)-r_T+C+o(1)$ for a finite real constant $C$.
+Indeed, $\sum_X e_X^2<\infty$ by~\eqref{error}, and
+\[
+ \sum_{X\geq4}|J_Xe_X|\ll
+ \sum_{p\in\cP}\left(\frac1{s(p)}+\frac1{t(p)}\right)
+ \ll\sum_{p\in\cP}\frac1p<\infty
+\]
+by Brun's theorem~\cite{Brun}. Hence $C=\sum_{X\geq4}(2J_Xe_X+e_X^2)$
+converges absolutely. Brun's theorem is needed only for this refinement.
+
+\clearpage
+\section{Variation in the absence of jumps}
+A positive lower bound for the energy of a block can come entirely from
+the remainder in~\eqref{remainder}. The following estimate quantifies this
+effect even on the progression supporting every jump.
+\begin{proposition}
+For all sufficiently large integers $N$ one has
+\[
+ \frac{1}{N(\log N)^5}\ll
+ \sum_{\substack{N\leq X<2N\\ X\equiv2\,(3),\ J_X=0}} |d_X|^2
+ \ll \frac{1}{N\log N}.
+\]
+\end{proposition}
+\begin{proof}
+A change in $U_X$ requires a prime to enter or leave, or $Y_X$ to cross
+a prime power. There are $O(N/\log N)$ such cutoffs, by Chebyshev's
+bounds and the $O(\sqrt N\log N)$ count of proper prime powers up to $2N$.
+At each cutoff with $J_X=0$ we have $d_X=O(N^{-1})$.
+
+For the lower bound take primes $p\equiv7\pmod{12}$ in $[N,5N/4]$.
+There are $(1+o(1))N/(16\log N)$ by the prime number theorem in
+arithmetic progressions~\cite[Ch.~11]{MV}. Consecutive gaps within this
+list sum to at most $N/4$, so $\gg N/\log N$ of these primes have a
+successor $p'$ in the list with $p'-p\leq12\log N$. Put $X=(3p+1)/2$.
+Then $N\leq X<2N$ and $X\equiv5\pmod6$. Only $p$ leaves, $X-1$ is
+even, and $\lceil X/6\rceil$ is unchanged from $X-1$. Thus $W_X=W_{X-1}$.
+Since $3\mid p+2$, no pair leaves. The point $p'$ remains in the window,
+and removing $p$ reduces $R_X$ by at least
+$K((p'-p)/2)\geq4/(p'-p)^2$. Hence $d_X\gg1/(N(\log N)^2)$ at each of
+these distinct cutoffs. Squaring and summing proves the claim.
+\end{proof}
+Both bounds are summable over dyadic $N$. A single nonzero jump contributes
+at least $1-O(N^{-1})$ on its block. The spectral inequalities control
+how much variation survives cancellation. Proving that such jumps occur on
+infinitely many blocks remains the open step.
+
+\begingroup\small
+\begin{thebibliography}{10}
+\setlength{\itemsep}{.18em}
+\bibitem{Apo} T. M. Apostol, \emph{Introduction to Analytic Number Theory},
+Springer, 1976. \DOI{10.1007/978-1-4757-5579-4}.
+\bibitem{Brun} V. Brun, \emph{La s\'erie $\frac15+\frac17+\frac1{11}+\frac1{13}+\frac1{17}+\frac1{19}+\frac1{29}+\frac1{31}+\frac1{41}+\frac1{43}+\frac1{59}+\frac1{61}+\cdots$
+où les d\'enominateurs sont \guillemotleft{}nombres premiers jumeaux\guillemotright{}
+est convergente ou finie}, Bull. Sci. Math. (2) \textbf{43} (1919), 100--104 and 124--128.
+\bibitem{Gal} P. X. Gallagher, \emph{A larger sieve}, Acta Arith. \textbf{18}
+(1971), 77--81. \DOI{10.4064/aa-18-1-77-81}.
+\bibitem{KS} J. P. Keating and D. J. Smith, \emph{Twin prime correlations from
+the pair correlation of Riemann zeros}, J. Phys. A \textbf{52} (2019), 365201.
+\Arc{1903.07057}.
+\bibitem{Leh} D. H. Lehmer, \emph{On certain chains of primes}, Proc. London
+Math. Soc. (3) \textbf{14A} (1965), 183--186. \DOI{10.1112/plms/s3-14A.1.183}.
+\bibitem{MS} H. L. Montgomery and K. Soundararajan, \emph{Primes in short
+intervals}, Comm. Math. Phys. \textbf{252} (2004), 589--617. \Arc{math/0409258}.
+\bibitem{MV} H. L. Montgomery and R. C. Vaughan, \emph{Multiplicative Number
+Theory I. Classical Theory}, Cambridge University Press, 2006.
+\DOI{10.1017/CBO9780511618314}.
+\bibitem{NPR} S. Noschese, L. Pasquini and L. Reichel, \emph{Tridiagonal
+Toeplitz matrices: properties and novel applications}, Numer. Linear Algebra
+Appl. \textbf{20} (2013), 302--326. \DOI{10.1002/nla.1811}.
+\bibitem{Sto} D. S. Stones, \emph{On prime chains}, 2009. \Arc{0908.2166v2}.
+\bibitem{TTB} B. Tomlinson, A. W. Torrance and R. W. Black, \emph{ChatGPT
+and Works Scholarly: Best Practices and Legal Pitfalls in Writing with AI},
+4 May 2023. \Arc{2305.03722}.
+\end{thebibliography}
+\endgroup
+\end{document}

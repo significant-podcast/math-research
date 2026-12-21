@@ -1,0 +1,1157 @@
+% Private research draft.
+% Self-contained bibliography. Compile twice with pdfLaTeX.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs,enumitem}
+\usepackage[textwidth=6.18in,textheight=8.62in,headheight=14pt,headsep=18pt,footskip=27pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{154859}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered]{hyperref}
+\author{David S. Filippi, MD}
+\date{20 December 2026}
+\makeatletter
+\newcommand{\paperAuthor}{\@author}
+\newcommand{\paperDate}{\@date}
+\makeatother
+\hypersetup{pdfauthor={\paperAuthor},pdftitle={Arithmetic parity and the information content of spectral observables},pdfsubject={Fourier fibres, prime recovery and fixed-shift correlations}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textsc{Arithmetic parity and spectral observables}}
+\fancyhead[R]{\small\textcolor{ink}{\nouppercase{\leftmark}}}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlist{leftmargin=*,itemsep=.25em,topsep=.4em}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\renewcommand{\arraystretch}{1.16}
+\widowpenalty=7000 \clubpenalty=7000
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem*{definition}{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}\newcommand{\E}{\mathbb E}
+\newcommand{\1}{\mathbf 1}\newcommand{\cA}{\mathcal A}
+\newcommand{\cM}{\mathfrak M}\newcommand{\cF}{\mathcal F}
+\newcommand{\cQ}{\mathcal Q}\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm F}
+\newcommand{\sv}{\mathbf s}
+\newcommand{\arx}[1]{\mbox{\href{https://arxiv.org/abs/#1}{arXiv:#1}}}
+\DeclareMathOperator{\tr}{tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\vol}{vol}\DeclareMathOperator{\supp}{supp}
+\begin{document}
+\thispagestyle{plain}
+% The first page carries its own masthead.
+\vspace*{-51pt}
+\begin{center}
+{\small\scshape\color{ink} Paper II \quad $\cdot$ \quad Research draft \quad $\cdot$ \quad \paperDate\par}
+\vspace{7pt}
+{\LARGE\bfseries Arithmetic parity and the information\\[3pt] content of spectral observables\par}
+\vspace{4pt}
+{\large Fourier fibres and fixed-shift correlations\par}
+\vspace{7pt}
+{\large\bfseries \paperAuthor\par}
+\end{center}
+\vspace{-12pt}
+\begin{abstract}
+How much does an exact Fourier measurement reveal about pairs of integers at distance two? For masks in $(4N,6N)$ we sample at all reduced fractions of denominator at most $\lceil(6N)^{1/3}\rceil$. Among masks supported on integers with an odd number of prime factors counted with multiplicity, the complete prime indicator has a singleton fibre and a bounded linear certificate of stability. Yet a uniformly chosen subset of the $m$ primes in the window shares its samples with $2^{m-o(m)}$ prime subsets with probability tending to one.
+
+A large fibre need not have many different pair counts. On a set of scales of logarithmic density one we construct a single fibre realizing every count from zero through a prescribed constant times $N/\log^2 N$. Each count occurs for $\exp((2+o(1))N\log\log N/\log N)$ distinct masks sharing the same rational samples. The common report has Euclidean distance $\gg N/\log N$ from every prime-supported report, although their normalized nonparallel affine counts and masked singular spectra match the primes to every fixed inverse logarithmic order. Under finite affine estimates, identifying row and column labels gives a two-value test for overlap. A weighted matrix gives a calibrated cubic estimator. The count at the prime indicator remains unevaluated.
+\end{abstract}
+
+\section[The observation problem]{The observation problem\texorpdfstring{\protect\footnote{I wrote this paper in collaboration with OpenAI's GPT-6.3 Astra Pro, which contributed to the proofs, literature review, computational checks, and drafting. I take sole responsibility for the paper. This disclosure follows Tomlinson, Torrance and Black~\cite[p.~2, n.~1]{TTB}.}}{}}\label{sec:model}
+\subsection{One measurement, different fibres}
+Let $I=(4N,6N)\cap\Z$, $L=\log N$, $\Pi=I\cap\mathbb P$, $m=|\Pi|$ and $P=\1_\Pi$.
+Extend arrays by zero. Write $e(t)=\exp(2\pi i t)$ and $\widehat X(\alpha)=\sum_n X(n)e(n\alpha)$. We ask how well a report on $X$ determines
+\[
+ r_X=C(X,X),\qquad C(X,Y)=\sum_n X(n)Y(n+2).
+\]
+We measure the vector $\Phi X=(\widehat X(\alpha))_{\alpha\in\cQ}$ of raw complex samples. For comparison we also observe the transform on the surrounding arcs, with Lebesgue measure. Put
+\begin{equation}\label{eq:arcs}
+ \begin{gathered} Y=(6N)^{1/3},\qquad Q=\lceil Y\rceil,\qquad
+ \cQ=\{a/q\bmod 1:(a,q)=1,\ 1\le q\le Q\},\\
+ \cM=\bigcup_{a/q\in\cQ}\{\alpha\in\T:\|\alpha-a/q\|_{\T}\le Q/(qN)\}.
+ \end{gathered}
+\end{equation}
+The arcs are disjoint for $2Q^2<N$. Discrete Fourier inversion modulo each $q$ makes $\Phi X$ equivalent to all residue sums $\sum_{n\equiv a\bmod q} X(n)$ for $q\le Q$.
+In particular the coordinate at zero records total mass.
+
+A fibre consists of the admissible inputs giving a specified report. We study its size, the range of pair counts within it and the change in that range when the observations admit error.
+
+\subsection{A two-prime collision and its complements}\label{sec:example}
+For $N=157$ the window is $(628,942)$ and $Q=10$. It contains 46 primes and seven pairs. Put $D_0=\{787,929\}$ and $D_1=\{857,859\}$. The identity
+\[
+ t^{787}+t^{929}-t^{857}-t^{859}=t^{787}(1-t^{70})(1-t^{72})
+\]
+gives $y=\Phi\1_{D_0}=\Phi\1_{D_1}$, since each integer from 1 through 10 divides 70 or 72. Subtraction from $\Phi P$ gives a second collision. Here and below we identify a set with its indicator when counting pairs.
+\begin{center}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Set & Size & Pairs & Rational report \\
+\midrule
+$D_0$ & 2 & 0 & $y$ \\
+$D_1$ & 2 & 1 & $y$ \\
+$\Pi\setminus D_0$ & 44 & 7 & $\Phi P-y$ \\
+$\Pi\setminus D_1$ & 44 & 6 & $\Phi P-y$ \\
+$\Pi$ & 46 & 7 & $\Phi P$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Trial division through 30 gives the seven starting primes
+$641,659,809,821,827,857,881$.
+
+The binary fibre of $y$ has exactly two members even on the entire window. The only integers meeting the residue restrictions modulo $7,8,9,10$ are
+$787,857,859,929$. This list follows by intersecting the classes
+$\{3,5\},\{1,3\},\{2,4\},\{7,9\}$, respectively, with the window. The two classes modulo 7 and the two modulo 8 must each occur once. Only the displayed pairings do so. For real masks in $[0,1]^I$ the same four residue sums give exactly the segment joining the two indicators.
+
+Among binary odd-parity masks, complementation in $\Pi$ gives exactly two members at $\Phi P-y$ by Theorem~\ref{th:face}. Every single deletion is recoverable. Its missing prime is known modulo every $q\le10$, and $\operatorname{lcm}(1,\ldots,10)=2520$ exceeds the window length. Thus two deletions are the first possible ambiguity in this window.
+
+\subsection{The prime-supported face}
+Let $\Omega$ count prime factors with multiplicity. Set
+\[
+ \mathcal B_\Omega=\{Z\in[0,1]^I: Z(n)=0\text{ if }\Omega(n)\text{ is even}\},
+ \qquad [0,P]=\{Z:0\le Z\le P\}.
+\]
+We view the complex report space as a real vector space. An exposed face consists of the points minimizing a real linear functional on a convex set.
+
+\begin{theorem}[Prime support and typical multiplicity]\label{th:face}
+The set $\Phi([0,P])$ is an exposed face of $\Phi(\mathcal B_\Omega)$. Its full inverse image in $\mathcal B_\Omega$ is $[0,P]$. The point $\Phi P$ uniquely maximizes mass on this face and has the singleton fibre $\{P\}$.
+
+If $E$ is chosen uniformly among the $2^m$ subsets of $\Pi$, then with probability tending to one
+\[
+ \#\{E'\subseteq\Pi:\Phi\1_{E'}=\Phi\1_E\}=2^{m-o(m)} .
+\]
+\end{theorem}
+This counts alternatives for a typical input. It says nothing by itself about variation in $r_E$. Section~\ref{sec:dual} proves the theorem and gives a stable version near both ends of the face.
+
+\subsection{Pair cells and measurement error}
+Write
+\[
+ A_N=4C_2N/L^2,\qquad C_2=\prod_{p>2}\bigl(1-(p-1)^{-2}\bigr).
+\]
+Here $p$ indexes primes and logs are natural unless a base is indicated. We use $A_N$ only as a scale and make no assumption about $r_P/A_N$. For binary $X$ supported on integers coprime to six, set
+\[
+ a_i=X(6i-1),\quad b_i=X(6i+1),\quad
+ A=\supp a,\quad B=\supp b,\quad T=A\cap B .
+\]
+All pairs lie in one of these cells, so $r_X=|T|$. Use the public label set
+$\mathcal I=\{i:6i-1\in I\text{ or }6i+1\in I\}$, of size $n_0=N/3+O(1)$, retaining zeros even at the ends.
+
+The observer knows $N$, the admissible class $\cA_N$ and the measurement rule. The unknown is the binary array, which can include composites. Knowing how to enumerate the primes does not identify it. For a report map $\mathcal O$, norm and absolute error $\eps$, let
+\[
+ \cF(y)=\{X\in\cA_N:\norm{\mathcal O(X)-y}\le\eps\}.
+\]
+Exact side information is imposed by equality.
+The best worst-case absolute error on a nonempty fibre is half the range of $r_X$ there, by the triangle inequality and the midpoint estimator. Reports need not themselves arise from an input. A product report uses the stated tolerance in each component. This deterministic radius is the relevant instance of the radius of information \cite{PTW}. There is no distribution of messages, bit budget or computational restriction.
+
+\subsection{Two spectral measurements}
+The row index $k$ represents the even target $6k$. For an integer $G\ge1$ put
+\begin{align}
+ U_{ki}&=a_i b_{k-i}\1_{|k-2i|\ge G},&
+ V_{ki}&=b_i a_{k-i}\1_{|k-2i|\ge G},\nonumber\\
+ K_{ij}&=\1_{|j-i|\ge G}(U^\top V)_{ij}=a_i b_j P_{ij},&
+ S&=K+K^\top ,\label{eq:K}\\
+ P_{ij}&=\1_{|j-i|\ge G}\sum_l a_l b_{l+j-i}
+   \1_{|l-j|\ge G}\1_{|l+j-2i|\ge G}.\nonumber
+\end{align}
+$P_{ij}$ is a kernel, distinct from the prime indicator $P$. The index relation is $l=k-j$. Each of the four cross-class distances in an individual monomial is at least $6G-2$. Our main cutoffs are $G=\lfloor N/L\rfloor$ and $G=\lceil N/96\rceil$. We compare
+\[
+ \mathcal K(X)=\sv(K/N^2),\qquad
+ \mathcal S_2(X)=(s_1(S),s_2(S))/N^2
+\]
+in maximum norm. Here $\sv$ lists decreasing singular values including zeros. The former is invariant under independent orthogonal changes of basis on the two sides. The latter uses a common label space before measuring. Both reports are unsigned.
+
+\newpage
+\paragraph{A collision with the left array fixed.}
+In the window of Section~\ref{sec:example} take
+\[
+ E_0=\{691,769,857,877,919\},\qquad E_1=\{709,751,857,859,937\}.
+\]
+Both have 857 as their only left entry. Their counts are zero and one. They give identical rational samples since
+\[
+ \sum_{n\in E_0}t^n-\sum_{n\in E_1}t^n=t^{691}(1-t^{18})(1-t^{60})(1-t^{168}),
+\]
+and each $q\le10$ divides one of these exponents $18,60,168$. Replacing $D_1$ within $E_1$ by $D_0$ produces a third prime subset, $\{709,751,787,929,937\}$, with no pair. These exhaust the prime subsets in that fibre. Retain primes whose residue occurs in $E_0$ for every $q\le10$. This leaves 18 primes, and comparing the histograms of their $\binom{18}{5}=8568$ five-element subsets gives precisely the three above. This calculation asserts no spectral matching.
+
+\subsection{Arithmetic promises and results}\label{def:aff}
+Let $\mu$ be the M\"obius function and $\lambda(n)=(-1)^{\Omega(n)}$, with factors counted with multiplicity. Put
+\[
+ z=\exp((\log L)^2),\quad R_z(n)=\1_{\{p\mid n\,\Rightarrow\,p>z\}},
+ \quad c_z=\prod_{p\le z}(1-1/p)^{-1},\quad \Lambda_z=c_zR_z .
+\]
+Our main class consists of binary masks on $I$ with $R_z=1$ and $\mu=\lambda=-1$ on their support. An unsigned variant only requires $R_z\mu^2=1$. A composite in the main class must have at least three distinct prime factors.
+
+\begin{definition}[Affine tests]
+For fixed $d,t,C_0$, take integral affine forms $\psi_j(x)=v_j\cdot x+b_j$ in $d$ variables with nonzero, pairwise nonproportional slopes, $\norm{v_j}_\infty\le C_0$, $|b_j|\le C_0 N$. On convex $\mathcal D\subset[-C_0N,C_0N]^d$ with $\psi_j(\mathcal D)\subset(4N,6N)$ consider
+\begin{equation}\label{eq:aff}
+ N^{-d}\sum_{x\in\mathcal D\cap\Z^d}\prod_{j=1}^t X_j(\psi_j(x)),\qquad X_j\in\{X,P\}.
+\end{equation}
+We say the tests \emph{match} if replacing every $X$ by $P$ changes the result by $O_F(L^{-F})$ for every fixed $F>0$, uniformly over offsets, domains and assignments. Constants may depend on the fixed parameters. A family matches if the bounds are uniform over its members. This condition excludes the parallel forms $n,n+2$.
+\end{definition}
+
+\begin{theorem}[A fibre with prescribed pair counts]\label{th:main}
+Fix $D>0$ and $H=\lfloor D A_N\rfloor$. On a set of $N$ of logarithmic density one there exist masks $X_0,\ldots,X_H$ in the main class such that all the following hold at once.
+\begin{enumerate}[label=\textnormal{(\roman*)}]
+\item $r_{X_h}=h$. All left arrays $a$ are identical. All right totals agree. The masks agree with each other within $\lfloor\sqrt L\rfloor$ of every prime in $I$. In particular $C(X_h,P)$ and $C(P,X_h)$ are independent of $h$.
+\item All affine tests match. Uniformly in $G\ge1$, $\|\mathcal K(X_h)-\mathcal K(P)\|_\infty\ll_F L^{-F}$ for every fixed $F$. In addition,
+\[
+ \max_{h,g\le H}\|\mathcal K(X_h)-\mathcal K(X_g)\|_\infty\ll N^{-1/100}.
+\]
+\item The masks have one common rational report $y_*=\Phi X_0=\cdots=\Phi X_H$ and satisfy
+\[
+ \max_{h,g\le H}\sup_{\alpha\in\cM}
+ |\widehat X_h(\alpha)-\widehat X_g(\alpha)|
+ \le 2N\,2^{-\lfloor N^{1/7}\rfloor}.
+\]
+\item The common report is separated from the entire prime-supported face, with
+\begin{equation}\label{eq:away}
+ \inf_{0\le Z\le P}\norm{y_*-\Phi Z}_2\gg N/L,\qquad
+ \min_{h\le H}\inf_{0\le Z\le P}\norm{\widehat X_h-\widehat Z}_{L^2(\cM)}\gg\sqrt N/L.
+\end{equation}
+\end{enumerate}
+The unsigned variant of (i)--(iii) holds for all sufficiently large $N$. The same all-scale conclusion in the main class follows on taking Theorem 1 of Hughes \cite{H} as input. No shifted prime estimate is needed for the logarithmic-density-one assertion.
+\end{theorem}
+
+There are two centres of comparison. The Fourier data come from $X_0$. The affine counts and the normalized singular values of $K$ approximate those of $P$ to every fixed inverse logarithmic order. At polynomial precision we centre the singular values at $X_0$ instead. Together with the common exact information in (i), these choices give a report of radius at least $H/2$, even after any fixed finite list of affine test families at fixed inverse logarithmic tolerances. Part (iv) rules out interpreting the shared Fourier data as a prime profile. Theorem~\ref{th:layers} counts the alternatives for each prescribed $h$, even with the left array fixed. The construction is separate at each scale.
+
+\begin{theorem}[Two singular values after identification]\label{th:gap}
+For either main cutoff, on binary arrays coprime to six matching the affine tests,
+\begin{equation}\label{eq:gap}
+ \frac{s_1(S)-s_2(S)}{N^2}\asymp \frac{r_X}{N L^2}.
+\end{equation}
+The equality at zero is exact. For the two-coordinate report $\mathcal S_2$, the worst-case noise separating $r_X=0$ from $r_X\ge h$ has order $h/(NL^2)$ for $1\le h\le H$ under the finite affine promise of Section~\ref{sec:gap}, on the scales and support classes of Theorem~\ref{th:main}. In particular the orders are $L^{-4}$ at the predicted scale and $1/(NL^2)$ for one pair.
+\end{theorem}
+
+The uniform finite promises needed here are made explicit in Section~\ref{sec:gap}. The matching adverse examples for this threshold use a second coupling. They do not require equality of the rational samples. Section~\ref{sec:cubic} gives a signed spectral estimator for the count itself.
+
+\begin{theorem}[Recovery at the prime indicator]\label{th:dual}
+For any real $0\le Z\le1$ supported on integers of odd $\Omega$ in $I$,
+\begin{align}
+ \norm{Z-P}_1&\ll \Big(\sum_{\alpha\in\cQ}
+       |\widehat Z(\alpha)-\widehat P(\alpha)|^2\Big)^{1/2},\label{eq:disc}\\
+ \norm{Z-P}_1&\ll \sqrt N\,\norm{\widehat Z-\widehat P}_{L^2(\cM)}.\label{eq:cont}
+\end{align}
+The factor $\sqrt N$ in \eqref{eq:cont} has optimal order on this class. The bounds hold without hypotheses on zeros or on shifted correlations.
+\end{theorem}
+
+Thus on the main class, at the scales of Theorem~\ref{th:main}, the same map $\Phi$ has a singleton fibre at $\Phi P$ and admits all counts $0,\ldots,H$ in the fibre at $y_*$. This persists on the arcs at the uniform tolerance in Theorem~\ref{th:main}(iii), since \eqref{eq:cont} then bounds the integer distance to $P$ by $o(1)$ at the prime report. Exact values on an open arc determine the entire trigonometric polynomial. The distinction here is between two reports of one measurement, with the precision held fixed.
+
+\subsection{Relation to earlier work}
+Comparison sequences have a precise role in sieve theory. Ford and Maynard \cite{FM} optimize prime sums under Type I and II hypotheses. Our constraints are different, and no inclusion between the two sets of hypotheses is claimed. Tao's logarithmic two-point theorem \cite{Tao} uses entropy decrement. Helfgott and Radziwi\l\l\ \cite{HR} use expansion of a graph built from divisibility. Neither result identifies a worst-case radius for the matrix \eqref{eq:K}. We use the quantitative two-point result of Tao and Ter\"av\"ainen \cite{TTq} to obtain enough eligible cells, and the Gowers norm estimates in \cite{Leng,TTg} for a different task, matching nonparallel forms.
+
+Recent work treats two related arithmetic questions. L\"u, Wang and Wu \cite[Theorem~1]{LWW} obtain $\sum_{p\le x}\mu(p+2)=o(\pi(x))$. Lichtman \cite[Theorem~1.2]{Lichtman} gives the quantitative bound $O_\eps(\pi(x)(\log x)^{-1/2+\eps})$. These results concern cancellation at shifted primes. For the pair count itself, Lee \cite[Theorem~1.1]{Lee} derives the Hardy--Littlewood asymptotic at fixed positive even shifts under a uniform zeta-ratios hypothesis. Gou, Wang and Xu \cite[Theorem~1.2]{GWX} give a power saving for the von Mangoldt correlation under RH and their quantitative zeta-ratios hypothesis. The recovery theorem uses none of these inputs. It bounds the error in recovering a mask from data, leaving the arithmetic evaluation of $r_P$ open.
+
+Spectral symmetry and near-bipartiteness have an extensive literature, including \cite{BJ,HKS}. Our arithmetic input is a uniform lower bound on two-step entries on each side. The moment constraints used below are related to equal sums of like powers \cite{Wright}. Here they are imposed in every residue class with a denominator-dependent truncation order. We claim no priority for the general methods. The two-band and tensor origins of the problem are recorded separately in Appendices~\ref{app:transfer} and~\ref{app:marks}.
+
+\section{Geometry of the Fourier fibres}\label{sec:dual}
+\subsection{A bounded divisor certificate}
+On the prime positions $Z-P$ is nonpositive. At an eligible composite it is nonnegative, and at least one prime $p\le Y$ divides that composite, since it has at least three prime factors with multiplicity. The elementary test $2\sum_{p\le Y}\1_{p\mid n}-1$ therefore has the desired sign. Its constant Fourier coefficient grows like $2\log\log Y$. We remove this loss by using products of divisibility tests while controlling their denominators.
+
+\begin{lemma}\label{lem:separator}
+There is a real periodic function $U$ vanishing on integers coprime to all $p\le Y$ and at least one on all other integers, with
+\[
+ 2U(n)-1=\sum_{\alpha\in\cQ}d_\alpha e(n\alpha),\qquad
+ d_\alpha\in\R,\qquad \sum_\alpha d_\alpha^2\ll1 .
+\]
+\end{lemma}
+\begin{proof}
+Choose a sufficiently large absolute $M_0$. For $j=2,\ldots,J$, include each consecutive block
+\[
+ \mathcal P_j=(Y^{2^{-j-1}},Y^{2^{-j}}]\cap\mathbb P
+\]
+whose lower endpoint is at least $M_0$. Put $F_j(n)=\sum_{p\in\mathcal P_j}\1_{p\mid n}$ and let $F_*$ count the remaining prime divisors at most $Y$. These remaining primes are above $Y^{1/4}$ or at most $M_0^2$. For a small fixed $c>0$ define
+\[
+ U=F_*+\sum_{j=2}^J F_j\prod_{i=2}^{j-1}(1-cF_i)^2 .
+\]
+All terms are nonnegative. The first occupied block contributes at least one unless $F_*$ has already done so. Each monomial in the sum tests divisibility by a squarefree product of size at most $Y$, since its exponent budget is bounded by $2\sum_{i\ge2}2^{-i}=1$. Expand each such test as $d^{-1}\sum_{a\bmod d}e(an/d)$ and collect equal frequencies.
+
+For the coefficient norm take the uniform measure on residues modulo $\prod_{p\le Y}p$. The divisibility bits are independent Bernoulli variables of means $1/p$. By Mertens' theorem \cite{Mertens} the means of $F_j$ lie in $[1/2,1]$ on increasing $M_0$, and $\E F_*=O(1)$. Their moments through order four are bounded, since the factorial moments are at most the corresponding powers of the means. Thus
+\[
+ \E(1-cF_j)^4\le 1-2c+O(c^2)\le\rho<1
+\]
+uniformly. By independence and the triangle inequality,
+$\norm{U}_2\ll 1+\sum_{j\ge2}\rho^{(j-2)/2}\ll1$.
+Orthogonality on the same finite group proves the result.
+\end{proof}
+
+\subsection{What a prime-supported report determines}
+\begin{proof}[Proof of Theorem~\ref{th:face}]
+Lemma~\ref{lem:separator} gives two real functionals on the report space. For $y=\Phi Z$ put
+\[
+ \mathcal U(y)=\tfrac12\Big(\Re y_0+\sum_{\alpha\in\cQ}d_\alpha\Re y_\alpha\Big)
+ =\sum_{n\in I} U(n)Z(n),\qquad
+ \mathcal D(y)=2\mathcal U(y)-\Re y_0 .
+\]
+Both have bounded Euclidean norm. Every prime in $I$ exceeds $Y$ and every eligible composite has a prime divisor at most $Y$. Thus, on $\mathcal B_\Omega$,
+\begin{equation}\label{eq:facemass}
+ \mathcal U(\Phi Z)\ge\sum_{n\in I\setminus\Pi}Z(n)\ge0,
+ \qquad \mathcal U(\Phi Z)=0\quad\Longleftrightarrow\quad Z\in[0,P].
+\end{equation}
+This proves both the face assertion and the inverse image assertion. The mass $\Re y_0$ on this face is at most $m$, and equality forces every prime coordinate to be one. More directly, $\mathcal D$ exposes $\Phi P$ in the entire image, since
+\begin{equation}\label{eq:margin}
+ \mathcal D(\Phi Z)-\mathcal D(\Phi P)
+ =\sum_{n\in I}(Z(n)-P(n))(2U(n)-1)\ge\norm{Z-P}_1 .
+\end{equation}
+
+For multiplicity, the prime number theorem gives $m\sim2N/L$. There are at most
+\[
+ B_m=(m+1)^{Q(Q+1)/2},\qquad \log B_m=O(N^{2/3}\log N)=o(m)
+\]
+different residue arrays among all prime subsets. Each of the $\sum_{q\le Q}q$ entries lies in $\{0,\ldots,m\}$. There are therefore at most $B_m$ reports. Fibres of size less than $2^m/B_m^2$ contain in total at most $2^m/B_m$ inputs. This proves the probability assertion. The sampling is uniform over subsets, so large fibres receive proportionally more weight than small ones.
+\end{proof}
+
+On the prime-supported face, $Z\mapsto P-Z$ bijects the fibres of $y$ and $\Phi P-y$, preserving binarity. This justifies the complement calculation in Section~\ref{sec:example}. The certificate singles out the complete prime set even though many other points of the face admit multiple representations.
+
+\paragraph{A large fibre with no variation in the count.}
+Among the primes of $\Pi$ choose the larger class $1$ or $-1$ modulo six, of size $m_0\ge m/2$. Apply the same counting argument to its subsets. For $Q\ge6$ the residue sums force any matching nonnegative mask to vanish off this class, and \eqref{eq:facemass} forces prime support in $\mathcal B_\Omega$. Thus there are fibres with $2^{m_0-o(m_0)}$ binary members in which every member has count zero. This gives a direct reason to seek a separate construction for the range of counts.
+
+\subsection{Stability and pair-count diameter}
+\begin{proof}[Proof of Theorem~\ref{th:dual}]
+The margin \eqref{eq:margin} and Cauchy--Schwarz give \eqref{eq:disc}. In fact only real parts of the samples are needed. For \eqref{eq:cont}, multiply first by
+\[
+ V(n)=\frac{1}{2b}\int_{-b}^b e(n\beta)\,d\beta,\qquad b=(100N)^{-1}.
+\]
+This is real and bounded below by $\cos(12\pi/100)>0$ on $I$. Each sample is replaced by an interval average. The intervals are disjoint and inside the indicated arcs, so Cauchy--Schwarz costs $(2b)^{-1/2}$. To see optimality take each integer $m\in(N,6N/5)$. Exactly one of $4m,5m$ has odd $\Omega$. These are distinct composite additions to $P$ in disjoint ranges. The resulting $Z$ has $\norm{Z-P}_1\gg N$ whereas full-circle Parseval bounds the measured norm by $O(\sqrt N)$.
+\end{proof}
+
+\paragraph{What the reference costs.}
+A supplied complex prime profile gives direct bounds by \eqref{eq:disc} or \eqref{eq:cont}. In the discrete test even the single prime total suffices as side information for the one-sided certificate
+\[
+ \norm{Z-P}_1\le \sum_{\alpha\in\cQ} d_\alpha\Re\widehat Z(\alpha)+\sum_{n\in I}P(n).
+\]
+Evaluating the right side on noisy data adds at most a constant times the Euclidean error. The certificate controls agreement with $P$, whose pair count is still unknown. If a fibre contains $P$, the two profile distances from any other member to $P$ are at most twice the respective tolerances. In general $|r_Z-r_P|\le2\norm{Z-P}_1$ by telescoping. For inputs coprime to six the factor two can be replaced by one because the cells are disjoint. In particular an arc error $o(\sqrt N/L^2)$ suffices for agreement to $o(A_N)$ at $P$.
+
+\begin{cor}[Pair-count diameter]\label{cor:diameter}
+For binary $Z,W\in\mathcal B_\Omega$ supported on integers coprime to six with $\Phi Z=\Phi W=y$,
+\[
+ |r_Z-r_W|\le\tfrac12\norm{Z-W}_1
+ \le\mathcal D(y)-\mathcal D(\Phi P)\ll\norm{y-\Phi P}_2.
+\]
+In particular every such report admitting both zero and $H$ pairs lies at distance $\gg H$ from $\Phi P$.
+\end{cor}
+\begin{proof}
+Interchange the inputs if necessary so that $r_Z\ge r_W$. At least $r_Z-r_W$ complete cells of $Z$ are incomplete in $W$. They are disjoint, so each accounts for a distinct deletion. The zero-frequency coordinate gives equal total mass, hence exactly half the changes are deletions. Finish by the triangle inequality through $P$ and \eqref{eq:margin} for each input.
+\end{proof}
+
+\begin{prop}[Binary resolution at the reference]\label{prop:binary}
+Among binary members of Theorem~\ref{th:dual} different from $P$, the least nonzero distance to $\widehat P$ in $L^2(\cM)$ lies between $cQ/(\sqrt N\log Q)$ and $CQ/\sqrt N$. In the discrete Euclidean norm the same bounds hold multiplied by $\sqrt N$.
+\end{prop}
+\begin{proof}
+One prime deletion gives the upper bounds by $|\cM|\ll Q^2/N$ and $|\cQ|\ll Q^2$. For the lower bound retain only prime denominators $Q/2<p\le Q$. For different labels at distance $d$, the sum over nonzero numerators is $p\1_{p\mid d}-1$. At most $O(1)$ primes in the range divide $0<|d|\le2N$. The restricted discrete Gram therefore has off-diagonal entries $O(Q)$ and diagonal $\gg Q^2/\log Q$ by the prime number theorem. On the arcs the entries have the same bounds with an additional factor $1/N$, by integrating the common modulation over each arc. If $j=\norm{Z-P}_1\le c_0 Q/\log Q$ for small $c_0$, diagonal dominance on these $j$ labels gives squared arc norm $\gg j Q^2/(N\log Q)$ and the analogous discrete bound. For larger $j$ use Theorem~\ref{th:dual}.
+\end{proof}
+
+\subsection{How many primes may be deleted?}
+The two-deletion collision in Section~\ref{sec:example} is specific to a small window. For large windows one can expose many nearby masks with the same order of stability as at $P$.
+
+\begin{prop}[Uniform stability for sparse sets and sparse deletions]\label{prop:sparse}
+Let $M_Q=\pi(Q)-\pi(Q/2)$. For all sufficiently large $N$, every $E\subseteq\Pi$ of size at most $M_Q/6$, and $X=\1_E$ or $P-\1_E$, one has, uniformly for $Z\in\mathcal B_\Omega$,
+\[
+ \norm{Z-X}_1\ll\norm{\Phi Z-\Phi X}_2,\qquad
+ \norm{Z-X}_1\ll\sqrt N\,\norm{\widehat Z-\widehat X}_{L^2(\cM)} .
+\]
+\end{prop}
+\begin{proof}
+Define
+\[
+ g(n)=\frac4{M_Q}\sum_{Q/2<p\le Q}\1_{\{n\bmod p\notin E\bmod p\}}-1 .
+\]
+Then $g=-1$ on $E$. For $n\in I\setminus E$ every difference $n-a$ with $a\in E$ has at most three distinct prime divisors in this range, since $(Q/2)^4>2N$ eventually. At most $3|E|$ primes are lost, so $1\le g(n)\le3$. The Fourier support of $g$ lies in $\cQ$ by separate expansion modulo each prime. Parseval over their common period gives coefficient norm at most three because $|g|\le3$ everywhere.
+
+For $X=\1_E$ use $g$ as separator. For $X=P-\1_E$ use $4U-g$, which is $-1$ or smaller on the retained primes, one on $E$ and at least one on every eligible composite. Both separators have bounded coefficient norm. The pointwise margin and interval averaging argument of Theorem~\ref{th:dual} apply with complex samples because the new coefficients may be complex.
+\end{proof}
+
+\begin{prop}[Multiplicity after a vanishing fraction of deletions]\label{prop:many}
+Let $k=2Q^2$. Delete a uniform $k$-subset of $\Pi$. With probability tending to one the resulting report has at least $\exp(Q^2L/4)$ distinct binary preimages obtained by deleting $k$ primes. Here $k/m\to0$.
+\end{prop}
+\begin{proof}
+Complementation reduces the question to subsets of size $k$. Their number is at least $(m/k)^k$, whose logarithm is $(2/3+o(1))Q^2L$. The logarithm of the number of possible reports is at most $\tfrac12 Q(Q+1)\log(k+1)=(1/3+o(1))Q^2L$. Multiplying the report bound by $\exp(Q^2L/4)$ still gives $o(\binom{m}{k})$ inputs. This bounds the total size of the exceptional fibres.
+\end{proof}
+
+These two sufficient ranges leave a gap. They give neither a sharp threshold for the first collision nor a lower bound for variation in the pair count among the deletion masks.
+
+\paragraph{A different measurement.}
+Exact intensities can also contain a fixed-shift count. For any integer $q>2N+2$,
+\[
+ r_X=\frac1q\sum_{a\bmod q}|\widehat X(a/q)|^2\cos(4\pi a/q)
+\]
+by orthogonality and the absence of wraparound. This is a different sampling scheme. Mean absolute error below $1/2$ in its intensities suffices by rounding.
+
+
+\section{Matching the prime tests}\label{sec:affine}
+We separate the distribution of individual labels from the availability of pairs. On $I$ use either marginal
+\begin{equation}\label{eq:weights}
+ w(n)=\frac{c_z}{\log n}(A_z(n)-G_z(n)),\qquad
+ w_+(n)=\frac{c_z}{\log n}A_z(n),\qquad
+ A_z=R_z\mu^2,\quad G_z=R_z\mu.
+\end{equation}
+Off $I$ set the weights to zero. The first is supported on $R_z=1$, $\mu=\lambda=-1$ and there equals $2c_z/\log n$. The second takes value $c_z/\log n$ on rough squarefree labels. Write $u$ for the chosen weight and $\kappa_0=2$ or $1$ respectively. By Mertens' theorem $c_z\asymp\log z=(\log L)^2=L^{o(1)}$, so each cell's probabilities sum to less than one.
+
+\begin{prop}[Deterministic means]\label{prop:aff}
+Replacing any subset of factors in an all-prime test \eqref{eq:aff} by $w$ or $w_+$ gives matching tests. For all-prime factors, the unnormalized sum is
+\begin{equation}\label{eq:forms}
+ \left(\prod_p \beta_p\right)
+ \int_{\mathcal D}\frac{d^dx}{\prod_{j=1}^t\log\psi_j(x)}
+  +O_F(N^dL^{-F}),\qquad
+ \beta_p=\E_{x\bmod p}\prod_j\frac{\1_{p\nmid\psi_j(x)}}{1-1/p},
+\end{equation}
+where the expectation is uniform on $(\Z/p\Z)^d$.
+\end{prop}
+\begin{proof}
+The all-prime statement is Leng's Theorem 5 \cite{Leng} with partial summation. Apply the estimate also after every cut $\psi_j\le t_j$ and use the bounded variation of $1/\log t$ on $I$. At a proper prime power, fixing one argument leaves $O(N^{d-1})$ choices, so the total cost is $O(N^{d-1/2} L^{O(1)})$. The local factors for all sufficiently large $p$ are $1+O(1/p^2)$ uniformly, by the bounded nonzero minors for pairs of slopes. This also bounds the product uniformly from above.
+
+We give details of the mixed assertion. At length $M$ let $Q_0=\exp((\log M)^{1/10})$, taking primes strictly below $Q_0$ for the Cram\'er model $\Lambda_{<Q_0}$. For fixed $k\ge2$ and any $B$ one has
+\begin{equation}\label{eq:gowers}
+ \|\mu\|_{U^k[M]}+\|\Lambda-\Lambda_{<Q_0}\|_{U^k[M]}
+       \ll_{k,B}(\log M)^{-B}.
+\end{equation}
+Here $\Lambda$ is von Mangoldt and the norms are normalized interval Gowers norms. Leng's Theorem 7 gives the estimates after exceptional-zero corrections. Theorem 2.5 of Tao and Ter\"av\"ainen \cite{TTg} bounds the corrections by a negative power of the exceptional conductor, if present. Siegel's bound forces this conductor to exceed every fixed power of $\log M$, as at the end of \cite[\S5.3]{Leng}. Constants can be ineffective. Equation (5.12) there, with large enough fixed uniformity order, saves every fixed logarithmic power in a normalized convex sum with one of the error factors in \eqref{eq:gowers} and other factors bounded by fixed powers of $\log M$. One rescales the other factors first. For one form alone one may use interval summation, or append a dummy independent variable and constant factor. Throughout, enlarge the ambient interval by a fixed factor to contain all arguments.
+
+Replace prime numerators by $\Lambda_{<Q_0}$ one at a time, with $M\asymp N$. In $A_z$ replace $\mu^2$ by one at cost $O(N/z)$ labels, by summing $6N/p^2$ over $p>z$. Each has $O(N^{d-1})$ preimages. For a term containing $G_z$ use the exact convolution
+\[
+ G_z(n)=\sum_{\substack{m\mid n\\P^+(m)\le z}}\mu(n/m)
+\]
+from Euler factors, with $P^+(1)=1$. For $m>\sqrt N$ the normalized cost apart from log powers is bounded by
+\[
+ \sum_{\substack{m>\sqrt N\\P^+(m)\le z}}\frac1m
+ \le e^{-L/(2\log z)}\prod_{p\le z}(1-p^{-1+1/\log z})^{-1}
+ \ll e^{-L/(2\log z)}(\log z)^{O(1)}.
+\]
+Indeed the marked argument is in $I$ and has $O(N/m)$ possible multiples. For smaller $m$, write $x=my+r$ with $r$ a residue vector. The condition $m\mid\psi_i(r)$ permits $O(m^{d-1})$ residues by a bounded nonzero coefficient. Write $\psi_j(r)=mh'_j+e_j$, $0\le e_j<m$. The new forms $v_j\cdot y+h'_j$ have the same slopes at scale $N/m$. The marked weight is now $\mu$ after partial summation, and the others are composed with $t\mapsto mt+e_j$. They remain bounded by log powers. Thus the cost per residue is $\ll_B (N/m)^d L^{-B}$, summable with loss $\sum_{P^+(m)\le z}1/m=c_z$. This removes every term with a signed factor.
+
+It remains to compare normalized coprimality tests of different cutoffs. At each $p$ forbid zeros of just the forms whose cutoffs include $p$, of total forbidden density $\rho_p\ll1/p$. For squarefree $m$ the simultaneous forbidden count is
+\[
+ \vol(\mathcal D)\prod_{p\mid m}\rho_p+O(N^{d-1}m)
+\]
+by full cubes of side $m$ and the convex boundary estimate. Truncate inclusion-exclusion at $J=\lfloor L^{1/3}\rfloor$. Through the first omitted level all moduli are at most $Q_0^{J+1}=N^{o(1)}$ and the total boundary error is $N^{d-1+o(1)}$. The Bonferroni remainder in density is at most $(O(\log\log Q_0))^{J+1}/(J+1)!$ plus the normalized boundary error. The normalizations cost fixed log powers. For $p>z$, every subset has normalized local factor $1+O(p^{-2})$, so the tail changes by $O(1/z)$. Reinsert the exact logarithms by the same cuts. This proves the assertion.
+\end{proof}
+
+\paragraph{Random cells.}
+Under any product law over cells with marginals $u$, a product in \eqref{eq:aff} has its expected value given by replacing the random factors by $u$, except where two arguments are equal or differ by two. Those hyperplanes contain $O(N^{d-1})$ points. The same proof allows deterministic $w,w_+$ factors. A change in one cell alters a normalized test by $O(1/N)$. The bounded differences inequality \cite{McD} gives failure probability $\le2\exp(-cN\eta^2)$ at deviation $\eta$.
+
+For fixed parameters there are polynomially many integer boxes, coefficient choices and offsets. Clip at $I$ by zero extension. A convex body is approximated by a grid of mesh $N/L^B$, with a boundary layer of $O(N^d/L^B+N^{d-1})$ lattice points. This follows, for example, by bounding the volume of the outer and inner parallel layers of a convex body in a fixed box, or counting boundary cubes using coordinate projections of the pieces where one normal coordinate dominates. Summing interior box errors costs $O(L^{Bd})$. A fixed power saving for boxes thus suffices for every fixed logarithmic accuracy. These arguments also explain why replacing a single offset by a supremum over offsets is legitimate.
+
+\section{How many cells can carry a pair?}\label{sec:capacity}
+A cell is \emph{eligible} if both marginals are positive. Mark every cell with either endpoint within $\lfloor\sqrt L\rfloor$ of a prime in $I$. By the prime number theorem there are $O(N/\sqrt L)$ marked cells. Write $M$ for the number of unmarked eligible cells.
+
+\begin{lemma}[Capacity]\label{lem:capacity}
+For $u=w_+$ at all sufficiently large $N$, and for $u=w$ on a set of logarithmic density one,
+\begin{equation}\label{eq:cap}
+ C(u,u)\sim A_N,\qquad
+ M\sim\frac{4C_2N}{\kappa_0^2 c_z^2},\qquad
+ \sum_{\text{unmarked }i}\min(u(6i-1),u(6i+1))
+       \sim\frac{L}{\kappa_0 c_z}A_N.
+\end{equation}
+Taking \cite[Theorem 1]{H} as an input gives the $w$ statement for all large $N$.
+\end{lemma}
+\begin{proof}
+Use $I'=\{n:n,n+2\in I\}$. A one-dimensional Bonferroni calculation as above, now with one forbidden residue at two and two at each odd prime, gives
+\begin{equation}\label{eq:unsigned}
+ \sum_{n\in I'}\Lambda_z(n)\Lambda_z(n+2)
+ = 2N\cdot2\prod_{3\le p\le z}\bigl(1-(p-1)^{-2}\bigr)+o(N).
+\end{equation}
+The squarefree exceptions cost $O(c_z^2N/z)$. This proves the first assertion for $w_+$, since $\log n=L+O(1)$ and the weights are nonnegative. For $w$ we must additionally cancel the three terms in
+$(A_z-G_z)(n)(A_z-G_z)(n+2)$ containing $G_z$. We give the scale argument in detail.
+
+Fix a large external $x$, restrict $x^{2/3}\le N<x$, and freeze the cutoff at $z_x=\exp((\log\log x)^2)$. In \cite[Theorem 3.1(ii)]{TTq} use $X=12x$, auxiliary parameter $\mathcal L=(\log X)^{1/5}$, $W=1$, shifts $0,2$ in either order, first function $G_{z_x}$ and second function $A_{z_x}$ or $G_{z_x}$. These functions are 1-bounded and multiplicative. In the notation of (1.18) there,
+\[
+ \inf_{\substack{|t|\le X^2,\ q\le(\log X)^{1/125}\\ \chi\bmod q}}
+ \sum_{p\le X^2}\frac{1-\Re(G_{z_x}(p)\overline{\chi(p)}p^{-it})}{p}
+ \ \ge\ (1/3-\eps)\log\log(X^2)+O_\eps(1).
+\]
+Indeed restrict to $p\ge\exp((\log(X^2))^{2/3+\eps})$, where $G_{z_x}(p)=-1$, and use \cite[(1.12)]{MRT}, as in \cite[Remarks 3.2]{TTq}. Small fixed $\eps$ gives the required lower bound for the exponential of this distance sum.
+
+For some absolute $a>0$, each signed sum on $(t,2t]$ is $O(t(\log x)^{-a})$ off an exceptional subset of $[\sqrt X,X]$ of logarithmic measure $O((\log x)^{1-a})$. Take $t=3v/2^j$ and $2v/2^j$ for $0\le j\le\lceil3\log_2\log x\rceil$, where $v\in[N,N+1)$. All such arguments are in range for large $x$. Subtract the resulting dyadic prefix sums to obtain $I'$, at a cost $O(N/(\log x)^3+1)$ for tails and endpoints. The union of the pullbacks of the exceptional sets has logarithmic measure $O((\log x)^{1-a}\log\log x)$. An integer fails only if its whole unit interval is covered, so the same bound, up to constants, holds for the sum of reciprocals of failing integers. This gives cancellation even after multiplication by $c_{z_x}^2$.
+
+To unfreeze, the two cutoffs have $c_{z_x}/c_z=1+o(1)$ uniformly on this block, by Mertens' theorem. The number of rough pairs lost is $o(N/c_z^2)$ by subtracting \eqref{eq:unsigned} for the two nested cutoffs before normalization. The parity-selected pairs lost are a subset of these. Taking successive block endpoints $\exp((3/2)^j)$ and summing the exceptional bounds gives $\sum_{N\le X_0\ {\rm bad}}1/N=o(\log X_0)$, including a partial last block.
+
+Alternatively \cite[Theorem 1]{H} applies directly at both endpoints with $G_z(p)=-1$ above $\exp((\log x')^{1-\eta})$, $x'\asymp N$ and fixed $0<\eta<1/2$. Its bound for each signed sum is $O_\eta(NL^{-1/2+\eta})$, sufficient even after multiplication by $c_z^2$. Section~\ref{sec:shift} specifies the external inputs.
+
+Finally each eligible cell contributes $(1+O(1/L))(\kappa_0 c_z/L)^2$ to $C(u,u)$. Removing marked cells costs $o(N/c_z^2)$ cells. The last assertion follows by the same pointwise comparison. This sum of minima is the exact maximum expected overlap on unmarked cells with the given marginals, by the elementary two-bit bounds.
+\end{proof}
+
+
+\section{One fibre with prescribed counts}\label{sec:coupling}
+We first prove the Fourier part of Theorem~\ref{th:main} and construct the masks for all its conclusions. The moment constraints will be imposed as an event of small but controlled probability. All concentration estimates refer to the product experiment \emph{before} imposing that event.
+
+\subsection{Encoding a local Fourier profile}
+Let $k_*=\lfloor N^{1/7}\rfloor$, $k_q=\lceil 24\pi e_0 Q/q\rceil+k_*$, with $e_0=\exp(1)$. For a subset $B'$ of right endpoint integers in $I$, record the integers
+\begin{equation}\label{eq:record}
+ \sum_{\substack{n\in B'\\n\equiv a\bmod q}} n^j,
+ \qquad 1\le q\le Q,\quad 0\le a<q,\quad 0\le j<k_q .
+\end{equation}
+If $\mathcal R$ is the range of this record, then
+\begin{equation}\label{eq:entropy}
+ \log|\mathcal R|\ll L\sum_{q\le Q}q k_q^2
+ \ll L Q^2(\log(2Q)+k_*^2).
+\end{equation}
+Indeed each coordinate has at most $1+2N(6N)^j$ values. Equality cancels all powers below $k_q$ in the expansion of $e(n\beta)$ within each residue class. Taylor's integral remainder on the real line has modulus at most
+\[
+ \frac{(12\pi Q/q)^{k_q}}{k_q!}
+ \le \left(\frac{12\pi e_0 Q}{qk_q}\right)^{k_q}\le2^{-k_*}
+ \quad (|\beta|\le Q/(qN)).
+\]
+Equality of the zeroth moments already gives exact rational samples.
+
+\subsection{The binary choices}
+Write $u_i=u(6i-1)$, $v_i=u(6i+1)$. Split off disjoint groups of unmarked eligible cells indexed by $j=0,\ldots,b-1$, with
+\[
+ b=\lceil\log_2(H+1)\rceil,\qquad
+ m_j=\left\lceil N^{99/100}+8\cdot2^j L/(\kappa_0 c_z)\right\rceil .
+\]
+They fit by Lemma~\ref{lem:capacity}, since $\sum m_j\ll LN^{99/100}+N/(L c_z)=o(M)$. Elsewhere use a common exclusive cell with probabilities $u_i,v_i$ for left only and right only. In group $j$ draw two independent right bits $b_i^0,b_i^1$ of mean $v_i$. Draw one shared left bit $a_i$. It is zero when $b_i^0=1$. For $t_j=2^j/m_j$ use
+\begin{equation}\label{eq:joint}
+ \Pr(a_i=1\mid b_i^0=0,b_i^1=1)=\frac{t_j}{(1-v_i)v_i},\qquad
+ \Pr(a_i=1\mid b_i^0=b_i^1=0)=\frac{u_i-t_j}{(1-v_i)^2}.
+\end{equation}
+These lie in $[0,1]$ since $u_i,v_i\sim\kappa_0c_z/L$ there and $t_j\le\kappa_0c_z/(8L)$. The left marginal is $u_i$. Choice zero gives no pair and choice one gives a pair with probability $t_j$. All cells are independent. Every one of the $2^b=O_D(N)$ choices of one right array per group has the prescribed marginals.
+
+Require equal records \eqref{eq:record} for the two right sets separately in each group. Independence and Cauchy--Schwarz give collision probability at least $|\mathcal R|^{-b}$, since $\sum_y\Pr(y)^2\ge1/|\mathcal R|$ in each group. By \eqref{eq:entropy} this is at least
+\begin{equation}\label{eq:budget}
+ \exp\{-O(N^{20/21}L^2)\}.
+\end{equation}
+The left draw does not change this marginal probability. In particular it suffices that the union of all unwanted events have probability $\ll\exp(-cN^{24/25})$, because $24/25>20/21$.
+
+Use $\eta=N^{-1/50}$ in Section~\ref{sec:affine} for a fixed list of test parameters and every group choice. Require also that both the number of pairs with choice one in each group and the number of $(b_i^0,b_i^1)=(0,1)$ cells be within $N^{49/50}$ of their means. Bounded differences gives the stated failure bound, allowing a smaller $c$. The latter mean is $\sum v_i(1-v_i)\gg m_j c_z/L$, at least twice $2^j$ and much larger than $N^{49/50}$. Thus we may adjust the common left bits on $(0,1)$ cells to obtain exactly $2^j$ pairs with choice one. This takes at most $bN^{49/50}$ edits in total and creates no pair with choice zero. All edited labels are eligible. Each normalized affine count changes by $O(LN^{-1/50})$.
+
+Choose the groups by the binary expansion of $h$. The common left side and the unchanged records give (i) and (iii), since the symmetric difference of any two right sets has at most $2N$ integers. The edits need not preserve the input probability law. The resulting arrays are deterministic. Below we add further high-probability conditions before making this choice. For all fixed lists at once, enumerate the integer test parameters, let the first $j$ lists be required beyond a sufficiently large increasing threshold $N_j$, and use the longest available initial segment. This diagonal choice also works on the specified set of scales.
+
+\subsection{Separation from all prime-supported reports}\label{sec:away}
+We prove Theorem~\ref{th:main}(iv). There is room in the same probability bound for one more linear test. For each hybrid $X$ require
+\[
+ \left|\sum_{n\in I}P(n)(X(n)-w(n))\right|\le N^{49/50}.
+\]
+The sum is centred before conditioning. Changing a cell changes it by at most two, so bounded differences gives failure probability $\ll\exp(-cN^{24/25})$, also after the polynomial union over hybrids with $c$ reduced. This is negligible compared with \eqref{eq:budget}. The final edits are on unmarked cells, so they do not meet $\Pi$. As $\max w\ll c_z/L=o(1)$, we have $\sum PX_h=o(N/L)$. The singleton affine test gives $\sum X_h\sim2N/L$. Hence uniformly in $h$,
+\[
+ \sum_{n\in I\setminus\Pi}X_h(n)\sim 2N/L,\qquad
+ \norm{X_h-P}_1\sim4N/L.
+\]
+For every $0\le Z\le P$, \eqref{eq:facemass} now gives
+$\mathcal U(y_*-\Phi Z)\ge(2+o(1))N/L$.
+The bounded coefficient norm proves the discrete separation. For the arc estimate replace $U$ by $VU$ with $V$ from the proof of Theorem~\ref{th:dual}. This still vanishes on primes and is bounded below by a positive constant on eligible composites. Interval averaging costs $O(\sqrt N)$, as before. This proves \eqref{eq:away}.
+
+The separation concerns the common report itself. Every admissible mask with that report must lie outside the prime-supported face. The asymptotic for the number of composite entries was proved for the chosen representatives.
+
+\paragraph{Larger denominator ranges.}
+The construction also works with $Y\le Q\ll N^\theta$ and $k_*=\lfloor N^\xi\rfloor$ for fixed $\theta\ge1/3$, $\xi>0$, $\theta+\xi<1/2$. Indeed choose $0<\gamma<1/2-\theta-\xi$, replace $1/50$ by $\gamma$, $49/50$ by $1-\gamma$, and $99/100$ by $1-\gamma/2$. The logarithm of the reciprocal collision probability is $O(N^{2\theta+2\xi}L^2)=o(N^{1-2\gamma})$, and the group sizes still fit. The next estimate then gives the pairwise spectral bound $O(N^{-\gamma/2})$. The divisor test continues to use just the first $\lceil Y\rceil$ denominators.
+
+\subsection{A polynomial saving between the constructed spectra}\label{sec:power}
+Write $D_a=\diag(a)$ and similarly for $b$. Let $P^0$ denote $P_{ij}$ in \eqref{eq:K} with the two inner arrays replaced by their marginals. Its entries are bounded by $O(N)$. For $i\ne j$ the two factors in an inner summand use distinct cells, so its expectation is exactly the corresponding product. The mask removes $i=j$. Each cell affects at most two inner summands. Bounded differences, uniformly over the polynomial list of $G,i,j$ and group choices, gives
+\[
+ \max_{ij}|P_{ij}-P^0_{ij}|\le N^{49/50}
+\]
+before edits with failure within \eqref{eq:budget}'s allowance. Only $O(N)$ cutoffs yield nonzero matrices. After edits the bound is $O(LN^{49/50})$. Thus $K$ is within $O(LN^{2-1/50})$ in operator norm of $D_aP^0D_b$.
+
+Before compressing by $D_a$, each entry of $P^0(D_b-D_v)(P^0)^\top$ is a sum of independent centred bits times coefficients $O(N^2)$, where $D_v=\diag(v_i)$. The same estimate bounds every entry by $O(N^{3-1/50})$ on the same event. There are no right edits. Multiplication on both sides by the common $D_a$ cannot increase operator norm, irrespective of dependence. Hence the squared singular values of $D_aP^0D_b$ are within $O(N^{4-1/50})$ of the ordered eigenvalues of the common matrix
+\[
+ D_aP^0D_v(P^0)^\top D_a .
+\]
+Hermitian min--max and $|\sqrt x-\sqrt y|\le\sqrt{|x-y|}$ prove the pairwise bound of (ii).
+
+\subsection{Comparison with the prime spectrum}\label{sec:gram}
+This step uses only the matching tests. Let $P_J$ project onto a column interval and $C_X=U_X P_J U_X^\top$. Expand $\norm{C_X-C_P}_{\HS}^2$. In variables $k,l,i,j$, idempotence leaves the six arguments
+\[
+ 6i-1,\quad6(k-i)+1,\quad6(l-i)+1,\quad
+ 6j-1,\quad6(k-j)+1,\quad6(l-j)+1.
+\]
+Their slopes are pairwise nonproportional. Each set of masks splits into a bounded number of convex pieces. The two pure sums and the mixed sum have a common prime term with coefficients $1,1,-2$. Hence uniformly in $J,G$,
+\begin{equation}\label{eq:gram}
+ \norm{C_X-C_P}_{\HS}\ll_F N^2 L^{-F},
+\end{equation}
+by requesting exponent $2F$ before taking the square root. Interchange the signs for $V$.
+
+Partition $\mathcal I$ into $b_0=\lceil L^B\rceil$ consecutive intervals of comparable lengths. Round the outer mask on each block pair by testing representatives. Only $O(N/b_0+1)$ entries per row change, by $O(N)$ each. The Frobenius cost is $O(N^2/\sqrt{b_0})$. Stack the matrices $UP_J$ vertically as $D$, and $VP_J$ as $E$. The rounded matrix is $D^\top Z E$ with blocks of $Z$ zero or identity, so $\norm Z_\op\le b_0$ and $\norm D_\op,\norm E_\op\ll N$. The row Grams $DD^\top,EE^\top$ are block diagonal because the projections have disjoint supports.
+
+First replace $D$ by the prime stack. By \eqref{eq:gram} and min--max applied to $E^\top Z^\top DD^\top ZE$, the squared singular values move by $O_F(N^4 b_0^2 L^{-F})$. Next replace $E$ using the reversed product. Take square roots, choose $B$ larger than twice the desired saving, then increase $F$. Undo the rounding. This completes the proof of Theorem~\ref{th:main}. The argument also applies to a bounded deterministic outer multiplier approximable by the same blocks to pointwise error $O(1/b_0)$ off $O(N/b_0+1)$ entries per row.
+
+\paragraph{Alternating words and tensor powers.}
+In a cyclic trace word in $K,K^\top$, consecutive equal orientations require $a_i b_i$ at that vertex. Alternation gives $\sum_j s_j(K)^{2d}$ at length $2d$. For $d=1$ expand the squared entries of $K$, using the six indices $i,j,l,l+j-i,m,m+j-i$ with the respective signs $-,+,-,+,-,+$. The slopes are pairwise nonproportional. Thus $\norm{K/N^2}_{\HS}^2\ll L^{-6}$ by \eqref{eq:forms}, and the normalized second moment matches to arbitrary logarithmic order. For fixed $d\ge2$ factor differences of powers and use this squared sum and the maximum norm bound.
+
+For $K/N^2$ the top singular value is below $1/2$ eventually, even from $n_0^2/N^2$. If two ordered lists differ by $\delta$, their degree $k$ product lists in matching multi-index order differ by at most $k2^{1-k}\delta\le\delta$. Sorting is a contraction in maximum norm by the order-statistic inequalities. Thus even the supremum over \emph{all} degrees has this bound for the specified absolute normalization. Each list has $n_0^k$ entries. This observation says nothing about precision relative to tiny individual entries, access to singular vectors or unrestricted operations on exact data.
+
+\subsection{Multiplicity at every prescribed count}\label{sec:layers}
+The construction has more freedom than the choice of one representative for each $h$. Put $T_N=N\log L/L$.
+
+\begin{theorem}[Many masks at each count]\label{th:layers}
+On the main-class scales of Theorem~\ref{th:main}, one can choose a single $y_*$ and families $\mathcal X_h$ of distinct binary masks in the main class, $0\le h\le H$, such that
+\[
+ \Phi X=y_*,\qquad r_X=h\quad(X\in\mathcal X_h),\qquad
+ \log|\mathcal X_h|=(2+o(1))T_N
+\]
+uniformly in $h$. Parts (ii)--(iv) of that theorem hold across the whole union. All masks agree on the marked cells. There are subfamilies $\mathcal Y_h\subseteq\mathcal X_h$ with
+$\log|\mathcal Y_h|=(1+o(1))T_N$ for which (i) also holds across the union, including a single common left array. Both leading constants are optimal at the given total and side masses.
+\end{theorem}
+
+\begin{proof}
+Use deterministic tie breaking for the repairs. Add two conditions to the product experiment. First require the number of occupied positions in marked cells to be within $N^{49/50}$ of its mean. This mean is $O(Nc_z/L^{3/2})=o(N/L)$ by the marked-cell bound in Section~\ref{sec:capacity}. Second, for the pre-repair left mask $a^-$ require every entry of
+\[
+ (P^0)^\top(D_{a^-}-D_u)P^0
+\]
+to have modulus at most $N^{3-1/50}$, uniformly in $G$, where $D_u=\diag(u_i)$. As in Section~\ref{sec:power} each entry is a sum of independent centred bits with coefficients $O(N^2)$. Both requirements cost failure probability $\ll\exp(-cN^{24/25})$ including the polynomial union. By \eqref{eq:budget} the event that all good conditions and the group collisions hold still has probability at least $\exp(-o(T_N))$.
+
+On that event fix three records by taking a most probable joint value.
+\begin{enumerate}[label=\textnormal{(\alph*)}]
+\item Take \eqref{eq:record} for the entire repaired $X_0$, including both sides. This record is common to every hybrid in the outcome. Its log cardinality is $O(N^{20/21}L)=o(T_N)$ by \eqref{eq:entropy}.
+\item Record the signed repair vector $a-a^-$. Its support has size at most $bN^{49/50}$, so specifying signs and positions costs $O(N^{49/50}L^2)=o(T_N)$ in log cardinality.
+\item Record the occupied positions on both sides of the marked cells. Their number $k$ is $o(N/L)$ and $k\log(2eN/k)=o(T_N)$, so the log cardinality is $o(T_N)$ by $\binom{n}{k}\le(en/k)^k$.
+\end{enumerate}
+The retained event still has probability at least $\exp(-o(T_N))$. In particular it is the same event for every $h$. The first record fixes the rational report and both side masses by the classes modulo six. The Taylor argument gives the arc bound between any two outputs. In particular their total mass is $s\sim2N/L$.
+
+Let $\mathcal X_h$ be the set of possible final masks at the fixed choice of groups encoding $h$ on this event. An output of mass $s$ and count $h$ occupies $s-h$ cells. Before repairs it must occupy at least $s-h-bN^{49/50}=(2+o(1))N/L$ cells. For a fixed hybrid under the original product law, the probability of any specified occupied state in a cell is at most $u_i+v_i\ll c_z/L$. Since $\log c_z=o(\log L)$, independence bounds each possible pre-repair atom by $\exp(-(2-o(1))T_N)$. The fixed repair vector recovers the entire pre-repair mask from the final one. Dividing the lower probability bound for the retained event by this unconditional upper bound proves the desired lower bound on $|\mathcal X_h|$. The reverse bound follows from $\binom{2N}{s}$. All estimates are uniform since $H=o(N/L)$.
+
+It remains to check the polynomial spectral comparison across separate outcomes. The last Gram matrix of Section~\ref{sec:power} has the same eigenvalues as
+\[
+ D_{\sqrt v}(P^0)^\top D_a P^0D_{\sqrt v},\qquad
+ D_{\sqrt v}=\diag(\sqrt{v_i}).
+\]
+Indeed these are the two Grams of $D_a P^0D_{\sqrt v}$. In the difference between outcomes the common signed repair cancels. The second added condition bounds the entrywise difference by $2N^{3-1/50}$, hence the operator difference by $O(N^{4-1/50})$. The same square-root estimate proves (ii) across the union. The remaining affine estimates and the separation proof apply to every retained outcome.
+
+Finally fix a most probable repaired left array on the retained event, again before selecting $h$. The single-form tests for $6i-1$ and $6i+1$ give $(1+o(1))N/L$ occupied entries on each side. There are at most $\exp((1+o(1))T_N)$ such left arrays. The resulting subevent has probability at least $\exp(-(1+o(1))T_N)$. The same atom bound gives $\exp((1-o(1))T_N)$ outputs per count, and the right mass gives the matching upper bound. The marked bits were fixed in (c), so all conclusions of (i) hold simultaneously.
+\end{proof}
+
+\section{A second coupling with small changes}\label{sec:path}
+The following construction gives the sharp order of the two-coordinate threshold. It also improves the comparison between the $K$ reports if exact Fourier agreement is not required.
+
+\begin{prop}\label{prop:path}
+On the scales of Lemma~\ref{lem:capacity} there is a family satisfying Theorem~\ref{th:main}(i) and the prime matching statements of (ii) such that
+\[
+ \norm{X_h-X_g}_1=2|h-g|,\qquad
+ \max_{h,g,G}\norm{\mathcal K(X_h)-\mathcal K(X_g)}_\infty
+ \ll N^{-1/2}L^{1/2}.
+\]
+One may take $H=\lfloor M\min_{i}\min(u_i,v_i)\rfloor$, minimizing over the $M$ unmarked eligible cells, so $H\sim A_N L/(\kappa_0 c_z)$. The law used here retains the exact individual marginals at each $h$.
+\end{prop}
+\begin{proof}
+Set $q_0=H/M$. Choose two disjoint ordered lists of $H$ cells each, uniformly from the $M$ cells. In list one use $10$ changing to $11$ at the first $h$ positions. In list two use $01$ changing to $00$ at the first $h$ positions. On the remaining cells of this pool draw $10,01,00$ independently across cells with probabilities
+\[
+ \frac{u_i-q_0}{1-2q_0},\qquad \frac{v_i-q_0}{1-2q_0},\qquad
+ \frac{1-u_i-v_i}{1-2q_0}.
+\]
+Other cells are exclusive as before. Keep these draws for every $h$. This gives the claimed distance, marginals, totals and counts exactly.
+
+For fixed $h$ the law is equivalently independent categorical roles with probabilities proportional to $(h,H-h,h,H-h,M-2H)$, conditioned on these exact role counts. The conditioning event has probability at least $(M+1)^{-4}$ by successive binomial modes at integer means. Before conditioning the marginals are as above. Hence polynomial unions may be taken using sufficiently large polynomial tail savings. This proves the matching assertions by the preceding arguments and gives $\max|P_{ij}-P^0_{ij}|\ll\sqrt{NL}$ simultaneously. We detail how to avoid the square-root loss in the other step.
+
+Let $p_j$ be the columns of $P^0$, $R^2=C N^3$ a bound on their squared lengths, $A_0=\sum_j v_jp_jp_j^\top$ and $E_0=\sum_j(b_j-v_j)p_jp_j^\top$. For $\tau\ge\tau_0=C_1 R^2 L$ whiten the summands of $E_0$ on both sides by $(A_0+\tau I)^{-1/2}$. Each whitened summand has norm at most $R^2/\tau$ and the sum of expected squares is at most $(R^2/\tau)I$, since $\operatorname{Var}(b_j)\le v_j$. Matrix Bernstein \cite[Theorem 6.1]{Tropp} for both signs gives
+\[
+ -\delta_\tau(A_0+\tau I)\preceq E_0\preceq\delta_\tau(A_0+\tau I),
+ \qquad \delta_\tau=\sqrt{\tau_0/\tau},
+\]
+with any required polynomial tail by increasing $C_1$, simultaneously on the dyadic grid from $\tau_0$ through a point above $C' N^4$. Here $\preceq$ is positive semidefinite order. All statements survive the conditioning and union over $h,G$.
+
+Compress by the same $D_a$ on both sides. If $\lambda$ is the $j$th eigenvalue of $D_aA_0D_a$, choose a grid point in $[\max(\lambda,\tau_0),2\max(\lambda,\tau_0)]$. Since $1-\delta_\tau\ge0$, min--max bounds its displacement by $\delta_\tau(\lambda+\tau)$. The square roots then differ by $O(\sqrt{\tau_0})$, dividing by $\sqrt\lambda$ when $\lambda\ge\tau_0$ and using the direct bound otherwise. This and the inner entry estimate give the assertion.
+\end{proof}
+
+
+\section{Identifying the labels}\label{sec:gap}
+We prove Theorem~\ref{th:gap}. Put $m=N/L$, $\sigma=N^2/L^3$, $R=N/3$, $x_i=i/R-2$ and $\delta=G/R$. For integral $N$, all $x_i$ lie in $[0,1]$. For either main cutoff, $\delta<1/25$ eventually. The continuum kernel is
+\begin{equation}\label{eq:kappa}
+ k(x,y)=\1_{|x-y|\ge\delta}\int_0^1
+ \1_{\{0\le z'+y-x\le1,\ |z'-y|\ge\delta,\ |z'+y-2x|\ge\delta\}}\,dz'.
+\end{equation}
+It is symmetric by $z'\mapsto z'+y-x$. Away from the diagonal exclusion, $k(x,y)\ge 1-|x-y|-4\delta$. Thus
+\begin{equation}\label{eq:positive}
+ \int_0^1 k(x,t)k(y,t)\,dt
+ \ \ge\ (1/2-4\delta)(1/4-4\delta)^2>c>0.
+\end{equation}
+Take $t\in[1/4,3/4]$ outside the two excluded intervals. This works at the very ends of the window.
+
+\begin{lemma}[Uniform two-step bounds]\label{lem:two}
+We have $|A|,|B|\asymp m$ and
+\[
+ (KK^\top)_{ij}\asymp \sigma^2/m\quad(i,j\in A),\qquad
+ (K^\top K)_{ij}\asymp \sigma^2/m\quad(i,j\in B).
+\]
+\end{lemma}
+\begin{proof}
+The singleton counts follow from \eqref{eq:forms} or the prime number theorem in the two progressions. For $i,j\in A$ expand $\sum_s b_s P_{is}P_{js}$. The five labels in the three variables $s,l,t$ are
+\[
+ 6s+1,\quad6l-1,\quad6(l+s-i)+1,\quad
+ 6t-1,\quad6(t+s-j)+1.
+\]
+Their slopes are pairwise nonproportional even if $i=j$. At two and three all are units. For $p\ge5$ choose $s$ avoiding one residue and each other variable avoiding at most two. The normalized product is bounded below uniformly since for large $p$ each factor is $1+O(p^{-2})$. Each absolute-value condition splits into two half-spaces. The scaled volume is \eqref{eq:positive} up to $O(1/N)$, since all physical endpoints shift by $O(1/N)$ in scaled coordinates. Thus the answer is comparable to $N^3/L^5$. For the transposed product, use $6s-1$ and the pairs indexed by $l,l+i-s$ and $t,t+j-s$ with signs $-,+$. The same calculation applies by symmetry of $k$.
+\end{proof}
+
+\paragraph{Finite uniform promise.}
+For this section it suffices, at each $N$, to require error $\le L^{-10}$ in \eqref{eq:aff} for $1\le d\le3$, $1\le t\le5$, $C_0=200$. These cover the preceding sums and the pinned three-form sums below, with a fixed number of convex pieces. Impose also support coprime to six, or either stronger support restriction of Section~\ref{sec:model}. The estimates are uniform on this finite-scale class. It contains the respective constructed families for all sufficiently large allowed $N$.
+
+\begin{proof}[Proof of Theorem~\ref{th:gap}]
+Restrict $S$ to $A\cup B$. All entries are nonnegative. By the lemma and row Cauchy--Schwarz,
+\[
+ 0\le (S^2)_{ij}\ll\sigma^2/m,\qquad
+ (S^2)_{ij}\gg\sigma^2/m\quad\text{if }i,j\text{ belong to the same side}.
+\]
+Hence $\lambda_1=s_1(S)\asymp\sigma$, by row sums above and a constant test vector on one side below. Take a nonnegative unit eigenvector $f$ for $\lambda_1$. From $S^2 f=\lambda_1^2 f$ we get $\norm f_\infty\ll m^{-1/2}$. If $h=r_X>0$, every entry of $S^4$ is at least $c h\sigma^4/m^2$, by summing through $T$. In particular $f>0$. With a small absolute $c_1>0$,
+\[
+ \lambda_1^{-4}S^4-c_1(h/m)ff^\top
+\]
+is entrywise nonnegative and sends $f$ to $(1-c_1h/m)f$. Its spectral radius is at most $1-c_1h/m$, by conjugating with $\diag(f)$ and bounding row sums. On $f^\perp$ the subtraction vanishes. Thus $(s_2(S)/\lambda_1)^4\le1-c_1h/m$.
+
+For the reverse bound, reverse the sign of $f$ on $B\setminus A$ to obtain $g$. Every nonzero edge outside $T$ now has opposite signs. The other edges cost at most
+\[
+ 0\le g^\top Sg+\lambda_1
+ \le4\sum_{i\in T}f_i(Sf)_i\ll\lambda_1 h/m .
+\]
+The least eigenvalue is nonpositive because the diagonal vanishes. Therefore $s_2(S)\ge-\lambda_{\min}(S)\ge \lambda_1-O(\lambda_1 h/m)$. At zero overlap the sign reversal gives exact pairing. This proves \eqref{eq:gap}.
+
+An error $\eps$ in each coordinate moves the gap by at most $2\eps$, so a sufficiently small constant times $h/(NL^2)$ suffices for the promised decision. To prove necessity in order, use $X_0,X_h$ from Proposition~\ref{prop:path}. They differ in $2h$ labels. Each changed monomial in $K$ is present in at least one of the two arrays. Charge it there to one changed label. Fixing any one of $i,j,l,l+j-i$ leaves three nonparallel forms in two variables, so \eqref{eq:forms} bounds the sum of absolute entry changes by $O(hN^2/L^3)$. Use the Rayleigh principle with the respective nonnegative maximizing vectors, whose squared suprema are $O(1/m)$. It follows that the first singular values of the two $S$ matrices differ by $O(hN/L^2)$. The upper gap bound gives the same for the second. Their normalized reports admit a common midpoint at error $O(h/(NL^2))$. This converse concerns exactly the two coordinates.
+\end{proof}
+
+\begin{cor}[Relative normalization at the top]\label{cor:relative}
+For either main cutoff, the tensor comparison in Section~\ref{sec:gram} also holds with each $K$ divided by its own top singular value, uniformly in degree, at cost $O(L^3)$ times the discrepancy of $\mathcal K$.
+\end{cor}
+\begin{proof}
+On $A$ the entries of $KK^\top$ are comparable to $\sigma^2/m$, so $s_1(K)\asymp\sigma$. The rank-one subtraction just used, now on $KK^\top/s_1(K)^2$ with its positive unit eigenvector, gives $s_2(K)/s_1(K)\le1-c$ uniformly. Top ratios equal one. In each tensor product only the $d$ non-leading entries cost error, with multiplier $d(1-c)^{d-1}=O(1)$, or zero cost when $d=0$. Division by the top value costs $O(L^3)$, and sorting preserves the bound.
+\end{proof}
+
+\section{Cubic detection and calibrated counting}\label{sec:cubic}
+\subsection{Deleting the tested site}
+Let $D_b=\diag(b)$ and $J=I_{n_0}-2D_b$. Since $KD_b=K$,
+\[
+ JK+KJ=-2D_bK,\qquad
+ \tfrac14\norm{JK+KJ}_{\HS}^2=\sum_{s\in T}\sum_j K_{sj}^2 .
+\]
+For either main cutoff, under the finite affine promise of Section~\ref{sec:gap}, each summand $(KK^\top)_{ss}$ is comparable to $N^3/L^5$ by Lemma~\ref{lem:two}. Hence
+\begin{equation}\label{eq:frob}
+ \tfrac14\norm{JK+KJ}_{\HS}^2\asymp r_X N^3/L^5 .
+\end{equation}
+Both this squared norm and the unnormalized gap $s_1(S)-s_2(S)\asymp r_X N/L^2$ are linear in $r_X$ up to constants. The norm uses the labelled matrix and $D_b$. The gap uses just two singular values after identification.
+
+If $T$ is empty, $JSJ=-S$. Cyclicity and transposition give
+\begin{align}
+ \tr S^3&=2\tr K^3+6\tr(K^2K^\top),\label{eq:cube}\\
+ \tr(K^2K^\top)&=\sum_s a_sb_s F_s,\qquad
+ F_s=\sum_{i,j}a_i b_j P_{is}P_{sj}P_{ij} .\label{eq:F}
+\end{align}
+All summands are nonnegative. Define $F_s^\circ$ by setting both bits at $s$ to zero inside $F_s$ alone. For each complete candidate cell the eight arguments, in variables $i,j,l,t,v$, are
+\begin{equation}\label{eq:eight}
+ \begin{gathered}
+ 6i-1,\quad 6j+1,\quad 6l-1,\quad6(l+s-i)+1,\\
+ 6t-1,\quad6(t+j-s)+1,\quad6v-1,\quad6(v+j-i)+1 .
+ \end{gathered}
+\end{equation}
+A use of site $s$ fixes a nontrivial linear equation, so $0\le F_s-F_s^\circ\ll N^4$ uniformly. Denote by $V_s$ the integral in \eqref{eq:forms} over these arguments in $I$ with all three masks in each of the three $P$ factors. Interpret $I$ as the corresponding open real interval in integrals.
+
+\begin{prop}[Pinned coefficient]\label{prop:pinned}
+For any family with full affine matching as in Section~\ref{def:aff} and each fixed $F>0$, uniformly at every complete candidate,
+\[
+ F_s^\circ=\beta_s V_s+O_F(N^5 L^{-F}),\qquad
+ V_s=R^5 L^{-8}\bigl(B(x_s)+O(1/L)\bigr),
+\]
+where
+\begin{align*}
+ B(x)&=\int_{[0,1]^2} k(y,x)k(x,t)k(y,t)\,dy\,dt\asymp1,\\
+ c_p&=1-(p-1)^{-2},\qquad d_p=((p-1)(p-2))^{-1},\\
+ \beta_*&=3^8\prod_{p\ge5}c_p^3(1+3d_p+3d_p^2),\\
+ \beta_s&=\beta_*\prod_{\substack{p\ge5\\p\mid(6s-1)(6s+1)}}
+              \frac{1+2d_p+d_p^2}{1+3d_p+3d_p^2}\asymp1 .
+\end{align*}
+\end{prop}
+\begin{proof}
+The slopes of \eqref{eq:eight} are pairwise nonproportional. Apply \eqref{eq:forms} after splitting the nine inequalities. Two and three give $3^8$. For $p\ge5$ condition on the units $u'=6i-1$, $v'=6j+1$, whose individual normalized factors cancel. Each of the three remaining variables avoids two residues, giving $c_p$, except when the two coincide, giving an extra factor $1+1/(p-2)$. The coincidence events are
+\[
+ u'=6s+1,\qquad v'=6s-1,\qquad u'=v'\pmod p .
+\]
+With two unit endpoints their probabilities are $1/(p-1)$, their pairwise intersections have probability $1/(p-1)^2$, and the triple is impossible. If one endpoint vanishes, one event disappears. Expansion gives exactly the factors displayed. All deviations from one at large $p$ are $O(p^{-2})$. For a selected rough pair $\beta_s=\beta_*(1+O(1/z))$.
+
+Scale the five variables by $x_i=i/R-2$ and similarly for the others. The endpoint shifts have volume cost $O(1/N)$ and $\log\psi_j=L+O(1)$. This gives $B$. For positivity use \eqref{eq:positive} on two of the kernels, then integrate the remaining row over the central half outside its deleted interval.
+\end{proof}
+
+For the real matrix the cyclic term is harmless even at one pair. At fixed $s\in T$, drop the restriction $i,j\in T$ after Cauchy--Schwarz, retaining one bit at each site. Its contribution is bounded by
+\[
+ r_X\left(\sum_{i,j}a_i b_j P_{is}^2P_{sj}^2P_{ji}^2\right)^{1/2}
+ \ll r_X N^4/L^7 .
+\]
+The square expands into fourteen forms in eight variables. Each of the three pairs in \eqref{eq:eight} has two independent copies of its summation variable, with the last shift reversed to $i-j$. Their slopes remain pairwise nonproportional. Hence $\tr K^3\ll r_X^2N^4/L^7$. For $z$-rough matching families, $r_X=o(N/L)$ follows by excluding each fixed finite set of primes on the opposite endpoint and applying singleton tests in fixed residue classes. Indeed, for the prime reference in the singleton comparison, each $5\le p\le Z_0$ removes one of $p-1$ unit classes through the condition $p\nmid 6i+1$. The remaining proportion $\prod_{5\le p\le Z_0}(1-1/(p-1))$ tends to zero after $N\to\infty$. Thus for the rough families and $P$,
+\begin{equation}\label{eq:realmain}
+ \tr S^3=(6\beta_*+o(1)) R^5 L^{-8}\sum_{s\in T}B(x_s).
+\end{equation}
+Even without roughness the uniform bounds and $r_X\ll N/L$ give $\tr S^3\asymp r_XN^5/L^8$. For sufficiently large windows zero overlap, zero cubic trace and spectral symmetry about zero are equivalent. The proof uses positivity of the coefficient at every site, including after deletion.
+
+\subsection{Removing the location bias}
+A rotated Hermitian part separates the transitive and cyclic triangles. For any real matrix $M$ put $S_\theta(M)=e^{i\theta}M+e^{-i\theta}M^\top$. Then
+\[
+ \tr S_\theta(M)^3=2\cos(3\theta)\tr M^3+6\cos\theta\,\tr(M^2M^\top).
+\]
+At $\theta=\pi/6$ the cyclic term disappears. To count without the factor $B(x_s)$ we use a deterministic multiplier, the same for every input.
+
+Put $\rho(x)=L/\log(6R(2+x))$, $m_\rho=\int_0^1\rho$, and $t(x)=m_\rho^{-1}\int_0^x\rho$. Let $k_\rho$ be \eqref{eq:kappa} with integrand multiplied on the allowed set by $\rho(z')\rho(z'+y-x)$. Define
+\[
+ W(x,y)=
+ \begin{cases}
+ 1/k_\rho(x,y),&\|t(x)-t(y)\|_\T\ge1/4,\\
+ 0,&\text{otherwise},
+ \end{cases}
+ \qquad K^w_{ij}=W(x_i,x_j)K_{ij}.
+\]
+Here $w$ in the superscript denotes a matrix weight only. On the first set $1/5\le|x-y|\le4/5$ eventually, since $t'=1+O(1/L)$. Thus $k_\rho\gg1$ there. The weight is uniformly bounded and Lipschitz off its jump curves on each side. Indeed the integration limits are piecewise affine and $\rho$ has bounded derivative. At fixed $x$, its transition points in $y$ are on graphs with uniformly bounded slopes. Hence the block approximation in Section~\ref{sec:gram} applies to $K^w$ as well as $K$.
+
+\begin{theorem}[Count estimator]\label{th:cal}
+For the matching rough families, including the primes, set
+\[
+ Z_X=S_{\pi/6}(K^w)/N^2,\qquad
+ c_N=\frac{3\sqrt3\,\beta_*}{16\cdot3^5}\,m_\rho^2.
+\]
+For every fixed $F>0$,
+\[
+ \tr Z_X^3=\frac{c_N r_X}{NL^8}\bigl(1+O_F(L^{-F})\bigr).
+\]
+From the $n_0$ real eigenvalues of $Z_X$ at maximum absolute error $\eps$ there is an estimate $\widetilde r$ with
+\begin{equation}\label{eq:estimate}
+ |\widetilde r-r_X|\ll_F r_X L^{-F}+NL^2\eps .
+\end{equation}
+Thus $\eps=o(L^{-4})$ suffices for $o(A_N)$ error. A sufficiently small constant times $1/(NL^2)$ suffices to distinguish zero from any positive count.
+\end{theorem}
+\begin{proof}
+In \eqref{eq:F} insert $W(x_i,x_s)W(x_s,x_j)W(x_i,x_j)$. The coefficient estimate with exact logarithms extends to this multiplier. Subdivide $i,j$ into $b_0=\lceil L^B\rceil$ intervals each. On ordinary boxes the oscillation is $O(1/b_0)$. The jump boxes account for $O(N^5/b_0+N^4)$ tuples, uniformly even with $s$ fixed. Use a sufficiently large $B$ and then a sufficiently large saving for the $O(b_0^2)$ tests. Replacing the $\pm1$ shifts in the real logarithms and endpoints costs $O(1/N)$ after scaling out $R^5L^{-8}$. The mask with fixed $s$ uses the actual $x_s$. The three $k_\rho$ factors now cancel against the three inverse weights wherever all circular masks hold. The remaining two densities are $\rho(x_i)\rho(x_j)$. Change variables by $t$ and translate on the unit circle to put $t(x_s)$ at zero. The allowed area is
+\[
+ \big|\{(u,v)\in[1/4,3/4]^2:|u-v|\ge1/4\}\big|=1/16 .
+\]
+This leaves $m_\rho^2/16$ independent of $s$. Use the selected-site estimate for $\beta_s$ and the rotation identity. Every error is per selected site, giving exact zero for an empty sum.
+
+For measured real values $y_j$ use $x_j=\operatorname{sgn}(y_j)(|y_j|-\eps)_+$. For each true eigenvalue $\lambda_j$, $|x_j|\le|\lambda_j|$ and $|x_j-\lambda_j|\le2\eps$. Consequently the cubed sum changes by at most $6\eps\sum\lambda_j^2\ll\eps L^{-6}$ by the six-form estimate and boundedness of $W$. Take $\widetilde r=NL^8\sum x_j^3/c_N$. This proves \eqref{eq:estimate} without paying a dimension factor for noise at zero eigenvalues.
+\end{proof}
+
+The following comparison keeps the output length and norm fixed while changing the operator. Theorem~\ref{th:gap} demonstrates that the identification of labels alone already makes a decisive difference, even with unsigned data.
+
+
+\begin{cor}[Equal length and equal absolute error]\label{cor:matched}
+Fix $D>0$ and the main scales of Theorem~\ref{th:main}. On the main support class require $r_X\le H=\lfloor D A_N\rfloor$ and errors at most $L^{-40}$ in \eqref{eq:aff} for $d\le5$, $t\le8$, $C_0=200$. Consider two ordered reports of $n_0$ real numbers, each at maximum error $L^{-5}$.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Report & Worst-case absolute error for estimating $r_X$\\
+\midrule
+Singular values of $K^w/N^2$ & Exactly $H/2$ for large $N$\\
+Eigenvalues of $S_{\pi/6}(K^w)/N^2$ & $O(N/L^3)=o(A_N)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{cor}
+\begin{proof}
+Theorem~\ref{th:main} supplies all counts including the two extremes, and the block comparison of Section~\ref{sec:gram} works for $W$. Thus a single singular report suffices for the lower bound. The constant $H/2$ attains it. For the second report use $b_0=\lceil L^{12}\rceil$ in the proof of Theorem~\ref{th:cal}. The normalized coefficient error is $O(L^{-12}+L^{24-40})$, hence $O(L^{-4})$ relative to its $L^{-8}$ scale. The six-form bound is covered by the same promises. The estimator now gives $O(HL^{-4}+NL^{-3})$.
+\end{proof}
+This is a separation of two measurement maps with a shared input class and error convention. In particular it compares neither the bit cost of producing the matrices nor the time to compute their spectra.
+
+\section{Shifted tests and arithmetic parity}\label{sec:shift}
+\subsection{A local identity and an exact loss of sign}
+Let $R_s=\1_{6s+1\in I}R_Y(6s+1)$. A survivor has at most two factors with multiplicity, because three factors above $Y$ would exceed $6N$. Thus for the actual primes
+\[
+ b_s=R_s(1-\lambda(6s+1))/2,\qquad
+ 2\tr(K^2K^\top)=\sum_s a_sR_sF_s\bigl(1-\lambda(6s+1)\bigr).
+\]
+Replacing $F_s$ by $F_s^\circ$ preserves the strict positivity test, by Proposition~\ref{prop:pinned}. The cutoff $Y$ is much larger than $z$. Knowing the true parity of every selected integer at the latter cutoff does not imply the displayed prime identity for a comparison set.
+
+For a sign control let $E=\{s:a_sR_s=1\}$ and take the matrix $X'$ whose columns are translates $(b_{k-s})_k$ for $s\in E$. With nonzero $b$, linear independence follows from injectivity of multiplication by its Laurent polynomial. Set $Y'=(X'X'^\top)^{-1/2}X'$ on the range, so $Y'^\top Y'=I$. The operator
+\[
+ W'=Y'\diag(\lambda(6s+1):s\in E)Y'^\top
+\]
+is an involution on this range of dimension $d=|E|$. Its singular values there are all one and its negative dimension is $r_P$. At tensor degree $k$ the negative dimension is $(d^k-(d-2r_P)^k)/2$ by taking the trace. Compare signs at fixed $d$. The information loss here is exact because the sign was explicitly inserted.
+
+\subsection{External inputs isolated}
+We state the parts of \cite[Theorems 1, 3 and 7]{H} used here as hypotheses, denoted H1, H3 and H7. The version is dated 9 December 2026. We checked the statements and their applications. We have not independently established the estimates or verified the underlying formal development.
+
+Write $\ell=\log x$, $0<\eta<1/2$ fixed. All functions in the following suprema are multiplicative, bounded in modulus by one and allowed to depend on $x$. Nonpositive arguments are omitted.
+\begin{itemize}
+\item \textbf{H1.} For fixed affine arguments $a_i n+b_i$ with positive leading coefficients and $a_1b_2\ne a_2b_1$, and $g(p)=-1$ at all $p>\exp(\ell^{1-\eta})$,
+\[
+ \sum_{n\le x} g(a_1n+b_1) f(a_2n+b_2)\ll x\ell^{-1/2+\eta}.
+\]
+\item \textbf{H3.} For fixed $\nu\ne0$ and $\ell^{B_0}\le z'\le\exp(\ell^{1/2})$, with $B_0$ an absolute constant, the case of leading coefficient one gives
+\[
+ \sum_{p\le x}(\log p)f(p+\nu)
+ -\sum_{n\le x}\Lambda_{z'}(n) f(n+\nu)\ll x\ell^{-1/2+\eta}.
+\]
+\item \textbf{H7.} In both estimates, for $|f|\le F\le1$, $F$ nonnegative multiplicative, $0\le\delta_0\le1$, and fixed $E_0\ge0$ with
+\[
+ \sum_{y<p\le y'}F(p)/p\ \ge\
+ \delta_0\log(\log y'/\log y)-E_0
+ \quad(2\le y<y'\le x),
+\]
+the error may be replaced by $O(x\ell^{-1-\delta_0/2+\eta}\exp(\sum_{p\le x} F(p)/p))$. This is the divisor-parameter-one case.
+\end{itemize}
+The arguments $n,n\pm2$ have determinant $\pm2$. We always fix $z$ at the scale $N$ and subtract prefixes with endpoints $x\asymp N$. It lies in the H3 range at both endpoints for large $N$. Moreover $G_z(p)=-1$ above the H1 threshold. All constants may depend on the fixed forms, $\eta$ and the allowed majorant constant.
+
+\begin{prop}[Mixed counts and shifted reports]\label{prop:shift}
+Assume H1 and H3. In both comparison constructions for $w$, one may simultaneously require
+\[
+ C(P,X_h)\sim C(X_h,P)\sim A_N,\qquad
+ \sup_{|f|\le1}\left|\sum_{n\in I}(X_h(n)-P(n))\log n\, f(n+\nu)\right|
+ \ll_{\nu,\eta} N L^{-1/2+\eta}
+\]
+for each fixed nonzero $\nu$ and each fixed $\eta>0$. Under H7 the supremum restricted to $|f|\le F$ has the H7 bound with $x=6N$. The mixed counts stay exactly the same across $h$. Without H1 or H3, the mixed asymptotics still hold for $w_+$ and its arrays.
+\end{prop}
+\begin{proof}
+For either sign consider primes $p$ such that $p,p\pm2\in I$. Multiplying the mixed mean $\sum_p w(p\pm2)$ by $L^2$ and replacing $L^2$ by $(\log p)\log(p\pm2)$ inside the sum costs a relative $O(1/L)$ by nonnegativity. The resulting sum is
+\[
+ 2c_z\sum_p(\log p)\,\frac{A_z(p\pm2)-G_z(p\pm2)}2 .
+\]
+The half-difference is \emph{not} multiplicative. It is one at each prime above $z$ and zero at a product of two distinct such primes. Apply H3 to $A_z$ and $G_z$ separately and subtract. The cost is at most $O(2c_zNL^{-1/2+\eta})$. The main expression becomes
+\[
+ c_z^2\sum_{n,n\pm2\in I} R_z(n)(A_z-G_z)(n\pm2).
+\]
+Dropping the squarefree exception in $A_z$ costs $O(c_z^2N/z)$. H1 removes the signed term at cost $O(c_z^2NL^{-1/2+\eta})$. Both are $o(N)$. Equation~\eqref{eq:unsigned} gives the result for both signs. For $w_+$ use the untwisted prime comparison \eqref{eq:M} below with either shift and remove the squarefree exceptions.
+
+For the shifted expectation, $w(n)\log n=\Lambda_z(n)-c_zG_z(n)$ outside the squarefree exceptions on rough integers. Hence H3 handles the prime difference and H1 the signed term, with $O(c_z N/z)$ additional error. Use $\eta/2$ to absorb $c_z$. Apply H7 in the same way for the more precise version, with the growth condition through $6N$ and each prefix exponential bounded by its value there.
+
+We verify uniformity over $f$ for a single realization. Put $Y_0=N/L^{10}$. The sites at which $n+\nu$ is divisible by a prime power exceeding $Y_0$ number $O_\nu(N\log L/L)$. For a prime itself, sum the prime counting upper bound $O(N/(kL))$ over cofactors $k\le7L^{10}$. Higher powers cost at most $O(\sqrt N L^{11})$ by counting bases and exponents. The expected selected logarithmic mass there is $O(c_zN\log L/L)$. Its deviation exceeds $N/L^2$ with probability $\ll\exp(-cN/L^6)$.
+
+Elsewhere specify $f$ to mesh $L^{-6}$ in the unit disc at every prime power up to $Y_0$, using at most $\exp(O(Y_0\log L))$ choices. Products of $O(L)$ factors incur $O(L^{-5})$ pointwise error. For each choice apply bounded differences to real and imaginary parts, at threshold $N/L^2$ with the same exponential tail. The union bound gives
+\[
+ \sup_f\left|\sum_{n\in I}(X(n)-w(n))\log n\,f(n+\nu)\right|
+ \ll_\nu N(\log L)^3/L
+\]
+on the product experiment, with failure probability $\ll\exp(-c'N/L^6)$. This is smaller than the collision probability \eqref{eq:budget} and survives the polynomial conditioning of Proposition~\ref{prop:path}. The edits cost $O(N^{49/50}L^2)$. The H7 allowance dominates this deviation bound since $\exp(\sum_{p\le6N}F(p)/p)\gg_{E_0}L^{\delta_0}$. Mixed counts and any fixed bounded linear tests concentrate by the same argument with threshold $N^{49/50}$ and no logarithmic weight. The diagonal choice in Section~\ref{sec:coupling} includes the shifts and a sequence of positive $\eta$ tending to zero.
+\end{proof}
+
+\subsection{An exact obstruction to a uniform bound}
+Put
+\[
+ H_2(f)=\sum_{n\in I'}(P(n)\log n-\Lambda_z(n))f(n+2),
+ \qquad M_2=\sum_{n\in I'}\Lambda_z(n)P(n+2).
+\]
+Take $W_2=\sup |H_2(f)|$ over multiplicative $|f|\le R_{\sqrt{6N}}$. The surviving arguments are primes. Choose their signs independently and extend multiplicatively by prescribing zero at other prime powers. Summing the absolute discrepancies gives, for all large $N$,
+\[
+ W_2-M_2=\sum_{n\in I'}P(n)P(n+2)(\log n-2c_z)\ge0.
+\]
+Strict inequality is equivalent to $r_P>0$. The restricted norm is different from the unrestricted obstruction in \cite[Proposition 4]{H}. In particular the sufficient-looking estimate $W_2<M_2$ is impossible.
+
+The size of the H7 allowance is consistent with this obstruction. For $F=R_{\sqrt{x}}$ take $y=2$ and $y'=\sqrt{x}$ in its interval condition. The left side is zero, ruling out every fixed $\delta_0>0$ with fixed $E_0$ as $x$ grows. At $\delta_0=0$ the exponential factor is bounded by Mertens' theorem, so H7 gives only $O_\eta(x\ell^{-1+\eta})$. At $x=6N$ this loses a factor of order $L^\eta$ against the scale of $M_2$. The exact inequality for $W_2$ is independent of H7.
+
+Independently of H1--H7,
+\begin{equation}\label{eq:M}
+ M_2\sim\frac{2N}{L}c_z\prod_{3\le p\le z}\left(1-\frac1{p-1}\right)
+ \sim\frac{4C_2N}{L}.
+\end{equation}
+Indeed expand coprimality of $p-2$ for primes $p$, omitting two. Use Bonferroni through $J=\lfloor L^{1/3}\rfloor$, including the first omitted level for the bound. Each modulus $d\le z^{J+1}=N^{o(1)}$ occurs once and the class $2\bmod d$ is reduced. Bombieri--Vinogradov \cite{BV} at both endpoints controls the aggregate logarithmically weighted error to arbitrary log powers. Prime powers cost $O(N^{1/2+o(1)})$ in aggregate. The main tail is bounded in density by $(O(\log\log z))^{J+1}/(J+1)!$. Remove $\log p$ using positivity of the original sum and $\log p=L+O(1)$. The same proof uses $-2\bmod d$ for the reverse shift. This also proves the last assertion of Proposition~\ref{prop:shift}.
+
+\clearpage
+\section{The signed remainder}\label{sec:residual}
+For real $X,u$ let $D_X=X-u$ and
+\[
+ B(X,u)=C(X,u)+C(u,X)-C(u,u).
+\]
+Bilinearity and Fourier inversion give the exact formula
+\begin{equation}\label{eq:res}
+ r_X=B(X,u)+\int_{\T}|\widehat{D_X}(\alpha)|^2\cos(4\pi\alpha)\,d\alpha .
+\end{equation}
+For $X=P$ the integral is at least $-B(P,u)$, and the strict inequality is exactly the presence of a pair. With $u=w_+$, \eqref{eq:M} and Lemma~\ref{lem:capacity} yield $B(P,w_+)\sim A_N$ on all scales. For the original $u=w$, H1 and H3 suffice for $B(P,w)\sim A_N$. The density-one proof of $C(w,w)\sim A_N$ alone does not evaluate the two mixed terms. Neither asymptotic substitutes for the exact threshold in a one-pair test.
+
+For $X_h$ and its own marginal $u$, both linear terms equal $C(u,u)+o(A_N)$ on including them in the concentration argument, so $B(X_h,u)\sim A_N$ on the stated scales. The normalized integral in \eqref{eq:res} can consequently tend to $-1$ or to zero in units of $A_N$. For $P$ and these $X_h$, $\norm{D_X}_2^2\sim 2N/L$ by the singleton count, $\sum u\sim2N/L$ and $\max u=o(1)$.
+
+There is a uniform restriction on where the signed mass can lie. With the deterministic marginal factors included as in Section~\ref{sec:affine}, the sixteen terms for a parallelogram have cancelling common main terms. Its four slopes are pairwise nonproportional. Hence for every fixed $F$,
+\[
+ \sum_d\left(\sum_nD_X(n)D_X(n+d)\right)^2\ll_F N^3 L^{-F}.
+\]
+Cauchy--Schwarz over $O(N)$ offsets gives $\sup_\alpha|\widehat{D_X}(\alpha)|\ll_F NL^{-F}$, after increasing $F$. Thus any set of measure at most $L^B/N$ for fixed $B$, even chosen after seeing the array, contributes $o(A_N)$. This leaves the sign of the full coefficient undetermined by those bounds. The arc recovery theorem uses a linear functional of the complex profile and requires no Dirichlet GRH.
+
+
+\clearpage
+\section{Scope of the separation}\label{sec:scope}
+The size of a fibre, the range of its counts and its distance from the prime report are distinct quantities. Even within the prime face, almost every subset belongs to an exponentially large fibre. The large-scale construction that prescribes the counts takes place away from that face. Four observations delimit the conclusions.
+\begin{enumerate}
+ \item Discarding the signs of an involution at fixed dimension loses them exactly. The comparison for the masked $K$ instead uses absolute errors. Exact isospectrality of those arithmetic masks is not asserted.
+ \item Identifying a row label with a column label before forming $S$ makes two singular values informative. The calibrated cubic uses a different Hermitian matrix and estimates the count. The matching lower bound in Theorem~\ref{th:gap} is for the two-coordinate decision only.
+ \item Rational Fourier observations are stable at $P$. The same coordinates, with the same normalization and even zero error, can leave $0,\ldots,H$ possible at another report. Infinite-precision values of a function on an open arc determine its entire trigonometric polynomial. The instability established here concerns positive noise on those arcs.
+ \item The strict inequality in \eqref{eq:res} retains the answer algebraically. A bound that decides its sign for the primes is a separate arithmetic problem.
+\end{enumerate}
+A remaining measurement question is the smallest possible spectral discrepancy between two admissible masks of specified different counts for the original $K$. The constructions give upper bounds on that discrepancy. They leave open exact fibres and optimal noise thresholds for the whole list. The masks need not satisfy a labelled explicit formula, nor be restrictions of one set at all scales. These qualifications preclude drawing conclusions about the computational complexity of enumerating primes or the possibility of other spectral methods.
+
+\paragraph{What one Fourier map determines.}
+Restrict to binary members of $\mathcal B_\Omega$ and write $m=|\Pi|$. Each row concerns the same map $\Phi$. Typical means with probability $1-o(1)$ under uniform sampling of subsets of $\Pi$. Write $m_0$ for the larger prime class size modulo six. In the last two rows $T_N=N\log L/L$ and the estimates are uniform for $0\le h\le H$ on the main-class scales of Theorem~\ref{th:main}.
+\begin{center}
+\small
+\begin{tabular}{@{}p{.39\linewidth}p{.29\linewidth}p{.24\linewidth}@{}}
+\toprule
+Report & Number of inputs & Pair counts \\
+\midrule
+Full prime report $\Phi P$ & One & $r_P$, unevaluated \\[3pt]
+Typical prime subset & $2^{m-o(m)}$ & Range unspecified \\[3pt]
+One class modulo six & $2^{m_0-o(m_0)}$ & Only zero \\[3pt]
+Constructed report $y_*$ & $\exp((2+o(1))T_N)$ per $h$ & Every $h$ occurs \\[3pt]
+Same $y_*$ with the chosen left array fixed & $\exp((1+o(1))T_N)$ per $h$ & Every $h$ occurs \\
+\bottomrule
+\end{tabular}
+\end{center}
+The first row gives recovery. Evaluating $r_P$ still requires arithmetic input. In the last two rows Theorem~\ref{th:layers} gives the lower bounds and the observed masses give the upper bounds. The full fibre may admit counts above $H$.
+
+\clearpage
+\appendix
+\section{The two-band control under RH}\label{app:transfer}
+This appendix gives the independent transfer check needed to interpret the original measurement. No previous section uses RH. Write $X_*=6N$, let $\gamma$ run over zero ordinates with multiplicity, and use the bands
+\[
+ I_3=2\pi X_*[1/2,5],\qquad I_{16}=2\pi X_*[6,20].
+\]
+Set $a(t)=\Re(\Gamma'/\Gamma)(1/4+it/2)-\log\pi$, positive on both bands for large $N$, and $v_k(\gamma)=\sqrt{a(\gamma)}$ there. We show under RH that there are matrices $S_k$ with columns labelled by $I$ and rows by these ordinates such that, for every $J>0$,
+\begin{equation}\label{eq:transfer}
+ \|S_k^*S_k-I_{\rm id}\|_{\op}+
+ \|S_k^*v_k+(\Lambda(n))_{n\in I}\|_2\ll_J X_*^{-J}.
+\end{equation}
+Here $I_{\rm id}$ denotes the identity. The two conclusions use different tests in the explicit formula.
+
+\paragraph{Interpolation.}
+Use the Fourier convention $e(-ux)$ for $\phi$. Take $\vartheta$ smooth on $[0,1]$, zero near zero, $\pi$ near one and satisfying $\vartheta(1-u)=\pi-\vartheta(u)$, by integrating a symmetric bump. Specify
+\[
+ \widehat\phi(u)=\tfrac12(1+e^{i\vartheta(u)}),\qquad
+ \widehat\phi(u-1)=\tfrac12(1-e^{i\vartheta(u)})\qquad (0\le u\le1)
+\]
+and zero elsewhere. The definitions join smoothly, $\phi$ is real Schwartz, and both the periodization of $\widehat\phi$ and that of $|\widehat\phi|^2$ equal one. Thus $\phi(j)=\1_{j=0}$ on $\Z$ and its integer translates are orthonormal. Choose smooth $\chi$ supported compactly inside $(3/5,11/10)$, equal to one on $[13/20,21/20]$. Define
+\[
+ g_n(x)=\sqrt x\,\chi(x/X_*)e(-kx)\phi(x-n),\quad
+ \Phi_n(t)=\int_0^\infty g_n(x)x^{it}\frac{dx}{x},\quad
+ (S_k)_{\gamma n}=\frac{\overline{\Phi_n(\gamma)}}{\sqrt{a(\gamma)}} .
+\]
+After Fourier inversion for $\phi$ and $x=X_*y$, stationarity requires $t/(2\pi X_*)=(k-u)y$. The two ranges are inside $[6/5,22/5]$ and $[9,187/10]$. Outside the respective band, integrations by parts give $|\Phi_n(t)|\ll_M\sqrt{X_*}(X_*+|t|)^{-M}$ uniformly in $n$.
+
+\paragraph{Linear test.}
+For angular Fourier transform $\mathcal H(r)=\int H(t)e^{-irt}\,dt$, the Guinand--Weil formula \cite[Lemma 5]{CCM} reads
+\begin{align*}
+ \sum_\gamma H(\gamma)
+ &=H(i/2)+H(-i/2)+\int a(t)H(t)\,\frac{dt}{2\pi}\\
+ &\quad-\frac1{2\pi}\sum_{m\ge2}\frac{\Lambda(m)}{\sqrt m}
+       \bigl(\mathcal H(\log m)+\mathcal H(-\log m)\bigr).
+\end{align*}
+Use linearity for complex tests. For $H=\Phi_n$, $\mathcal H(r)=2\pi g_n(e^r)$ has positive support and the last term is $-\Lambda(n)$. The nonconstant digamma terms are $-2b_j/(b_j^2+t^2)$, $b_j=2j+1/2$, $j\ge0$. Subtracting their values at zero does not affect the integral and gives partial sums bounded by $O(\log(2+|t|))$ by splitting at $b_j=|t|$. The Poisson transform on positive frequencies gives $-H(ib_j)$ per term, cancelling $H(i/2)$ at $j=0$. Integration by parts in $y$ at imaginary arguments gives
+\[
+ |\Phi_n(-i/2)|\ll_M X_*^{1-M},\qquad
+ |\Phi_n(ib_j)|\ll_M X_*^{1/2-M}(1+b_j)^M(3X_*/5)^{-b_j}.
+\]
+The latter is summable. The real tails are negligible by the unit-interval zero count $O(\log(2+|t|))$. Increasing $M$ absorbs the number of coordinates. This proves the vector assertion.
+
+\paragraph{Quadratic test.}
+For a unit vector $c$ set $F(t)=\sum_n\overline{c_n}\Phi_n(t)$. The angular Fourier support of $|F|^2$ lies in $[-\log(11/6),\log(11/6)]$. Choose smooth compactly supported $\eta$ in $(0,\infty)$ equal to one on $I_k/X_*$. Extend $b(t)=\eta(t/X_*)/a(t)$ by zero. Stirling's formula with derivatives gives $|\widehat b(r)|\ll_M X_*(1+X_*|r|)^{-M}/\log X_*$ in angular frequency. Multiply this transform by a smooth cutoff equal to one near zero and supported in $(-d,d)$ for $d<\log(12/11)$. The inverse $B$ is entire, differs from $b$ on the real axis by $O_J(X_*^{-J})$ for all $J$, and satisfies $B(\pm i/2)=O(1/\log X_*)$.
+
+Use $H(t)=B(t)F(t)\overline{F(\bar t)}$. The support lies strictly within $(-\log 2,\log 2)$, so all finite prime terms vanish. The previous bounds make both poles negligible. On the real axis $F=O(X_*)$ by Cauchy--Schwarz, with rapid decay off the band as above. Hence we can replace $B$ by $b$ and omit tails in the sum and integral with arbitrary power savings. Mellin Plancherel gives
+\[
+ \norm{S_k c}_2^2
+ =\int_\R |F(t)|^2\,\frac{dt}{2\pi}+O_J(X_*^{-J})
+ =\int_0^\infty\left|\chi(x/X_*)\sum_n\overline{c_n}\phi(x-n)\right|^2dx
+       +O_J(X_*^{-J}).
+\]
+Removing the cutoff and extending to the real line costs the same, since any omitted region is at least $X_*/60$ from the centres. Orthonormality proves \eqref{eq:transfer}.
+
+\paragraph{Which data recover a pair?}
+The polar isometries $U_k'$ differ from $S_k$ by $O_J(X_*^{-J})$ in operator norm. Min--max on the positive polar factors shows that the nonzero singular values of $S_3 B' S_{16}^*$ agree with those of any $B'$ to that relative accuracy. For $U_k'$ the agreement is exact. By contrast, if $D$ is diagonal with $1/\log n$ except zero at proper powers, the \emph{specified} vectors $-D S_k^*v_k$ recover $P$ in Euclidean norm to arbitrary power accuracy. This also holds with $U_k'$ because $\norm{v_k}_2=O(\sqrt{X_*}\log X_*)$. A truncated shift between these recovered vectors gives $r_P+O_J(X_*^{-J})$. Modulating the shifted summands by $e^{iX_*\log(1+2/n)}$ puts the phases between 2 and 3 radians, so rotating by $-5/2$ leaves real part at least $\cos(1/2)r_P$ up to the same error. Positivity still requires a pair.
+
+To check the role of labels, fix a modulus $M_0$. Choose an odd prime $p_0\nmid M_0$ and a squarefree multiple $D_0$ of $p_0$ coprime to $M_0$ with $\varphi(D_0)/D_0<1/p_0^2$. In every sufficiently long block and each class modulo $M_0$, positions $n\equiv p_0\bmod p_0^2$ outnumber positions coprime to $D_0$ by periodicity. The destinations have valuation one at $p_0$, so are not proper powers. Partition into blocks of lengths between a fixed large size and twice it. Swap each coprime non-power with a distinct destination in its class. This permutation $\pi$ fixes proper powers and places all primes, for large $N$, in a single class modulo $p_0^2$ with no gap two. Replacing both isometries by $U_k'\Pi^*$ for $\Pi e_n=e_{\pi(n)}$ preserves the singular data. The leading value at $\pi(p)$ becomes $\log p/\log\pi(p)$, since $D$ does not commute with $\Pi$. The labelled explicit formula has changed. This example supplies no competing prime indicator for that formula.
+
+\section{Marked tensor control}\label{app:marks}
+We use only the restriction, direct-sum and normalization rules in \cite[Definitions 1.1--1.2]{OAI}. For a binary mask $f$ supported in $I$ let $\mathcal J=I\cup(I-2)$, $d=|\mathcal J|$, $m_f=\sum f$, $r=r_f$. Place the two phase legs at $0,1$ on a line and the paired mark at $2$. Take
+\[
+ \mathcal T=\sum_{n\in\mathcal J} W_{n+2}\otimes\overline{W_n}
+                 \otimes(e_{f(n+2)}\otimes e_{f(n)}).
+\]
+The following lift justifies the use of coordinate legs over every finite place.
+
+Take $X_*=6N$, $B_0=\lceil16X_*^2\rceil$ and distinct primes $p_1,p_2>B_0$ of product $D>X_*^{J+7}$. At each prime $p\le X_*+2$ choose $a_p$ by rounding $D\log p/(2\pi)$ and adding an integer offset in $[0,B_0)$. Extend additively to products according to multiplicity. For a pair of different positive integers up to $X_*+2$, condition on all offsets but one at which the exponents differ. This nonzero difference is smaller in modulus than either prime, so a collision modulo either specified prime excludes at most one offset for that prime. With uniform independent offsets the union bound is $2\binom{X_*+2}{2}/B_0<1$. We can therefore arrange all exponents distinct modulo both primes.
+
+Set $z_n=e((a_n-a_{X_*})/D)$ and $W_n=(z_n^j)_{X_*\le j\le65X_*}$ with consecutive integer rows. At the chosen embedding the phase error against $(n/X_*)^{ij}$ is $O(X_* B_0\log X_*/D)$, where $i$ is the imaginary unit. For unequal nodes the ratio has order $p_1p_2$. Since $\Phi_{p_1p_2}(1)=1$ for the cyclotomic polynomial, every difference of nodes is a unit in the cyclotomic integer ring. The square minor of the first required consecutive rows has Vandermonde determinant times units. Its inverse is integral, giving a left inverse simultaneously at every finite place. Conjugation preserves the argument. No stability of a tensor functional under numerical rounding is used.
+
+Both legs may now be replaced by distinct coordinate vectors in both directions. The four blocks, separated at all three sites, have sizes $d-2m_f+r,m_f-r,m_f-r,r$. A block of size $s$ has value $\log s$ by the shared index at distance one and the constant mark. The direct-sum width is two. Every such geometric or local functional $\Pi$ therefore satisfies
+\[
+ \exp(\Pi(\mathcal T)/2)
+   =\sqrt{d-2m_f+r}+2\sqrt{m_f-r}+\sqrt r .
+\]
+For $2m_f\le d$ and $r\le m_f/2$, its excess over the expression at zero is at least $(3-2\sqrt2)\sqrt r$ by rationalizing the difference of square roots. The common value can detect a match while each geometric-minus-local difference is exactly zero. Tensor powers repeat that zero.
+
+One may instead map the grouped mark linearly by $e_a\otimes e_b\mapsto e_{ab}$. Repeating the computation for the resulting tensor gives $\sqrt{d-r}+\sqrt r$ on the exponential scale. This is strictly increasing through $d/2$ and requires no knowledge of $m_f$. The mark now explicitly records coincidence. Neither construction gives a lower bound for the size of the occupied block. The calculation uses the functional axioms only and imposes no restriction on other arithmetic tensor observables.
+
+\section{Additional resolution checks}\label{app:checks}
+\paragraph{A complete band of logarithmic phases.}
+For $E\subset I$ let $F_E(t)=\sum_{n\in E}(n/X_*)^{it}$ with $X_*=6N$ and $T=2\pi X_*$. For any masks $E,F$ with symmetric difference of size $d$,
+\[
+ \frac{2d}{3}\le \int_\R
+ \left(1-\frac{|t-2T|}{T}\right)_+
+       |F_E(t)-F_F(t)|^2\,\frac{dt}{T}\le\frac{4d}{3}.
+\]
+The Gram diagonal is one. Off-diagonal moduli are $\operatorname{sinc}^2((T/2)\log(n/m))\le1/(\pi^2(n-m)^2)$, using $\operatorname{sinc}(u)=\sin(u)/u$. The absolute off-diagonal row sums are at most $1/3$. Thus a whole complex band resolves a single change at constant weighted norm. An upper bound on the individual transforms gives different information.
+
+\paragraph{An arithmetic scalar from many moduli.}
+Compress an odd mask to $B=\{(n-1)/2:f(n)=1\}$ of size $m$, let $H_j$ count its positive differences $j$ and take $Y_0$ an integer larger than its diameter by at least one. Write $b_q(a)=\#\{v\in B:v\equiv a\bmod q\}$, $\Psi(Y_0)=\sum_{q\le Y_0}\Lambda(q)$, and form
+\[
+ V=\frac12\sum_{2\le q\le Y_0}\Lambda(q)\sum_{a\bmod q}(b_q(a)-b_q(a+1))^2 .
+\]
+Expanding the square gives the diagonal $m$ at each modulus and, for each occurrence of a positive difference $j$, the factor
+$2\1_{q\mid j}-\1_{q\mid j-1}-\1_{q\mid j+1}$. Both neighbouring terms count even when $q=2$. Summing over $q$ uses $\sum_{q\mid v}\Lambda(q)=\log v$ at positive $v\le Y_0$ and $\Psi(Y_0)$ at zero. Consequently
+\[
+ V-m\Psi(Y_0)=-r_f(\Psi(Y_0)+\log2)
+       +\sum_{j\ge2} H_j\log\frac{j^2}{j^2-1}.
+\]
+The last sum lies in $[0,m\log2]$ by telescoping. With $m$ known, rounding $(m\Psi(Y_0)-V)/(\Psi(Y_0)+\log2)$ tolerates absolute error in $V$ strictly below $(\Psi(Y_0)+\log2)/2-m\log2$ when positive. This uses moduli extending to the diameter scale. Its output being a scalar says little about its acquisition cost.
+
+\paragraph{A divisible error on the marked slice.}
+With coordinate legs in Appendix~\ref{app:marks}, the $11$ slice is a diagonal projection $D$ of rank $r$ on $d$ coordinates. For integers $k,q\ge1$,
+\[
+ \min_{G\in2^q\Z^{d^k\times d^k}}
+ \frac{\|I_{d^k}-D^{\otimes k}-G\|_{\HS}^2}{d^k}
+       =1-(r/d)^k .
+\]
+Every missing diagonal position has an odd residual, and $G=0$ attains equality. Requiring this squared relative error to be below one already requires a match.
+
+\section[The prime profile under GRH]{A conditional benchmark for the prime profile}\label{app:grh}
+Theorem~\ref{th:dual} refers to the actual prime transform. We record separately how a different oracle, an explicit analytic profile, can be used under Dirichlet GRH. Take $Y\le Q\ll N^\theta$ for fixed $1/3\le\theta<1/2$, using the arcs of \eqref{eq:arcs} with this $Q$. For $\alpha=a/q+\beta$ on its unique arc define
+\[
+ J(\beta)=\int_{4N}^{6N}\frac{e(\beta x)}{\log x}\,dx,\qquad
+ \mathcal P(\alpha)=\frac{\mu(q)}{\varphi(q)}J(\beta).
+\]
+Under GRH for Dirichlet $L$-functions,
+\begin{equation}\label{eq:grh}
+ \|\widehat P-\mathcal P\|_{L^2(\cM)}\ll_\eps Q N^\eps
+ \quad\text{for every fixed }\eps>0 .
+\end{equation}
+Thus an odd-parity array within $\eta$ of this explicit profile has label error $\ll_\eps\sqrt N(\eta+QN^\eps)$ from $P$. At $Q=\lceil Y\rceil$ and $\eta\ll_\eps N^{1/3+\eps}$ this is $O_\eps(N^{5/6+\eps})$. The bound enforces agreement on the predicted count scale, leaving the actual prime count unevaluated.
+
+\begin{proof}[Proof of \eqref{eq:grh}]
+Write $A_\beta=1+N|\beta|$. For each character $\chi$ modulo $q$, the required estimate is
+\[
+ \sum_{n\in I}\frac{\Lambda(n)\chi(n)e(n\beta)}{\log n}
+ =\1_{\chi\ {\rm principal}}J(\beta)
+   +O_\eps(N^{1/2+\eps}\sqrt{A_\beta}) .
+\]
+Here are details of uniformity. On $\Re s\ge1/2+\delta$, $0<\delta<1/4$, the logarithmic derivative with the principal pole removed is $O_\delta(\log(q(3+|\Im s|)))$. Indeed remove that pole by multiplying the principal function by $(s-1)/(s+1)$. On the disk centred at $2+it$ of radius $3/2-\delta/3$ the resulting function has a holomorphic logarithm by GRH. Its real part is bounded above by $O_\delta(\log(q(3+|t|)))$ by polynomial growth, using partial summation with periodic character sums for nonprincipal characters and the elementary continuation of zeta with the finite Euler factors for the principal one. At the centre the Euler product gives a bounded branch. Borel--Carath\'eodory on a slightly smaller disk and Cauchy's derivative estimate give the claimed bound through radius $3/2-\delta$. To the right of 2 use absolute convergence.
+
+In $u=n/N$ smooth the two endpoints inside $(4,6)$ over length $1/N$, changing the sum and main term by $O(1)$. The Mellin transform of the resulting weight $e(N\beta u)/\log(Nu)$ times the cutoff, on $\Re s=1/2+\delta$, has integral norm $O(\sqrt{A_\beta}+\log N)$. For $|t|\le100 A_\beta$ use Mellin Plancherel and Cauchy--Schwarz. Above this range the derivative of the full phase in $\log u$ has size $\gg|t|$. One integration by parts costs $O(1/|t|)$ by bounded variation and a second derivative of the phase of size $O(A_\beta)$. Beyond $N^4$, two integrations against the Mellin oscillation alone give $O(N^2/t^2)$. These estimates also allow a logarithmic weight at a cost of log powers. Shift the Mellin integral for $-L'/L$ from 2 to $1/2+\delta$, taking only the principal residue. Choosing $\delta$ small in terms of $\eps$ proves the character estimate. Removing higher prime powers costs $O(\sqrt N\log N)$.
+
+At fixed $q,\beta$, the squared error summed over reduced residue classes equals the mean squared character error by orthogonality. All primes in $I$ are units modulo $q$. The additive transform of the uniform main mass on the units is $\mu(q)J(\beta)/\varphi(q)$ at reduced numerators. Additive Parseval over all numerators bounds the squared error summed over reduced numerators by $O_\eps(q N^{1+2\eps}A_\beta)$. Integrating in $|\beta|\le Q/(qN)$ and summing gives
+\[
+ \ll_\eps N^{2\eps}\sum_{q\le Q} q(Q/q)^2
+ \ll_\eps N^{2\eps}Q^2\log(2Q).
+\]
+Reduce $\eps$ before taking square roots. This benchmark concerns the prime profile alone and includes no estimate for the signed minor-arc remainder.
+\end{proof}
+
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\footnotesize\raggedright\setlength{\itemsep}{3pt plus .5pt minus 1pt}\setlength{\parsep}{0pt}
+\bibitem{BJ} F. Bauer and J. Jost, \emph{Bipartite and neighborhood graphs and the spectrum of the normalized graph Laplacian}, \arx{0910.3118}.
+\bibitem{CCM} E. Carneiro, V. Chandee and M. B. Milinovich, \emph{Bounding $S(t)$ and $S_1(t)$ on the Riemann hypothesis}, \arx{1309.1526v1}, Lemma 5.
+\bibitem{FM} K. Ford and J. Maynard, \emph{On the theory of prime producing sieves}, \arx{2407.14368v1}.
+\bibitem{HR} H. A. Helfgott and M. Radziwi\l\l, \emph{Expansion, divisibility and parity}, \arx{2103.06853v2}.
+\bibitem{HKS} Y. Higuchi, S. Kubota and E. Segawa, \emph{On symmetric spectra of Hermitian adjacency matrices for non-bipartite mixed graphs}, \arx{2302.03252}.
+\bibitem{H} S. D. Hughes, \emph{Two-point Chowla and multiplicative functions at shifted primes}, \arx{2612.15815v1}, 9 December 2026. Theorems 1, 3 and 7 and Proposition 4.
+\bibitem{BV} K. S. Kedlaya, \href{https://kskedlaya.org/18.785/bombieri.pdf}{\emph{The Bombieri--Vinogradov theorem (statement)}}, MIT 18.785, spring 2007, Theorem 1.
+\bibitem{Leng} J. Leng, \emph{Efficient equidistribution of nilsequences}, \arx{2312.10772v5}, Theorems 5 and 7 and (5.12).
+\bibitem{MRT} K. Matom\"aki, M. Radziwi\l\l\ and T. Tao, \emph{An averaged form of Chowla's conjecture}, \arx{1503.05121v3}, (1.12).
+\bibitem{McD} C. McDiarmid, \emph{On the method of bounded differences}, in \emph{Surveys in Combinatorics, 1989}, \href{https://doi.org/10.1017/CBO9781107359949.008}{doi:10.1017/CBO9781107359949.008}.
+\bibitem{OAI} OpenAI, \href{https://github.com/openai/math/tree/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026}{\emph{Simultaneous adelic comparison and arithmetic tensor geometry}}, 14 December 2026, Definitions 1.1--1.2 and Theorem 1.3.
+\bibitem{PTW} E. W. Packel, J. F. Traub and H. Wo\'zniakowski, \emph{Measures of uncertainty and information in computation}, Information Sciences \textbf{65} (1992), 253--273, \href{https://doi.org/10.1016/0020-0255(92)90123-P}{doi:10.1016/0020-0255(92)90123-P}.
+\bibitem{Mertens} T. Tao, \href{https://terrytao.wordpress.com/2013/12/11/mertens-theorems/}{\emph{Mertens' theorems}}, 11 December 2013.
+\bibitem{Tao} T. Tao, \emph{The logarithmically averaged Chowla and Elliott conjectures for two-point correlations}, \arx{1509.05422v4}.
+\bibitem{TTg} T. Tao and J. Ter\"av\"ainen, \emph{Quantitative bounds for Gowers uniformity of the M\"obius and von Mangoldt functions}, \arx{2107.02158v4}, Theorem 2.5.
+\bibitem{TTq} T. Tao and J. Ter\"av\"ainen, \emph{Quantitative correlations and some problems on prime factors of consecutive integers}, \arx{2512.01739v2}, 25 April 2026 revision, Theorem 3.1(ii), (1.18) and Remarks 3.2.
+\bibitem{Tropp} J. A. Tropp, \emph{User-friendly tail bounds for sums of random matrices}, \arx{1004.4389v7}, Theorem 6.1.
+\bibitem{Wright} E. M. Wright, \emph{Equal sums of like powers}, Proc. Edinburgh Math. Soc. \textbf{8} (1949), 138--142, \href{https://doi.org/10.1017/S0013091500002698}{doi:10.1017/S0013091500002698}.
+\bibitem{TTB} B. Tomlinson, A. W. Torrance and R. W. Black, \emph{ChatGPT and Works Scholarly: Best Practices and Legal Pitfalls in Writing with AI}, \arx{2305.03722}, 4 May 2023.
+\bibitem{LWW} G. L\"u, Z. Wang and J. Wu, \emph{On the Hardy--Littlewood--Chowla conjecture}, \arx{2610.20242v2}.
+\bibitem{Lichtman} J. D. Lichtman, \emph{Improved bounds for the binary Chowla conjecture}, \arx{2611.28392v1}.
+\bibitem{Lee} S. Lee, \emph{The Hardy--Littlewood asymptotic for prime pairs of fixed even difference from a uniform zeta-ratios conjecture}, \arx{2610.32672v2}.
+\bibitem{GWX} H. Gou, V. Y. Wang and M. W. Xu, \emph{Landau's problems through ratios of $L$-functions}, \arx{2611.18825v1}.
+\end{thebibliography}
+\end{document}

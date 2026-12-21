@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If citing a particular result, cite its individual manuscript and revision."
+title: Mathematical Research
+authors:
+  - family-names: Filippi
+    given-names: David S.
+repository-code: https://github.com/significant-podcast/math-research
+license:
+  - CC-BY-4.0
+  - MIT
