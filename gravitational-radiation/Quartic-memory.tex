@@ -1,0 +1,837 @@
+% Self-contained manuscript. Compile with latexmk -pdf or run pdfLaTeX three times.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1.03in,headheight=15pt,headsep=17pt,footskip=30pt]{geometry}
+\usepackage{booktabs,array,enumitem,fancyhdr,xcolor,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{17394F}
+\definecolor{refblue}{HTML}{116068}
+\definecolor{sea}{HTML}{116068}
+\definecolor{copper}{HTML}{9A4325}
+\definecolor{muted}{HTML}{496175}
+\definecolor{pale}{HTML}{EDF5F4}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=refblue,urlcolor=refblue,pdfauthor={David S. Filippi, MD},pdftitle={Quartic gravitational memory}]{hyperref}
+\usepackage{bookmark}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{ink}\small\scshape Quartic gravitational memory}
+\fancyhead[R]{\color{ink}\small\scshape David S. Filippi}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\thesection}{\Roman{section}}
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand*\l@section[2]{\addpenalty\@secpenalty
+  \addvspace{.135em plus .06em}
+  \begingroup\@dottedtocline{1}{0em}{2.4em}{#1}{#2}\endgroup}
+\makeatother
+\setlist{leftmargin=*,itemsep=.18em,topsep=.35em}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.3em}
+\raggedbottom
+\allowdisplaybreaks[2]
+\widowpenalty=7000 \clubpenalty=7000
+\renewcommand{\arraystretch}{1.1}
+\newcommand{\sub}[1]{\subsubsection*{#1}}
+\newcommand{\tagg}[1]{\textbf{#1.}\enspace}
+\newcommand{\key}[1]{\par\smallskip\noindent #1\par\smallskip}
+\newcommand{\rr}[1]{\textcolor{refblue}{[#1]}}
+\newcommand{\bref}[3]{\par\hangindent=2.8em\noindent\makebox[2.8em][l]{\rr{#1}}\href{#2}{#3}\par}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}\newcommand{\F}{\mathcal F}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\bk}{\mathcal B}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\tr}{tr}\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\diag}{diag}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Sym}{Sym}\DeclareMathOperator{\Sp}{Sp}
+\DeclareMathOperator{\STF}{STF}\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\sech}{sech}
+\newcommand{\la}{\lambda}
+\title{\bfseries\color{ink} Quartic gravitational memory}
+\author{David S. Filippi, MD}
+\date{19 December 2026}
+\newcommand{\D}{\mathcal D}
+\newcommand{\M}{\mathcal M}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ang}{\mathrm{ang}}
+\newcommand{\TT}{\mathrm{TT}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Id}{\mathrm{Id}}
+\begin{document}
+\maketitle
+\begin{center}
+\large\itshape Separated radiation pulses, relative timing and shared temporal modes
+\end{center}
+\noindent\textbf{Abstract}\par\smallskip
+{\small
+Two smooth quadrupole pulses leave no direct quadrupole radiation between them. The earlier wave scatters from a stationary mass and overlaps the later wave. Can the fourth-order interaction survive when the third-order memory has been made exactly zero?
+
+\key{\textbf{Yes, in the gravitational null flux.} With $G=c=1$ and independent canonical mass and quadrupole moments, the mixed flux per angle through fourth degree is
+\[
+  (P_A:P_B)\left[2520\,M K_8(g,h)+20544\,M^2 K_9(g,h)\right],
+  \qquad K_p=\iint\frac{g(s)h(t)}{(s+t)^p}\dd s\dd t .
+\]
+For \emph{any} nonzero smooth compact $g$, take $h(t)=t g'(t)-3g(t)$. Then $K_8(g,h)=0$ and $K_9(g,h)=K_9(g,g)/2>0$. Both statements are exact.}
+
+\tagg{A physical ambiguity}In a two-pulse endpoint measurement, advancing the second pulse by $107M/105$ reproduces the quartic term to this order. No choice of two envelopes can retain that signal while nulling the first timing derivative. A three-pulse experiment cancels each independent first-order delay and keeps the quartic signal in one polarization. The approach to the endpoint offers a second way to distinguish the terms.
+
+\tagg{Beyond one viewing direction}With five independently shaped pulses one can prescribe any electric degree-two and degree-four quartic null pattern on the sky while cancelling both lower orders. Three groups of five preserve this result under independent rigid delays (sections \ref{sky}--\ref{robust}).
+
+\tagg{A computational distinction}On reflected windows $[a,2a]$, either order separately needs two past modes at $0.15\%$ relative Hilbert--Schmidt error in quadrupole coordinates. A shared representation needs exactly three. For arbitrary strings of orders the optimal rate is governed by the maximum entropy of a mixture of two operators. The arithmetic tensor results enter only in pricing alternative factorizations.
+
+\tagg{Scope}This derives a specified coefficient of the Bondi balance law in a retarded expansion about Minkowski spacetime. A complete quartic waveform, a material source realizing these pulses and a detector prediction remain open.
+\par}
+\begingroup\small
+\tableofcontents
+\endgroup
+\clearpage
+
+\section[The Einstein calculation and its scope]{The Einstein calculation and its scope\protect\footnotemark}
+\footnotetext{I wrote this paper in collaboration with ChatGPT (OpenAI). The collaboration included developing and checking mathematical arguments, reviewing the literature, running computational checks, and drafting the manuscript. I take sole responsibility for the paper. This disclosure follows Tomlinson, Torrance and Black, \href{https://arxiv.org/abs/2305.03722}{arXiv:2305.03722}, p.~2, n.~1.}
+\subsection{Which fourth-order terms can contribute?}\label{sector}
+The nonlinear gravitational memory of Christodoulou \rr{1} is the motivation. Consider the retarded multipolar post-Minkowskian exterior field. In a fixed radiative frame prescribe a constant canonical monopole $M$ and a mass quadrupole
+\[
+ Q_{ij}(u)=\lambda A_{ij}g(-u)+\mu B_{ij}h(u),\qquad
+ g,h\in C_c^\infty(a,b),\quad 0<a<b .
+\]
+The real matrices $A,B$ are symmetric trace-free (STF). Both envelopes are extended by zero. Set the independent spin and other varying multipoles to zero. Hold the canonical inputs fixed when comparing the four settings of the two amplitudes.
+
+\sub{Observable and degree}
+On the unit sphere let $C_{ab}$ be the Bondi shear, $N_{ab}=\partial_u C_{ab}$ its news, and $m$ the mass aspect. Write $X:Y=X_{ab}Y^{ab}$. In the vacuum convention of \rr{2},
+\[
+ \partial_um=\tfrac14D^aD^bN_{ab}-\tfrac18N:N,\qquad
+ \F(\hat n)=\tfrac18\int_{\R}N:N\dd u .
+\]
+Take the coefficient of $\lambda\mu$ in $\F$ and keep the $M$ and $M^2$ terms. This equals the joint response minus the two single responses plus baseline at quadratic pulse degree. Finite amplitude subtraction alone can retain higher powers. Each factor $M$ or $Q$ counts as one degree. Post-Newtonian order is a separate counting convention.
+
+\sub{Why the list closes}
+If $N_j$ has total degree $j$, the fourth-degree integrand before the factor $1/8$ is $2N_1:N_3+N_2:N_2$. A pure monopole is stationary and produces no news at any degree. At pulse degree two each news factor must therefore have exactly one quadrupole. The only possibilities are
+\[
+ 2N_Q:N_{M^2Q}\qquad\text{and}\qquad N_{MQ}:N_{MQ}.
+\]
+A term $N_{MQQ}$ would need a partner $N_M=0$. Spherical symmetry and parity preserve the electric quadrupole under linear scattering by the monopole.
+
+\key{This argument exhausts $M^2QQ$ in the gravitational null flux for these independent moments. It does not exhaust fourth-degree radiation, establish interior matching or dispose of the ordinary mass-aspect term. The distinction matters even if only one polarization is observed.}
+
+\subsection{The two retarded scattering operators}\label{news}
+Write $P_A(\hat n)=2\Pi^{\TT}_{\hat n} A$, where $\Pi^{\TT}$ projects onto the tangent plane and removes its two-dimensional trace. A pulse $Aq(u)$ contributes $P_A n[q](u)$ to the part of the news linear in $q$. Set
+\[
+ \kappa=\frac{11}{12},\qquad \alpha=\frac{107}{105},\qquad
+ c_0=\frac{124627}{44100},\qquad k(v)=\ln\frac{v}{2b_0}+\kappa,
+\]
+\[
+ l(v)=k(v)^2-\alpha\ln\frac{v}{2r_0}+c_0-\kappa^2
+ \qquad(v>0).
+\]
+Here $b_0,r_0$ are the two scales of the radiative moment. With $k*q^{(j)}=\int_0^\infty k(v)q^{(j)}(u-v)\dd v$, the input from Trestini and Blanchet \rr{3}, Eqs.\ (6.6a) and (6.10), after one time derivative, is
+\[
+ n[q]=q'''+M\,n_1[q]+M^2n_2[q]+\cdots,\qquad
+ n_1[q]=2k*q^{(5)},\quad n_2[q]=2l*q^{(6)} .
+\]
+These subscripts count mass insertions only. Constants in $l$ have been retained so the Fourier calculation can check even the local terms.
+
+\sub{Scalar product and factor of two}
+Let $q(x)=g(-x)$, and use $h$ on the later interval. Define $S=\int_\R n[q]n[h]\dd u$. The mixed coefficient of the flux is $(P_A:P_B)S/4$. The cross term in the physical square contributes a factor of two. When the pulses are disjoint the zeroth coefficient of $S$ vanishes. Retardation leaves
+\[
+ S=M\int n_1[q]h'''\dd u+
+ M^2\int\big(n_2[q]h'''+n_1[q]n_1[h]\big)\dd u+\cdots .
+\]
+For $u$ later than the first support, five integrations by parts give $n_1[q](u)=48\int q(x)(u-x)^{-5}\dd x$. Transferring the three derivatives of $h$ brings another factor $5\cdot6\cdot7$. Thus $[M]S=10080K_8$. We use $[M^j]$ for coefficient extraction throughout.
+
+\key{The cubic term agrees with the separated nested integral of \rr{3}, Eq.\ (6.6c), after angular projection. That cubic quadrupole interaction enters at 4PN in the waveform. Calling it fourth degree would conflate the two expansions.}
+
+\subsection{What survives the cancellation}\label{time}
+Use $x$ on the earlier support, $y$ on the later one, and $d=y-x>0$. We give the kernels multiplying $q(x)h(y)$ before the angular factor. Write $H_j=\sum_{i=1}^j1/i$.
+
+\sub{Direct news times the second tail}
+Transfer six derivatives from $q$ to the retarded kernel and three from $h$ to its argument. All separations are strictly positive. The kernel of $\int n_2[q]h'''$ is
+\[
+ -2 l^{(9)}(d)=-\frac{2\cdot8!}{d^9}
+                  \big[2k(d)-2H_8-\alpha\big].
+\]
+The derivative of the log square follows by differentiating $d^\nu$ twice in $\nu$ at zero. No boundary term at $d=0$ is sampled.
+
+\sub{Product of the first tails}
+In $\int n_1[q]n_1[h]$ use the explicit earlier tail and write $u=y+v$ for the later convolution. Transfer five derivatives from $h(y)$ at fixed $v$. The result is
+\[
+ 96\,\frac{9!}{4!}\int_0^\infty\frac{k(v)}{(d+v)^{10}}\dd v
+       =\frac{4\cdot8!}{d^9}\big[k(d)-H_8\big] .
+\]
+Indeed $\int_0^\infty v^\nu(d+v)^{-10}\dd v=d^{\nu-9}\mathrm B(1+\nu,9-\nu)$. Use its value and first derivative at zero. The logarithm at $v=0$ is integrable. At infinity the undifferentiated integrand already decays like $v^{-5}\ln v$, which justifies changing order and transferring the derivatives.
+
+\key{\textbf{The surviving scalar kernel is positive.} Adding both expressions leaves $2\alpha\,8!/d^9=82176/d^9$. Hence
+\[
+ \boxed{\displaystyle [\lambda\mu]\F\big|_{M,M^2}
+ =(P_A:P_B)\big(2520M K_8+20544M^2K_9\big).}
+\]
+Neither length scale, the harmonic number nor the constant $c_0$ survives. The sign of a particular response also depends on the pulse shapes and the angular readout.}
+
+If one retains only the squared Coulomb logarithm and its associated linear term, the two contributions cancel completely. The extra single logarithm with coefficient $-\alpha$ supplies the entire separated quartic answer. This is the term linked to the anomalous dimension in \rr{7}.
+
+
+\subsection{The independent frequency check}\label{freq}
+Use $\widehat q(\omega)=\int e^{i\omega u}q(u)\dd u$, $z=0^+-i\omega$ and $L_b=\gamma_E+\log(2b_0 z)$, with $L_r$ defined likewise. Divide the news amplitude by $z^3\widehat q$ formally. Differentiating $\Gamma(1+\nu)z^{-1-\nu}$ at $\nu=0$ gives the transfer
+\[
+ H=1+2Mz(\kappa-L_b)+
+ 2M^2z^2\left[L_b^2+\frac{\pi^2}{6}-2\kappa L_b+\alpha L_r+c_0\right]
+ +O(M^3).
+\]
+In the time integral the two copies carry opposite frequencies. Including the square of the first tail gives
+\[
+ |H|^2=1+2\pi M|\omega|+
+ 4M^2\omega^2\left[\kappa^2+\frac{\pi^2}{3}-c_0
+          -\alpha\big(\gamma_E+\ln(2r_0|\omega|)\big)\right]+O(M^3).
+\]
+The $\ln^2$ and $b_0$ terms cancel. The real constant $4(\kappa^2-c_0)=-116761/14700$ and the log coefficient $-428/105$ agree with the periodic flux of \rr{4}, Eq.\ (4.16), relative to its leading positive-frequency normalization. The continuous integrated energy calculation \rr{5}, Eq.\ (3.13), already exhibits the single logarithm.
+
+\sub{From the frequency of a wave to a separation in time}
+The three derivatives on each pulse contribute $\omega^6$. Inverse transforming with measure $\dd\omega/(2\pi)$, scalar polynomials act only at coincidence. For $d>0$,
+\[
+ \mathcal F^{-1}(|\omega|^7)=\frac{7!}{\pi d^8},\qquad
+ \mathcal F^{-1}(\omega^8\ln|\omega|)=-\frac{8!}{2d^9}.
+\]
+These follow from $\Gamma(\nu+1)\cos(\pi(\nu+1)/2)/(\pi d^{\nu+1})$ and its derivative, with exponential damping before taking the limit. Multiplication gives $10080$ and $82176$ again. A change of $r_0$ contributes a contact term here. Matching still matters for overlapping sources.
+
+\key{The logarithm is in the frequency of the two waves \emph{inside} the flux. The external frequency conjugate to the time of memory production is zero in this calculation. A logarithm dressing the outgoing memory waveform would be a different test.}
+The flux cancellation has established precedents. The questions addressed here concern its angular content, the disjoint-support kernel and which measurements distinguish the orders.
+
+\subsection{From flux to permanent displacement}\label{angular}
+On the unit sphere with metric $\gamma_{ab}$ set $\D_{ab}=D_aD_b-\gamma_{ab}D^2/2$. Then $D^aD^b\D_{ab}=D^2(D^2+2)/2$. Integration of the mass balance gives the electric shear change
+\[
+ \Delta C^E=\M(\Delta m+\F),\qquad
+ \M=8\D[D^2(D^2+2)]^{-1}\Pi_{\ell\ge2}.
+\]
+The flux contribution is $\Delta C^{\rm null}=\M\F$. In direction $\hat n$ the product is
+\[
+ P_A:P_B=4\left[\tr(AB)-2(A\hat n)\cdot(B\hat n)
+          +\tfrac12(\hat n^TA\hat n)(\hat n^TB\hat n)\right].
+\]
+Homogenize to a polynomial $q_4(x)$ of degree four by inserting $|x|^2$. Decompose it as $H_4+|x|^2H_2+|x|^4H_0$ with harmonic $H_j$. The Euclidean Laplacian gives $H_0=\Delta^2 q_4/120$ and $H_2=(\Delta q_4-20|x|^2H_0)/14$. With $C_*=\STF((AB+BA)/2)$ this yields $H_0=8A:B/5$ and $H_2=-48 x^TC_*x/7$.
+
+\key{Put $L=2520M K_8+20544M^2 K_9$. The complete angular null response at these orders is $8L\,\D(H_2/24+H_4/360)$ on the sphere. Using $\D(\hat n^TC_*\hat n)=P_{C_*}$, its degree-two part is
+\[
+ \boxed{\displaystyle P_{C_*}\left[-5760M K_8-\frac{328704}{7}M^2 K_9\right].}
+\]
+For $A=B=\diag(-1/2,-1/2,1)$ one has $C_*=A/2$.}
+
+\sub{When can one drop ordinary memory?}
+Suppose in one rest frame $m,C$ have smooth endpoint limits, news and its needed angular derivatives decay, and the undressed angular momentum aspect $N_a$ of \rr{2} is $o(|u|)$ at each end. Equations (3.23)--(3.24b) there imply $\partial_u N_a$ tends to $D_am+D^b X_{ab}$ with $X$ antisymmetric. Sublinear growth forces this limit to vanish. A divergence kills the antisymmetric term, so $D^2m_\pm=0$. Thus $\M\Delta m=0$ under these hypotheses. Compact canonical pulses by themselves do not supply all these endpoint conditions.
+
+\subsection{A directional readout and the full sky}\label{read}
+Look along $e_z$. In Frobenius-orthonormal STF coordinates use the ordered basis
+\[
+ E_0=\frac{\diag(-1,-1,2)}{\sqrt6},\quad
+ E_+=\frac{\diag(1,-1,0)}{\sqrt2},\quad E_{xy},E_{xz},E_{yz},\qquad
+ E_{ij}=\frac{e_i e_j^T+e_j e_i^T}{\sqrt2}.
+\]
+Write $J_+(A,B)=E_+:\M(P_A:P_B)(e_z)$ and use $E_{xy}$ for the cross polarization $J_\times$. Applying the Hessian to the two harmonic polynomials on section \ref{angular} gives
+\[
+ J_+=\begin{pmatrix}
+ 0&c&0&0&0\\ c&0&0&0&0\\0&0&0&0&0\\0&0&0&-d&0\\0&0&0&0&d
+ \end{pmatrix},\qquad
+ J_\times=\begin{pmatrix}
+ 0&0&c&0&0\\0&0&0&0&0\\c&0&0&0&0\\0&0&0&0&-d\\0&0&0&-d&0
+ \end{pmatrix},
+\]
+\[
+ c=\frac{4\sqrt6}{5},\qquad d=\frac{16\sqrt2}{15}.
+\]
+The ambient Hessian differs from the intrinsic one by a screen trace, invisible to both contractions. The source archive checks all entries symbolically. The output is shear contracted with a unit tensor. Conversion to conventional plus strain at large distance $R$ introduces a factor $1/(\sqrt2 R)$.
+
+\sub{Why two degrees of the sky matter}
+The symmetric product of two degree-two representations splits into degrees $0,2,4$, each once. All occur in the displayed flux map. For example, an axisymmetric squared pattern is proportional to $(1-\cos^2\theta)^2$ and has all three coefficients nonzero. The map is rotation equivariant and hence injective on each summand. The null-memory map kills precisely the scalar part in this 15-dimensional domain.
+
+\key{A symmetric matrix of time-integrated news products in the five STF directions produces zero electric null memory on the entire sphere exactly when that matrix is scalar. A single viewing direction imposes much weaker conditions.}
+Each polarization has rank four and normalized squared singular spectrum $(27,27,16,16)/86$. Both degrees two and four are included. The same angular operators occur at cubic and quartic order, so their relative time dependence cannot be distinguished by rotating the observer for a fixed pair.
+
+\section{Null experiments and a timing obstruction}
+\subsection{Three ways to cancel the cubic term}\label{null}
+All formulas in this section concern the mixed response. For nonzero real $g$,
+\[
+ K_p(g,g)=\frac{1}{\Gamma(p)}\int_0^\infty \xi^{p-1}
+ \left|\int_a^b g(s)e^{-\xi s}\dd s\right|^2\dd\xi>0 .
+\]
+The Laplace transform is injective here, for example by polynomial moments. Positivity will make it unnecessary to assume a sign for the simplest pulse test.
+
+\sub{1. A differential null without fitted amplitudes}
+Take $h(t)=t g'(t)-3g(t)$. Integrate once by parts and use symmetry under $s\leftrightarrow t$ to get
+\[
+ K_p(g,h)=-4K_p(g,g)+p\iint\frac{t\,g(s)g(t)}{(s+t)^{p+1}}\dd s\dd t
+          =\frac{p-8}{2}K_p(g,g).
+\]
+Consequently $K_8=0$ and $K_9=K_9(g,g)/2$. The surviving mixed flux is $10272M^2(P_A:P_B)K_9(g,g)$. The third derivative of $h$ is $t g^{(4)}(t)$, so a sharp input can carry a substantial energy cost.
+
+\sub{2. Two smooth positive bumps with a sign reversal}
+For $g\ge0$ nonzero and two nonnegative bumps $h_1,h_2$ strictly ordered in time, put $h=h_1-\beta h_2$, $\beta=K_8(g,h_1)/K_8(g,h_2)$. Let $F_p(t)=\int g(s)(s+t)^{-p}\dd s$. Cauchy--Schwarz gives
+\[
+ (F_9/F_8)'=(8F_9^2-9F_8F_{10})/F_8^2<0 .
+\]
+The two ratios of integrals are weighted averages over ordered supports. Hence $K_9(g,h)>0$. This verifies the originally proposed test.
+
+\sub{3. Copies at two scales}
+Set $g_r(t)=r^3g(t/r)$, with $r>1$ and $ra\ge b$. On the enlarged window use $u=(g+g_r)/\sqrt{1+r}$ and $v=(g-g_r)/\sqrt{1+r}$. Both have the original direct-news norm $\norm{g'''}_2$. Symmetry cancels the cross terms, giving
+\[
+ K_p(u,v)=\frac{1-r^{8-p}}{1+r}K_p(g,g).
+\]
+For $p=9$ the fraction is $1/6$ at $r=2$ and maximized at $1+\sqrt2$ when feasible. This alternative needs only copies, a time dilation and a sign reversal.
+
+
+\subsection{How much signal must a null sacrifice?}\label{best}
+Let $A_0,B_0$ represent $K_8,K_9$ on the same real Hilbert space of envelopes, using either $\norm g_2$ or $\norm{g'''}_2$ on $H_0^3(a,b)$. Both operators are positive, injective and compact by the Laplace representation and compact-window smoothness. They are linearly independent by section \ref{null}.
+
+\key{\textbf{Sharp null bound.} For unit inputs the greatest quartic kernel value at zero cubic response is the distance in operator norm to the cubic line,
+\[
+ d_*=\sup_{\norm x=\norm y=1,\ \ip{x}{A_0 y}=0}
+       |\ip{x}{B_0 y}|=\min_{\tau\in\R}\norm{B_0-\tau A_0}_{\op}.
+\]}
+
+Subtracting $\tau A_0$ proves the upper bound. The upper spectral edge of $B_0-\tau A_0$ decreases, and the negative of the lower edge increases. Each is strictly monotone where positive, by testing an extremizing eigenvector and using strict positivity of $A_0$. They cross at a unique $\tau_*$ and common height $d>0$. Continuity and the two opposite limits of the dominant edges ensure existence. A zero crossing height would imply proportionality.
+
+Take orthonormal eigenvectors $u_\pm$ at the crossing with eigenvalues $\pm d$ and write $a_\pm=\ip{u_\pm}{A_0u_\pm}$. Put
+\[
+ x=c_1u_++c_2u_-,\quad y=c_1u_+-c_2u_-,\qquad
+ c_1^2=\frac{a_-}{a_++a_-},\quad c_2^2=1-c_1^2 .
+\]
+The cross terms cancel by symmetry. Then $\ip{x}{A_0y}=0$ and $\ip{x}{B_0 y}=d$. Smooth compact approximations attain the same supremum. Restore the exact null by subtracting $\ip{x_n}{A_0y_n}x_n/\ip{x_n}{A_0x_n}$ from $y_n$, then normalize.
+
+\sub{Certified loss on the dimensionless interval $[1,2]$}
+The entries below are rounded from the enclosures in \texttt{qnull.py}. The fraction compares with the largest response allowed without cubic cancellation.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Unit norm & $\tau_*$ & $d_*$ & $d_*/\norm{B_0}_{\op}$\\\midrule
+Quadrupole & $0.43921504$ & $1.456774\,10^{-5}$ & $6.16228\%$\\
+Direct news & $0.35668945$ & $1.556716\,10^{-11}$ & $2.21992\%$\\\bottomrule
+\end{tabular}
+\end{center}
+Cancellation is possible but expensive. The two absolute optima use different units. Only the fractions should be compared directly.
+
+\subsection{A near-optimal pair in closed form}\label{example}
+Use $1\le s\le 2$, $x=2s-3$, $R=(s-1)^3(2-s)^3/6$, $U=(9x^2-1)/8$, $V=x(11x^2-3)/8$. Set the following profiles to zero off the interval.
+\[
+ g=R(1-6x/25+U/17-V/80),\qquad
+ h_0=-R(x-9U/26+V/12),
+\]
+\[
+ h=h_0-c_*g,\qquad c_*=\frac{K_8(g,h_0)}{K_8(g,g)}
+           \ \in(0.155459234,0.155459236).
+\]
+Use the ratio itself for an exact null. The first profile is positive inside. The second changes sign once. Indeed $-h/R$ is strictly increasing with opposite endpoint signs, as can be checked from the displayed cubics.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\draw[muted!55] (0,0)--(13.2,0);
+\draw[muted!30] (0.0,-1.12)--(0.0,1.12);
+\node[below,muted] at (0.0,-1.12) {1};
+\draw[muted!30] (3.3,-1.12)--(3.3,1.12);
+\node[below,muted] at (3.3,-1.12) {1.25};
+\draw[muted!30] (6.6,-1.12)--(6.6,1.12);
+\node[below,muted] at (6.6,-1.12) {1.5};
+\draw[muted!30] (9.9,-1.12)--(9.9,1.12);
+\node[below,muted] at (9.9,-1.12) {1.75};
+\draw[muted!30] (13.2,-1.12)--(13.2,1.12);
+\node[below,muted] at (13.2,-1.12) {2};
+\draw[sea,line width=1.3pt] plot coordinates {(0.0000,0.00000) (0.0660,0.00001) (0.1320,0.00009) (0.1980,0.00028) (0.2640,0.00066) (0.3300,0.00126) (0.3960,0.00214) (0.4620,0.00333) (0.5280,0.00488) (0.5940,0.00682) (0.6600,0.00917) (0.7260,0.01198) (0.7920,0.01526) (0.8580,0.01904) (0.9240,0.02333) (0.9900,0.02814) (1.0560,0.03350) (1.1220,0.03941) (1.1880,0.04588) (1.2540,0.05292) (1.3200,0.06052) (1.3860,0.06869) (1.4520,0.07742) (1.5180,0.08672) (1.5840,0.09658) (1.6500,0.10699) (1.7160,0.11795) (1.7820,0.12943) (1.8480,0.14144) (1.9140,0.15396) (1.9800,0.16698) (2.0460,0.18048) (2.1120,0.19443) (2.1780,0.20884) (2.2440,0.22367) (2.3100,0.23891) (2.3760,0.25454) (2.4420,0.27054) (2.5080,0.28688) (2.5740,0.30355) (2.6400,0.32051) (2.7060,0.33776) (2.7720,0.35526) (2.8380,0.37298) (2.9040,0.39092) (2.9700,0.40903) (3.0360,0.42730) (3.1020,0.44570) (3.1680,0.46420) (3.2340,0.48279) (3.3000,0.50143) (3.3660,0.52010) (3.4320,0.53878) (3.4980,0.55744) (3.5640,0.57605) (3.6300,0.59459) (3.6960,0.61304) (3.7620,0.63137) (3.8280,0.64956) (3.8940,0.66759) (3.9600,0.68542) (4.0260,0.70305) (4.0920,0.72044) (4.1580,0.73757) (4.2240,0.75443) (4.2900,0.77099) (4.3560,0.78723) (4.4220,0.80313) (4.4880,0.81867) (4.5540,0.83384) (4.6200,0.84861) (4.6860,0.86296) (4.7520,0.87689) (4.8180,0.89037) (4.8840,0.90339) (4.9500,0.91593) (5.0160,0.92798) (5.0820,0.93953) (5.1480,0.95056) (5.2140,0.96105) (5.2800,0.97101) (5.3460,0.98041) (5.4120,0.98925) (5.4780,0.99752) (5.5440,1.00520) (5.6100,1.01230) (5.6760,1.01880) (5.7420,1.02470) (5.8080,1.02999) (5.8740,1.03467) (5.9400,1.03873) (6.0060,1.04217) (6.0720,1.04498) (6.1380,1.04718) (6.2040,1.04874) (6.2700,1.04969) (6.3360,1.05000) (6.4020,1.04969) (6.4680,1.04876) (6.5340,1.04720) (6.6000,1.04503) (6.6660,1.04225) (6.7320,1.03886) (6.7980,1.03487) (6.8640,1.03027) (6.9300,1.02509) (6.9960,1.01933) (7.0620,1.01299) (7.1280,1.00609) (7.1940,0.99862) (7.2600,0.99062) (7.3260,0.98207) (7.3920,0.97300) (7.4580,0.96342) (7.5240,0.95334) (7.5900,0.94277) (7.6560,0.93172) (7.7220,0.92022) (7.7880,0.90827) (7.8540,0.89588) (7.9200,0.88308) (7.9860,0.86988) (8.0520,0.85630) (8.1180,0.84234) (8.1840,0.82804) (8.2500,0.81341) (8.3160,0.79845) (8.3820,0.78321) (8.4480,0.76768) (8.5140,0.75189) (8.5800,0.73586) (8.6460,0.71961) (8.7120,0.70315) (8.7780,0.68651) (8.8440,0.66971) (8.9100,0.65277) (8.9760,0.63570) (9.0420,0.61852) (9.1080,0.60127) (9.1740,0.58395) (9.2400,0.56658) (9.3060,0.54920) (9.3720,0.53181) (9.4380,0.51444) (9.5040,0.49711) (9.5700,0.47983) (9.6360,0.46264) (9.7020,0.44554) (9.7680,0.42855) (9.8340,0.41170) (9.9000,0.39501) (9.9660,0.37849) (10.0320,0.36217) (10.0980,0.34605) (10.1640,0.33016) (10.2300,0.31451) (10.2960,0.29913) (10.3620,0.28403) (10.4280,0.26922) (10.4940,0.25471) (10.5600,0.24053) (10.6260,0.22669) (10.6920,0.21321) (10.7580,0.20008) (10.8240,0.18733) (10.8900,0.17497) (10.9560,0.16301) (11.0220,0.15146) (11.0880,0.14032) (11.1540,0.12961) (11.2200,0.11933) (11.2860,0.10949) (11.3520,0.10009) (11.4180,0.09114) (11.4840,0.08264) (11.5500,0.07460) (11.6160,0.06700) (11.6820,0.05987) (11.7480,0.05318) (11.8140,0.04695) (11.8800,0.04116) (11.9460,0.03581) (12.0120,0.03090) (12.0780,0.02641) (12.1440,0.02234) (12.2100,0.01867) (12.2760,0.01540) (12.3420,0.01250) (12.4080,0.00997) (12.4740,0.00779) (12.5400,0.00594) (12.6060,0.00439) (12.6720,0.00312) (12.7380,0.00212) (12.8040,0.00135) (12.8700,0.00079) (12.9360,0.00041) (13.0020,0.00018) (13.0680,0.00005) (13.1340,0.00001) (13.2000,0.00000)};
+\draw[copper,line width=1.3pt] plot coordinates {(0.0000,0.00000) (0.0660,0.00003) (0.1320,0.00023) (0.1980,0.00075) (0.2640,0.00172) (0.3300,0.00324) (0.3960,0.00543) (0.4620,0.00834) (0.5280,0.01203) (0.5940,0.01657) (0.6600,0.02197) (0.7260,0.02825) (0.7920,0.03543) (0.8580,0.04351) (0.9240,0.05246) (0.9900,0.06228) (1.0560,0.07292) (1.1220,0.08437) (1.1880,0.09656) (1.2540,0.10946) (1.3200,0.12302) (1.3860,0.13716) (1.4520,0.15184) (1.5180,0.16698) (1.5840,0.18252) (1.6500,0.19839) (1.7160,0.21451) (1.7820,0.23081) (1.8480,0.24722) (1.9140,0.26366) (1.9800,0.28006) (2.0460,0.29634) (2.1120,0.31243) (2.1780,0.32825) (2.2440,0.34374) (2.3100,0.35882) (2.3760,0.37342) (2.4420,0.38747) (2.5080,0.40092) (2.5740,0.41369) (2.6400,0.42573) (2.7060,0.43699) (2.7720,0.44740) (2.8380,0.45691) (2.9040,0.46549) (2.9700,0.47307) (3.0360,0.47963) (3.1020,0.48511) (3.1680,0.48949) (3.2340,0.49274) (3.3000,0.49482) (3.3660,0.49572) (3.4320,0.49541) (3.4980,0.49386) (3.5640,0.49108) (3.6300,0.48705) (3.6960,0.48175) (3.7620,0.47520) (3.8280,0.46738) (3.8940,0.45830) (3.9600,0.44797) (4.0260,0.43639) (4.0920,0.42358) (4.1580,0.40956) (4.2240,0.39434) (4.2900,0.37794) (4.3560,0.36039) (4.4220,0.34172) (4.4880,0.32196) (4.5540,0.30114) (4.6200,0.27928) (4.6860,0.25644) (4.7520,0.23265) (4.8180,0.20796) (4.8840,0.18239) (4.9500,0.15601) (5.0160,0.12886) (5.0820,0.10098) (5.1480,0.07242) (5.2140,0.04325) (5.2800,0.01350) (5.3460,-0.01676) (5.4120,-0.04748) (5.4780,-0.07861) (5.5440,-0.11009) (5.6100,-0.14185) (5.6760,-0.17386) (5.7420,-0.20604) (5.8080,-0.23834) (5.8740,-0.27070) (5.9400,-0.30306) (6.0060,-0.33537) (6.0720,-0.36757) (6.1380,-0.39959) (6.2040,-0.43139) (6.2700,-0.46290) (6.3360,-0.49407) (6.4020,-0.52485) (6.4680,-0.55518) (6.5340,-0.58501) (6.6000,-0.61428) (6.6660,-0.64295) (6.7320,-0.67097) (6.7980,-0.69828) (6.8640,-0.72485) (6.9300,-0.75062) (6.9960,-0.77556) (7.0620,-0.79962) (7.1280,-0.82276) (7.1940,-0.84494) (7.2600,-0.86614) (7.3260,-0.88630) (7.3920,-0.90541) (7.4580,-0.92343) (7.5240,-0.94033) (7.5900,-0.95609) (7.6560,-0.97069) (7.7220,-0.98410) (7.7880,-0.99630) (7.8540,-1.00728) (7.9200,-1.01703) (7.9860,-1.02553) (8.0520,-1.03277) (8.1180,-1.03875) (8.1840,-1.04347) (8.2500,-1.04691) (8.3160,-1.04909) (8.3820,-1.05000) (8.4480,-1.04965) (8.5140,-1.04805) (8.5800,-1.04521) (8.6460,-1.04114) (8.7120,-1.03586) (8.7780,-1.02939) (8.8440,-1.02173) (8.9100,-1.01293) (8.9760,-1.00300) (9.0420,-0.99197) (9.1080,-0.97987) (9.1740,-0.96673) (9.2400,-0.95258) (9.3060,-0.93746) (9.3720,-0.92141) (9.4380,-0.90447) (9.5040,-0.88667) (9.5700,-0.86806) (9.6360,-0.84869) (9.7020,-0.82860) (9.7680,-0.80783) (9.8340,-0.78645) (9.9000,-0.76449) (9.9660,-0.74201) (10.0320,-0.71907) (10.0980,-0.69571) (10.1640,-0.67200) (10.2300,-0.64798) (10.2960,-0.62371) (10.3620,-0.59926) (10.4280,-0.57467) (10.4940,-0.55000) (10.5600,-0.52532) (10.6260,-0.50067) (10.6920,-0.47612) (10.7580,-0.45172) (10.8240,-0.42753) (10.8900,-0.40361) (10.9560,-0.38000) (11.0220,-0.35676) (11.0880,-0.33395) (11.1540,-0.31161) (11.2200,-0.28980) (11.2860,-0.26856) (11.3520,-0.24794) (11.4180,-0.22799) (11.4840,-0.20873) (11.5500,-0.19022) (11.6160,-0.17249) (11.6820,-0.15557) (11.7480,-0.13949) (11.8140,-0.12427) (11.8800,-0.10994) (11.9460,-0.09653) (12.0120,-0.08403) (12.0780,-0.07246) (12.1440,-0.06183) (12.2100,-0.05213) (12.2760,-0.04337) (12.3420,-0.03552) (12.4080,-0.02858) (12.4740,-0.02251) (12.5400,-0.01729) (12.6060,-0.01289) (12.6720,-0.00925) (12.7380,-0.00634) (12.8040,-0.00408) (12.8700,-0.00241) (12.9360,-0.00126) (13.0020,-0.00054) (13.0680,-0.00016) (13.1340,-0.00002) (13.2000,-0.00000)};
+\node[sea] at (8.95,1.06) {earlier $g$};
+\node[copper] at (10.95,-.89) {later $h$};
+\end{tikzpicture}
+
+\end{center}
+{\small\color{muted}Quadrupole envelopes in reflected time, separately scaled to unit peak magnitude for display. The earlier physical pulse is read from right to left. The sign reversal is essential for these positive-kernel tests.}
+
+\sub{How close to optimal?}
+In the third-derivative norm these profiles have zero endpoint traces through order two. In Legendre polynomials of $x$,
+\[
+ g'''=-P_3+\tfrac6{25}P_4-\tfrac1{17}P_5+\tfrac1{80}P_6,\qquad
+ h_0'''=P_4-\tfrac9{26}P_5+\tfrac1{12}P_6 .
+\]
+An independent moment expansion gives
+\[
+ 0.99991466<
+ \frac{K_9(g,h)}{\norm{g'''}_2\norm{h'''}_2\,d_*}<0.99991468 .
+\]
+These piecewise polynomials belong to $H^3_0$ and lack full smoothness at the joins. Multiply both by the same smooth cutoff over endpoint layers of width $\eta$, then recompute $c_*$. Triple zeros give $O(\sqrt\eta)$ convergence in $H^3$. Smooth compact pairs therefore retain more than $99.99\%$ of the constrained optimum for sufficiently small $\eta$.
+
+\subsection{The obstruction from relative timing}\label{timing}
+Translate the later pulse rigidly by $\Delta$ toward later retarded time. For a positive gap define
+\[
+ K_p(\Delta)=\iint g(s)h(t)(s+t+\Delta)^{-p}\dd s\dd t,
+ \qquad K_8'(0)=-8K_9(0).
+\]
+Taylor expansion gives a correspondence valid for every pair of envelopes at fixed gap,
+\[
+ 2520 M K_8(0)+20544 M^2K_9(0)
+          =2520 M K_8(-\alpha M)+O(M^3),\qquad \alpha=107/105.
+\]
+For example, the absolute error in $K_8(\Delta)$ after its linear term is bounded by $36\Delta^2\norm g_1\norm h_1/(2a-|\Delta|)^{10}$ for $|\Delta|<2a$.
+
+\key{\textbf{A no-go result for one pair.} Any endpoint test that kills the cubic coefficient and its relative-timing derivative also kills this quartic coefficient. The same holds for linear combinations of tests sharing the same unknown relative shift. Both orders multiply the same full angular pattern.}
+
+A relative \emph{advance} of $\alpha M$ imitates the correction. At the designed cubic null, a relative \emph{delay} of $\alpha M$ cancels it to this order. In ordinary units this time is $107GM/(105c^3)$. A common change of time origin leaves the separation invariant. The ambiguity lies in the relative calibration of two source histories. It does not remove a term from the Einstein equations.
+
+\sub{Pulse-shape leakage is distinct}
+For the profiles on section \ref{example}, use their dimensionless argument $s/a$ on $[a,2a]$ and replace $c_*$ by $c_*+\delta$. In the two-order mixed response the zero moves to
+\[
+ \delta=\frac{(M/a)\,A_*}{1+(M/a)\,B_*},\quad
+ (A_*,B_*)=\frac{856}{105}\,
+ \frac{(K_9(g,h),K_9(g,g))}{K_8(g,g)}
+\]
+with integrals on $[1,2]$. Exact arithmetic gives $0.05722227<A_*<0.05722228$ and $2.9104<B_*<2.9105$. Even the nearly optimal pair requires accurate control of the amplitude ratio. A small norm error for an entire response kernel gives no relative guarantee at such a zero.
+
+\subsection{Three pulses cancel first-order timing errors}\label{triple}
+Use ordered disjoint intervals $I_1<I_2<I_3$ and real smooth profiles $f_i$ in actual retarded time. For $i<j$ put $K_{p,ij}=\iint f_i(x)f_j(y)(y-x)^{-p}\dd x\dd y$. If already calibrated pulse shapes acquire independent small delays $\delta_i=O(M)$, the coefficient for each pair before its angular factor is
+\[
+ L_{ij}=2520M K_{8,ij}+20160M K_{9,ij}
+       \big[\alpha M-(\delta_j-\delta_i)\big]+O(M^3).
+\]
+For nonzero $K_{9,ij}$ let $D_{ij}=(L_{ij}-2520M K_{8,ij})/(20160M K_{9,ij})$. Then
+\[
+ D_{12}+D_{23}-D_{13}=\alpha M+O(M^2).
+\]
+A rigid time shift is a difference of two pulse times. The same quartic offset on each ordered pair cannot be written as such a difference on a triangle.
+
+\sub{An explicit construction needing one angular readout}
+Choose $K_{8,ij}=0$ and $K_{9,ij}=k_0>0$ for all three pairs, as proved on section \ref{construct}. In the notation of section \ref{read}, prescribe
+\[
+ A_1=E_0,\qquad A_2=E_+,\qquad
+ A_3=E_0-E_++\sqrt{2c/d}\,E_{yz}.
+\]
+For $Q=\lambda\sum_i A_i f_i$ the two polarization matrices restricted to these three inputs are exactly
+\[
+ (J_+(A_i,A_j))=c
+ \begin{pmatrix}0&1&-1\\1&0&1\\-1&1&0\end{pmatrix},
+ \qquad (J_\times(A_i,A_j))=0.
+\]
+The individual responses drop out, even their tails, at quadratic pulse degree. Only the three signed pairs remain. Thus at $e_z$,
+\key{\[
+ [\lambda^2]\,E_+:\Delta C^{\rm null}=20544\,c\,k_0 M^2+O(M^3).
+\]
+All three first-order timing errors cancel. Independent fractional gains of order $M$ at fixed time scale also leave this leading term intact since every unshifted cubic pair vanishes.}
+Both angular degrees enter the displayed readout. The cancellation is directional. Extracting a Taylor coefficient of the null memory from this model still requires source information.
+
+\subsection{Can the required shapes be chosen?}\label{construct}
+\tagg{Interpolation lemma}Fix any nonzero smooth real $f_1$ in $I_1$. Given any finite number of ordered disjoint intervals, all subsequent profiles can be chosen successively to prescribe the real numbers $K_{8,ij},K_{9,ij}$ arbitrarily. There is no bound on the required energy in this assertion.
+
+\sub{Proof}
+On the new interval $I_j$ define the $2(j-1)$ functions
+\[
+ U_{i,p}(y)=\int_{I_i} f_i(x)(y-x)^{-p}\dd x,\qquad i<j,\quad p=8,9.
+\]
+If a linear combination vanishes on an open subinterval, then the order-eight transform of
+\[
+ F(x)=\sum_{i<j}\left(a_i f_i(x)-\tfrac18 b_i f_i'(x)\right)
+\]
+vanishes there by integration by parts. It vanishes to the right of all earlier intervals by analyticity. Expansion at infinity forces every polynomial moment of $F$ to vanish, hence $F=0$. Disjoint supports then imply $a_i f_i-b_i f_i'/8=0$ for each $i$. No nonzero smooth compact function solves a nontrivial constant first-order homogeneous equation. All coefficients are zero.
+
+Stack the $U_{i,p}$ in a column $U$ and choose any smooth nonnegative compact bump $\chi$ in $I_j$ positive on an open interval. The Gram matrix $G=\int\chi UU^T$ is positive definite. For target column $v$ take
+\[
+ f_j(y)=\chi(y)U(y)^TG^{-1}v .
+\]
+This produces exactly the requested pairs. For a zero target use any nonzero element of the common kernel, which is infinite dimensional. Continue inductively.
+
+\sub{What this permits experimentally}
+An exact interpolation may require very large, finely cancelling pulses. Uniformly scaling all amplitudes down preserves the algebraic null and scales the result quadratically. A quadratic coefficient of a response $F(\lambda)$ can be extracted in a family of simulations. Put $D(h)=F(h)+F(-h)-2F(0)$. Then
+\[
+ [16D(h)-D(2h)]/(24h^2)=[\lambda^2]F+O(h^4)
+\]
+for a smooth expansion through sixth order. In a quartic polynomial this is exact. A single uncalibrated strain record need not provide either the family or the split into null and ordinary memory.
+
+
+\subsection{Prescribing the quartic sky pattern}\label{sky}
+\key{\textbf{Angular controllability in the canonical model.} On five ordered open time windows, a single STF quadrupole history can have identically zero electric null memory at $QQ$ and $MQQ$, yet any prescribed $M^2QQ$ coefficient in the 14-dimensional electric $\ell=2,4$ space. The contact term can be made invisible too. All claims are at pulse degree two.}
+
+Here is a proof. For real smooth compact profiles let $E,T,U,V$ be the real bilinear forms in frequency with respective multipliers
+\[
+ |\omega|^6,\quad |\omega|^7,\quad |\omega|^8,\quad
+ |\omega|^8\ln(|\omega|/\Lambda).
+\]
+The measure is $\dd\omega/(2\pi)$ and the first transform is conjugated. For $Q=\sum E_i f_i$ in an orthonormal STF basis, write $\mathbf E,\mathbf T,\mathbf U,\mathbf V$ for their five-by-five Gram matrices. Section \ref{freq} makes the three successive news product coefficients in powers of $M$
+\[
+ \mathbf E,\qquad 2\pi\mathbf T,\qquad
+ C_\Lambda\mathbf U-4\alpha\mathbf V ,
+\]
+where $C_\Lambda=4[\kappa^2+\pi^2/3-c_0-\alpha(\gamma_E+\ln(2r_0\Lambda))]$. Apply $\frac18\sum_{ij}(\cdot)_{ij}\M(P_{E_i}:P_{E_j})$ to get the shear. By section \ref{read}, prescribe a traceless symmetric matrix $D$ in $\mathbf V$ to give the desired shear, absorbing $-4\alpha$ and the flux normalization. Choose its orthonormal eigenbasis as the five STF directions, with eigenvalues $d_i$. This is a basis choice in five dimensions, with no assumption that it is induced by a spatial rotation.
+
+\sub{The four auxiliary profiles}
+Fix a real 29-dimensional smooth compact test space in each interval. For $k=1,2,3,4$ in succession choose an $E$-unit function in this space modulated by $\cos(k\Lambda u)$. Impose orthogonality under each of the four forms to the already completed windows and the earlier auxiliary profiles of this window. There are at most $4(4+3)=28$ homogeneous real linear conditions. Multiplication by the cosine is injective. A nonzero choice exists.
+
+On each such unit vector the three coordinates $(T/\Lambda,U/\Lambda^2,V/\Lambda^2)$ converge uniformly as $\Lambda\to\infty$ to
+\[
+             (k,\ k^2,\ k^2\ln k).
+\]
+Indeed, the modulated transforms are translates by $\pm k\Lambda$ of a fixed finite-dimensional family of Schwartz functions. Their overlap decreases faster than any power. Dividing by $E$ cancels the common leading normalization. Uniformity allows the orthogonality conditions to vary with $\Lambda$.
+
+\subsection{Exact control with separated windows}\label{skyproof}
+The four limiting points form a nondegenerate tetrahedron. Otherwise $x^2\ln x$ would agree with a quadratic at four distinct positive points, impossible since its third derivative is $2/x$. Let $b$ be the barycenter. For sufficiently large \emph{finite} $\Lambda$, every actual tetrahedron contains a fixed ball around $b$ and therefore all five targets
+\[
+ b+(0,0,d_i/\Lambda^2).
+\]
+In window $i$, combine its four orthogonal profiles with coefficients equal to the square roots of the target's barycentric weights. Orthogonality makes each quadratic value the corresponding convex combination. Thus $\mathbf E,\mathbf T,\mathbf U$ are scalar, and $\mathbf V$ is scalar plus $D$. This proves the assertion, including independence from a shift of logarithmic scale. The large-frequency argument establishes existence. Under the common dilation $f(u)\mapsto a^{7/2}f(u/a)$, $E,T$ scale by $a^2,a$, $U$ stays fixed and $V$ shifts by $-(\ln a)U$. One can lower frequencies by lengthening the windows without altering the prescribed angular coefficient.
+
+\sub{Stronger version with no individual null signals}
+Use five early and five late windows. Choose early profiles $f_i$ by the preceding recipe with $D=0$. For each late window choose $p_j$ with
+\[
+ T(f_i,p_j)=0,\quad V(f_i,p_j)=D_{ij},\qquad
+ T(p_k,p_j)=V(p_k,p_j)=0\quad(k<j).
+\]
+Across disjoint intervals $T,V$ are fixed nonzero multiples of $K_8,K_9$ by section \ref{freq}. The interpolation lemma supplies these profiles. The local forms $E,U$ vanish between windows automatically.
+
+Now take $h_j=\eta p_j+r_j$ for a sufficiently small positive $\eta$. Use the tetrahedron construction for $r_j$, requiring orthogonality under all four forms to all $f_i,p_i$, previous $r_k$ and earlier auxiliary profiles in the same window. Dimension 69 suffices since $4(10+4+3)=68$. To give $h_j$ the same four diagonal values as the early profiles, subtract $\eta^2$ times the four values for $p_j$ from the target. Normalize the remaining triple by the remaining $E$ value and the powers of $\Lambda$. It remains in the common interior ball by continuity. Scale the resulting profile to that remaining $E$ value.
+
+\key{Each block alone has zero null memory through $M^2QQ$. Together the only nonscalar Gram contribution is the mixed $\eta(D+D^T)$ in $\mathbf V$. A common amplitude scaling restores the desired size. This is an existence theorem with no guarantee of favorable conditioning or a material source.}
+
+\subsection{Timing protection over the entire sky}\label{robust}
+The timing obstruction and the angular control theorem can be treated together. Use the eigenbasis of the desired matrix $D$ with entries $d_i$ from section \ref{sky}. Give each of the five directions one pulse in each of three successive groups. All fifteen windows are disjoint. The only intended interactions are within each direction, across groups.
+
+\key{\textbf{Claim.} Each group can have zero null memory on its own through the calculated order. Their combined history can give the prescribed quartic sky, with zero lower orders, even if all fifteen pulses undergo independent rigid time shifts of order $M$. The invariance concerns the coefficient through $M^2QQ$.}
+
+\sub{Setting the off-diagonal products}
+Use the interpolation lemma on the fifteen ordered windows to choose nonzero provisional profiles $p_{ai}$, where $a=1,2,3$ labels the group and $i=1,\ldots,5$ the direction. For every distinct pair set $T=0$. Set $V=0$ except for
+\[
+ V(p_{1i},p_{2i})=V(p_{2i},p_{3i})=-V(p_{1i},p_{3i})=d_i/2 .
+\]
+This is possible because the kernels of $T,V$ on disjoint supports are $7!K_8/\pi$ and $-8!K_9/2$, respectively, independent of $\Lambda$.
+
+\sub{Equalizing all individual products}
+Use the correction of section \ref{skyproof} on \emph{all} fifteen profiles, writing $f_{ai}=\eta p_{ai}+r_{ai}$ with a common small $\eta>0$. In each window a test space of dimension 129 suffices, since each auxiliary profile faces at most $4(15+14+3)$ linear constraints. Choose all fifteen diagonal four-tuples equal. Orthogonality preserves every off-diagonal product times $\eta^2$. Rescale every $f_{ai}$ by $1/\eta$ to restore the intended values. For each group the four Gram matrices are scalar. For the combined history only $\mathbf V$ has a traceless part, exactly $D$ because every symmetric cross term occurs twice.
+
+\sub{Independent rigid shifts}
+The self products are translation invariant. The derivative of a cubic pair vanishes wherever $V$ is zero. For each remaining triple the change in the cubic coefficient at first order in the delays is proportional to
+\[
+ d_i\big[(\delta_{2i}-\delta_{1i})+(\delta_{3i}-\delta_{2i})
+           -(\delta_{3i}-\delta_{1i})\big]=0 .
+\]
+The corresponding quartic weights add with signs $+,+,-$ and survive. Pulse deformation or independent gain errors may spoil equality of the diagonal terms. Robustness here pertains specifically to rigid delays, and only to the combined history.
+
+
+\section{Finite cuts and frequency bands}
+\subsection{The approach to the endpoint}\label{cut}
+Let $T>b$ be a cut after the direct pulses. Define
+\[
+ G_5(u)=\int_a^b\frac{g(s)}{(u+s)^5}\dd s,\qquad
+ H_5(u)=\int_a^b\frac{h(t)}{(u-t)^5}\dd t .
+\]
+All cubic mixed flux has arrived by this cut. The direct times second-tail term has also arrived. The only missing term at fourth degree is the product of two first tails. The exact integral up to $T$, including the mixed factor $1/4$, is
+\[
+ [\lambda\mu]\F_{\le T}\big|_{M,M^2}
+ =(P_A:P_B)\left[2520M K_8+
+ M^2\left(20544K_9-576\int_T^\infty G_5 H_5\dd u\right)\right].
+\]
+The magnitude of the scalar correction inside the parentheses is bounded by
+\[
+ \frac{64\norm g_1\norm h_1}{(T-b)^9},\qquad
+ 576\int_T^\infty G_5H_5\dd u
+ =\frac{64}{T^9}\left(\int g\right)\left(\int h\right)+O(T^{-10}).
+\]
+The leading coefficient can vanish for profiles with zero integral. The exact expression still holds. The exponent here describes the product of scattered waves in this model.
+
+\sub{An observable difference between two late cuts}
+For $g\ge0$ nonzero and the differential null $h=tg'-3g$, integration by parts gives
+\[
+ H_5(u)=-4\int\frac{g(t)}{(u-t)^5}\dd t
+        -5\int\frac{t\,g(t)}{(u-t)^6}\dd t<0,\qquad u>b.
+\]
+Since $G_5>0$, the quartic scalar approaches its positive final value strictly from above. The two-bump null has the same sign because $\beta>\int h_1/\int h_2$ and $(u-t)^{-5}$ increases in $t$.
+
+\key{Between two post-pulse cuts the mixed cubic flux is identically zero, including under small rigid shifts that keep the pulses before both cuts. The quartic difference is nonzero for these tests. This distinguishes a delay from the endpoint correction without requiring a third pulse.}
+A finite-cut change of shear also has a mass-aspect term. Dropping it requires a separate argument on that interval. The result proved here concerns the accumulated null flux alone.
+
+\subsection{What a finite band can determine}\label{band}
+It matters whether the instrument band is put on the source norm or on the measured response. Let $B$ be a bounded frequency interval of positive length separated from zero. For direct-news data $j=h'''$ use $\norm j_B^2=\int_B W|\widehat j|^2\dd\omega$, with positive integrable weight $W$. One can include the strain factor $|\omega|^{-2}$ in $W$. For real data, reflect the band as needed.
+
+\sub{Whole-time memory from band-limited input information}
+Exact in-band values determine a compactly supported input by analytic continuation. But the map to the whole-time mixed coefficient is unbounded in this norm, even with one other profile fixed. To see it, suppose $h\mapsto K_p(g,h)$ were bounded for nonzero smooth $g$. The Riesz representation on the closure of the band data would express
+\[
+ F_p(t)=\int_a^b g(s)(s+t)^{-p}\dd s
+\]
+on $(a,b)$ as a Fourier integral over a finite band. The three derivatives of $h$ contribute only bounded frequency factors. The integral defines an entire function by Cauchy--Schwarz and compact frequency support. On the other hand, $F_p$ is holomorphic off $[-b,-a]$ and tends uniformly to zero at complex infinity. Uniqueness would force the entire function to agree throughout that connected complement. Liouville's theorem makes it zero, contradicting $K_p(g,g)>0$.
+
+\key{No bounded finite-rank approximation can recover even one full endpoint functional uniformly on the unit ball of this band-only input norm. Increasing the rank without an additional source constraint cannot repair the ill-posedness.}
+
+\sub{A finite band on the output}
+Use instead the direct-news energy norm for inputs and measure the Fourier transform of the mixed production rate on $B$. For a memory strain readout divide its transform by $-i\Omega$ away from zero and apply the angular and distance factors. The two-pulse timing derivative of the cubic rate is supported in a bounded interval. The quartic rate for section \ref{cut}'s test is nonzero arbitrarily late.
+
+Their difference cannot vanish on any open frequency interval. Its Fourier transform is analytic in the upper half-plane and continuous up to the real axis by one-sided support and integrability. A zero interval permits reflection and hence forces identically zero transform, a contradiction. Thus each fixed band separates the quartic waveform from any fixed finite span of compactly supported cubic variations. This gives no universal signal-to-noise bound.
+
+\subsection{A shared representation for band outputs}\label{bandop}
+Set $f(s)=g'''(s)$, $j(t)=h'''(t)$, $d=s+t$. The earlier physical direct news is $-f(-u)$ in scalar notation. Write the transform of $\partial_u S_{\le u}=n[g(-\cdot)](u)n[h](u)$ at external frequency $\Omega$ through $M^2$ as
+\[
+ \iint f(s)j(t)e^{i\Omega t}
+   [M\,B_1(d)+M^2 B_2(d,\Omega)]\dd s\dd t .
+\]
+Direct integration by parts in the earlier tail, then twice in the later profile at fixed retarded lag $v$, gives
+\[
+ \begin{split}
+ B_1(d)&=2d^{-2},\\
+ B_2(d,\Omega)&=-\frac{8k(d)-12-4\alpha}{d^3}\\
+  &\quad+4\int_0^\infty k(v)e^{i\Omega v}
+         (\partial_d+i\Omega)^2(d+v)^{-2}\dd v .
+ \end{split}
+\]
+The integral converges absolutely even after the derivatives hit the phase. At zero frequency the integral term reduces to $8(k(d)-3/2)/d^3$ and $B_2(d,0)=4\alpha/d^3$. This recovers both time-integrated coefficients with the reflection sign included. These are transforms of the time-resolved rate in a fixed radiative time convention.
+
+\sub{One set of past modes for every output frequency}
+Let $m=(a+b)/2$, $w=(b-a)/2$ and choose $w<R<m+a$. On $|s-m|\le R$, $t\in[a,b]$ both kernels are analytic in $s$ with $\Re d>0$. They are bounded uniformly for $\Omega$ in a bounded band. Indeed $|d+v|\ge m+a-R+v$, and the slowest term at infinity is $O(v^{-2}\ln v)$. Let $C_i$ be the supremum on the circle and band, and $\rho=w/R<1$.
+
+\key{Retain $r$ moments $\int f(s)(s-m)^j\dd s$ for $0\le j<r$. Cauchy's estimate bounds the absolute Hilbert--Schmidt error for kernel $i$ into the weighted band by
+\[
+ (b-a)\left(\int_B W\right)^{1/2} C_i\,\frac{\rho^r}{1-\rho}.
+\]
+The same moments work simultaneously at both orders and throughout the band.}
+The first three moments are zero in direct-news coordinates. Projection onto that constraint subspace cannot increase the error. This is a constructive upper bound. Optimal counts for a named detector would require its response, noise weighting and the source class.
+
+
+\section{Shared representations and arithmetic tensor geometry}
+\subsection{Which summaries can both orders reuse?}\label{rank}
+For either Hilbert norm, write $T_p$ for the operator from the earlier window to the later one representing $K_p$. The Laplace formula on section \ref{null} gives a common continuous set of past coordinates. The quartic kernel simply weights each Laplace coordinate by an extra $\xi/8$. Equivalently,
+\[
+ T_9g=-\tfrac18\partial_t(T_8g)
+\]
+in the original envelope coordinates. Differentiation is unbounded on $L^2$, so compressing the output of $T_8$ accurately need not control the error for $T_9$. Strict positivity implies infinite rank for each.
+
+\sub{A precise finite-rank question}
+The past must be summarized before one is told which order or later pulse will be requested. Normalize each order separately, $S_p=T_p/\norm{T_p}_{\HS}$, $\rho_p=S_p^*S_p$. A rank-$r$ orthogonal projection $P$ stores $r$ linear coordinates. The optimal linear decoder on the retained coordinates is $S_pP$ by orthogonality. Define
+\[
+ e_r=\inf_{\rank P=r}\max_{p=8,9}\norm{S_p(I-P)}_{\HS}.
+\]
+This is a common \emph{one-sided} summary. It permits a different later readout for each order. Imposing the same projection on the future as well would be a different problem.
+
+\key{\textbf{Exact minimax identity.} Order the eigenvalues decreasingly. With $\rho_q^{\rm mix}=q\rho_8+(1-q)\rho_9$ one has
+\[
+ e_r^2=1-\min_{0\le q\le1}\sum_{i=1}^r\lambda_i(\rho_q^{\rm mix}).
+\]}
+
+For any $P$, the retained fraction in the worse channel is the minimum of $\tr(P\rho_q^{\rm mix})$ over $q$. Maximizing first in $P$ gives the sum of the top $r$ eigenvalues by the variational principle. To prove equality, minimize that convex sum over $q$. Its one-sided slopes are the extreme values of $\tr P(\rho_8-\rho_9)$ on maximizing projections, by first-order variation within the cutoff eigenspace. The positive cutoff eigenvalue is isolated from the rest outside its finite multiplicity. Choices within a tie form a connected Grassmannian. At an interior minimum an optimal projection therefore has zero slope, equalizing the channels. At an endpoint choose an active slope pointing uphill into the interval, so the selected endpoint is the worse channel. Either way the bound is attained.
+
+\subsection{Certified mode counts for both norms}\label{counts}
+Rescale to $[1,2]$. In direct-news coordinates $f=g'''$, $j=h'''$, three integrations by parts on each side give
+\[
+ K_8=\frac1{5040}\iint\frac{f(s)j(t)}{(s+t)^2}\dd s\dd t,\qquad
+ K_9=\frac1{20160}\iint\frac{f(s)j(t)}{(s+t)^3}\dd s\dd t .
+\]
+The inputs have zero moments against $1,s,s^2$. Conversely these conditions produce a third primitive with zero endpoint traces, so the direct-news operators are compressed on both sides to that orthogonal complement. Neglecting this projection materially changes the benchmark.
+
+\sub{Optimal relative Hilbert--Schmidt errors}
+Each entry is a strict lower endpoint. Add $10^{-11}$ for a strict upper endpoint. The two individual columns optimize separately. The last column pays for a common past subspace.
+
+\begin{center}
+\begin{tabular}{@{}lcrrr@{}}
+\toprule
+Input norm & $r$ & Cubic & Quartic & Common\\\midrule
+Quadrupole &1&0.02991533159&0.02766918287&0.04284841255\\
+&2&0.00103902076&0.00101140782&0.00174107803\\
+&3&0.00002720912&0.00002932514&0.00006441192\\\midrule
+Direct news &1&0.00371656506&0.00414222027&0.01181420076\\
+&2&0.00001983725&0.00002445229&0.00011764815\\
+&3&0.00000012232&0.00000016543&0.00000101276\\\bottomrule
+\end{tabular}
+\end{center}
+\key{At $0.15\%$ error in the quadrupole norm or $0.01\%$ in the direct-news norm, the exact common count is three. Two suffice separately. At $0.2\%$ in the quadrupole norm, two shared modes already suffice.}
+The Hilbert--Schmidt norm squares and sums errors over a complete orthonormal basis. It controls the worst absolute scalar error for unit inputs by the same absolute operator bound. It cannot bound relative scalar error for each pair. In particular these counts do not mean that three arbitrary samples of a waveform suffice to certify the null on section \ref{example}.
+
+\sub{Why the two columns can be so close}
+The powers differ by one and the interval stays away from the singular point $s+t=0$. Both admit rapidly converging expansions in the same polynomials. Their leading singular directions still differ. The common rank-one error already exceeds either separate error, and the difference persists at ranks two and three.
+
+\subsection{What happens as the windows lengthen?}\label{dynamic}
+Let $L=\ln(b/a)$ and scale $a$ to one. In the direct-news energy norm the unrestricted kernels $T_d=(s+t)^{-d}$ for $d=2,3$ on $[1,\infty)$ have
+\[
+ \tr T_d=\frac{2^{-d}}{d-1},\qquad
+ \norm{T_d}_{\HS}^2=\frac{2^{2-2d}}{(2d-1)(2d-2)}.
+\]
+The trace follows by the positive Laplace factorization. The moment-constrained subspaces on $[1,e^L]$ increase densely in $L^2[1,\infty)$. An orthogonal vector would restrict to a quadratic on every interval and hence would be one global square-integrable polynomial, necessarily zero. Strong convergence of the projections then gives Hilbert--Schmidt convergence by finite-rank approximation.
+
+\key{For every fixed positive relative error, the number of common modes stays bounded as the windows lengthen in this norm. Take the span of separate approximations of the two limiting operators. This does not bound the absolute error when the gap itself shrinks.}
+
+\sub{An alternative that weights every logarithmic interval equally}
+In $L^2(\dd s/s)$ on direct news, $x=\ln s$, $y=\ln t$ give the two uncompressed kernels
+\[
+ W_2=\frac1{4\cosh^2((x-y)/2)},\qquad
+ W_3=\frac{e^{-(x+y)/2}}{8\cosh^3((x-y)/2)} .
+\]
+The second has finite squared integral on the infinite quadrant. Its moment constraints also exhaust a dense subspace, since no nonzero combination of $e^x,e^{2x},e^{3x}$ is square integrable on the half-line. Thus its fixed-tolerance count is bounded. The first is a long convolution with multiplier $m(\xi)=\pi\xi/\sinh(\pi\xi)$, by substituting $s=e^x$ in the beta integral.
+
+For completeness, the trace of every positive integer power $j$ of the first operator divided by $L$ tends to $\int m^j\dd\xi/(2\pi)$. In the cyclic integral fix the first position and integrate differences. The allowed first-position length divided by $L$ tends to one with an integrable product bound. The three removed dimensions change the trace by $O(j)$ by interlacing. Polynomial approximation applied to the squared-eigenvalue weighted measure then gives the spectral quantiles. If $\int_{|\xi|>q_\eps}m^2=\eps^2\int_\R m^2$, the common rank is
+\[
+ r_{\rm joint}=r_{\rm cubic}+O_\eps(1)=q_\eps L/\pi+o(L).
+\]
+The lower bound uses the cubic channel alone. Adjoining a bounded quartic subspace gives the upper bound.
+
+\subsection{A common rate for arbitrary order choices}\label{entropy}
+For $k$ independent copies require one past summary for every string $\sigma\in\{8,9\}^k$. Each normalized operator $S_\sigma=\bigotimes_i S_{\sigma_i}$ must be approximated to relative Hilbert--Schmidt error $\le\eps$, for fixed $0<\eps<1$. Let $R_k$ be the least common past dimension. Define the base-two spectral entropy $H(\rho)=-\tr(\rho\log_2\rho)$.
+
+\key{\[
+ \lim_{k\to\infty}\frac{\log_2 R_k}{k}
+       =h_*:=\max_{0\le q\le1} H(q\rho_8+(1-q)\rho_9).
+\]
+The maximizing mixture is a mathematical device for testing the hardest collection of queries. It assigns no physical probability to a perturbative order.}
+
+\sub{Lower bound by averaging}
+Choose each requested order independently with probability $q$ of order eight. The mean squared loss for a projection $P$ is $\tr[(I-P)(\rho_q^{\rm mix})^{\otimes k}]$. For any fixed $\delta>0$, all but vanishing mass of the product spectrum has individual weight at most $2^{-k(H-\delta)}$ by the law of large numbers for the negative log probability. A dimension with rate below $H$ captures vanishing mass, incompatible with $\eps<1$. Maximize over $q$.
+
+\sub{Uniform upper bound without an exponential union}
+Group strings by their fraction $q$ of eights. In the eigenbasis of $\rho_q^{\rm mix}$ with probabilities $p_j$, project onto strings of basis indices whose total $-\log_2 p_j$ is at most $k(H+k^{-1/4})$. Its rank is at most $2^{k(H+k^{-1/4})}$. For any order string in that group the diagonal of $\bigotimes_i\rho_{\sigma_i}$ describes independent draws with possibly different laws. Their average law is exactly $p$. The total has mean $kH$ and variance at most $k\sum_j p_j(\log_2 p_j)^2$.
+
+The sum is uniformly bounded by a constant times $\tr\sqrt{\rho_q^{\rm mix}}$. Stack $\sqrt q S_8$ over $\sqrt{1-q} S_9$. Its trace norm is this last trace and is at most the sum of the two scaled trace norms, finite by positivity and the Laplace representation. Chebyshev gives lost squared mass $O(k^{-1/2})$ uniformly. Take the span over the $k+1$ groups. The overhead is subexponential. The same trace bound gives uniform entropy tails, hence continuity and existence of the maximum. If only two constant strings are required, the rate reduces to $\max(H(\rho_8),H(\rho_9))$ by taking two separate typical spaces.
+
+\subsection{Two possible ways to pair the inputs}\label{cross}
+Give the past envelope $g$, future envelope $h$ and two angular STF inputs $A,B$ separately. Keep a discrete order index on the future time leg, allowing that input to select the desired kernel. In $k$ copies the target is the single tensor with slices $S_\sigma\otimes J^{\otimes k}$, where $J=J_+/\norm{J_+}_{\HS}$. Require relative Frobenius error $\le\eps<1$ on every slice, with $\eps>0$ fixed. All order coefficients have been normalized separately.
+
+Let $u=H((27,27,16,16)/86)$. Permit a sum of two tensors of rank at most $R$ on their respective cuts $(g,A)\mid(h,B)$ and $(g,B)\mid(h,A)$, grouping the order index with $h$ throughout. Define cost as the exponent of the least such common rank.
+
+\key{\textbf{Conditional on the tensor theorems in \rr{8,9},}
+\[
+ \lim_{k\to\infty}\frac{\log_2 R_{\rm opt}}{k}
+   =\sqrt{h_*^2+u^2}.
+ \qquad\text{With one cut alone the rate is } h_*+u .
+\]}
+The general-relativistic input is the factorization derived earlier. The pricing theorem concerns algorithms for that tensor. It neither generates the gravitational coefficients nor counts independent physical histories.
+
+\sub{Upper bounds}
+Project the past onto the common space of section \ref{entropy} and independently truncate the angular Schmidt expansion to typical sequences of rate $u+o(1)$. The losses vanish on every slice. The retained temporal tensor, including the order leg, has past rank at most $2^{k(h_*+o(1))}$. Thus after local linear maps the whole approximation is a product of two identity tensors of those temporal and angular dimensions. No restriction on the dimension of the future decoder is needed.
+
+One cut uses the product rank. For two cuts pad the two dimensions to slightly larger exponential rates. The shifted crossing theorem at zero shift and the sharp common crossing exponent in \rr{8} give an exact two-term decomposition for the padded identities. Local maps cannot increase either rank. Send the rate slack to zero.
+
+\sub{Why use the arithmetic extension?}
+The upper construction is exact on a retained subspace. A competing approximation can redistribute its errors among many coefficients. The correlation theorem of \rr{9} controls that freedom without inverting arbitrarily small singular values. The next page gives the lower bound.
+
+\subsection{Why mixing the two cuts cannot do better}\label{lower}
+Weight the order slices by square roots of independent product probabilities at a maximizing $q$. This is a local operation on the future time site, so it cannot increase either candidate rank. The resulting relative error is at most $\eps$. The target now has two independent Schmidt factors raised to the $k$th power. The temporal factor is the stacked operator of section \ref{entropy} with squared singular probabilities given by $\rho_q^{\rm mix}$. The angular factor has entropy $u$. This proves the single-cut lower bound by the product-spectrum argument.
+
+\sub{Reduction to finite uniform labels}
+In the Schmidt bases, group sequences by their empirical counts on both ends of each factor. For an infinite alphabet first fix a finite head, and in addition fix all positions and symbols outside the head. Each matched block is a product of two uniform diagonal tensors. These blocks are orthogonal and use local projections. Typical blocks carry total squared mass tending to one. Their log dimensions per copy approach $t',u'$ by the multinomial formula, with $t'$ the head mass times its conditional entropy and $u'=u$.
+
+At least one such block has relative squared error $\le(1+\eps^2)/2$ for each sufficiently large $k$, else the total error bound fails. Its cosine with the target is bounded below by $\sqrt{(1-\eps^2)/2}$. This projection argument needs no uniform control of inverse singular values.
+
+\sub{The Euclidean price comparison}
+Place time sites at $\pm e_1$ and direction sites at $\pm e_2$. The uniform target has price $2k(t'+u')+o(k)$, each shared bit priced by the distance of its endpoints. The correlation theorem of \rr{9} requires at least this up to $O(1)$ and the displayed $o(k)$. The fixed positive cosine and the sum of two alternatives each cost only a bounded additive term.
+
+Write $b=\sqrt{t'^2+u'^2}$ and $z_\pm=(t'e_1\pm u'e_2)/b$. For either candidate join the two paired sites through centers at $\pm\delta z_\pm$, using its rank as the middle wire dimension. For a subsequential rank rate $r<b$, the network price divided by $2k$ is at most
+\[
+ t'|e_1-\delta z_\pm|+u'|\pm e_2-\delta z_\pm|+\delta r+o(1)
+ = t'+u'-\delta(b-r)+O(\delta^2)+o(1).
+\]
+Small fixed $\delta>0$ contradicts the required price. Exhausting the finite heads gives $t'\to h_*$. This establishes sharpness for the stated worst-slice error model. It does not assign such a rate to a single observed pulse train.
+
+
+\subsection{How large is the cost of sharing?}\label{rates}
+The following are certified strict bounds for the continuous quadrupole problem on $[1,2]$. Entropies are in bits and rank exponents use $\log_2 R$ per copy. The last two statements use the algorithmic model on section \ref{cross}.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Quantity & Lower & Upper\\\midrule
+Cubic entropy $H(\rho_8)$ & 0.010364540 & 0.010364541\\
+Quartic entropy $H(\rho_9)$ & 0.009040005 & 0.009040006\\
+Equal-weight mixture & 0.019356762 & 0.019356763\\
+Universal temporal rate $h_*$ & 0.019366155 & 0.019366159\\
+Single-cut rate $h_*+u$ & 1.971631780 & 1.971631785\\
+Two-cut rate $\sqrt{h_*^2+u^2}$ & 1.952361677 & 1.952361678\\\bottomrule
+\end{tabular}
+\end{center}
+
+\key{The common temporal rate strictly exceeds both separate rates, despite the derivative identity. The distinction is substantial relative to the temporal cost. In a full one-polarization tensor the angular cost dominates, so the two-cut exponent changes little when the second order is added.}
+
+\sub{A rational certificate}
+Under $x=(s-1)/(s+1)$, including the square root Jacobian, $2^{p-1}T_p$ on $[0,1/3]$ is the sum of positive terms $\binom{i+p-1}{i}v_{p,i}\otimes v_{p,i}$ with $v_{p,i}=(1-x)^{p-1}x^i$. Keep $i<20$. Both bases lie in the span of $v_{8,0},\ldots,v_{8,20}$ since $v_{9,i}=v_{8,i}-v_{8,i+1}$. With $r=20$ the omitted trace is at most
+\[
+ \frac{\binom{r+p-1}{r}}{(2r+1)3^{2r+1}}
+ \left(1-\frac{r+p}{9(r+1)}\right)^{-1}.
+\]
+Use the exact Hilbert--Schmidt norms from direct integration. The error for the normalized squared operators is below $9\cdot10^{-14}$ in operator norm. Rational inertia tests enclose the first four mixture eigenvalues. If the remaining mass is $\delta$, Jensen bounds its entropy by $2\delta\log_2(3/\delta)$ since the trace of the square root is below three. The log bounds use a convergent rational series. Entropy at $q=0.5160$ exceeds the values at $0.5158,0.5162$. Concavity brackets the maximizer between those neighbors and bounds its height by the opposite secants.
+
+\section{Different multipoles, checks and sources}
+\subsection{Does the order of the multipoles matter?}\label{newmulti}
+For identical mass quadrupoles the separated whole-time form is symmetric in the two profiles. Now let an electric quadrupole and an electric octupole exchange time slots. Work first in \emph{physical direct-news} coordinates before reflecting either source. Strip off the angular tensors, moment normalizations and flux factor. For the earlier multipole $a$ and later $b$, \rr{6}, Eqs.\ (3.6)--(3.9), supply
+\[
+ \begin{array}{c|cc}
+   & \kappa_a & \alpha_a\\\hline
+   \text{mass quadrupole}&11/12&214/105\\
+   \text{mass octupole}&97/60&26/21
+ \end{array}
+\]
+Here $\alpha_2=2\alpha$ because the second kernel is written without an overall two. With $L(v)=\ln(v/2b_0)$ the transfer operators on direct news are convolution with distributional derivatives
+\[
+ 2\partial_v^2[\Theta(v)(L(v)+\kappa_a)],\qquad
+ \partial_v^3[\Theta(v)(2L(v)^2+4\kappa_a L(v)
+                   -\alpha_a\ln(v/2r_0)+\mathrm{const})].
+\]
+For $d>0$ the earlier second tail contributes $(8L(d)-12+8\kappa_a-2\alpha_a)/d^3$. The first-tail product gives $-24\int_0^\infty (L(v)+\kappa_b)(d+v)^{-4}\dd v$. Adding gives the ordered scalar kernel
+\[
+ -\frac{2M}{d^2}
+ +\frac{M^2}{d^3}\left[8(\kappa_a-\kappa_b)-2\alpha_a\right].
+\]
+For two quadrupoles this agrees with section \ref{bandop} after reversing the reflected sign. For $2$ then $3$ the quartic coefficient is $-1016/105$, and for $3$ then $2$ it is $328/105$.
+
+\sub{Why this survives the angular projection}
+Aligned axisymmetric electric patterns have product proportional to $x(1-x^2)^2$ with $x=\cos\theta$. Its Legendre expansion is $8P_1/35-16P_3/45+8P_5/63$. Removing the dipole leaves two nonzero components. Returning to canonical moment profiles transfers three and four derivatives onto $d^{-3}$. Their sign is $(-1)^{\text{earlier derivative order}}$ in actual time. For identical positive shapes translated between the same slots the quartic pair coefficients therefore have ratio $127/41$.
+
+This comparison fixes synchronization of the canonical moments in the stated convention. Independent order-$M$ retimings change it. A common time translation does not.
+
+\subsection{How far can a material source be supplied?}\label{source}
+Independently variable canonical moments are a strong assumption. There is a partial realization at the level of a conserved stress tensor for the linearized field.
+
+\sub{A compact conserved source at leading order}
+Let $w$ be a smooth radial nonnegative spatial bump of integral one, supported strictly inside a region of positive stationary spherical density $\rho_0$. For a smooth real $f$ of compact time support and constant STF $A$, set
+\[
+ \begin{split}
+ T^{00}&=\rho_0+\tfrac12 f A_{ij}\partial_i\partial_j w,\\
+ T^{0i}=T^{i0}&=-\tfrac12 f' A_{ij}\partial_jw,\qquad
+ T^{ij}=\tfrac12 f''A_{ij}w .
+ \end{split}
+\]
+The two terms in each flat conservation equation cancel. Integration by parts gives constant total mass, zero mass dipole, zero angular momentum and varying Newtonian STF quadrupole $f A$. Scale the perturbations together sufficiently small compared with the positive density on their common compact support. The dominant energy condition then holds by continuity, uniformly for causal test vectors normalized to time component one.
+
+At leading $1/R$ the retarded solution of $\Box\bar h_{\mu\nu}=-16\pi T_{\mu\nu}$ gives $4\Pi^{\TT}\int T^{ij}(u+\hat n\cdot x,x)\dd^3x/R$. Thus
+\[
+ h^{\TT}(u,R,\hat n)=\frac1R P_A(\hat n)\, f_w''(u)+O(R^{-2}),
+ \qquad f_w(u)=\int w(x)f(u+\hat n\cdot x)\dd^3x .
+\]
+Radial symmetry makes $f_w$ independent of $\hat n$. A narrow bump preserves separation and approximates the prescribed smooth histories. One can use the smeared profiles themselves to recompute the cubic null ratio. Linear superposition allows independent orientations at this order.
+
+\key{This supplies a leading conserved source. It does not give an equation of state, dynamical stability or a solution to $\nabla_\mu T^{\mu\nu}=0$ for the self-consistent nonlinear metric. Those issues affect exactly the source corrections that can imitate the quartic term.}
+
+\sub{The next decisive test}
+Specify a matter model or characteristic-data family with a calibrated rest frame. Compute its first mass-dependent change in the emitted quadrupoles and its endpoint mass aspect. Insert that change into the cubic bilinear form. A correction of order $M$ to either profile feeds the same $M^2QQ$ channel. The triangle cancels rigid translations and first-order gain errors at the designed zeros. General shape changes and ordinary memory remain genuine tests of the physical interpretation.
+
+\subsection{How the numerical claims were checked}\label{verify}
+The source archive includes a complete run log and the scripts below. The numerical statements concern dimensionless continuum operators, with no detector data or sampled source catalogue. Decimal candidate values enter as trial values. Rational comparisons establish the intervals.
+
+\sub{Constrained optimum and pulse example}
+\texttt{qnull.py} uses the positive expansion on section \ref{rates} with 24 terms. In the original measure it uses $e_i=(1-x)^8 x^i$, $x=(s-1)/(s+1)$, and $e_i-e_{i+1}$ for the ninth power. In the news norm take third primitives $-w_i'''=e_i$ and remove quadratics to obtain the representing vectors. On a unit interval three applications of the Dirichlet Poincar\'e inequality reduce the squared tail bound by at least $3^6$. Rational Gram matrices permit Sylvester tests for both signs of $B_0-\tau A_0$. The monotonic spectral edges bracket the optimum. A separate order-55 Taylor expansion in $(x+y)/6$ with $x=2s-3$, $y=2t-3$ and exact Legendre moments checks the concrete pair.
+
+\sub{Minimax ranks}
+\texttt{qjoint.py} uses $d=8,9$ or $2,3$ and $W(t)=5/(2t+3)$. Expand
+\[
+ \left(\frac{5/2}{s+t}\right)^d
+   =\sum_{i\ge0}\binom{d+i-1}{i}5^{-i}(3-2s)^i W(t)^{d+i}.
+\]
+The uniform tail after retaining $i<34$ is bounded by the first omitted coefficient divided by $1-(d+34)/175$. Moment projection is contractive. The normalized operator error is at most twice the unnormalized error divided by the truncated Hilbert--Schmidt norm.
+
+A trial subspace gives the upper bound. For the lower bound, let $S$ denote a mixture of the truncated normalized covariances. Verify that the smallest retained eigenvalue of $PSP$ exceeds the discarded trace. The sum of the top $r$ eigenvalues of the block diagonal part is therefore $\tr(PS)$. Restoring the off-diagonal blocks changes that sum by at most $2\sqrt r\,\norm{(I-P)SP}_{\HS}$ by the trace norm inequality. The mixture lower bound and the trial upper bound enclose each optimum independently of how the trials were found.
+
+\sub{Remaining scripts}
+\texttt{check\_joint\_memory.py} certifies the entropy and rate bounds. \texttt{qphysics.py} checks the scalar, angular, timing and multipole identities, including the full polarization matrices. \texttt{qplot.py} renders the two explicit envelopes for display only. These tests complement the analytic arguments. They do not validate a nonlinear matter model.
+
+\subsection{Sources and status of the results}\label{refs}
+\sub{Einstein gravity and retarded multipoles}
+\bref{1}{https://doi.org/10.1103/PhysRevLett.67.1486}{D. Christodoulou. \emph{Nonlinear nature of gravitation and gravitational-wave experiments}. Phys.\ Rev.\ Lett.\ 67, 1486 (1991).}
+\bref{2}{https://arxiv.org/pdf/2303.07732}{L. Blanchet, G. Comp\`ere, G. Faye, R. Oliveri and A. Seraj. \emph{Multipole expansion of gravitational waves. Memory effects and Bondi aspects}. JHEP 07 (2023) 123. Eqs.\ (3.23)--(3.24).}
+\bref{3}{https://arxiv.org/pdf/2301.09395}{D. Trestini and L. Blanchet. \emph{Gravitational-wave tails of memory}. Phys.\ Rev.\ D 107, 104048 (2023). Eqs.\ (6.6a), (6.6c), (6.9)--(6.10).}
+\bref{4}{https://arxiv.org/pdf/0711.0250}{K. G. Arun, L. Blanchet, B. R. Iyer and M. S. S. Qusailah. \emph{Tail effects in the third post-Newtonian gravitational wave energy flux of compact binaries in quasi-elliptical orbits}. Phys.\ Rev.\ D 77, 064034 (2008). Eqs.\ (4.14)--(4.16).}
+\bref{5}{https://arxiv.org/pdf/2108.05445}{D. Bini and A. Geralico. \emph{Higher-order tail contributions to the energy and angular momentum fluxes in a two-body scattering process}. Eqs.\ (3.9)--(3.13).}
+\bref{6}{https://arxiv.org/pdf/1409.3546}{G. Faye, L. Blanchet and B. R. Iyer. \emph{Non-linear multipole interactions and gravitational-wave octupole modes for inspiralling compact binaries to third-and-a-half post-Newtonian order}. Eqs.\ (3.6)--(3.9).}
+\bref{7}{https://arxiv.org/pdf/2504.07862}{M. M. Ivanov, Y.-Z. Li, J. Parra-Martinez and Z. Zhou. \emph{Resummation of Universal Tails in Gravitational Waveforms} (2025). Context for the anomalous dimension. The derivation here uses the fixed-order moments in \rr{3}.}
+\sub{Tensor theorems used conditionally}
+\bref{8}{https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/hilbert.tex}{OpenAI. \emph{Euclidean geometry in the asymptotic spectrum of tensors}. 24 November 2026 edition. Sharp common crossing exponent.}
+\bref{9}{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex}{OpenAI. \emph{Arithmetic tensor geometry}. 11 December 2026 edition. Correlation with shared labels and Euclidean flats.}
+\sub{Provenance}
+This paper follows \emph{What gravitational radiation remembers}. The tail transfer and its squared-log cancellation in energy flux are prior results. The separated angular calculation, null constructions and shared-mode analysis are derived here. No claim of priority is made. The analysis uses generically independent canonical data in asymptotically flat general relativity.
+\end{document}
+

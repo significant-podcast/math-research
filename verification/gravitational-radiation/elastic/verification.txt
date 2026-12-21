@@ -1,0 +1,29 @@
+Static pressure, surface and lapse relations checked.
+Traction determinant -2*s*(57*k + 4*s)/3
+Traction determinant -2*s*(57*k + 4*s)/3
+Static coefficients -382/295 202/295 -22/295 294/295 1344/295 -179/59
+Static relative slope in general 2*(36*k*s**2 - 2187*k*s - 105*k - 156*s**2 - 8*s)/(35*s*(57*k + 4*s))
+STF angular and ball moments checked, including the displaced density jump.
+Dynamic displacement and retardation -436/413 11/118 power curvature 795/413
+Angle and two delay masks checked. Delay ratio 107/105
+Gapless counterexample integral and log cancellation checked.
+F[0:3] = [1, 2/3, 87/28]  B[0:2] = [-1/6, -7/6]  C = -214/105
+Radial recurrences verified through w^8. 2B/F = -1/3 - 19w/9 + O(w^2).
+Power / exp(2 pi M |omega|) has log coefficient -428/105 and no cubic term.
+Mixed kernels 2520 M/d^8 and 20544 M^2/d^9. Leading large-R correction 60480 M R^2/d^10.
+M/R 0.1    k     value         derivative     run difference
+    6    -4.085502818  -4.064774232  8.530e-10
+    7    -4.078506818  -4.073327354  2.178e-08
+    8    -4.076766808  -4.075472159  9.972e-09
+    9    -4.076333902  -4.076010285  1.386e-07
+   10    -4.076226778  -4.076145756  6.970e-07
+   11    -4.076202144  -4.076181995  4.199e-06
+   12    -4.076226421  -4.076223022  2.190e-05
+M/R 0.2    k     value         derivative     run difference
+    6    -4.079211923  -4.072012326  1.443e-09
+    7    -4.076902162  -4.075104076  3.674e-09
+    8    -4.076357595  -4.075908205  2.047e-08
+    9    -4.076229525  -4.076117237  3.307e-08
+   10    -4.076199431  -4.076171426  3.779e-08
+   11    -4.076192705  -4.076186149  2.687e-07
+   12    -4.076191244  -4.076191922  8.498e-06

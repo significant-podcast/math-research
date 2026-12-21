@@ -1,0 +1,894 @@
+% Self-contained manuscript. Compile with latexmk -pdf or run pdfLaTeX three times.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1.03in,headheight=15pt,headsep=17pt,footskip=30pt]{geometry}
+\usepackage{booktabs,array,enumitem,fancyhdr,xcolor,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{17394F}
+\definecolor{refblue}{HTML}{116068}
+\definecolor{sea}{HTML}{116068}
+\definecolor{copper}{HTML}{9A4325}
+\definecolor{muted}{HTML}{496175}
+\definecolor{pale}{HTML}{EDF5F4}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=refblue,urlcolor=refblue,pdfauthor={David S. Filippi, MD},pdftitle={Gravitational memory without settling}]{hyperref}
+\usepackage{bookmark}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{ink}\small\scshape Gravitational memory without settling}
+\fancyhead[R]{\color{ink}\small\scshape David S. Filippi}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\thesection}{\Roman{section}}
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand*\l@section[2]{\addpenalty\@secpenalty
+  \addvspace{.135em plus .06em}
+  \begingroup\@dottedtocline{1}{0em}{2.4em}{#1}{#2}\endgroup}
+\makeatother
+\setlist{leftmargin=*,itemsep=.18em,topsep=.35em}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.3em}
+\raggedbottom
+\allowdisplaybreaks[2]
+\widowpenalty=7000 \clubpenalty=7000
+\renewcommand{\arraystretch}{1.1}
+\newcommand{\sub}[1]{\subsubsection*{#1}}
+\newcommand{\tagg}[1]{\textbf{#1.}\enspace}
+\newcommand{\key}[1]{\par\smallskip\noindent #1\par\smallskip}
+\newcommand{\rr}[1]{\textcolor{refblue}{[#1]}}
+\newcommand{\bref}[3]{\par\hangindent=2.8em\noindent\makebox[2.8em][l]{\rr{#1}}\href{#2}{#3}\par}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}\newcommand{\F}{\mathcal F}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\bk}{\mathcal B}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\tr}{tr}\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\diag}{diag}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Sym}{Sym}\DeclareMathOperator{\Sp}{Sp}
+\DeclareMathOperator{\STF}{STF}\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\sech}{sech}
+\newcommand{\la}{\lambda}
+\title{\bfseries\color{ink} Gravitational memory without settling}
+\author{David S. Filippi, MD}
+\date{19 December 2026}
+\newcommand{\D}{\mathcal D}\newcommand{\M}{\mathcal M}
+\newcommand{\TT}{\mathrm{TT}}\newcommand{\tf}{\mathrm{tf}}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\J}{\mathcal J}\newcommand{\Cc}{\mathcal C}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\Jo}{\mathsf J}
+\newcommand{\area}{\mathcal A}
+
+\newcommand{\avg}[1]{\langle #1\rangle}
+\newcommand{\mix}[1]{[#1]_{12}}
+\newcommand{\mc}{\mathfrak m}
+\newcommand{\ms}{\mathsf s}
+\newcommand{\ud}{\partial_u}
+\newcommand{\cN}{\mathcal N}
+\begin{document}
+\maketitle
+\begin{center}
+\large\itshape How does continuing source motion affect the final displacement?
+\end{center}
+\noindent\textbf{Abstract}\par\smallskip
+{\small
+The earlier calculation left the end state of the material body as a hypothesis. This report separates the fate of the body, the radiated energy and the permanent electric shear. Their mathematical requirements differ.
+
+\key{\textbf{On the body.} There is no general attraction to a nearby static sphere. Arbitrarily small radial velocity data carry a strictly positive conserved excess mass. Spherical motion has no gravitational radiation channel. For the actual two commands the long-time nonlinear fate remains open.
+
+\smallskip
+\textbf{On the radiation.} A weighted measurement on a finite interval retains the quartic coefficient. Its calibrated ratio tends to $107/105$ even when the response to the first command outlasts the second. This result takes amplitude derivatives first.
+
+\smallskip
+\textbf{On displacement.} For sufficiently low frequency packets, the regular outgoing perturbation problem gives a vanishing mixed endpoint mass harmonic and a nonzero permanent shear. The proof uses a radial Green function. For compact commands a related result uses an exterior energy bound. A degree-four projection also tolerates several slowly escaping bodies. These tests allow a wider class of end states.}
+
+\tagg{Boundary of the claim}The spectral calculation states its regularity and matching hypotheses. There is no proof here that finite-amplitude Einstein--elastic solutions exist smoothly for all time, or that taking their late-time limit commutes with differentiating in the drive. Two independent tests for that interchange are given below.
+\par}
+\begingroup\small
+\tableofcontents
+\endgroup
+\clearpage
+
+\section[What is being tested]{What is being tested\protect\footnotemark}
+\footnotetext{I wrote this paper in collaboration with ChatGPT (OpenAI). The collaboration included developing and checking mathematical arguments, reviewing the literature, running computational checks, and drafting the manuscript. I take sole responsibility for the paper. This disclosure follows Tomlinson, Torrance and Black, \href{https://arxiv.org/abs/2305.03722}{arXiv:2305.03722}, p.~2, n.~1.}
+\subsection{Three conclusions that must be kept apart}\label{scope}
+Use $G=c=1$. The equilibrium is a spherical, self-bound solid of mass $M$, areal radius $R$ and small compactness $\Cc=M/R$. Start at rest, with no incoming radiation and vanishing initial shear in a fixed Bondi frame. Two internal preferred strains have amplitudes $\lambda,\mu$, orientations $A,B$ (real symmetric trace-free matrices) and profiles $g,h$. Write $[X]_{12}=\partial_\lambda\partial_\mu X|_0$. The material and its gravitational field both respond.
+
+\sub{The order of differentiation}
+For the shear $C_{ab}$ and news $N_{ab}=\partial_u C_{ab}$ at future null infinity, the flux entering the Bondi balance \rr{8,14} is
+\[
+ \F(u)=\frac18\int_{-\infty}^u N:N\dd v,\qquad
+ [\F(u)]_{12}=\frac14\int_{-\infty}^u N_1:N_2\dd v .
+\]
+Here $N_i$ are the two first variations. The identity follows because the background news vanishes. It holds on every finite interval where the solution-to-news map is differentiable in the required norm, or as an identity of perturbative coefficients. The term of interest is $M^2QQ$ in the expansion by independently counted mass and quadrupole factors. It is fourth degree in those moments, second degree in the commands. It is only one sector of the Einstein expansion about flat space.
+
+\sub{What can be decided}
+\tagg{A full nonlinear statement}The exact radial constraint and conservation law exclude universal local attraction to equilibrium. This does not determine whether all the material stays in a bounded region.
+
+\tagg{A perturbative statement}We compute the mixed coefficient first and then follow it to arbitrarily late cuts. Sections III and IV use distinct experiments. One has compact commands and a bounded observing interval for each delay. The other uses smooth frequency packets extending in time and obtains an endpoint result.
+
+\tagg{A statement about exact late times}To claim the same coefficient in the endpoints of the finite-amplitude solutions one must also control radiation escaping to later times as the amplitude shrinks, and the final angular mass distribution. These are independent issues.
+
+\key{All calculations use Einstein gravity with a specified material action. No additional geometric construction or history-selection rule enters.}
+
+\section{Nonlinear obstruction and driven radial modes}
+\subsection{The material and the exact radial constraint}\label{constit}
+Let $x$ be equilibrium areal radius, $m_0=Mx^3/R^3$, $b^2=1-2m_0/x$, $N_*=(3b(R)-b)/2$ and $\rho=3M/(4\pi R^3)$. The prepared pressure is $p_*=\rho(b-b(R))/(2N_*)$. These solve the static spherical Einstein equations. The material energy per reference volume in the earlier model is
+\[
+ W=\rho-p_*(J-1)+\tfrac12 K(\tr E)^2+
+ \mu_s\tr[(E_{\tf}-a)^2],\quad
+ (k,s)=(K/\rho,\mu_s/\rho)=(1/4,1/8).
+\]
+Here $E=(\gamma_*^{-1}C_{\rm mat}-1)/2$ uses the pulled-back rest metric, $J=\sqrt{\det(1+2E)}$, and $a=\lambda A g(\Theta)+\mu B h(\Theta)$. The clock action per element is $I\dd\Theta-(W+\Omega_* I+I^2/(2\mathcal B))\dd\tau$, with $\Omega_*=1/N_*$, $\mathcal B>0$. Its work pays for the programmed strain. Initially $I=0$, $\Theta=t$. The change in $I$ begins at second degree.
+
+\sub{A closed test of general attraction}
+First set $a=I=0$ throughout. In a comoving slicing let $y(x)$ denote the current areal radius on one slice and $U$ its proper-time derivative. Assume an untrapped, regular region with $y'>0$. For the Misner--Sharp mass $m$ set
+\[
+ \Gamma^2=1+U^2-2m/y,\qquad l=by'/\Gamma,\quad q=y/x .
+\]
+The principal stretches are $(l,q,q)$. Thus $J=lq^2$ and $E$ has entries $(l^2-1,q^2-1,q^2-1)/2$. With $e=W/J$ and $p_r=-W_l/q^2$, $p_t=-W_q/(2lq)$ the exact equations give \rr{1,2}
+\[
+ m'=4\pi y^2 y'e=4\pi x^2\Gamma W/b,\quad
+ m(0)=0,\qquad D_\tau m=-4\pi y^2 p_r U .
+\]
+\key{Free traction gives $p_r(R)=0$. Therefore $m(R)$ is conserved. This holds for large as well as small spherical motions for as long as these equations apply. The vacuum exterior is locally Schwarzschild \rr{3}.}
+No dissipation, fracture, loss of matter or unscheduled change of the clock energy is included in this radial experiment.
+
+\subsection{The conserved mass controls radial motion}\label{coercive}
+Set $R=1$ in the proof, holding $k,s$ fixed as $\Cc$ varies. Write $d=(y'-1,y/x-1,U)$, $\delta=\norm d_\infty$, $\alpha=m/(4\pi\rho x^3)$, $\alpha_0=1/3$ and $F=\Gamma W/(b\rho)$ as a function of $x,d,\alpha$. Use $\norm{\cdot}_2$ with measure $x^2\dd x$.
+\key{For sufficiently small $\Cc>0$ and $\delta$ there are positive constants $c_-,c_+$ such that
+\[
+ c_-\rho\norm d_2^2\le m(1)-M\le c_+\rho\norm d_2^2 .
+\]
+This controls an energy norm while the solution stays in the small neighborhood. It supplies no uniform bound on higher derivatives.}
+
+\sub{Proof}
+The constraint reads $\alpha(x)=\int_0^1 t^2 F(tx)\dd t$, with the arguments evaluated on the solution. The averaging operator has norm at most $\int_0^1t^{1/2}\dd t=2/3$ in this $L^2$ space and $1/3$ in the sup norm. Since $F_\alpha=O(\Cc)$, contraction gives a unique nearby branch with $\norm{\alpha-\alpha_0}_i\le C\norm d_i$ for $i=2,\infty$. The same estimates hold for $\partial_\tau\alpha$ along $d\mapsto\tau d$, $0\le\tau\le1$.
+
+Let $G$ be $F$ minus its affine Taylor polynomial in $(d,\alpha)$ at equilibrium. Put $Y=y-x$, $A_0=4\pi x(\rho+p_*)/b^2$. Differentiating the affine part and using hydrostatic balance gives the exact identity
+\[
+ (\partial_x+A_0)(m-m_0+4\pi x^2p_*Y)=4\pi\rho x^2G .
+\]
+Indeed $\delta\Gamma/b=(-\delta m/x+m_0Y/x^2)/b^2$ and $\delta W=-p_*(Y'+2Y/x-\delta\Gamma/b)$. Also $(\log(N_*/b))'=A_0$. Hence $m(1)-M=4\pi\rho\int_0^1x^2(N_*/b)G\dd x$.
+
+At zero compactness the quadratic part is
+\[
+ G_0=\tfrac12 U^2+\tfrac k2(d_1+2d_2)^2+\tfrac{2s}3(d_1-d_2)^2 .
+\]
+Smoothness gives $|G-G_0|\le C(\Cc+\delta)(|d|^2+|\alpha-\alpha_0|^2)$. Integrate and absorb the error. The corresponding integrated derivative along $\tau d$ at $\tau=1$ has leading term $2G_0$ with the same error bound by the derivative estimates above.
+
+
+\subsection{Why another nearby static sphere cannot help}\label{compat}
+\sub{Stationarity of the constrained mass}
+For any static configuration with the same labels, put $h=e+p_r$ and $A_y=4\pi yy'h/\Gamma^2$. Vary $y$ by $\eta$ in the radial constraint, with $U=0$. The linear variation $n=\delta m$ satisfies
+\[
+ n'+A_y n=4\pi\left[
+  \frac{y'hm}{\Gamma^2}\eta-y^2p_r\eta'-2yy'p_t\eta\right].
+\]
+Multiply by $w=\exp(-\int_x^R A_y\dd x')$. Integration by parts eliminates the surface term at zero traction. The remaining integrand vanishes by
+\[
+ (y^2p_r)'=2yy'p_t-y'h(m+4\pi y^3p_r)/\Gamma^2 .
+\]
+Thus $n(R)=0$. On the path back to the reference shape, section \ref{coercive} gives a strictly positive outward derivative at every other nearby shape. This proves local isolation at fixed labels. The comparison path for the first variation need not itself have free traction.
+
+\sub{Initial data with all surface conditions}
+Choose $U=\eps V$ with $V$ smooth, supported strictly between center and surface and nonzero. A velocity perturbation changes the mass seen by the surface, so leaving its original data unchanged to all orders would be inconsistent.
+
+For a trial mass $\mc$ near $M$, integrate the static constraint and pressure equation inward in a thin collar from $y(R)=R$, $m(R)=\mc$, $p_r(R)=0$. The pressure equation determines $l$ locally since $\partial_l p_r$ is nonzero. Splice this shape smoothly to $y=x$ outside the collar toward the center. Keep $V$ away from the splice. Integrate the mass constraint anew from the center and impose $m(R)=\mc$. The derivative of $m(R)-\mc$ in $\mc$ at rest is $-1$ by stationarity. The implicit function theorem supplies $\mc(\eps)$.
+
+The collar is now exactly static by ODE uniqueness. In a comoving slice the two independent extrinsic curvatures are $-U'/y'$ and $-U/y$, which solve the momentum constraint for zero material momentum in that frame. The static collar ensures local surface compatibility to every order and matches a vacuum exterior. This construction concerns initial data. Global continuation is a separate matter.
+
+\subsection{What conserved mass rules out}\label{noattract}
+For these data $y=x+O(\eps^2)$ by evenness. The exact constraint gives
+\[
+ \mc(\eps)=M+\eps^2\int_0^R
+      \frac{2\pi x^2 N_*(\rho+p_*)}{b^3}\,V^2\dd x +O(\eps^4) .
+\]
+To see the coefficient, keep the $U^2$ term in $\Gamma$, which contributes $(\rho+p_*)V^2/(2b^2)$ to $\Gamma W/b$. The displacement term integrates to zero by stationarity. The remaining integrating factor is $N_*/b$.
+
+\key{\textbf{Nonlinear obstruction.} There are arbitrarily small, smooth compatible radial data for which no smooth evolution preserving the material and its law can converge strongly to a nearby static star. Such a star would have mass $M$, whereas the exterior mass is conserved and strictly greater than $M$.}
+
+This excludes a neighborhood of attraction, even a claim allowing each initial condition to select its own nearby equilibrium. It leaves open global pulsation, departure from the neighborhood, breakdown of regularity and collapse. It does not exclude the possibility that every particle of a particular driven solution stays bound. For a smooth embedding of the reference ball the material is connected at every finite time. That topological fact gives no uniform radius bound.
+
+\sub{Why the programmed experiment is different}
+The commands break spherical symmetry. They can radiate and can leave a spatially varying clock energy. When the commands are over, $I$ freezes. At equilibrium the first radial mass variation due to such a radial change is
+\[
+ \delta M_{\mathrm{stat}}=\int_0^R4\pi x^2(N_*/b)\Omega_* \delta I\dd x
+      =\int\delta I\dd V_* .
+\]
+The equality uses the specified clock rate. The conserved mass in the radial experiment cannot simply be assigned to a pulse-driven solution.
+
+Local Einstein--elastic existence \rr{4} and weak-gravity static existence \rr{5} address different questions. Neither result proves uniform regularity or decay for this active body. Extending the local argument to its extra material clock would itself require checking the hypotheses. In particular, the obstruction above is a consequence of the constraints and conservation along smooth solutions, independent of a global existence theorem.
+
+\subsection{Can a quadrupole excite a breathing mode?}\label{modes}
+A radial mode is invisible in the linear news. The question is whether the applied deformation can put energy into it. First consider the passive radial spectrum. Write $h_*=\rho+p_*$, $v=N_*'/N_*$ and let $\xi$ be the Lagrangian radial displacement. For a test displacement $\eta$, define
+\[
+ \theta_\xi=\xi'-v\xi+2\xi/x,\qquad
+ \sigma_\xi=\xi'-v\xi-\xi/x,\qquad
+ V_*=2m_0/(x^3 b^2)+v^2+2v/x .
+\]
+The kinetic and elastic forms, suppressing the common $4\pi$, are
+\[
+ \begin{split}
+ \mathsf A(\eta,\xi)&=\int_0^R\frac{x^2h_*}{N_* b^3}\eta\xi\dd x,\\
+ \mathsf B(\eta,\xi)&=\int_0^R \frac{N_*x^2}{b}
+ \big[K\theta_\eta\theta_\xi+\tfrac43\mu_s\sigma_\eta\sigma_\xi
+          -h_* V_*\eta\xi\big]\dd x .
+ \end{split}
+\]
+For example, the constraint gives $\delta m=-4\pi x^2p_*\xi$, $\delta\Gamma/b=v\xi$ and $\delta l=\xi'-v\xi$. The pressure changes are $P=-K\theta_\xi-4\mu_s\sigma_\xi/3$, $\delta p_t=P+2\mu_s\sigma_\xi$. In the radial acceleration equation \rr{1} these yield
+\[
+ \frac{h_*}{N_*^2 b^2}\ddot\xi=-P'-(v+A_0)P
+                  +4\mu_s\sigma_\xi/x+h_*V_*\xi .
+\]
+Multiply by $\eta N_*x^2/b$ and integrate, using $P(R)=0$. This gives $\mathsf A(\eta,\ddot\xi)+\mathsf B(\eta,\xi)=0$.
+
+\sub{At small positive compactness}
+At zero coupling $\theta_\xi^2+2\sigma_\xi^2=3(\xi')^2+6\xi^2/x^2$. Since $v=O(\Cc x/R^2)$ and $V_*=O(\Cc/R^2)$, the stiffness divided by density remains coercive for weak gravity. The radial form domain embeds compactly in the mass norm by identifying $\xi n$ with a vector field on the ball. This gives a discrete positive spectrum, with simple radial frequencies continuous from zero coupling. Compare the general radial framework \rr{2}. There is no linear damping in this sector.
+
+\subsection{The first nonlinear coupling is nonzero}\label{vertex}
+Take the zero-compactness material limit after dividing by $\rho$, and use $R=1$. Let $u$ be the displacement, $H=\nabla u$, $e_u=\Sym H$ and $a$ the preferred strain. Write $S(u,a)=k\tr(e_u)\Id+2s((e_u)_{\tf}-a)$. The cubic mechanical Lagrangian is
+\[
+ -\tfrac12 S(u,a):(H^TH+\dot u\dot u^T).
+\]
+Indeed the pulled-back rest metric adds $\dot u\dot u^T$ to the quadratic deformation metric. Multiplication by the proper time factor changes the quadratic elastic energy only from fourth order onward. In this limit $I$ and the clock-rate change begin at second order and do not alter the quadratic mechanical force.
+
+Use a static command $A$ on a long plateau, so the first displacement is $AX$ and $S(AX,A)=0$. Apply a transient $B g(t)$ within the plateau and denote its first displacement by $V$. For a free radial eigenfunction $\varphi$ of frequency $\Omega$, the mixed forcing is
+\[
+ -\int\{ S(\varphi,0):e_{AV}+S(V,Bg):e_{A\varphi}\}\dd^3 X
+       =-\Omega^2(\varphi,AV)+(\varphi,A\ddot V).
+\]
+The two equalities use the free and the forced weak equations with their traction terms included. At frequency $\Omega$ the force is $-2\Omega^2(\varphi,A\widehat V(\Omega))$.
+
+\sub{Computing the overlap}
+Let $a_L=k+4s/3=5/12$, $\varphi=j_1(xr)n$, $r=|X|$, $n=X/r$, and $j_i$ be spherical Bessel functions. The radial traction equation and wave numbers are
+\[
+ a_L x j_0(x)-4s j_1(x)=0,\quad \Omega=\sqrt{a_L}x,\quad y=\Omega/\sqrt{s}.
+\]
+With $Q=n\cdot Bn$, write the regular degree-two waves as $U Q n+V_t \nabla_{S^2}Q$. For longitudinal and transverse waves the pairs $(U,V_t)$ are
+\[
+ \left(xj_2'(xr),j_2(xr)/r\right),\qquad
+ \left(6j_2(yr)/r,[j_2(yr)+yrj_2'(yr)]/r\right).
+\]
+The first is a gradient and the second has zero divergence. The two amplitudes follow from normal and tangential traction.
+
+\subsection{A certified excitation and its limits}\label{ring}
+The traction columns at $r=1$ are
+\[
+ \begin{split}
+ L&=\binom{(24s-a_Lx^2)j_2(x)-4sxj_1(x)}{2s[xj_1(x)-4j_2(x)]},\\
+ T&=\binom{12s[yj_1(y)-4j_2(y)]}{s[(16-y^2)j_2(y)-2yj_1(y)]}.
+ \end{split}
+\]
+Solve $C_L L+C_T T=(2s,s)^T$. Put $I_{uv}=\int_0^1r^2j_1(ur)j_1(vr)\dd r$. The spherical averages of $(nAn)(nBn)$ and $nA\nabla_{S^2}Q$ are $2(A:B)/15$ and $2(A:B)/5$. Thus the force per mode mass, per $(A:B)\widehat g(\Omega)$, is
+\[
+ -2\Omega^2\frac{2}{15}\frac{C_L x I_{xx}+3 C_T y I_{xy}}{I_{xx}} .
+\]
+\key{Exact rational enclosures give $1.70365570<\Omega<1.70365571$, $0.02300916<\det(L,T)<0.02300917$ and a force coefficient between $-2.65154631$ and $-2.65154630$. The frequency unit is $c/R$.}
+
+\sub{Making the plateau experiment finite}
+At general frequency replace $x,y$ by $\omega/\sqrt{a_L},\omega/\sqrt{s}$. The determinant $d(\omega)=\det(L,T)/\omega^6$ has $d(0)=-472/13125$. Multiply both input transforms by $d(\omega)/d(0)$. Cramer's rule cancels the free poles. At zero, static uniqueness makes the displacement singularity removable. Both the multiplier and the resulting wave numerators are entire of finite exponential type and grow at most polynomially on the real axis, by the Bessel formulas. By the Paley--Wiener--Schwartz theorem \rr{13}, smooth compact envelopes and their first responses stay compact, enlarged by a fixed time. Translate them to start after preparation.
+
+A sufficiently long constant plateau is unchanged in its middle. Place the entire filtered transient response there, with $\widehat g(\Omega)\ne0$. The resulting mixed radial oscillator keeps ringing at this order. Taking $A=B$ and polarizing also gives a single-command example. This explicit construction concerns the zero-coupling limit. The next page distinguishes its consequences for weak gravity and for the specific memory experiment.
+
+\subsection{Which motions matter for memory?}\label{symmetry}
+\sub{Continuation to positive compactness}
+A useful conditional continuation uses two narrow frequency packets. In the flat calculation replace the static leg by a small nonzero frequency $\nu$ and the second by $\Omega-\nu$. The flat static problem is regular and the determinant on section \ref{ring} is nonzero at $\Omega$. The projected bilinear force is continuous at this pair as $\nu\downarrow0$, so first fix a sufficiently small $\nu>0$.
+
+On the regular polar branch, assume continuous finite-frequency material and metric matching as $\Cc\downarrow0$ after division by density, including the quadratic radial force. The radial frequency continues to $\Omega_\Cc$ by section \ref{modes}. The force at $(\nu,\Omega_\Cc-\nu)$ remains nonzero for sufficiently small $\Cc$. All first-order clock primitives here have nonzero frequency. For the mixed forcing the sum and difference also stay away from zero. The radial constraints are spatial equations and introduce no outgoing monopole.
+
+Take conjugate symmetric smooth bumps around these frequencies and their negatives. For small enough widths, the complex phase of the projected force varies by less than $\pi/2$ on the overlap and the resonant convolution cannot vanish for suitably phased bumps. For sufficiently small widths the two self-products miss $\Omega_\Cc$. This is a perturbative argument with time-extended drives and the stated continuity hypothesis.
+
+\sub{A protection specific to the two-command readout}
+The map from two quadrupole orientations to any scalar radial force must be an invariant bilinear form. The degree-two representation is irreducible and its unique such form up to scale is $A:B$. Time dependence changes the scale only.
+\key{Taking $A:B=0$ removes the mixed radial source exactly at degree $\lambda\mu$ on a spherical background. Individual pulses can still excite it at degrees $\lambda^2$ and $\mu^2$. The angular degree-four part of their mixed radiation survives.}
+
+A radial displacement of size $\eps^2$ has energy of order $\eps^4$. An anisotropic frozen clock profile and residual deformations could couple it to radiation at still higher orders. A persistent oscillation of a perturbative coefficient cannot prove nondecay at fixed amplitude. Conversely a stationary exterior does not certify a stationary interior. These distinctions preclude either a general claim of settling or a claim of inevitable perpetual pulsation for the driven body.
+
+
+\section{A finite observation of the quartic flux}
+\subsection{Selecting a degree-four signal}\label{angle}
+Write $\avg{\cdot}$ for spherical average with measure $\dd\Omega/(4\pi)$ and $P_A=2\Pi_n^{\TT}A$ for twice the transverse trace-free projection in direction $n$. The first news variations have angular patterns $P_A,P_B$ times scalar functions by spherical symmetry and parity. Choose
+\[
+ A=\diag(-1,-1,2)/\sqrt6,\qquad B=\diag(1,-1,0)/\sqrt2 .
+\]
+For $n=(X,Y,Z)$ define $q_{AB}=P_A:P_B$. Direct contraction gives
+\[
+ \begin{split}
+ q_{AB}&=4[A:B-2(An)\cdot(Bn)+\tfrac12(nAn)(nBn)]\\
+ &=\sqrt3(1+Z^2)(X^2-Y^2)=H_2+H_4 ,\\
+ H_2&=\tfrac{8\sqrt3}{7}(X^2-Y^2),\qquad
+ H_4=\sqrt3(Z^2-\tfrac17)(X^2-Y^2).
+ \end{split}
+\]
+The solid harmonic for $H_4$ replaces $1/7$ by $|n|^2/7$. Its ordinary three-dimensional Laplacian vanishes. Use
+\[
+ b_4=H_4/\avg{H_4^2},\qquad
+ \avg{H_4^2}=16/735,\qquad \avg{b_4 q_{AB}}=1.
+\]
+Exchanging $X$ and $Y$ makes each separate power even and $b_4$ odd. Thus both single-pulse contributions drop out of this angular projection at quadratic order.
+
+\key{The index $\ell=4$ describes the angular pattern. The word \emph{quartic} counts factors of $M$ and $Q$. Both $MQQ$ and $M^2QQ$ contribute to $H_4$. Separating them still requires a temporal measurement.}
+
+\sub{From the sky to a displacement}
+For electric shear $C^E_{ab}=(D_aD_b-\gamma_{ab}D^2/2)\Phi$ on the unit sphere, $D^aD^bC^E_{ab}=D^2(D^2+2)\Phi/2$. On degree four, $\avg{b_4 D^aD^b C_{ab}}/4=45\avg{b_4\Phi}$. Thus the selected coefficient is an electric shear component when the corresponding change of mass aspect vanishes. Determining it requires angular information beyond a single line of sight.
+
+\subsection{The outgoing linear response}\label{transfer}
+The prior report \emph{An elastic source for quartic gravitational memory}, Part III, obtained a regular quadrupole transfer by matching a finite body to the outgoing Schwarzschild solution. Write $z=0^+-i\omega$, $\widehat f(\omega)=\int e^{i\omega u}f(u)\dd u$. For one real smooth compact command $p$ with $p_0=\int p\ne0$, use the scalar first news
+\[
+ \widehat f=z^3\mathcal T(z)\widehat p,\qquad
+ \mathcal T(z)=Q_*(2Mz)^{-2Mz}
+ [1+b_1 z+b_2 z^2-C_{\log}M^2z^2\log(zR)+o(z^2)],
+\]
+where $b_i$ are real and $Q_*\ne0$. The logarithm is real for positive $z$. The analytic matching assumption excludes an internal logarithmic response at this order. The outgoing quadrupole resonance gives $C_{\log}=-214/105$, consistent with the spin-two threshold expansion and multipole calculations \rr{6,7}. With $c_0=Q_*p_0$,
+\[
+ \frac{|\widehat f|^2}{c_0^2}=\omega^6+2\pi M|\omega|^7
+  -\frac{428}{105}M^2\omega^8\log(|\omega|R)
+        +d_p\omega^8+o(\omega^8).
+\]
+All delay limits hold at fixed positive $M,R$. A frequency-dependent material response affects $d_p$. An additional continuum of relaxation rates reaching zero can change the logarithm, as shown in the prior report. That obstruction is retained.
+
+\sub{The command and the observable}
+Choose real $\phi\in C_c^\infty(1,2)$, a delay scale $D$ larger than the command width and a smooth window $W$ equal to one on $[-1,3]$ and zero outside $[-2,4]$. Here $W$ denotes a time weight. Pair $p$ with
+\[
+ h_{\phi,D}(u)=\int_1^2\phi(x)p(u-Dx)\dd x .
+\]
+The two commands are disjoint. Their responses need not be. Define
+\[
+ \begin{split}
+ Y_{D,W}&=\frac18\int W(u/D)\avg{b_4 N:N}\dd u,\\
+ J_{D,W}(\phi)&=[Y_{D,W}]_{12}
+ =\frac14\int W(u/D)f(u)\int\phi(x)f(u-Dx)\dd x\dd u .
+ \end{split}
+\]
+The last equality uses the common linear response of the spherical source.
+
+\subsection{What is lost by stopping at a finite time?}\label{window}
+\sub{Finite-window theorem}
+Assume $f\in L^2(\R)$ with the complex transfer on section \ref{transfer}. Set
+\[
+ m_j(\phi)=\int_1^2 x^{-j}\phi(x)\dd x,\qquad
+ I_W(\phi)=\int_3^\infty\frac{1-W(s)}{s^5}
+              \int_1^2\frac{\phi(x)}{(s-x)^5}\dd x\dd s .
+\]
+Then as $D\to\infty$,
+\key{\[
+ \boxed{\displaystyle
+ \frac{J_{D,W}(\phi)}{c_0^2}
+ =\frac{2520 M}{D^8}m_8(\phi)
+ +\frac{M^2}{D^9}\big[20544\,m_9(\phi)-576\,I_W(\phi)\big]
+ +o(D^{-9}) .}
+\]}
+The error is for fixed weights. Deleting everything later than the principal response changes the very coefficient one is trying to isolate. Only the product of the two first scattered tails contributes to this window correction. No pointwise decay rate for the stellar response is used.
+
+\sub{First evaluate the full-time terms}
+Temporarily let $W=1$ everywhere. Plancherel gives $J=(8\pi D)^{-1}\int\widehat\phi(\xi)|\widehat f(\xi/D)|^2\dd\xi$. The sign of $\xi$ can be reversed. Polynomial terms act on derivatives of $\phi$ at zero, all of which vanish. This includes the constant scale in the logarithm. The two remaining inverse transforms at $t>0$ are
+\[
+ \mathcal F^{-1}(|\omega|^7)=\frac{7!}{\pi t^8},\qquad
+ \mathcal F^{-1}(\omega^8\log|\omega|)=-\frac{8!}{2 t^9}.
+\]
+They follow by differentiating the damped power integral in its exponent. Multiplication by the power coefficients and $1/4$ yields $2520$ and $20544$. Rapid decay of $\widehat\phi$ and integrability of $|\widehat f|^2$ control frequencies outside any fixed neighborhood of zero.
+
+The proof for the actual observation requires the complex transfer. The power alone contains no information about which part of a signal lies after the last cut. The next calculation supplies the missing time information.
+
+
+\subsection{A distributional calculation of the correction}\label{sobolev}
+Put $F_D(s)=D^4 f(Ds)/c_0$, $\zeta=0^+-i\xi$, $L_D=\log\zeta+\log(2M/D)$ and $L_R=\log\zeta+\log(R/D)$. Absorb the first two real Taylor coefficients of $\widehat p/p_0$ into $a,b$ by multiplication. Then
+\[
+\begin{split}
+ \widehat F_D={}&\zeta^3+D^{-1}\zeta^4(a-2M L_D)\\
+ &+D^{-2}\zeta^5(b-2MaL_D+2M^2 L_D^2-C_{\log} M^2 L_R)
+ +o_{H^{-7}}(D^{-2}).
+\end{split}
+\]
+The Sobolev norm is in scaled time, using the weight $(1+\xi^2)^{-7}$ on the frequency-side square. On $|\xi|\le\delta D$ the scaled remainder multiplied by $D^2$ is bounded by $C|\xi|^5$ and converges pointwise to zero. This uses $z\log^3 z\to0$. On the complement the exact term has norm at most $C_\delta D^{-7/2}\norm f_2$. Substituting $\xi=D\eta$ gives the same order for the displayed terms there. This proves the norm expansion.
+
+The bilinear pairing
+\[
+ 4D^7J_{D,W}/c_0^2=\ip{F_D}{W\,(\phi*F_D)}
+\]
+is continuous in the two $H^{-7}$ arguments. Convolution by $\phi$ maps $H^{-7}$ to $H^7$ and $W$ and $1-W$ multiply $H^7$ boundedly. The retained coefficient norms grow at most as $1+\log^2D$. Thus one can compare $W$ and $1$ term by term.
+
+\sub{Only the two tails meet outside the window}
+The order-zero terms are $\delta'''$ and $\phi'''$. All coefficient distributions are causal before convolution, by continuation of $\mathcal L^{-1}(\zeta^\beta)=s_+^{-1-\beta}/\Gamma(-\beta)$. At $s>0$ differentiating at $\beta=4$ gives $-24s^{-5}$. The first-order coefficient there is therefore $48M s^{-5}$. On $s>3$ its partner is $48M\int\phi(x)(s-x)^{-5}\dd x$. Products with either order-zero term vanish off the plateau. Subtracting the omitted product supplies $48^2/4=576$ times $I_W$ with the sign on section \ref{window}.
+
+\key{The proof needs smooth weighting. A sharp end cut is not a bounded multiplier on $H^7$, and finite total power alone gives no comparable control of that operation.}
+
+\subsection{Two ways to keep the quartic term}\label{masks}
+Take a nonzero $\chi\ge0$ smooth and compact in $(1,2)$. Choose $0\le W\le1$ as on section \ref{transfer}. The original mask $\psi=x\chi'-7\chi$ has $m_j(\psi)=(j-8)m_j(\chi)$. The cubic term vanishes and $m_9(\psi)=m_9(\chi)>0$. Moreover, integration by parts gives, for $s>3$,
+\[
+ \int_1^2\frac{\psi(x)}{(s-x)^5}\dd x
+ =-\int_1^2\chi(x)\left[\frac8{(s-x)^5}
+                         +\frac{5x}{(s-x)^6}\right]\dd x<0.
+\]
+Hence $I_W(\psi)<0$. The surviving coefficient is strictly positive even without correcting the window. The numerical value of the ratio would be biased upward.
+
+\sub{Recover the original calibration with the same observation time}
+Define $g_W(x)=x^8\int_3^\infty(1-W(s))s^{-5}(s-x)^{-5}\dd s$. In the real Hilbert space with measure $\chi(x)x^{-8}\dd x$ subtract the orthogonal projection
+\[
+ r=x^{-1}-\operatorname{proj}_{\mathrm{span}\{1,g_W\}} x^{-1},
+ \qquad \phi_*=\frac{m_9(\chi)}{\norm r^2}\,\chi r .
+\]
+The function $g_W$ is analytic for $0<x<3$ and regular at zero. The pole in $x^{-1}$ makes membership in the indicated span impossible, by analytic continuation from an interval where $\chi>0$. Thus $\norm r>0$. Orthogonality gives $m_8(\phi_*)=I_W(\phi_*)=0$, and $m_9(\phi_*)=m_9(\chi)$.
+
+\key{\[
+ \boxed{\displaystyle
+ \lim_{D\to\infty}
+ \frac{D\,m_8(\chi)}{8M\,m_9(\chi)}
+ \frac{J_{D,W}(\phi_*)}{J_{D,W}(\chi)}=\frac{107}{105}.}
+\]}
+All weights use only the chosen observation window and delay envelope. The static gain, common response phase and pulse integral disappear. For each $D$ one observes only through $4D$ in this time coordinate. The ratio requires a sequence of increasing delays. A small residual norm can amplify measurement errors.
+
+\subsection{What survives for a nonlinear solution?}\label{diagonal}
+A finite-interval mixed coefficient can be tested in a family of nonlinear evolutions. Write $Y=Y_{D,W}$ and use the centered combination
+\[
+ J_{D,\eps}=\frac{1}{4\eps^2}\sum_{\sigma,\tau=\pm1}
+                     \sigma\tau\,Y(\sigma\eps,\tau\eps).
+\]
+Suppose on $[-2D,4D]\times S^2$ each solution exists to the required cuts and has first variation $n_{\sigma\tau}=\sigma N_1+\tau N_2$ in $L^2$ with measure $\dd u\,\dd\Omega/(4\pi)$. Let
+\[
+ \delta_D(\eps)=\max_{\sigma,\tau}
+     \norm{N(\sigma\eps,\tau\eps)/\eps-n_{\sigma\tau}}_2,\qquad
+ A_*=\max_{\sigma,\tau}\norm{n_{\sigma\tau}}_2 .
+\]
+The latter is uniformly bounded by the single-command power and Young's inequality. Direct subtraction gives
+\[
+ |J_{D,\eps}-J_{D,W}|\le
+ \tfrac18\norm{b_4}_\infty\norm W_\infty\,
+             \delta_D(\eps)(2A_*+\delta_D(\eps)).
+\]
+This needs only first differentiability of the news at zero. For each sufficiently large fixed $D$ the right-hand side can be made smaller than half the positive quartic signal of section \ref{masks}. Both masks can use the same amplitude. In fixed units, choosing $\delta_D(\eps_D)=o(D^{-9})$ suffices to preserve the ratio.
+
+\sub{If higher variations are bounded}
+Suppose $N=\eps n+\eps^2 m+\eps^3 r$ with $m$ even under simultaneous reversal and norms of $m,r$ at most $B_D,C_D$. The odd energy term cancels. Replace $\delta_D(2A_*+\delta_D)$ above by
+\[
+ \eps^2\big[(B_D+|\eps| C_D)^2+2 A_* C_D\big].
+\]
+This is a quantitative condition for simultaneous limits. There is no estimate here making $B_D,C_D$ independent of $D$.
+
+\key{Thus finite-interval differentiability suffices for nonzero nonlinear measurements at appropriately small amplitudes. The theorem concerns a weighted gravitational flux. An exactly measured flux still leaves the angular mass distribution to be determined.}
+
+
+\section{When the displacement itself survives}
+\subsection{The exact obstruction in the Bondi equations}\label{constraints}
+Fix a real scalar harmonic $b$ of degree $\ell\ge2$, for instance $b_4$, and put $L=\ell(\ell+1)$. Project scalars by $X_b=\avg{bX}$. In vacuum near null infinity the Bondi equations give \rr{8,9}
+\[
+ \dot m_B=\tfrac14 D^aD^bN_{ab}-\tfrac18 N:N,\qquad
+ \dot{\cN}_a=D_a m_B+D^c X_{ac}+R_a,
+\]
+where $\cN_a$ is the undressed angular momentum aspect in the convention of \rr{8}, $X_{ac}$ is antisymmetric and
+\[
+ R_a=\tfrac14 D_c(N^{cd} C_{da})+\tfrac12(D_cN^{cd}) C_{da}.
+\]
+In particular the linear curl makes no contribution after taking a divergence. Measure changes from a static cut at $u=0$ with initial $m_b=0$ and $C=0$. Write
+\[
+ H_b(u)=\tfrac14\avg{b D^aD^c C_{ac}(u)},\quad
+ J_b=\avg{b D^a\cN_a},\quad B_b=\avg{b D^aR_a}.
+\]
+Then
+\[
+ H_b=m_b+\F_b,\qquad \dot J_b=-L m_b+B_b .
+\]
+Here $m_b=(m_B)_b$. For asymptotically static pasts use an integral from $-\infty$ and account for the finite initial segment in averages.
+
+\key{\textbf{The exact cancellation test.} With finite flux, an ordinary endpoint of $H_b$ exists precisely when $m_b$ has an endpoint. Total cancellation requires $m_b(+\infty)=-\F_b(+\infty)$. No equation here requires the solid to become static.}
+
+A finite-cut flux can equally be read as the appropriately weighted change of $H_b-m_b$. Measuring $H_b$ alone omits a physical datum. The next pages give independent ways to control that datum. The first uses only the asymptotic constraints. The second uses the exterior field equations and low-frequency matching.
+
+\subsection{An averaged signal and a pointwise test}\label{drift}
+Integrating the angular equation and substituting the mass balance gives
+\[
+ \frac1T\int_0^T H_b\dd u+\frac{J_b(T)-J_b(0)}{LT}
+ =\frac1T\int_0^T\F_b\dd u+\frac1{LT}\int_0^T B_b\dd u .
+\]
+At mixed order the right side tends to $[\F_b(\infty)]_{12}$ under the assumptions of section \ref{transfer} and finite first news energy. Indeed $\widehat f/(-i\omega)\in L^2$ by its low-frequency zero. The first shear is the corresponding $L^2$ primitive fixed by the static past. Only finitely many angular modes occur, so $[B_b]_{12}\in L^1$ by Cauchy--Schwarz.
+
+For the full nonlinear equation it suffices that $\int_0^\infty\norm N_{H^1(S^2)}^2\dd u<\infty$. Splitting the primitive at a large fixed time gives $\norm{C(u)}_{L^2(S^2)}=o(\sqrt u)$. After integration by parts on the sphere, $|B_b|\le c_b\norm{C}_{L^2}\norm{N}_{H^1}$. Thus $\int_0^T|B_b|=o(T)$. The drift-corrected average converges even if $J_b$ grows. Sublinear $J_b$ suffices for the uncorrected average. Linear growth with slope $L\F_b(\infty)$ would cancel the flux in that average.
+
+\sub{Promoting an average to an ordinary limit}
+Let $\dot m_b=n-f_0$ denote the first and second terms in the mass equation after projection. For any $h>0$, comparison with the mean over $[t,t+h]$ gives
+\[
+ |m_b(t)|\le\frac{|J_b(t+h)-J_b(t)|+\int_t^{t+h}|B_b|}{Lh}
+       +\sqrt h\,\norm n_{L^2(t,t+h)}+\norm{f_0}_{L^1(t,t+h)} .
+\]
+\key{At mixed order it suffices that $[J_b]_{12}$ be bounded and the projected mixed news be square integrable. First let $t\to\infty$ at fixed $h$, then $h\to\infty$. Alternatively take $h=t$ if $J_b=o(t)$ and $\int_1^\infty u|n|^2\dd u<\infty$, with $\int_0^T|B_b|=o(T)$ and $f_0\in L^1$. Either test proves $m_b\to0$.}
+
+These conditions allow a continuing interior motion. They are sufficient estimates, not consequences of finite total radiation alone.
+
+\subsection{A separate experiment with a genuine endpoint}\label{annulus}
+Can one show disappearance of the mixed mass term from propagation itself? Use the frequency experiment in Part IV of the earlier elastic paper (the regular-frequency-band experiment). The distinction between a frequency packet and a compact command is essential.
+
+\sub{The two profiles}
+Choose a real even smooth $F$ compactly supported in $1<|\xi|<2$, nonzero on some interval. Let $\dd\sigma=\xi^6|F(\xi)|^2\dd\xi/(2\pi)$, and let $r_\sigma$ be the residual of $\xi^2\log|\xi|$ after projection off $1,|\xi|,\xi^2$ in $L^2(\dd\sigma)$. Its norm is nonzero by the third derivative on a positive interval. Use
+\[
+ \widehat g_T=T F(T\omega),\qquad
+ \widehat h_T=T F(T\omega) r_\sigma(T\omega).
+\]
+The commands are real and rapidly decreasing in time. They overlap. With the orientations on section \ref{angle}, the power in $\mathcal T$ gives
+\[
+ \lim_{T\to\infty}T^7[\F_{b_4}(\infty)]_{12}
+    =-\frac{107}{105} M^2 Q_*^2 \norm{r_\sigma}_\sigma^2 .
+\]
+Indeed the change of variable supplies $T^{-5}$ from the six derivatives, two transforms and measure. Orthogonality removes the direct, cusp and analytic quadratic terms, including the logarithm of the scale. The surviving inner product equals the squared residual norm.
+
+\key{\textbf{Displacement result on the regular outgoing branch.} For each sufficiently large fixed $T$ the mixed degree-four mass aspect tends to zero at both ends under the hypotheses on section \ref{row}. Hence
+\[
+ \lim_{T\to\infty}45T^7[\Delta\Phi_{b_4}]_{12}
+   =-\frac{107}{105}M^2 Q_*^2\norm{r_\sigma}_\sigma^2\ne0 .
+\]
+This is a statement about the permanent electric shear of a second-order perturbation solution. It uses no late-time value of that shear as an input.}
+
+The proof also works in degree two. It is separate from the compact-command ratio, which measures the null contribution with a different normalization and sign.
+
+\subsection{Hypotheses for the outgoing calculation}\label{row}
+Work on the Schwarzschild exterior of a fixed timelike sphere enclosing the background surface. Put $x=r_*=r+2M\log(r/(2M)-1)$, $t=u+x$, $x\ge a>0$. The sphere can be moved out by a finite amount. Use real frequencies and the following regular perturbation problem.
+
+\tagg{First variations}Use smooth outgoing linear solutions in the input bands with no added free oscillation. In outgoing Bondi gauge the profiles $(r h_{uu},h_{uA},h_{AB}/r)$ have smooth leading coefficients and an $O(r^{-1})$ remainder with the needed derivatives in $\partial_u,r\partial_r|_u,D_A$. Require these bounds in rapidly decreasing time norms for each fixed $T$. Four derivatives suffice below. On a compact frequency band away from zero these are the usual outgoing expansions, after factoring out the propagation phase. No bounds uniform in $T$ are required.
+
+\tagg{Mixed equation}Use the retarded perturbative response with a regular Bondi expansion at each finite $u$, in the same frame. Differentiate the mixed equation once in time. In each tested harmonic the reduced interior relation for the differentiated exterior master field $Z_t$ is
+\[
+ l_1(\omega)\widehat{Z_t}(a)+l_2(\omega)\partial_x\widehat{Z_t}(a)
+       =j(\omega).
+\]
+Require continuous coefficients near zero, a bounded right-hand side on $|\omega|\le4/T$, and $l_1(0)d(a)+l_2(0)d'(a)\ne0$ for the static decaying exterior solution $d$. Take the forced outgoing solution with no extra homogeneous component. Time transforms in this row are in $t$.
+
+\sub{Why differentiate?}
+At mixed order the unknowns obey the passive linearized operator with quadratic forcing. Products of first variations have frequency support in $|\omega|\le4/T$. The first clock phase variation involves integration away from zero. The frozen energy can have a step, but $\dot I_{12}$ is a product of smooth first profiles. After time differentiation it causes no pole in the forcing. The same applies to the surface terms from moving the material boundary.
+
+At zero coupling, after dividing by density, a homogeneous static metric regular through the center and decaying outside has no physical tidal mode. The homogeneous displacement has zero elastic energy by integration by parts and only rigid motions remain. Neither $\ell=2$ nor $4$ is rigid. Regular finite-radius reduction retains invertibility by continuity. The forced reduction and its compatibility with this gauge are explicit hypotheses for the active model, not a global existence theorem.
+
+
+\subsection{What the sourced master field measures}\label{master}
+Fix $\ell\ge2$, $L=\ell(\ell+1)$, $\mu_\ell=L-2$, $\Lambda=\mu_\ell+6M/r$ and $f_S=1-2M/r$. Use the even-parity notation of Martel and Poisson \rr{10}. At mixed order subtract from the metric perturbation its $ur$ component and its spherical trace in areal Bondi gauge. Call the remaining field $h$. This is an algebraic change of unknown, with the subtracted terms moved to the source.
+
+Indeed the determinant condition fixes the trace from the two first angular fields. For $g_{AB}=r^2 q_{AB}$ and $g_{ur}=-e^{2\beta}$ the vacuum radial constraint gives $\beta_r=(r/16)q^{AC}q^{BD}(\partial_r q_{AB})(\partial_r q_{CD})$, $\beta(\infty)=0$. Both removed terms in a unit angular frame are $O(r^{-2})$ products or radial integrals of first-order fields. They leave the shear and mass coefficient unchanged.
+
+\sub{An algebraic cancellation}
+Write $h_{aB}=j_a D_BY$ and $h_{AB}=r^2(K\gamma_{AB}Y+G\D_{AB}Y)$ for one harmonic $Y$, where $\D_{AB}=D_AD_B-\gamma_{AB}D^2/2$ on scalars. Put $r^a=\nabla^a r=(-1,f_S)$ in $(u,r)$ and denote contraction by $\parallel$. Substitution of $\varepsilon_a=j_a-r^2\partial_aG/2$ in \rr{10}, Eqs.~(4.10)--(4.12),(4.23), gives
+\[
+ Z=\frac{2r}{L\Lambda}\left[
+ \Lambda(K+LG/2)+2h_{\parallel\parallel}
+      -2r r^a\partial_a K-\frac{2L}{r}j_\parallel\right].
+\]
+The derivative terms in $G$ cancel using $\Lambda+2f_S-rf_S'=L$. Here $K=j_r=h_{ra}=0$. At fixed $u$, with $C_\ell$ the electric potential coefficient at mixed order, the Bondi expansion gives
+\[
+ G=C_\ell/r+O(r^{-2}),\quad j_u=-\mu_\ell C_\ell/4+O(r^{-1}),
+ \qquad h_{uu}=2[m_\ell]_{12}/r+O(r^{-2}).
+\]
+\key{The two shear terms cancel. Thus $Z_\infty(u)=8[m_\ell(u)]_{12}/(L\mu_\ell)$. Substituting the homogeneous wave-to-shear relation in this sourced problem would miss the effect under investigation.}
+The field uses a fixed first-order Bondi gauge. There is no claim of arbitrary second-order gauge invariance of this linear master formula.
+
+\subsection{Why the quadratic exterior source is integrable}\label{source}
+The master equation in Schwarzschild coordinates is
+\[
+ (\partial_t^2-\partial_x^2+V_\ell)Z=S,\quad
+ V_\ell=\frac{f_S}{\Lambda^2}
+ \left[\mu_\ell^2\left(\frac{L}{r^2}+\frac{6M}{r^3}\right)
+       +\frac{36M^2}{r^4}\left(\mu_\ell+\frac{2M}{r}\right)\right].
+\]
+In particular $V_\ell>0$ and $V_\ell=L/x^2+O((\log x)/x^3)$ at large $x$. Let $S_{\rm ret}(u,x)=S(u+x,x)$. The needed estimate is
+\[
+ |\widehat S_{\rm ret}(\omega,x)|\le C_T x^{-2},
+ \qquad \supp\widehat S_{\rm ret}\subset[-4/T,4/T].
+\]
+Here are details of the cancellation that makes this estimate possible.
+
+\sub{Power count in outgoing coordinates}
+Use $DG_* h$ as effective stress up to the constant $8\pi$. By the mixed vacuum equation this is the negative quadratic Einstein variation and the negative linear operator on the subtracted terms. It is conserved on Schwarzschild. Its leading $r^{-2}$ term in the frame $(\partial_u,\partial_r,r^{-1}\partial_A)$ is purely $uu$ covariantly. Every other term is $O(r^{-3})$ with the same frequency and radial derivative control. To check this, two fast derivatives are necessary to reach $r^{-2}$. Freeze the background and keep only derivatives in $u$. The first perturbation annihilates the outgoing null generator. A metric $-2\dd u\dd v+H(u)\dd u^2+2a_i(u)\dd u\dd x^i+g_{ij}(u)\dd x^i\dd x^j$ has Ricci only in $uu$, by removing $a_i,H$ by shifts and differentiating the transverse metric. The trace subtraction also contributes only in $uu$ at this order. The $ur$ subtraction can be absorbed in the frozen two-dimensional null coordinate at this derivative order. Slow derivatives and frame connections cost another $1/r$.
+
+In the source notation of \rr{10}, Eqs.~(4.17)--(4.22), this gives $Q^{rr}=F(u)/r^2+O(r^{-3})$, $Q^{ur},Q^{uu}=O(r^{-3})$, $Q^a=O(r^{-2})$, $Q^\flat=O(r^{-3})$, $Q^\sharp=O(r^{-1})$. The two-dimensional trace is $Q=-f_S Q^{uu}-2Q^{ur}$. Its derivative needs a separate estimate.
+
+\subsection{Removing the apparent long-range forcing}\label{conservation}
+The harmonic conservation equation reads
+\[
+ \nabla_b Q^{ab}+\frac2r r_b Q^{ab}
+       -\frac{L}{2r^2}Q^a-\frac{r^a}{r}Q^\flat=0 .
+\]
+In outgoing coordinates the orbit metric has determinant $-1$ and its Christoffel symbols are $O(r^{-2})$. Therefore
+\[
+ \partial_u Q^{au}=-(\partial_r+2/r)Q^{ar}+O(r^{-4})
+                         =O(r^{-4}) .
+\]
+The radial derivative holds $u$ fixed. The operator in parentheses annihilates $F(u)/r^2$ exactly. It follows that $r^a\partial_a Q=O(r^{-4})$. The apparent $r^2\partial_u Q$ term in the master source is consequently $O(r^{-2})$. All other terms in \rr{10}, Eq.~(4.27), have at least this decay by direct substitution. The retarded-time bounds on section \ref{row} are preserved by these products and radial operations. Taking the time transform proves section \ref{source}.
+
+\sub{The exterior barrier at small frequency}
+Write $\kappa=|\omega|$, and let $X$ be outgoing with $X\sim e^{i\omega x}$, and $Y$ solve the homogeneous equation with $Y(a)=0,Y'(a)=1$. Denote by $y_0,d$ the corresponding static growing Dirichlet solution and a positive static decaying solution. At infinity $y_0\sim c x^{\ell+1}$, $d\sim c' x^{-\ell}$ with $c,c'>0$. These powers follow from the static indicial equation in $1/r$. Positivity of $V_\ell$ makes $y_0$ increasing and convex and excludes a decaying Dirichlet zero mode.
+
+For $a\le x\le X_0=\delta/\kappa$ put $v=Y/y_0$. Then
+\[
+ (y_0^2v')'=-\kappa^2 y_0^2 v,\qquad
+ |v'|\le\kappa^2(x-a)\sup_{a\le z\le x}|v(z)|.
+\]
+The limiting value at $a$ is one. A fixed small $\delta>0$ gives $1/2<v<2$ there and $|Y'(X_0)|=O(X_0^\ell)$. In particular $E(X_0)=|Y'|^2+\kappa^2|Y|^2\asymp\kappa^{-2\ell}$. For $x\ge X_0$, $|E'|\le V_\ell E/\kappa$ and $\int_{X_0}^\infty V_\ell/\kappa=O_\delta(1)$. These estimates control the transition to the oscillatory region without assuming the interior stops moving.
+
+\subsection{A bound uniform all the way to infinity}\label{green}
+For real $\omega\ne0$, $Y$ is real. At infinity its energy tends to the squared modulus of the Wronskian $Y'X-YX'=X(a)$. Section \ref{conservation} proves $|X(a)|\asymp\kappa^{-\ell}$. The outgoing integral equation on $x\ge X_0$ gives $|X|+|X'|/\kappa\le C_\delta$ by the same integral bound. On $[a,X_0]$ use the backward integral equation and $|\sin(\omega z)/\omega|\le|z|$. Its nonnegative majorant is the static equation with terminal value and negative slope dominating $|X(X_0)|,|X'(X_0)|$. A sufficiently large constant times $X_0^\ell d(x)$ works. Hence
+\[
+ |X(x)/X(a)|\le C
+ \begin{cases}x^{-\ell}&x\le X_0,\\ \kappa^\ell&x\ge X_0.\end{cases}
+\]
+Local ODE compactness implies $X'(a)/X(a)\to d'(a)/d(a)$ because every static limit of the normalized solutions is decaying with value one at $a$.
+
+\sub{Differentiate before solving}
+Let $U=\widehat{\partial_t Z}$ and $P(y)=(-i\omega)e^{i\omega y}\widehat S_{\rm ret}(\omega,y)$. Set $B=U(a)$. The outgoing Green function gives
+\[
+ U(x)=\frac{X(x)}{X(a)}B+
+ \frac{X(x)}{X(a)}\int_a^x Y(y)P(y)\dd y+
+ \frac{Y(x)}{X(a)}\int_x^\infty X(y)P(y)\dd y.
+\]
+The particular solution has derivative at $a$ of size $O(\kappa)$ by the bound above. The interior row on section \ref{row} therefore gives $B=O(1)$ for sufficiently small $\kappa$. Indeed its coefficient tends to $l_1(0)+l_2(0)d'(a)/d(a)\ne0$.
+
+The integral terms divided by $\kappa$ are bounded uniformly in $x$. For $x\le X_0$ the required bounds reduce, up to constants, to
+\[
+ x^{-\ell}\int_a^x y^{\ell-1}\dd y,\qquad
+ x^{\ell+1}\left(\int_x^{X_0} y^{-\ell-2}\dd y+
+                         \kappa^\ell/X_0\right).
+\]
+For $x\ge X_0$ use $|Y|\le C\kappa^{-\ell-1}$ outside the transition. This gives $C(\kappa^\ell X_0^\ell+1/(\kappa X_0))$. Thus the far limit is controlled even when $x$ and $\kappa^{-1}$ grow together.
+
+\subsection{The mixed mass harmonic has zero endpoint}\label{endpoint}
+At fixed nonzero frequency pass to retarded time by multiplying $U(x)$ by $e^{-i\omega x}$. The last integral in the Green formula vanishes as $x\to\infty$. The uniform bounds justify passing the limit through inversion on the compact frequency band. The transform of the limiting derivative is
+\[
+ \widehat{\ud Z_\infty}=
+ \frac{B+\int_a^\infty Y(y)P(y)\dd y}{X(a)} .
+\]
+The boundary part is $O(\kappa^\ell)$, and the volume part is $O(\kappa)$ from
+\[
+ \kappa\left[\kappa^\ell\int_a^{X_0}y^{\ell-1}\dd y+
+       \kappa^{-1}\int_{X_0}^\infty y^{-2}\dd y\right]=O(\kappa).
+\]
+Thus the transform divided by $-i\omega$ lies in $L^1$ on the full frequency line, including the origin. The inverse tends to zero at both ends by the Riemann--Lebesgue lemma. Its difference from $Z_\infty$ is constant, fixed to zero by the initial spherical state. This argument never divides a static delta distribution by frequency.
+
+\key{By section \ref{master}, $[m_\ell]_{12}\to0$ for each tested harmonic. The Bondi balance then proves the nonzero permanent displacement on section \ref{annulus}. The mixed mass aspect therefore cannot supply a cancelling ordinary endpoint on this branch.}
+
+\sub{Precisely what was assumed}
+The retarded frequency calculation selects the forced solution on the low-frequency interval. A homogeneous mode appended by hand is outside that solution. A regular polar matching system at small frequency is needed at the two output degrees, in addition to the first-order transfer. No claim is made that an arbitrary temporally compact input is band limited, or that absence of a zero mode proves nonlinear stability.
+
+The field at the timelike sphere can contain a permanent static deformation. The outgoing transmission at very low frequency suppresses that contribution to the mass harmonic at infinity. A residual interior motion in a different angular sector, including degree zero, does not enter this linear operator on the mixed coefficient. This is why the argument avoids imposing a late-time equilibrium on the material.
+
+
+
+\subsection{A pointwise theorem for the original delays}\label{tube}
+The Green estimates give a stronger result for the compact commands if one can measure a square-integrable time derivative on a single exterior sphere. This avoids an assumption about the angular momentum aspect at infinity. Fix the delay and consider the retarded mixed equation of section \ref{source}, with zero past and a regular Bondi expansion on finite intervals.
+
+\key{\textbf{Sufficient exterior data.} For a tested harmonic let
+\[
+ g(t)=\partial_t Z(t,a)\in L^2(\R),\qquad
+ \norm{S_{\rm ret}(\cdot,y)}_{L^1_u}+
+ \norm{S_{\rm ret}(\cdot,y)}_{L^2_u}\le C(1+y)^{-2},\quad y\ge a .
+\]
+Then the mixed mass harmonic tends to zero pointwise. For $b_4$ the unweighted change of $45\Phi_{b_4}$ then has the full-time coefficient $20544$ with the original delay weight $\psi$ of section \ref{masks} when these bounds hold for the tested pairs.}
+
+This is a condition on the mixed exterior field in the fixed gauge. The boundary value itself may have a step or need not converge. It excludes persistent finite-frequency oscillation of that exterior component. It permits perfectly spherical internal pulsations. A sufficient source test uses the first-order bounds on section \ref{row} with $L^2_u\cap L^\infty_u$ in place of rapid decay, since a product is then in $L^1_u\cap L^2_u$. No uniform estimate in the delay is required if endpoints are taken for each pair first.
+
+\sub{Green bounds for every real nonzero frequency}
+Define $G_\omega(x,y)=Y(\min(x,y))X(\max(x,y))/X(a)$. The low-frequency estimates on sections \ref{conservation}--\ref{green} imply
+\[
+ |X(x)/X(a)|\le C,\qquad
+ \kappa|G_\omega(x,y)|\le C \qquad (x,y\ge a).
+\]
+For example, below $X_0$ the Green bound before multiplying by $\kappa$ is $C\min(x,y)^{\ell+1}\max(x,y)^{-\ell}$. In the far region it is $C/\kappa$. The mixed case follows by joining the two estimates.
+
+For $\kappa\ge\kappa_0>0$, the outgoing and initial-value integral equations with free sine kernel give $|X|+\kappa|Y|\le C\exp(\norm{V_\ell}_1/\kappa_0)$. The Wronskian of $X$ and its conjugate has modulus $2\kappa$, excluding $X(a)=0$. Continuity and $X(a)e^{-i\omega a}=1+O(1/\kappa)$ at large frequency give a positive lower bound. Thus the two displayed inequalities hold globally.
+
+\subsection{Taking the far limit without a zero-mode error}\label{tubeproof}
+For a compact smooth causal approximation first solve for the field with prescribed Dirichlet value at $a$. Its time derivative has transform
+\[
+ \widehat{Z_t}(\omega,x)=\frac{X(x)}{X(a)}\widehat g(\omega)
+ -i\omega\int_a^\infty G_\omega(x,y)e^{i\omega y}
+               \widehat S_{\rm ret}(\omega,y)\dd y .
+\]
+To justify the formula, first take the Laplace transform in $t$ with positive damping. Finite propagation and the positive wave energy after the compact inputs end give a transform with outgoing spatial behavior. Let damping decrease to zero on compact frequency sets avoiding zero. The outgoing Volterra equation there has integrable potential and a uniformly bounded kernel after removing the outgoing exponential. Dominated iteration and the Wronskian give the real boundary values above.
+
+At fixed $x$ the candidate derivative is in $L^2_\omega$ by section \ref{tube} and Minkowski's inequality. Any discrepancy supported at frequency zero is a polynomial in time. On the negative half-line before the signal, that polynomial would equal the negative of an $L^2$ function. Hence it vanishes. For general data approximate $g$ in $L^2$ by compact derivatives, cancelling each approximant's integral with a sufficiently long remote bump of arbitrarily small $L^2$ norm. Approximate $S$ in $L^1_y L^2_u$ by compact causal sources. The uniform multiplier bounds give convergence of the derivatives in $L^2_t$ at each $x$. These limits identify the retarded solution by local uniqueness, equivalently by the characteristic integral equation on each finite triangle.
+
+\sub{The frequency zero is now integrable}
+Multiply by $e^{-i\omega x}$ and pass to infinity. The integrable square majorant comes from $C(|\widehat g|+\int|\widehat S_{\rm ret}|\dd y)$. The limiting derivative divided by $-i\omega$ is
+\[
+ A_\infty(\omega)=\frac{\widehat g}{-i\omega X(a)}
+       +\int_a^\infty\frac{Y(y)}{X(a)}
+                         e^{i\omega y}\widehat S_{\rm ret}(\omega,y)\dd y .
+\]
+At zero its terms are $O(\kappa^{\ell-1}|\widehat g|)$ and $O(1)$ by the split integral on section \ref{endpoint}. At high frequencies use Cauchy--Schwarz with $1/\omega$ and the $L^2$ derivative. Thus $A_\infty\in L^1$. Its inverse tends to zero at both ends. Initial rest fixes the additive constant and section \ref{master} proves the assertion.
+
+This establishes a pointwise endpoint test for the disjoint commands under the stated norm bounds. It does not by itself establish the bounds for their stellar evolution.
+
+
+\subsection{A weaker test for compact commands}\label{abel}
+For an initially static compact-command experiment there is a useful intermediate result between a flux measurement and a pointwise endpoint. Retain the master equation and assume the mixed solution has zero past for $u\le0$ after a time translation. Suppose $Z$ is bounded on $x=a$, grows at most polynomially in $u$ uniformly in $x$ so the following transforms commute with the far limit, and
+\[
+ \int_a^\infty\int_0^\infty |S_{\rm ret}(u,x)|\dd u\dd x<\infty.
+\]
+These hypotheses allow ongoing oscillation. The exterior source condition follows, for example, from the derivative and expansion bounds on section \ref{row} with uniform $L^2_u$ in place of rapid decay for the first profiles and remainders. Products are then controlled in $L^1_u$. This condition is stronger than square integrability of the news alone.
+
+\sub{Take a real Laplace parameter $s>0$}
+The bounded outgoing homogeneous solution normalized to one at infinity in retarded time obeys
+\[
+ f_s(x)=1+\int_x^\infty\frac{1-e^{-2s(y-x)}}{2s}V_\ell(y)f_s(y)\dd y .
+\]
+Iteration shows $f_s\ge1$ and $f_s(a)\to\infty$ by monotone convergence of the first iterate since $V_\ell\sim L/x^2$. Thus the contribution of the bounded tube data to $s\widehat Z_\infty(s)$ is at most $\sup|Z(u,a)|/f_s(a)\to0$.
+
+For the volume term, the positive Dirichlet Green function of $-\partial_x^2+s^2+V_\ell$ is bounded by its free counterpart by the maximum principle. The latter equals
+\[
+ [e^{-s|x-y|}-e^{-s(x+y-2a)}]/(2s).
+\]
+After multiplication by $s e^{s(x-y)}$ to convert times and passage to $x=\infty$, it is bounded by $(1-e^{-2s(y-a)})/2$. Dominated convergence against the absolute source proves
+\[
+ \lim_{s\downarrow0}s\int_0^\infty e^{-su}[m_b(u)]_{12}\dd u=0 .
+\]
+\key{The exponentially averaged displacement equals the null prediction in the limit. If the displacement has an ordinary endpoint it must have that value. An Abel average by itself does not establish pointwise convergence.}
+
+\section{Several remnants and the order of limits}
+\subsection{Several remnants can preserve the signal}\label{escape}
+A different route applies to the endpoints of complete solutions. Assume a massive scattering state with final angular mass aspect given by a sum of boosted Coulomb fields in the initial rest frame \rr{11,12}. A positive energy distribution can replace the sum. With velocities $v_i e_i$, $0\le v_i<1$, energies $E_i=\gamma_i m_i$ and directions $e_i$, the assumption is
+\[
+ m_B^+(n)=\sum_i E_i K_{v_i}(e_i\cdot n),\qquad
+ K_v(t)=\frac{(1-v^2)^2}{(1-vt)^3}.
+\]
+The normalization gives $\avg{K_v}=1$. There is no additional matter crossing null infinity. This is an alternative asymptotic hypothesis, not a fragmentation law for an intact elastic body.
+
+\sub{An exact bound for the fourth harmonic}
+Spherical convolution gives, for any degree-four $b$,
+\[
+ \avg{b\,m_B^+}=\sum_i E_i\,\kappa_4(v_i)b(e_i),\qquad
+ \kappa_4(v)=\tfrac12\int_{-1}^1 K_v(t)P_4(t)\dd t ,
+\]
+where $P_4(t)=(35t^4-30t^2+3)/8$. The identity follows by averaging $b$ around the axis $e_i$ at each latitude. Expand in $z=v^2$. Integrating each even monomial gives
+\[
+ \kappa_4(v)=(1-z)^2\sum_{n\ge2}
+     (n-1)\frac{4n(n+1)}{(2n+3)(2n+5)}\, z^n .
+\]
+The fraction increases from $8/21$ to $1$. Since $(1-z)^2\sum_{n\ge2}(n-1)z^n=z^2$,
+\key{\[
+ \frac8{21}v^4\le\kappa_4(v)\le v^4,\qquad
+ |(\Delta m_B)_b|\le\norm b_\infty\sum_i E_i v_i^4 .
+\]}
+Both constants are sharp by the limits at rest and at unit speed. The initial spherical mass has zero projection. The bound holds without a common speed cap and survives an arbitrary number of fragments with finite total energy.
+
+\subsection{What would actually cancel the displacement?}\label{cancel}
+\sub{A sufficient condition independent of the number of bodies}
+In each sign experiment of section \ref{diagonal}, suppose
+\[
+ \sum_i E_i v_i^4=o(\eps^2).
+\]
+Then the degree-four endpoint contribution from ordinary memory disappears from the centered quadratic coefficient. For example, total energy $O(1)$ and maximum speed $O(\eps)$ suffice. More generally, total asymptotic kinetic energy $O(\eps^2)$ and $\max_i v_i\to0$ suffice, since $E_i v_i^2\le2(E_i-m_i)$. Relative velocities of order $\eps$ can still contaminate degree two. This is the reason for selecting degree four.
+
+The conclusion for total displacement also needs control of the flux in the same order of limits. At fixed finite delay the bound can be applied before taking the delay limit. In a simultaneous large-delay experiment the normalized error must instead be small compared to the decaying $D^{-9}$ signal.
+
+\sub{A sharp failure of reasoning from conservation alone}
+Let the mixed null pattern to be cancelled be $\lambda\mu S(H_2+H_4)$, where $S$ is its scalar amplitude. Choose a fixed $0<v<1$. Place a small amount of massive ejecta at that speed with energy per normalized solid angle
+\[
+ w(e)=c(\lambda^2+\mu^2)-\lambda\mu S
+            \left[\frac{H_2(e)}{\kappa_2(v)}
+                         +\frac{H_4(e)}{\kappa_4(v)}\right].
+\]
+Here $\kappa_2$ is the same convolution eigenvalue with $P_2$, strictly positive by the positive even-power integrals from degree two onward. Take $2c$ at least the sup norm of the expression multiplying $\lambda\mu$. The energy density is nonnegative and even, so the net momentum is zero. Its monopole can be paid from the rest energy of a central body at the level of asymptotic energy accounting. Convolution produces exactly the opposite mixed pattern.
+
+\key{This is an admissible angular budget for scattering data. It is not a solution of the driven solid equations. It shows why energy, momentum, positivity and small total kinetic energy alone cannot exclude cancellation. A mass fraction of order $\eps^2$ at fixed speed is already relevant.}
+Smooth elasticity has no built-in prescription for fracture. Applying this example to real ejection would require additional dynamics.
+
+\subsection{The order of limits is a physical issue}\label{limits}
+Fix the experiment and its signs. Put $Z_\eps=N_\eps/\eps$ and let $n$ be the first news in that direction. Suppose $Z_\eps\to n$ strongly on every finite interval and $n\in L^2$. Write $\mathcal E(Z)=\int\avg{Z:Z}\dd u/8$, the radiated Bondi energy with our normalization. Assume a common static start or uniform control in the remote past.
+
+\sub{A scalar diagnostic for all angular coefficients}
+The following three conditions are equivalent.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item $Z_\eps\to n$ strongly on the entire time axis.
+\item $\mathcal E(Z_\eps)\to\mathcal E(n)$.
+\item $\lim_{U\to\infty}\limsup_{\eps\to0}\int_U^\infty\avg{|Z_\eps|^2}\dd u=0$.
+\end{enumerate}
+Indeed subtract energies on a finite interval and bound the difference of fields on its complement by the sum of the two tail norms. Strong convergence implies convergence of all bounded angularly weighted fluxes. Convergence of one signed projection alone need not imply the energy test.
+
+\sub{An error budget when equality fails}
+Let $\Delta_\sigma$ denote $\limsup_{\eps\to0}\mathcal E(Z_\eps)-\mathcal E(n)\ge0$ for a sign pair $\sigma$. It is the maximum amount of normalized energy that can escape to late times. Local convergence and nonnegativity bound the error in the centered mixed projection by
+\[
+             \frac{\norm b_\infty}{4}\sum_{\sigma}\Delta_\sigma .
+\]
+Under the scattering hypothesis add
+$\frac{\norm b_\infty}{4}\sum_\sigma\limsup_{\eps\to0}\eps^{-2}\sum_i E_i v_i^4$
+for degree four. If the sum of bounds is less than the predicted absolute mixed signal, its sign survives. The test uses deficits in total energy and a fourth velocity moment, with no estimate of the sign of the missing angular radiation.
+
+\key{These inequalities concern the infinite-time response of finite-amplitude solutions. The pulse calculation gives no automatic control on the two error terms. In applications the error must be compared with the isolated quartic term, which can be much smaller than the total energy.}
+
+\subsection{What a stability theorem would have to supply}\label{budget}
+\sub{One possible energy estimate}
+After the command, write $I=\eps^2 I_2+o(\eps^2)$ along one sign direction. With $a_1$ its first strain command, the programmed clock gives
+\[
+ \dot I_2=2\mu_s N_*\big[(E_1)_{\tf}-a_1\big]:\dot a_1,\qquad
+ W_2=-\int I_2(\infty)\dd V_* .
+\]
+The first variation on section \ref{noattract} motivates the following bound on the Bondi mass after work is done,
+\[
+ \liminf_{u\to\infty} M_B(u)\ \ge\
+             M-\eps^2 W_2+o(\eps^2).
+\]
+If it holds along the family and if $W_2=\mathcal E(n)$, the Bondi mass loss identity and the lower bound by local convergence squeeze the total energy to $\mathcal E(n)$. The global norm test then follows without a settling theorem. More generally the surplus $W_2-\mathcal E(n)$ bounds the possible deficit. Here one needs a lower bound tied to the material and its conserved labels. Positivity of total mass alone is too weak. Neither that nonspherical lower bound nor exhaustion of linear work by radiation is proved here.
+
+\sub{Two independent obstructions at the level of asymptotic data}
+Take a smooth compact first news $n$, a smooth trace-free angular field $T_{ab}$ and a real compact smooth $H$. A packet $\eps H(u-\eps^{-2})T_{ab}$ added to $\eps n$ is absent on every fixed interval for small $\eps$. If $\int H=0$, it carries no direct net shear, yet it contributes a finite normalized energy. A signed angular projection can detect either sign by changing the angular support.
+
+Alternatively use $\int H=1$ and add $\eps^2 L^{-1}H((u-U)/L)T_{ab}$ with $U,L\to\infty$ and $H$ supported in $(1,2)$. Its energy is only $O(\eps^4/L)$ while its integrated shear is $\eps^2 T_{ab}$. This is invisible even to the strong energy test. In each case one can integrate the asymptotic constraints, with the corresponding change in mass aspect.
+
+\key{These are counterexamples to inferences from null-infinity data alone. There is no claim that this material produces either packet. The first shows why energy control matters. The second shows why angular endpoint control is independently necessary.}
+
+
+\section{Verification and sources}
+\subsection{Numerical checks of three independent steps}\label{checks}
+\sub{A nonlinear initial slice}
+I solved the radial constraint of section \ref{compat} for $R=1$, $\Cc=0.03$ and $U=\eps V$, with $V=\exp(1-1/(1-z^2))$ for $|z|<1$, zero outside, $z=(x-0.375)/0.225$. The static collar is integrated inward to $0.70$ and joined with a smooth cutoff between $0.70$ and $0.85$. The trial exterior mass is adjusted until it matches the solution integrated from the center. The independently integrated quadratic coefficient of $(\mc-M)/(M\eps^2)$ on section \ref{noattract} is $0.04784990622$ to the shown precision.
+
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$\eps$ & $(\mc-M)/(M\eps^2)$ & Difference from quadratic prediction\\
+\midrule
+0.040 & 0.04784122433 & $-8.682\,10^{-6}$\\
+0.020 & 0.04784773618 & $-2.170\,10^{-6}$\\
+0.010 & 0.04784936374 & $-5.425\,10^{-7}$\\
+0.005 & 0.04784977059 & $-1.356\,10^{-7}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The script checks the mass on four collar radii and the normalized surface pressure. Changing the solver settings changed the displayed ratios by less than $2\,10^{-11}$ in this run. This is a convergence diagnostic, not a rigorous error bar. The initial radial velocities are prescribed test data. No time evolution is being simulated.
+
+\sub{A time window and two delay weights}
+Use $\chi\propto\exp[-1/(1-(2x-3)^2)]$ on $(1,2)$, normalized to integral one. On $3<s<4$ set $1-W=\operatorname{logistic}(-1/(s-3)+1/(4-s))$, continued by zero to the plateau and one to the right. The earlier turn-on of $W$ does not enter $I_W$.
+
+Gauss--Legendre quadrature gives $m_8(\chi)=0.07477688642$, $m_9(\chi)=0.05821063042$ and $I_W(\psi)=-0.00027919211$. With the projected weight $\phi_*$, the computed absolute values of $m_8$ and $I_W$ were below $10^{-13}$, with $m_9$ preserved to that tolerance. The identically zero targets follow from the projection proof. The numerical check also tests signs and normalization.
+
+\sub{The exterior transmission bound}
+I also integrated the homogeneous Dirichlet solution $Y$ on section \ref{conservation}, with $M=0.03$ and tube areal radius one. The diagnostic is $\kappa^\ell\sqrt{(\partial_x Y)^2+\kappa^2Y^2}$ at $\kappa r=600$. The proof predicts order one as $\kappa\to0$ at fixed $\ell$, with a normalization depending on the tube and the harmonic.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+$\kappa$ & $1/16$ & $1/64$ & $1/256$ & $1/1024$\\
+\midrule
+$\ell=2$ & 3.052893 & 3.064262 & 3.067516 & 3.068354\\
+$\ell=4$ & 118.350592 & 118.840114 & 118.969315 & 119.002038\\
+\bottomrule
+\end{tabular}
+\end{center}
+A second run at $\kappa r=400$ agrees within $4\,10^{-5}$ in relative terms. These are finite-radius checks of the exterior equation only. They do not test the interior matching row.
+
+\subsection{What is settled by this calculation?}\label{conclusions}
+\tagg{The material body}A radial velocity perturbation can carry strictly positive conserved excess mass. The reference star is locally isolated among radial static configurations with those material labels. Universal smooth relaxation to nearby static configurations is excluded. I do not know whether the particular compact two-command solution remains regular, stays bounded and relaxes at fixed amplitude.
+
+\tagg{The quartic flux}For a common regular transfer and finite first news power, delayed compact commands give a nonzero mixed signal on finite observing windows. Its correctable bias and calibrated ratio are given on sections \ref{window}--\ref{masks}. There is no need to assume an end state of the material.
+
+\tagg{The permanent electric shear}There are three routes. A growth bound on the angular aspect and a news estimate give a direct test. The outgoing calculation controls the mixed mass harmonic by propagation for low-frequency packets and, under the exterior bounds on section \ref{tube}, for the original disjoint commands. For complete scattering solutions, a fourth velocity moment controls contamination from multiple massive remnants. Each route has distinct hypotheses.
+
+\key{\textbf{The strongest result for the perturbation problem} is the pointwise endpoint calculation on sections \ref{annulus}--\ref{tubeproof}. \textbf{The largest remaining gap for exact solutions} is uniform control of the driven Einstein--elastic family through late times. The two conclusions can coexist because the order of the limits matters.}
+
+\sub{The next decisive test}
+For the programmed body, first construct the forced polar interior rows including the second variation of the free surface at $\ell=2,4$. Compare their zero-frequency determinants with the decaying solutions, and test the transmission of a permanent clock-energy change. This would check the active-law input to the endpoint result.
+
+Independently, compute the normalized total radiated energy versus amplitude and cutoff time for the four sign choices. Record the degree-four mass harmonic on the same cuts. The two checks on section \ref{limits} distinguish late radiation from an ordinary displacement contribution. A small waveform on one late cut does not certify either test. The mathematical target is a uniform bound on those remainders. Proving convergence of every material variable to equilibrium would demand more.
+
+\sub{Reproduction}
+The accompanying archive contains the LaTeX source, exact interval checks, symbolic identities, numerical initial-data and window calculations, and a runner. The analytic exterior estimates and the hypotheses on interior matching require separate mathematical review. The tests do not constitute a numerical solution of the full nonspherical evolution.
+
+\subsection{Sources and conventions}\label{refs}
+{\small
+\sub{Spherical gravity and elasticity}
+\bref{1}{https://arxiv.org/pdf/2110.05982}{I. Musco and T. Papanikolaou. \emph{Primordial black hole formation for an anisotropic perfect fluid}. Eqs.~(2)--(8) for the comoving mass, velocity and pressure equations. Only the spherical identities are used.}
+\bref{2}{https://arxiv.org/pdf/gr-qc/0309056}{M. Karlovini, L. Samuelsson and M. Zarroug. \emph{Elastic stars in general relativity II. Radial perturbations}. General radial spectral framework.}
+\bref{3}{https://arxiv.org/pdf/0908.4110}{K. Schleich and D. M. Witt. \emph{A simple proof of Birkhoff's theorem for cosmological constant}. Vacuum local uniqueness, here with zero cosmological constant.}
+\bref{4}{https://arxiv.org/pdf/1410.4894}{L. Andersson, T. A. Oliynyk and B. G. Schmidt. \emph{Dynamical compact elastic bodies in general relativity}. Theorems 3.1 and 3.3 on local existence.}
+\bref{5}{https://arxiv.org/pdf/gr-qc/0611108}{L. Andersson, R. Beig and B. G. Schmidt. \emph{Static self-gravitating elastic bodies in Einstein gravity}. Weak-coupling static existence.}
+\sub{Radiation and asymptotic balance}
+\bref{6}{https://arxiv.org/pdf/1509.04702}{M. Casals and A. Ottewill. \emph{High-order tail in Schwarzschild space-time}. Low-frequency scattering.}
+\bref{7}{https://arxiv.org/pdf/2301.09395}{D. Trestini and L. Blanchet. \emph{Gravitational-wave tails of memory}. Eqs.~(6.6), (6.9)--(6.10).}
+\bref{8}{https://arxiv.org/pdf/1510.03386}{E. E. Flanagan and D. A. Nichols. \emph{Conserved charges of the extended Bondi--Metzner--Sachs algebra}. Eqs.~(2.9)--(2.11) and (4.6).}
+\bref{9}{https://arxiv.org/pdf/2303.07732}{L. Blanchet, G. Comp\`ere, G. Faye, R. Oliveri and A. Seraj. \emph{Multipole expansion of gravitational waves. Memory effects and Bondi aspects}. Eqs.~(3.23)--(3.24).}
+\bref{10}{https://arxiv.org/pdf/gr-qc/0502028}{K. Martel and E. Poisson. \emph{Gravitational perturbations of the Schwarzschild spacetime}. Eqs.~(4.10)--(4.12), (4.17)--(4.27) for the sourced master equation.}
+\bref{11}{https://arxiv.org/pdf/1906.00913}{A. Ashtekar, T. De Lorenzo and N. Khera. \emph{Compact binary coalescences. Constraints on waveforms}. Rest and boosted mass aspects.}
+\bref{12}{https://arxiv.org/pdf/2303.17124}{G. Comp\`ere, S. E. Gralla and H. Wei. \emph{An asymptotic framework for gravitational scattering}. Massive bodies and Appendix B.}
+\bref{13}{https://math.mit.edu/~rbm/Problems4.pdf}{MIT 18.155, Problem Set 4. Paley--Wiener--Schwartz theorem for distributions of compact support.}
+\bref{14}{https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.67.1486}{D. Christodoulou. \emph{Nonlinear nature of gravitation and gravitational-wave experiments}. Phys. Rev. Lett. 67, 1486 (1991).}
+}
+{\footnotesize\color{muted}The source model and transfer are from the preceding papers in this series. The deductions in this report are research calculations and have not been independently peer reviewed. No priority claim is made.}
+\end{document}

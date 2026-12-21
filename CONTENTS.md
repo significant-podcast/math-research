@@ -6,3 +6,4 @@
 | Arithmetic parity and the information content of spectral observables | [PDF](preprints/005-arithmetic-parity/Arithmetic-Parity.pdf) | [TeX](preprints/005-arithmetic-parity/Arithmetic-Parity.tex) | [Checks](verification/005-arithmetic-parity/) |
 | A residue-energy characterization of the twin prime conjecture | [PDF](preprints/006-twin-prime-residue-energy/Twin-Prime-Residue-Energy.pdf) | [TeX](preprints/006-twin-prime-residue-energy/Twin-Prime-Residue-Energy.tex) | [Checks](verification/006-twin-prime-residue-energy/) |
 | A survival-energy characterization of the Collatz conjecture | [PDF](preprints/008-collatz/Collatz-Survival-Energy.pdf) | [TeX](preprints/008-collatz/Collatz-Survival-Energy.tex) | [Checks](verification/008-collatz/) |
+| [Gravitational radiation and nonlinear memory](gravitational-radiation/) | — | — | — |

@@ -1,0 +1,790 @@
+% Self-contained manuscript. Compile with latexmk -pdf or run pdfLaTeX three times.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1.03in,headheight=15pt,headsep=17pt,footskip=30pt]{geometry}
+\usepackage{booktabs,array,enumitem,fancyhdr,xcolor,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{17394F}
+\definecolor{refblue}{HTML}{116068}
+\definecolor{sea}{HTML}{116068}
+\definecolor{copper}{HTML}{9A4325}
+\definecolor{muted}{HTML}{496175}
+\definecolor{pale}{HTML}{EDF5F4}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=refblue,urlcolor=refblue,pdfauthor={David S. Filippi, MD},pdftitle={An elastic source for quartic gravitational memory}]{hyperref}
+\usepackage{bookmark}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{ink}\small\scshape An elastic source for quartic memory}
+\fancyhead[R]{\color{ink}\small\scshape David S. Filippi}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\thesection}{\Roman{section}}
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand*\l@section[2]{\addpenalty\@secpenalty
+  \addvspace{.135em plus .06em}
+  \begingroup\@dottedtocline{1}{0em}{2.4em}{#1}{#2}\endgroup}
+\makeatother
+\setlist{leftmargin=*,itemsep=.18em,topsep=.35em}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.3em}
+\raggedbottom
+\allowdisplaybreaks[2]
+\widowpenalty=7000 \clubpenalty=7000
+\renewcommand{\arraystretch}{1.1}
+\newcommand{\sub}[1]{\subsubsection*{#1}}
+\newcommand{\tagg}[1]{\textbf{#1.}\enspace}
+\newcommand{\key}[1]{\par\smallskip\noindent #1\par\smallskip}
+\newcommand{\rr}[1]{\textcolor{refblue}{[#1]}}
+\newcommand{\bref}[3]{\par\hangindent=2.8em\noindent\makebox[2.8em][l]{\rr{#1}}\href{#2}{#3}\par}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}\newcommand{\F}{\mathcal F}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\bk}{\mathcal B}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\tr}{tr}\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\diag}{diag}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Sym}{Sym}\DeclareMathOperator{\Sp}{Sp}
+\DeclareMathOperator{\STF}{STF}\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\sech}{sech}
+\newcommand{\la}{\lambda}
+\title{\bfseries\color{ink} An elastic source for quartic gravitational memory}
+\author{David S. Filippi, MD}
+\date{19 December 2026}
+\newcommand{\D}{\mathcal D}\newcommand{\M}{\mathcal M}
+\newcommand{\TT}{\mathrm{TT}}\newcommand{\tf}{\mathrm{tf}}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\J}{\mathcal J}\newcommand{\Cc}{\mathcal C}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\Jo}{\mathsf J}
+\newcommand{\area}{\mathcal A}
+\begin{document}
+\maketitle
+\begin{center}
+\large\itshape What survives when the source responds to its own gravity?
+\end{center}
+\noindent\textbf{Abstract}\par\smallskip
+{\small
+The earlier calculation prescribed a mass quadrupole. Here the input is a small change in the preferred strain of a spherical elastic body. Its displacement, surface, gravitational potential and outgoing radiation must respond together. The body has a finite sound speed and an internal supply of work.
+
+\key{\textbf{Result within perturbation theory.} Self-gravity changes the static quadrupole per unit strain. For the material specified here it becomes
+\[
+ Q_*=\frac{2MR^2}{5}\left[1-\frac{179}{59}\frac{M}{R}
+                  +O\big((M/R)^2\big)\right].
+\]
+Yet after this static calibration, the outgoing quadrupolar news power retains the nonanalytic term $-(428/105)M^2\omega^2\ln(|\omega|R)$. This follows from matching the elastic solution to the Schwarzschild wave equation. It gives the same separated quartic coefficient $20544$ as the radiative-moment calculation.}
+
+\tagg{What can be isolated}A slow, low-frequency pair of internal strain commands separates the quartic null flux from the cubic term and the leading material corrections. A signed average over long delays does so without knowing the static gain. The latter works with strictly separated finite-duration commands if a single command produces finite radiated energy. No finite universal cancellation works for arbitrary unknown material response.
+
+\tagg{Scope}This is a perturbative construction for an active elastic solid in Einstein gravity. The body is isolated from external forces. Its stored program drives the deformation. I calculate linear response in the command amplitudes and quadratic null memory. I do not prove global nonlinear settling. The identification with total displacement requires an endpoint condition, made explicit below.
+\par}
+\begingroup\small
+\tableofcontents
+\endgroup
+\clearpage
+
+\section[Observable, orders and material model]{Observable, orders and material model\protect\footnotemark}
+\footnotetext{I wrote this paper in collaboration with ChatGPT (OpenAI). The collaboration included developing and checking mathematical arguments, reviewing the literature, running computational checks, and drafting the manuscript. I take sole responsibility for the paper. This disclosure follows Tomlinson, Torrance and Black, \href{https://arxiv.org/abs/2305.03722}{arXiv:2305.03722}, p.~2, n.~1.}
+\subsection{Which part of backreaction is needed?}\label{ledger}
+Use $G=c=1$. The unperturbed source has ADM mass $M$, areal radius $R$ and small compactness $\Cc=M/R$. A fixed symmetric trace-free (STF) tensor $A$ specifies the orientation of one small material command, and $B$ a second one. With real profiles $g,h$ and independent strengths $\lambda,\mu$, the input to the material law is
+\[
+                a(t)=\lambda A\,g(t)+\mu B\,h(t).
+\]
+Profiles here are in actual time unless reflection is indicated. The observable is the coefficient $[\lambda\mu]$ of the endpoint \emph{gravitational null flux} in a fixed Bondi frame,
+\[
+ \F(\hat n)=\frac18\int_\R N_{ab}(u,\hat n)N^{ab}(u,\hat n)\dd u ,
+\]
+where $N=\partial_u C$ is the Bondi news. This is the flux entering Christodoulou memory \rr{1,2}. Its normalization is fixed throughout.
+
+\sub{Why linearizing the material motion is enough here}
+Let the first derivatives of the news be $N_g,N_h$. The static background news vanishes. Thus
+\[
+ [\lambda\mu]\F=\tfrac14\int_\R N_g:N_h\dd u .
+\]
+The mixed second derivative of the metric can be essential to energy conservation, recoil and ordinary memory. It has zero multiplier in this particular coefficient. First derivatives, however, must be taken through the \emph{coupled} Einstein and matter equations. Their dependence on the background mass survives.
+
+\key{The amplitude calculation is exact at degree two in the commands. All mixed coefficients refer to derivatives of the solution family or to its formal perturbative coefficients. They need not be obtainable from one uncalibrated waveform.}
+
+\sub{Three different order counts}
+In independent multipole notation, direct radiation squared is $QQ$, the first scattered contribution is $MQQ$, and the next one is $M^2QQ$. The last is called quartic here. For this body $Q_*$ itself scales with $M$. A raw expansion in $M$ of the material experiment therefore mixes the propagation terms with changes in the source. We keep track of those changes explicitly. Separately, a long-duration or long-delay limit resolves frequency powers. It is important to specify the limit whenever a higher-order effect is claimed.
+
+\subsection{What a physical source could spoil}\label{prior}
+For a prescribed earlier quadrupole $A\,g(-u)$ and a later one $B\,h(u)$, both envelopes supported in positive time away from zero, put
+\[
+ K_p(g,h)=\iint\frac{g(s)h(t)}{(s+t)^p}\dd s\dd t,\qquad
+ P_A=2\Pi_{\hat n}^{\TT}A .
+\]
+The previous memorandum derived the separated mixed flux through the specified two propagation orders from the moments of \rr{3},
+\[
+  (P_A:P_B)\,[2520M K_8+20544M^2K_9].
+\]
+A shift of relative emission time has $\partial_\Delta K_8=-8K_9$ at zero shift. An unmodelled advance of $107M/105$ therefore reproduces the entire quartic correction through that order.
+
+\sub{A common response differs from two independent retimings}
+In a stationary spherical body, two commands using the same material channel have the same scalar linear response in each STF orientation. In Fourier space the first derivatives of the news have the form
+\[
+ \widehat N_g=P_A\,z^3\mathcal T(z)\widehat g(\omega),\qquad
+ z=0^+-i\omega,\qquad \widehat g(\omega)=\int e^{i\omega t}g(t)\dd t .
+\]
+This convention chooses an outgoing radial wave proportional to $e^{-zr_*}$. Orthogonality of the rotation representations and parity forbid mixing with other multipoles at linear order. The mixed scalar before the angular contraction is
+\[
+ \frac14\int_\R \omega^6|\mathcal T(-i\omega+0)|^2
+                      \overline{\widehat g(\omega)}\,\widehat h(\omega)\frac{\dd\omega}{2\pi}.
+\]
+A common delay or even a common dispersive phase cancels. The modulus of the response is what matters. Stationarity alone does not fix it.
+
+\key{There are two questions. Can one derive the nonanalytic part of this modulus from a body with nonzero static susceptibility? Can one separate it from the remaining terms without prescribing the waveform emitted by the body?}
+The first requires an interior and an exterior calculation. The second admits a direct experiment with repeated strain profiles. The distinction between a command and the resulting radiation will be maintained even when their shapes are very different.
+
+\subsection{A sphere with a changing preferred strain}\label{solid}
+Use the constant-density interior Schwarzschild solution as an equilibrium. In areal radius $r$ let $b(r)=\sqrt{1-2Mr^2/R^3}$, $b_R=b(R)$. The metric is $-N_*^2\dd t^2+\gamma_*$, where
+\[
+ N_*=\tfrac12(3b_R-b(r)),\quad
+ \gamma_*=b(r)^{-2}\dd r^2+r^2\dd\Omega^2,\quad
+ \rho=\frac{3M}{4\pi R^3},\qquad
+ p_*(r)=\rho\,\frac{b(r)-b_R}{3b_R-b(r)} .
+\]
+These satisfy the static pressure equation and $p_*(R)=0$. Match to Schwarzschild outside. The density jumps at the surface, with no surface mass sheet in the equilibrium. Constant density is a property of this prepared configuration. Perturbations have a finite bulk modulus.
+
+\sub{Constitutive law}
+Label particles by Cartesian isotropic coordinates $X$ of the equilibrium ball. Its reference volume is $\dd V_*$ from $\gamma_*$. Let $C_{IJ}$ be the pullback to material labels of the instantaneous rest metric $g_{\alpha\beta}+u_\alpha u_\beta$, with $u$ the unit material velocity. Define
+\[
+ E=\tfrac12(\gamma_*^{-1} C-\Id),\qquad
+ J=\sqrt{\det(\Id+2E)},\qquad E_{\tf}=E-\tfrac13(\tr E)\Id .
+\]
+All strains and commands are mixed endomorphisms. $A^I{}_J$ is a constant Cartesian STF matrix, self-adjoint also for the conformally flat $\gamma_*$. Use stored energy per unit reference volume
+\[
+ W=\rho-p_*(X)(J-1)+\tfrac{K}{2}(\tr E)^2
+      +\mu_s\tr[(E_{\tf}-a)^2],\qquad
+ k=K/\rho=\tfrac14,\quad s=\mu_s/\rho=\tfrac18 .
+\]
+The material action contains $-\int W\,\dd\tau\,\dd V_*$ with $\tau$ proper time. The hydrostatic part gives $p_*$ at rest. Varying $W$ gives the usual work relation and zero total traction at a free surface. The response is specified by this energy, with no waveform-dependent elastic coefficients.
+
+\key{The constants are a choice of material for a mathematical existence test. They were not fitted to the gravitational coefficient. The reference pressure is spatially graded. This is an actively strained, self-bound solid, with no assumption that it describes an observed star.}
+See \rr{4,5} for relativistic elasticity and the static Einstein system. The clock and strain command on the next page are extra features of the present model.
+
+\subsection{Where the work comes from}\label{clock}
+A prescribed function of spacetime coordinate time could inject energy without including its source. Instead attach a material clock $\Theta$ and conjugate energy variable $I$ to each element. In $W$ replace $a(t)$ by $\lambda A g(\Theta)+\mu B h(\Theta)$. The material action per reference volume, including the elastic energy, is
+\[
+ \int \left[I\dd\Theta-
+ \left(W+\Omega_*(X) I+\frac{I^2}{2\mathcal B}\right)\dd\tau\right],
+ \quad \Omega_*(X)=N_*^{-1}(X),\quad \mathcal B>0 .
+\]
+This is a local worldline action in material coordinates. The phase term carries no metric stress. The Hamiltonian supplies the rest energy. $\mathcal B$ can be chosen small enough that the clock Hamiltonian's lower bound $-\mathcal B\Omega_*^2/2$ is less in magnitude than the reference density. The clock equations are
+\[
+ \frac{\dd\Theta}{\dd\tau}=\Omega_*+I/\mathcal B,\qquad
+ \frac{\dd I}{\dd\tau}=-\partial_\Theta W .
+\]
+On the unperturbed body set $I=0,\ \Theta=t$. The radial rate compensates for the static redshift. The term $\partial_\Theta W$ starts at quadratic amplitude because $E_{\tf}-a$ and $a'$ both vanish in the background. Perturbations of clock rates enter the command only at second order. The work performed by the change in preferred strain is balanced by the change of the clock energy. Explicitly the two $\partial_\Theta W$ contributions in the proper-time derivative of the total energy cancel.
+
+\sub{Physical checks and their limits}
+The action is invariant under spacetime coordinate changes. Varying the embedding yields stress conservation with free traction, coupled to Einstein gravity. The profiles are stored in material variables. Strengths can equivalently be advected labels, using a metric-independent term $p_\lambda\dd\lambda+p_\mu\dd\mu$ per element so they are constants of motion. No external mass, external tidal field or prescribed surface trajectory is needed.
+
+At zero compactness the elastic squared speeds are $s=1/8$ and $k+4s/3=5/12$. They remain positive and subluminal for sufficiently weak prestress. The clock variables travel with the material. The background has a strict dominant-energy margin within the material and sufficiently small bounded perturbations retain it. These local checks do not prove global stability of the driven free-boundary problem. The local existence results of \rr{6} for ordinary relativistic elastic bodies do not automatically extend to this entire programmed model.
+
+
+\section{Solving for the induced quadrupole}
+\subsection{How the material changes its shape}\label{static}
+Take a constant command of infinitesimal strength in direction $A$ and differentiate at zero strength. This computes the zero-frequency limit of the response. Work in isotropic Cartesian coordinates $x$ with radius $r=|x|$ for this section. The equilibrium surface is at $L=R(1-\Cc+O(\Cc^2))$. Define $m=M/R^3$, $q=x^T A x$.
+
+\sub{Zeroth order in compactness}
+The flat static displacement $\xi_0=Ax$ exactly realizes the traceless preferred strain, has zero volume change and gives zero incremental stress. The only homogeneous elastic solutions with zero work are rigid motions. They have no polar $\ell=2$ component. For the leading equilibrium ball the Newtonian quadrupole change is
+\[
+ Q^{(0)}_{ij}=\int \rho\, 2 x_{\langle i}(\xi_0)_{j\rangle}\dd^3 x
+                      =\frac25 M R^2 A_{ij}.
+\]
+The brackets denote the symmetric trace-free part. No quadrupole trajectory has been supplied as input.
+
+\sub{First field generated by that displacement}
+Write $v=\ln N$ for the lapse potential. To first weak-field order the background potential inside is $U=-M(3-r^2/R^2)/(2R)$, and the spatial metric is $(1-2U)\delta_{ij}$. Since $\diver\xi_0=0$, the Newtonian density variation consists of the moving boundary alone, $\rho R\, A_{nn}\delta(r-R)$ with $A_{nn}=n^TAn$. Matching the regular quadrupolar potential to the exterior decaying one gives
+\[
+ \delta U=-\tfrac35 m q,\qquad
+ \Xi:=\Delta_{\!L}U=\delta U+\xi_0\cdot\nabla U=\tfrac25 m q.
+\]
+Indeed the derivative jump of the matched harmonic functions is $4\pi\rho R A_{nn}$. The spatial metric perturbation at this order is conformal because the leading perturbed stresses vanish.
+
+\key{The distinction between an Eulerian field change $\delta U$ and a change following the material element $\Xi$ matters. The latter is smaller and has the opposite sign. It enters the incremental volume of the material.}
+Write $\xi=\xi_0+\xi_1+O(\Cc^2 R)$ with $\xi_1=O(\Cc R)$. Pulling back the spatial metric gives $\Delta_{\!L}E=e(\xi_0)+e(\xi_1)-\Xi\Id$ at this order, where $e(\xi)$ is the symmetric gradient. Thus the volume change is $\diver\xi_1-3\Xi$ while the residual shear strain is $e_{\tf}(\xi_1)$.
+
+\subsection{The free surface fixes the response}\label{traction}
+In the bulk, variation of the material energy and advection of the background pressure give
+\[
+ \Delta_{\!L}p=-K(\diver\xi_1-3\Xi),\qquad
+ \delta p=\Delta_{\!L}p+\rho m q,\qquad
+ \delta S^i{}_j=\delta p\,\delta^i_j-2\mu_s e_{\tf}(\xi_1)^i{}_j .
+\]
+Here $S$ is the spatial stress in the gravitational pressure convention. The $\rho m q$ term follows from $-\xi_0\cdot\nabla p_*$. Its absence from the surface traction in material coordinates is equally important.
+
+Linearized hydrostatic balance $\partial_j\delta S^j{}_i+\rho\,\partial_i\delta U=0$ and the free-boundary condition reduce to
+\[
+ \begin{split}
+ s\nabla^2\xi_1+(k+s/3)\nabla\diver\xi_1&=(1+3k)\nabla\Xi,\\
+ [k(\diver\xi_1-3\Xi)\Id+2s e_{\tf}(\xi_1)]n&=0\qquad (r=R).
+ \end{split}
+\]
+Corrections to the background pressure in the gravitational force are one compactness order higher. Since the zeroth-order incremental stress is zero, the distinction between $R$ and $L$ in these first-order traction terms is also higher order.
+
+\sub{An exact polynomial solution of the first correction}
+Seek $\xi_1=m[(a_1R^2+b_1r^2)Ax+c_1 qx]$, and put $d_1=2b_1+5c_1$. Its divergence is $m d_1 q$. Equating the bulk coefficient and the two independent surface coefficients gives
+\[
+ \begin{aligned}
+ s(10b_1+4c_1)+2(k+s/3)d_1&=\tfrac45(1+3k),\\
+ a_1+2b_1+c_1&=0,\\
+ k(d_1-6/5)+2s(b_1+2c_1-d_1/3)&=0.
+ \end{aligned}
+\]
+The determinant in $(a_1,b_1,c_1)$ is nonzero for $k,s>0$. Uniqueness follows by the positive elastic energy in the homogeneous problem. For the chosen material,
+\key{\[
+ (a_1,b_1,c_1,d_1)=\frac{1}{295}(-382,202,-22,294),\qquad
+ \xi_r(L)=L(1-\tfrac{202}{295}\Cc)A_{nn}+O(\Cc^2R).
+\]}
+The reduction in surface motion accounts for only part of the change in the externally measured moment. The field and pressure contributions are computed next.
+
+\subsection{The gravitational quadrupole at infinity}\label{moment}
+For a static metric $-e^{2v}\dd t^2+\gamma$ put $\bar\gamma=e^{2v}\gamma$. The lapse equation in this form is
+\[
+ \Delta_{\bar\gamma}v=4\pi e^{-2v}(\rho_{\rm phys}+\tr S).
+\]
+It follows directly from $\Delta_\gamma N=4\pi N(\rho_{\rm phys}+\tr S)$, or the static reduction of \rr{4}. In asymptotically Cartesian weak-field coordinates $\bar\gamma=\delta+O(\Cc^2)$ for both background and linear shape variation, since the leading incremental stresses vanish. Its effect on the lapse starts at absolute order $\Cc^3$.
+
+\sub{Volume density and the moving boundary}
+In the bulk $\delta\rho_{\rm phys}=-\rho(\diver\xi_1-3\Xi)+O(\rho\Cc^2)$ because the background density is constant. The pressure trace adds $3\delta p$ and the lapse factor adds $-2\rho\,\delta U$. The total effective source variation inside is therefore $\rho m q\,H$ to this order, with
+\[
+ H=(1+3k)(6/5-d_1)+3+6/5=\frac{1344}{295}.
+\]
+The displaced density jump contributes separately. Its weight at the old surface is $\rho(1+2\Cc)\xi_r(L)$ multiplying $\delta(r-L)$, since $p_*(R)=0$. This distribution represents a displaced edge of the solid, with no additional shell.
+
+The exterior potential reads $\delta v=-3Q_*A_{nn}/(2r^3)+\cdots$ in these mass-centered coordinates. The angular STF integral is $8\pi A/15$. In units of $Q_0=2MR^2/5$, the surface and bulk terms are
+\[
+ \frac{Q_{\rm surf}}{Q_0}=(L/R)^5(1+2\Cc)(1-b_1\Cc)+O(\Cc^2),
+ \qquad \frac{Q_{\rm bulk}}{Q_0}=\frac H7\Cc+O(\Cc^2).
+\]
+\key{\[
+ \frac{Q_*}{Q_0}=1+(-3-b_1+H/7)\Cc+O(\Cc^2)
+              =1-\frac{179}{59}\Cc+O(\Cc^2).
+\]}
+As a normalization check, the spherical effective monopole is $M$ through this accuracy. The $-3\Cc$ change of coordinate volume cancels the mean lapse and pressure corrections $12\Cc/5+3\Cc/5$. The quadrupole cancellation is incomplete.
+
+\subsection{What depends on the choice of solid?}\label{moduli}
+For arbitrary fixed positive $k=K/\rho$ and $s=\mu_s/\rho$ the same equations give
+\[
+ d_1=\frac{6(57k-2)}{5(57k+4s)},\qquad
+ b_1=-\frac{2(27ks-15k-2s)}{5s(57k+4s)} .
+\]
+Consequently the relative static response has the expansion $Q_*/Q_0=1+\eta(k,s)\Cc+O(\Cc^2)$ with
+\[
+ \eta(k,s)=
+ \frac{2(36ks^2-2187ks-105k-156s^2-8s)}
+      {35s(57k+4s)} .
+\]
+This is strictly negative for $k>0$ and $0<s\le1$. The entire range $k+4s/3<1$ with positive moduli lies inside that sign range. The expansion is at fixed moduli. It becomes singular as the shear modulus approaches zero, so it gives no fluid limit.
+
+\sub{The correction that can masquerade as fourth order}
+If two commands have the same static response, their product carries $Q_*^2=Q_0^2(1+2\eta M/R+\cdots)$. Keeping just this contribution and the two leading nonlocal propagation terms gives the following part of the mixed scalar divided by $Q_0^2$,
+\[
+ 2520M K_8+
+ M^2\left[20544 K_9+\frac{5040\eta}{R} K_8\right].
+\]
+The second term in brackets is a genuine source correction at the same mass order as the effect being sought. It is proportional to the cubic kernel. A cubic null therefore removes this part automatically. Frequency-dependent changes of shape require more care.
+
+\key{The reduction in $Q_*$ has been derived for the mixed-index preferred strain defined on section \ref{solid}. Changing how the internal apparatus specifies its strain can change $\eta$. The source response must be defined operationally before numerical coefficients can be compared.}
+
+\sub{A useful distinction}
+At fixed nonzero $M$, the coefficient of the first logarithm in the normalized power can be read at low frequency. It need not equal the entire coefficient of $M^2$ at arbitrary frequency. At finite duration a contribution of lower gravitational order but higher frequency order can be larger than the quartic signal. The next calculation shows explicitly how this happens.
+
+\subsection{A finite-size correction even at weak gravity}\label{dispersion}
+Work to leading order in compactness after dividing the amplitude by $Q_0$. Use a time dependence $e^{zt}$ with $z=-i\omega+0$. The flat material displacement for a unit strain command has expansion
+\[
+ \xi=Ax+z^2 u_2+O(z^4),\qquad
+ u_2=(a_2R^2+b_2r^2)Ax+c_2 qx .
+\]
+The elastic equation and free surface now require
+\[
+ s\nabla^2u_2+(k+s/3)\nabla\diver u_2=Ax,\qquad
+ [k\diver u_2\,\Id+2s e_{\tf}(u_2)]n=0 .
+\]
+Solving gives $(a_2,b_2,c_2)=(-100,64,-28)/59$. The retardation-free density quadrupole therefore changes by the relative amount
+\[
+ (zR)^2\left[a_2+(5b_2+2c_2)/7\right]=-\tfrac{436}{413}(zR)^2 .
+\]
+
+\sub{Propagation across the source also counts}
+The far-field retarded amplitude in linearized gravity is proportional to $\Pi^{\TT}\int T^{ij}(t+\hat n\cdot x,x)\dd^3x$. Conservation gives $\int T^{ij}\dd^3x=\tfrac12 z^2\int T^{00}x^ix^j\dd^3x$ for a mode. This fixes the unweighted term without solving for $u_4$. Since the stress perturbation starts at order $z^2$, the only additional relative order-$z^2$ correction uses $\tfrac12 z^2(\hat n\cdot x)^2$ times $-2\mu_s z^2 e_{\tf}(u_2)$ after transverse projection. Odd moments vanish by parity.
+
+The normalized correction from this integral is
+\[
+ -5s\left[\frac{a_2}{5}+\frac{b_2}{7}+\frac{2(b_2+c_2)}{35}\right](zR)^2
+              =\frac{11}{118}(zR)^2 .
+\]
+\key{Combining motion and retardation, the zero-compactness limit of the transfer relative to $Q_0$ is $1-(795/826)(zR)^2+O((zR)^4)$. Its squared modulus on the frequency axis starts with $1+(795/413)(\omega R)^2$.}
+This term is analytic. When it multiplies the first scattering cusp it generates a nonlocal $|\omega|^9$ term including the six powers from the news. It can contaminate a finite-duration null even if static calibration is exact.
+
+
+\section{Matching to the outgoing gravitational field}
+\subsection{The matching problem at a finite radius}\label{match}
+Return to areal radius. A regular, nonrotating elastic interior has a finite-frequency response determined by the linear polar Einstein and elasticity equations. The property needed below is local in frequency. At the surface, the two vacuum data of the Zerilli--Moncrief field obey a single forced relation
+\[
+       l_1(z) Z(R)+l_2(z)\partial_{r_*}Z(R)=j(z)\widehat g .
+\]
+Here $l_1,l_2,j$ are real analytic in the Laplace variable near zero, up to a common nonsingular change of normalization. At $z=0$ the row must pair nontrivially with the decaying exterior solution. A static tide is allowed when constructing this interior relation. The outgoing condition will select the actual tide.
+
+\sub{How the row arises}
+The regular polar system uses $(H_1,K_{\rm met},H_0,W_r,V_r,T_2)$, consisting of metric, displacement and tangential traction data. The time-radial metric component is written with its factor of $z$ removed. See \rr{7}, Eqs.\ (32)--(50) and Appendix B, for the reduction and the three regular central solutions. The notation $K_{\rm met}$ distinguishes that metric variable from the bulk modulus.
+
+For the present unsheared equilibrium, the Lagrangian variations of density and pressure are $-(\rho+p_*)\tr\Delta_{\!L}E$ and $-K\tr\Delta_{\!L}E$. In Eulerian pressure one must also subtract $\xi^r p_*'$. The shear stress increment is $-2\mu_s(\Delta_{\!L}E_{\tf}-a)$. These follow by differentiating the energy on section \ref{solid}. The command enters additively. No derivative of a barotropic equilibrium density with respect to pressure is required. The reference grading is carried by material labels.
+
+Impose two vanishing Lagrangian tractions, both evaluated on the displaced surface. A particular solution plus three homogeneous regular central amplitudes leaves one free homogeneous amplitude. The allowed vacuum data form an affine line. Eliminating the remaining amplitude gives the displayed relation. The metric matching can use $(H_1,K_{\rm met})$ in the vacuum conversion of \rr{7}, Eqs.\ (B65)--(B70). Its determinant is $-(2R+3M)/(R-2M)$ in their conventions. It has no low-frequency singularity.
+
+\key{This is a matching equation, with an interior force on the right. Neither $Z(R)$ nor the radiative quadrupole has been imposed. The next page states the regularity needed in using the equation.}
+
+\subsection{Why a regular solid is different from a fluid}\label{regular}
+\sub{Small-frequency argument}
+On a finite interval the linearized equations are local in time. In the conservative elastic sector their coefficients in the rescaled polar variables are analytic in $z^2$. In eliminating pressure and normal traction, the constitutive denominators involve the longitudinal modulus $K+4\mu_s/3$ and the shear modulus $\mu_s$. Both are positive. This argument uses the elastic variables before any fluid elimination that divides by frequency. A first-order material clock perturbation does not feed the command at this order.
+
+The center is a regular singular endpoint in polar variables. In smooth Cartesian variables its regular data consist of the regular tidal metric amplitude and two regular polar elastic amplitudes. In the flat static limit the latter are $Ax$ and a regular cubic vector $(b r^2 Ax+c qx)$ with one homogeneous bulk relation between $b,c$. The central expansions use the regular powers, with the remaining coefficients fixed by the radial equations. Smooth spherical grading changes lower-order terms. The traceless constant strain is regular at the center. One can subtract the affine displacement locally to remove its constant strain there. Continuing the regular basis and a particular solution to the surface preserves analytic dependence on $z$ in the regular polar reduction.
+
+\sub{A test for a zero-frequency pole}
+At zero gravitational coupling the static homogeneous vacuum potential is harmonic, regular at the center and decaying at infinity. Continuity across the boundary makes it zero. For the remaining displacement, multiplication of the homogeneous elastic equation by $\xi$ and integration, with zero traction, gives
+\[
+ \int_{B_R} \big(K|\diver\xi|^2+2\mu_s |e_{\tf}(\xi)|^2\big)\dd^3x=0 .
+\]
+Only translations and rotations remain, absent in polar degree two. At zero coupling this argument uses the elastic equation divided by the density, with $k,s$ fixed. The matching system with three regular amplitudes and one exterior amplitude is therefore nonsingular. Continuity retains this property at weak compactness. In particular the two traction rows remain independent. The static solution on sections \ref{static}--\ref{moment} gives a nonzero forced response.
+
+\key{The conclusions below use this regular, pole-free interior branch. The argument is a frequency-domain perturbation calculation. It does not establish a global evolution theorem for the programmed action, a spectral gap for the full radiation problem or the absence of stellar resonances at higher frequencies.}
+For a different body the finite-radius row and the zero-frequency determinant are explicit hypotheses to check. A continuum of internal relaxation times can violate the first one even when the static gain is finite.
+
+\subsection{A separate check at finite perturbative order}\label{hierarchy}
+There is another way to organize the small-compactness calculation which avoids assuming that the full two-parameter response has a convergent series to all orders. Keep $R$ fixed, set $\rho=3\Cc/(4\pi R^2)$ and divide the matter equations by $\rho$. Work to first order in one strain command throughout. Let $u_n$ and $h_n$ be the displacement and metric coefficients at order $\Cc^n$.
+
+\sub{A triangular recursion}
+In flat space $h_0=0$. The first problem for $u_0$ is the traction problem of section \ref{dispersion}. In the polar degree-two subspace the static elastic bilinear form is coercive by Korn's inequality since rigid motions have been excluded. Adding the bounded mass form times $z^2$ preserves invertibility for small $z$ by the Neumann series. This gives the whole flat response near zero, not only its first two coefficients.
+
+At order $n\ge1$, the metric equation has the linearized flat Einstein operator on $h_n$. All material terms on its right already carry a factor of $\Cc$, so they use $u_0,\ldots,u_{n-1}$ only. The density jump multiplying the motion of the boundary also carries this factor. The lower-order matter equations supply stress conservation at the required order through the contracted Bianchi identity. One can use a fixed matching sphere strictly outside the star, treating the surface as a transmission interface.
+
+On this finite region the regular metric problem uses analytic local radial propagation. For a flat harmonic variable the regular and irregular radial solutions start as $r^\ell$ and $r^{-\ell-1}$. Variation of parameters on a bounded interval gives regular particular solutions for smooth Cartesian forcing and analytic jumps. The constraints remove the pure-gauge components. In the vacuum collar the two independent static master solutions are $r^3$ and $r^{-2}$, with nonzero Wronskian. The exterior condition thus fixes the remaining regular tidal datum. With $h_n$ known, $u_n$ uses the same invertible flat elastic operator with known body and surface forces.
+
+\sub{Where a logarithm could enter}
+The exterior logarithm on section \ref{resonance} multiplies both components of the decaying static vector. It cancels from the exterior logarithmic derivative through $z^2$, although it survives in the outgoing amplitude. Thus feedback through the finite sphere cannot add a competing $z^2\log z$ at the orders in question. The recursion requires the metric through $h_3$ for the $M^2QQ$ flux when $Q=O(M)$. It is an order-by-order argument for the nonanalytic terms. The complete analytic part of $h_3$ is not evaluated here.
+
+
+\subsection{The outgoing mode at the surface}\label{jost}
+Put $f=1-2M/r$, $r_*=r+2M\ln(r/(2M)-1)$. The even quadrupole vacuum equation in \rr{8}, Eqs.\ (4.23)--(4.26), has the following outgoing solution $X$ for $\Re z>0$,
+\[
+ X_{,r_*r_*}-\left(z^2+\frac f{r^2}U(w)\right)X=0,\qquad
+ X\sim e^{-zr_*}\quad (r\to\infty),
+\]
+\[
+ w=M/r,\quad x=zr,\quad \nu=Mz=xw,\qquad
+ U(w)=\frac{24+24w+36w^2+18w^3}{(2+3w)^2}.
+\]
+Use the logarithm real on the positive $z$ axis. Remove the long-range normalization by putting
+\[
+ A_{\rm rad}=\frac{x^2}{3}(2\nu)^{-2\nu}X,\qquad
+ D=x\partial_x-w\partial_w,\quad P=2w/f,\quad Q=6-2P-U/f .
+\]
+Then $\mathcal L A_{\rm rad}=x^2 f^{-2} A_{\rm rad}$ with
+$\mathcal L=D^2+(P-5)D+Q$. The factor $(2\nu)^{2\nu}$ follows from $zr_*=x+2\nu\log(x-2\nu)-2\nu\log(2\nu)$. It will supply the first cusp in the power.
+
+\sub{A local expansion with a resonant term}
+At fixed $r>2M$ the terms needed through relative order $z^2$ take the form
+\[
+ A_{\rm rad}=F(w)\,[1+c_1^{\,o}\nu+C_{\log}\nu^2\log x]+x^2B(w)
+                   +O_r(|z|^3(1+|\log z|)).
+\]
+The constant $c_1^{\,o}$ is set by the outgoing normalization. The same error order is sufficient after applying $D$. The regular static function is normalized by $F(0)=1$. At $w=0$ the exact solution after removing the prefactor is $e^{-x}(1+x+x^2/3)$, so $B(0)=-1/6$.
+
+\key{Only the coefficient of the resonant logarithm is needed. The outgoing normalization and the interior boundary row affect smooth terms at this order. The coefficient of the logarithm can be calculated locally and its presence in the outgoing solution checked by continuation.}
+Here $A_{\rm rad}$ is a scalar radial function. The orientation tensor $A$ of the material source is unchanged during propagation.
+
+\subsection{The coefficient that cannot be adjusted}\label{resonance}
+Write $\theta=w\partial_w$ and $\mathcal L_j=(j-\theta)^2+(P-5)(j-\theta)+Q$. Substitution gives
+\[
+ \mathcal L_0 F=0,\qquad
+ \mathcal L_2 B+C_{\log}w^2[(P-5)F-2\theta F]=f^{-2}F .
+\]
+At order $w^n$ the diagonal of $\mathcal L_j$ is $(j-n)(j-n-5)$. The $B$ equation therefore loses its diagonal at $n=2$. Its compatibility condition will fix $C_{\log}$, leaving $B_2$ free.
+
+\sub{Computing the resonance}
+The elementary series give
+\[
+ P=2w+4w^2+\cdots,\quad Q=-4w-\tfrac{79}{2}w^2+\cdots,
+\quad F=1+\tfrac23 w+\tfrac{87}{28}w^2+\cdots ,
+\]
+\[
+ B=-\tfrac16-\tfrac76w+B_2w^2+\cdots .
+\]
+The order-$w^2$ equality is
+\[
+ -5C_{\log}+\frac73+\frac{21}{4}
+       =\frac{87}{28}+\frac83+12 .
+\]
+It follows that
+\key{\[
+                  C_{\log}=-\frac{214}{105}.
+\]
+Changing $B_2$ adds an analytic multiple of the static solution. No choice of that coefficient can remove the logarithm. The radial verification script checks the recurrence through $w^8$ with $B_2$ free.}
+
+This coefficient is consistent with the spin-two, degree-two renormalized angular momentum $2-(107/210)(2M\omega)^2+\cdots$ in Casals and Ottewill \rr{9}, and with the radiative tail-of-tail moment in \rr{3}. The calculation uses a Schwarzschild exterior only down to the stellar surface. It has no horizon boundary condition.
+
+\sub{Why the exterior derivative has the same factor}
+Applying $D$ to $\nu^2\log x\,F$ gives $\nu^2(\log x\,DF+F)$. The last term is analytic, so both surface data share the logarithm multiplying their own static values. A boundary relation involving a normal derivative cannot change this ratio unless it annihilates the static vector or contains its own nonanalyticity.
+
+\subsection{Controlling the low-frequency expansion}\label{error}
+A resonance calculation by itself leaves a matching issue. We must exclude an extra logarithm from infinity and control the remainder as $x$ and $\nu$ tend to zero together. The argument below applies on a fixed weak-compactness interval $0\le w\le w_0<1/2$.
+
+\sub{Outer normalization}
+Set $\xi=x+2\nu\log(x-2\nu)$ and $Y=e^\xi(2\nu)^{-2\nu}X$. For real $x\ge x_0>0$ the outgoing Volterra equation has kernel
+\[
+ \tfrac12[1-e^{-2(\xi'-\xi)}]\, U(\nu/x')/(x')^2
+\]
+integrated from $x$ to infinity against $Y(x')$, with free term one. It is analytic in $\nu$ near zero and bounded by an integrable multiple of $(x')^{-2}$. Iteration gives analyticity at fixed $x_0$. Continue along the fixed arc $|x|=x_0$ to the ray of $z$, staying in the cut plane. On the physical sector this is the continuation of the decaying mode by uniqueness, or by deforming the outer path in the right half-plane. There is no additional $\log\nu$ in these initial data.
+
+\sub{Matching at small $x$}
+At fixed $x$ expand $A_{\rm rad}$ in powers of $w$ through $n=2$. The equations for those coefficients have indicial roots $n,n+5$. The flat coefficient is explicit. For $n=1$ there is no resonant forcing at $x^1$, leaving $c_1^{\,o}$ free. At $n=2$ the first forced logarithm is precisely the one on section \ref{resonance}. Choose $B_2$ to match the nonlogarithmic coefficient. The three coefficient differences $R_n(x)$ between the exact outer expansion and the displayed approximation on section \ref{jost} are $O(x^3)$, including two Euler derivatives, by the regular singular recurrences.
+
+Add $\sum_{n=0}^2 w^n R_n(x)$ to that approximation. Its differential residual now vanishes through $w^2$ and is $O(|x|^3)$ uniformly on compact $w$ disks inside $1/2$. Analyticity in $w$ bounds it by $O(|xw|^3)$. The initial discrepancy and its derivative at $|x|=x_0$ are $O(|\nu|^3)$. Along the inward ray $|x|=x_0e^{-t}$ the free evolution $\partial_t^2+5\partial_t$ is bounded. The perturbation $O(w+|x|^2)$ has bounded integral to the surface. Variation of constants and Gronwall give $O(|\nu|^3(1+|\log|x||))$ there. Removing the corrections gives the claimed fixed-radius error. The constants are real on the positive axis. Boundary values at $z=-i\omega+0$ follow by continuity.
+
+\subsection{The matched news power}\label{power}
+For a single harmonic the exterior solution is proportional to $X$. Match its two surface data to the interior row. Define the static vector $V_0=(F/r^2,\partial_{r_*}(F/r^2))_{r=R}$. The outgoing vector is
+\[
+ \binom{X}{\partial_{r_*}X}_{R}
+ =\frac{3(2Mz)^{2Mz}}{z^2}
+ \left[V_0\{1+c_1^{\,o}Mz+C_{\log}(Mz)^2\log(zR)\}
+                + z^2 V_2 +o(z^2)\right].
+\]
+The pairing $l(0)V_0$ is nonzero on the regular branch. Divide the forced row by its value on this vector. Smooth terms can change under this division. The ratio of logarithmic to static coefficients changes sign and has fixed magnitude.
+
+\sub{Static normalization}
+For $Y=A_{nn}$, the static metric at large radius has $K_{\rm met}=H_{rr}=3Q_*/r^3$ at leading order in the convention of \rr{8}. Equation (4.23) there gives the static master field $3Q_*/r^2$. Equation (6.8) gives shear proportional to the asymptotic master field times the trace-free angular Hessian of $Y$, which equals $P_A$. The news adds one time derivative. Thus
+\[
+ \mathcal T(z)=Q_*(2Mz)^{-2Mz}
+ \left[1+b_1^{\,o}z+b_2^{\,o}z^2-C_{\log}M^2 z^2\log(zR)+o(z^2)\right].
+\]
+The two real constants include the elastic matching. For $z=-i\omega+0$, the squared modulus of the prefactor after $Q_*$ is $e^{2\pi M|\omega|}$. Therefore
+\key{\[
+ \boxed{\displaystyle
+ \frac{|\mathcal T|^2}{Q_*^2}=
+ 1+2\pi M|\omega|-\frac{428}{105}M^2\omega^2\ln(|\omega|R)
+       +D_*\,\omega^2+o(\omega^2) .}
+\]
+Here $D_*=2\pi^2M^2+(b_1^{\,o})^2-2b_2^{\,o}$. A change of scale in the logarithm changes this analytic coefficient. The logarithm and the cusp are independent of the regular interior after division by $Q_*^2$.}
+
+The explanation is simple. The static solution enters both terms of the same surface vector. A regular material response can change that vector's weight, but it cannot create another logarithm at this order. The statement holds at fixed small positive compactness as $\omega\to0$.
+
+
+\subsection{A numerical check using the wave equation}\label{compute}
+A separate integration tests the logarithm without supplying its value to the differential equation. Set $R=1$ in the code, $\varpi=\omega R>0$. Compare the outgoing field itself with its radial derivative. Define
+\[
+ A_1=A_{\rm rad},\quad A_2=(D-2)A_{\rm rad},\qquad
+ F_1=F,\quad F_2=(-\theta-2)F .
+\]
+All are evaluated at the surface. For each row form
+\[
+ P_j(\varpi)=\frac{-2\ln|A_j/F_j|}{(\Cc\varpi)^2},\qquad
+ b_j(k)=\frac{P_j(2^{1-k})-P_j(2^{-k})}{\ln 2}.
+\]
+The known tortoise factor has been removed. The difference eliminates the constant part of $P_j$. Both slopes should tend to $2C_{\log}=-428/105=-4.076190476\ldots$.
+
+\begin{center}
+\begin{tabular}{@{}ccrrr@{}}
+\toprule
+$M/R$ & $k$ & Field $b_1$ & Derivative $b_2$ & Run difference\\\midrule
+$0.1$ & 6 & $-4.085503$ & $-4.064774$ & $8.6\,10^{-10}$\\
+      & 8 & $-4.076767$ & $-4.075472$ & $1.0\,10^{-8}$\\
+      &10 & $-4.076227$ & $-4.076146$ & $7.0\,10^{-7}$\\
+      &11 & $-4.076202$ & $-4.076182$ & $4.2\,10^{-6}$\\\midrule
+$0.2$ & 6 & $-4.079212$ & $-4.072012$ & $1.5\,10^{-9}$\\
+      & 8 & $-4.076358$ & $-4.075908$ & $2.1\,10^{-8}$\\
+      &10 & $-4.076199$ & $-4.076171$ & $3.8\,10^{-8}$\\
+      &11 & $-4.076193$ & $-4.076186$ & $2.7\,10^{-7}$\\\bottomrule
+\end{tabular}
+\end{center}
+{\small\color{muted}Computed exterior boundary data, rounded. The final column gives the larger absolute change of the two slopes between integration settings, rounded upward to two significant figures. It is a stability diagnostic, with no rigorous error-bar interpretation.}
+
+\sub{Method}
+The script integrates $x(x-2\nu)Y''+(2\nu-2x^2)Y'-U Y=0$ for the stripped outgoing solution of section \ref{error}, starting at real $x=36$ or $48$ with 16 or 20 inverse-radius corrections. It continues through a quarter-circle and then inward to the surface. The static equation is integrated separately. Division by $\varpi^2$ eventually amplifies roundoff. Further decreasing frequency need not improve the result.
+
+This check tests Schwarzschild propagation for two boundary rows. It does not simulate the coupled interior or establish equilibrium at either test compactness.
+
+
+\section{Isolating the signal and testing failure modes}
+\subsection{A pair confined to the regular frequency band}\label{isolate}
+The first experiment uses only the low-frequency solutions just constructed. It requires no assertion about arbitrarily high-frequency modes. Choose a nonzero real even smooth function $F$ supported in $1<|x|<2$. With the positive measure
+\[
+              \dd\sigma=x^6|F(x)|^2\frac{\dd x}{2\pi},
+\]
+let $r(x)$ be the residual of $x^2\ln|x|$ after orthogonal projection onto $\mathrm{span}\{1,|x|,x^2\}$ in $L^2(\dd\sigma)$. Then
+\[
+ \int r\dd\sigma=\int r|x|\dd\sigma=\int rx^2\dd\sigma=0,\qquad
+ \int r x^2\ln|x|\dd\sigma=\norm r_\sigma^2>0.
+\]
+The strict inequality follows because the third derivative of $x^2\ln x$ is $2/x$ for $x>0$. Take the two internal commands specified by
+\[
+ \widehat g_T(\omega)=T F(T\omega),\qquad
+ \widehat h_T(\omega)=T F(T\omega) r(T\omega).
+\]
+They are real and rapidly decreasing in time. They overlap and are not compactly supported in time. Choose $T$ large enough that both frequency supports are on the regular branch.
+
+\sub{An explicit nonzero null-flux limit}
+Substitute $x=T\omega$ into the mixed flux. The measure and six derivatives give $T^{-5}\dd\sigma$. The three moment conditions remove the leading power, the cusp and every analytic second-order contribution. They also remove the $x^2\ln(R/T)$ term. The remainder is uniform on this fixed compact frequency annulus.
+\key{\[
+ \boxed{\displaystyle
+ \lim_{T\to\infty}\frac{T^7[\lambda\mu]\F}{Q_*^2}
+       =-\frac{107}{105}M^2(P_A:P_B)\,\norm r_\sigma^2 .}
+\]}
+This proves a leading isolated quartic signal for the matched material response. The negative mixed coefficient is consistent with a positive total flux, since a cross coefficient is a signed interference term.
+
+The inputs depend only on the chosen frequency weight. No Love number, stiffness, pole location or output waveform enters their relative shape. The drive timescale must reach the low-frequency regime, and the signal decreases as $T^{-7}$. The theorem gives a nonzero limit after rescaling, with no claim of detector sensitivity.
+
+\subsection{Returning to strictly separated commands}\label{separate}
+For a second experiment fix one real smooth compact strain command $p$ with nonzero integral. Repeat the same command, in another orientation if desired, after a delay $d$. Suppose its linear response has finite integrated news power. This is the only global frequency assumption in the following delay argument. It allows ringing and long-lived modes.
+
+Strip off $P_A:P_B$ and define the mixed flux scalar, with the physical factor of $1/4$ included, by
+\[
+ S(d)=\frac14\int_\R e^{i\omega d} G(\omega)\frac{\dd\omega}{2\pi},
+ \qquad G(\omega)=\omega^6|\mathcal T|^2|\widehat p|^2.
+\]
+As $G$ is even, the sign used for $d$ in the transform is immaterial. Write $B_0=Q_*^2|\widehat p(0)|^2>0$, $\alpha=107/105$. Near zero the result of section \ref{power} implies
+\[
+ G(\omega)=B_0\left[\omega^6+2\pi M|\omega|^7
+ -4\alpha M^2\omega^8\ln(|\omega|R)+D_p\omega^8+o(\omega^8)\right].
+\]
+The analytic coefficient $D_p$ now also contains the shape of the command.
+
+\sub{Use only long, positive delays}
+For a smooth real $\phi$ supported in $(1,2)$ put
+\[
+ L_D(\phi)=\int_1^2\phi(x)S(Dx)\dd x,\qquad
+ m_j(\phi)=\int_1^2\phi(x)x^{-j}\dd x .
+\]
+Once $D$ exceeds the width of $p$, every command pair is disjoint. By linearity at the input and bilinearity of the response the same quantity is produced by the single later command $h_D(t)=\int_1^2\phi(x)p(t-Dx)\dd x$ paired with $p(t)$. Subtract the two individual responses at quadratic pulse degree.
+
+\key{\[
+ L_D(\phi)=B_0\left[
+ \frac{2520 M}{D^8}m_8(\phi)+
+ \frac{20544 M^2}{D^9}m_9(\phi)\right]+o(D^{-9}).
+\]}
+The two coefficients match the previously prescribed multipoles. Averaging in the delay is essential to the stated proof. Finite total radiation alone would not justify the same pointwise asymptotic expansion of $S(d)$ by repeated integration by parts.
+
+\subsection{A delay ratio with no static calibration}\label{ratio}
+\sub{Derivation of the averaged expansion}
+By Fubini and $\xi=D\omega$,
+\[
+ L_D(\phi)=\frac{1}{8\pi D}\int_\R\widehat\phi(\xi)\,G(\xi/D)\dd\xi .
+\]
+The part with $|\xi|>\delta D$ is smaller than every inverse power of $D$ by rapid decay of $\widehat\phi$ and $G\in L^1$. On the rest use the expansion at zero. The small remainder contributes $o(D^{-9})$ by domination with a constant times $|\xi|^8|\widehat\phi(\xi)|$. Polynomial terms act on derivatives of $\phi$ at zero, all zero. This also removes $\ln(D/R)$ times the eighth power.
+
+For positive delay the inverse transforms of $|\omega|^7$ and $\omega^8\ln|\omega|$ are $7!/(\pi d^8)$ and $-8!/(2d^9)$. Both follow from the exponentially damped Fourier integral for $|\omega|^\nu$, followed by continuation or differentiation in $\nu$. This gives exactly the coefficients on section \ref{separate}.
+
+\sub{A differential choice of weights}
+Choose $\chi$ nonnegative, smooth, compact in $(1,2)$ and nonzero. Set
+\[
+              \psi(x)=x\chi'(x)-7\chi(x).
+\]
+One integration by parts shows $m_p(\psi)=(p-8)m_p(\chi)$. Thus the cubic term vanishes in the numerator and the quartic term is strictly positive in its leading scalar coefficient. Taking a ratio gives
+\key{\[
+ \boxed{\displaystyle
+ \lim_{D\to\infty}
+ \frac{D\,m_8(\chi)}{8 M\,m_9(\chi)}
+                 \frac{L_D(\psi)}{L_D(\chi)}
+                  =\frac{107}{105}.}
+\]}
+No assumption that the star stops moving between the two commands is needed. The linear responses may overlap at every late time. Their common phase, unknown static susceptibility and the integral of the individual pulse all cancel. A common time origin is immaterial. A timing bias tied to the second pulse would require calibration.
+
+In physical units $D/M$ here denotes $Dc^3/(GM_{\rm physical})$. At finite $D$ the expression is a statistic with finite-size corrections, not an exact measurement of a new constant of nature.
+
+\subsection{How far apart must the pulses be?}\label{finite}
+A cubic cancellation improves the gravitational order of the leading term but leaves an important competition of scales. To exhibit it, use the regular weak-compactness material coefficient of section \ref{dispersion} and a short command. At leading order in $M$ the first scattering cusp multiplies the analytic source power $1+d_s\omega^2+\cdots$, where
+\[
+ d_s=\frac{795}{413}R^2+
+ \frac{\left(\int t p\right)^2-\left(\int p\right)\left(\int t^2p\right)}
+      {\left(\int p\right)^2}.
+\]
+The integrals use $\dd t$. The second term is minus the variance if $p$ is nonnegative and normalized. The expression is unchanged under translation of $p$.
+
+\sub{The first finite-size term of the cubic coefficient}
+At first order in the scattering mass the only nonanalytic factor near zero is the cusp times the regular flat power. This follows from the outer equation on section \ref{error} at first order in $\nu$ through $x^3$, since its next indicial root is six for the order-$w$ coefficient. The analytic material response produces no additional branch. Inverting $|\omega|^9$ at positive delay gives $-9!/(\pi d^{10})$. The resulting term in $L_D(\phi)/B_0$ is
+\[
+           -181440\,M d_s\,D^{-10}m_{10}(\phi).
+\]
+This formula is for the indicated weak-field contribution. At fixed $M$ there are also higher-mass terms, including logarithms, at the same inverse power of $D$.
+
+For the signed weight $\psi$ the magnitude of this particular contamination relative to the quartic leading term is
+\[
+ \frac{181440}{20544}\frac{|d_s|}{MD}
+                 \frac{2m_{10}(\chi)}{m_9(\chi)} .
+\]
+Thus $D$ much greater than $R$ alone can be inadequate for a weakly gravitating body. The relevant scale for this correction can be $R^2/M$.
+
+\key{\textbf{A further cancellation.} Write $\mathcal E=x\partial_x+1$. Since $m_p(\mathcal E\phi)=p\,m_p(\phi)$, use $\psi_2=(10-\mathcal E)(\mathcal E-8)\chi$. Then $m_8=m_{10}=0$ and $m_9=m_9(\chi)$ for this numerator. A repeated root at ten also removes $x^{-10}\ln x$.}
+The ratio limit is unchanged. Additional derivatives increase sensitivity to errors in producing the signed train. This is a tradeoff between systematic contamination and conditioning.
+
+\subsection{An exact finite test with calibrated response}\label{exact}
+Can the separation be exact at finite duration? One must specify what is known about the source. In this section consider the weak-compactness expansion with $R$ and the dimensionless moduli fixed, factoring out $Q_0^2$. On a sufficiently low, positive frequency interval write the successive coefficients of the power as $W_0,W_1,W_2$ in increasing powers of $M$. The small-compactness family here includes the change in the equilibrium prestress.
+
+The finite-radius calculation supplies the distinguishing terms near zero,
+\[
+ \begin{aligned}
+ W_0&=1+O(\omega^2),\\
+ W_1&=2\eta/R+2\pi|\omega|+O(\omega^2),\\
+ W_2&=w_{20}+(4\pi\eta/R)|\omega|
+              -4\alpha\omega^2\ln(|\omega|R)+O(\omega^2).
+ \end{aligned}
+\]
+These are coefficientwise statements. At fixed $x$ the stripped exterior solution is analytic in $w$ near zero, and the factor $(2Mz)^{-2Mz}$ becomes $e^{2\pi M|\omega|}$ in power. The interior equations can be expanded after scaling the stresses by $\rho$. The vanishing radiation amplitude at zero mass is removed by $Q_0$. At orders zero and one the radial recurrences generate no $\omega^2\log|\omega|$ term. This makes the three power functions linearly independent on a low band reaching zero, and by real analyticity on any open subinterval of that branch.
+
+\sub{A constructive projection}
+Take a fixed smooth real even frequency envelope $F$ supported away from zero inside that branch. Use the inner product with measure $\omega^6|F|^2\dd\omega/(2\pi)$. Set
+\[
+ r=W_2-\operatorname{proj}_{\mathrm{span}\{W_0,W_1\}}W_2.
+\]
+With commands whose transforms are $F$ and $Fr$, the mixed coefficients at orders zero and one vanish exactly after normalization. The order-two scalar is $\norm r^2/4>0$. One can rescale the second command to have chosen units and norm.
+
+\key{This test requires calibration or calculation of the full functions over the selected band. The static calculation alone does not supply them. It also uses time-extended commands. Its purpose is to prove existence of exact coefficient separation, distinct from the parameter-independent asymptotic test on section \ref{isolate}.}
+At finite frequency the isolated $W_2$ contains both propagation and material effects. The low-frequency logarithm, or the asymptotic delay ratio, is what identifies the universal propagation coefficient.
+
+\subsection{Why no fixed pulse pair works for every body}\label{nogo}
+The delay argument uses a limit. A fixed finite combination of strictly separated responses cannot in general eliminate all unknown short material echoes while retaining the quartic kernel. The following proof works already in the two-order propagation model.
+
+\sub{A family of weak causal echoes}
+Let a finite set of command pairs $g_j(x),h_j(y)$ have compact supports with $y-x\ge d_0>0$ on the relevant products. Allow weights $c_j$ of either sign and define
+\[
+ W(v)=\sum_j c_j\iint g_j(x)h_j(y)e^{-v(y-x)}\dd x\dd y .
+\]
+The order-$p$ weighted kernel equals $\int_0^\infty v^{p-1}W(v)\dd v/\Gamma(p)$. Apply the same material filter $(1-M\epsilon)\Id+M\epsilon T_\tau$ to each command, where $T_\tau$ delays by $\tau$, $0<\tau<d_0$, and $0\le M\epsilon\le1$. This is a causal contraction preserving the static gain. Direct outputs remain disjoint.
+
+To first order in $M$ the filter changes the cubic kernel by an amount proportional to
+\[
+        \int_0^\infty v^7 W(v)[\cosh(\tau v)-1]\dd v .
+\]
+After multiplication by the cubic scattering mass this appears at quartic order. Insensitivity to all those echoes forces the integral to vanish throughout the interval of delays. Since $W(v)=O(e^{-d_0v})$ for $v\ge0$, the integral is holomorphic for $|\Re\tau|<d_0$. Evaluate it at $\tau=i\xi$. The cosine transform of $v^7W(v)$ is constant and hence zero by decay at large frequency. Injectivity gives $W=0$.
+
+\key{Every weighted kernel vanishes, including $K_9$. There is no nontrivial fixed linear combination with the stated universal immunity. This remains true if the controls sample many angular directions and their known angular coefficients are absorbed into the weights.}
+The theorem allows a broader class of matching responses than the specified elastic sphere. It explains why a timing-insensitive construction for prescribed quadrupoles does not automatically remove arbitrary shape changes. A known finite-dimensional response, a low-frequency limit or additional information about the emitted radiation changes the problem.
+
+
+\subsection{A passive material can erase the logarithm}\label{counter}
+Passivity and finite static response are weaker than regularity at zero frequency. Here is a constitutive counterexample for an additional scalar response between command and preferred strain. It is a mathematical test of the assumptions, with no claim that a particular astrophysical star has this spectrum.
+
+Consider damped modes $\ddot q_\lambda+2\lambda\dot q_\lambda+\lambda^2q_\lambda=f$. Their energy satisfies
+\[
+ \partial_t\big[(\dot q_\lambda^2+\lambda^2q_\lambda^2)/2\big]
+                  =f\dot q_\lambda-2\lambda\dot q_\lambda^2 .
+\]
+Any positive sum is passive with force and the corresponding weighted velocity as power variables. Use the displacement transfer
+\[
+ \chi(z)=C(1+z/\Omega)^{-2}
+        +c\int_0^\Lambda \frac{\lambda^3}{(\lambda+z)^2}\dd\lambda,
+ \qquad C=1-c\Lambda^2/2>0,\quad c>0,\quad \Omega>0 .
+\]
+The static gain is one and the response decays as $z^{-2}$ at high frequency. The integral is exactly
+\[
+ \frac{\Lambda^2}{2}-2\Lambda z+
+    3z^2\log\frac{\Lambda+z}{z}-z^2+\frac{z^3}{\Lambda+z}.
+\]
+Its consequence on the real frequency axis is
+\[
+ |\chi|^2=1+6c\,\omega^2\ln(|\omega|/\Lambda)+O(\omega^2).
+\]
+With $c=2\alpha M^2/3$ and $\Lambda$ small enough to keep $C>0$, this cancels the gravitational $-4\alpha M^2$ logarithmic coefficient exactly. The cubic cusp remains.
+
+\key{The accumulation of relaxation rates at zero is decisive. The continuous part of the impulse response is $c t\int_0^\Lambda\lambda^3e^{-\lambda t}\dd\lambda\sim6c/t^3$. It has every absolute moment below order two, but lacks a finite second moment.}
+Conversely any real extra response given by a finite measure with finite second absolute moment has an even twice continuously differentiable power. It cannot contribute a competing second-order logarithm. This sufficient criterion is sharp within the hierarchy of absolute moment assumptions. It is imposed on an additional material filter, never on the entire Schwarzschild propagation kernel, which itself has long tails.
+
+\section{Displacement, limitations and verification}
+\subsection{Does ordinary memory undo the signal?}\label{endpoints}
+Let $m_B$ be the Bondi mass aspect and let $\gamma_{ab}$ be the unit sphere metric. Set $\D_{ab}=D_aD_b-\gamma_{ab}D^2/2$. In the convention of \rr{2,10},
+\[
+ \partial_u m_B=\tfrac14D^aD^bN_{ab}-\tfrac18N:N,\qquad
+ \Delta C^E=8\D[D^2(D^2+2)]^{-1}
+                       \Pi_{\ell\ge2}(\Delta m_B+\F).
+\]
+These are vacuum relations near null infinity. A compact material body has no outgoing matter flux there as long as it stays bound. The electric displacement depends on the endpoint mass aspect as well as on gravitational radiation.
+
+\sub{What a single stationary remnant implies}
+Assume the body begins at rest, stays bound, and settles to a stationary remnant, possibly moving relative to its initial frame. Allow its mass and static shape to change. The momentum flux is quadratic in the news, so the final velocity is $O(\epsilon^2)$ when both input amplitudes are $O(\epsilon)$ at fixed $M>0$. The boosted mass aspect is \rr{11}
+\[
+ m_B^+(\hat n)=\frac{M_f}{\gamma_v^3(1-\mathbf v\cdot\hat n)^3}
+     =M_f\left[1+3\mathbf v\cdot\hat n+O(|\mathbf v|^2)\right].
+\]
+Its degree-two and higher parts start at fourth order in the \emph{command amplitudes}. Intrinsic stationary shape multipoles decay faster than the mass term at large radius. For the pure electric quadrupolar response the dipole flux itself vanishes at quadratic order by parity.
+
+\key{Under the stationary single-remnant assumption,
+$\Pi_{\ell\ge2}[\lambda\mu]\Delta m_B=0$. The null calculation then gives the entire electric displacement coefficient at quadratic command order, including its $M^2QQ$ term. Recoil cannot cancel it at this order.}
+
+\sub{A weaker check for a simulation}
+Suppose $m_B,C$ have smooth limits and news and its needed angular derivatives tend to zero. By the angular constraint \rr{2}, Eqs.\ (3.23)--(3.24), the derivative of the undressed angular momentum aspect $N_a$ tends to $D_a m_B+D^b X_{ab}$ with $X$ antisymmetric. A divergence removes the second term. Thus
+\[
+ (m_B^\pm)_{\ell m}=-\lim_{u\to\pm\infty}
+             \frac{(D^aN_a)_{\ell m}}{u\,\ell(\ell+1)}\quad(\ell\ge1).
+\]
+Sublinear growth in just the harmonics being tested suffices. This criterion does not assume an exactly nonradiative interval at finite time.
+
+\subsection{A polarization that rejects individual pulses}\label{direction}
+To turn the mixed scalar into a specific shear readout, choose the viewing direction $e_z$ and command the sphere in the two unit STF directions
+\[
+ A=\diag(-1,-1,2)/\sqrt6,\qquad B=\diag(1,-1,0)/\sqrt2 .
+\]
+Use $B$ itself as unit plus polarization on the screen. Write $\M=8\D[D^2(D^2+2)]^{-1}\Pi_{\ell\ge2}$ and define
+$J_+(A,B)=B:\M(P_A:P_B)(e_z)$.
+
+\sub{Checking the full angular projection}
+For two STF tensors $U,V$ the degree-four homogenization of their flux product is
+\[
+ q=4\left[\tr(UV)|x|^4-2(Ux)\cdot(Vx)|x|^2+
+       \tfrac12(x^T Ux)(x^T Vx)\right].
+\]
+Write $q=H_4+|x|^2H_2+|x|^4H_0$, where $H_j$ are harmonic. Compute $H_0=\nabla^4 q/120$ with $\nabla^4$ the iterated Laplacian, and $H_2=(\nabla^2 q-20|x|^2H_0)/14$. Contract the Hessian of $8(H_2/24+H_4/360)$ at the pole with $B$. The difference from the spherical Hessian is a screen trace. The resulting entries are
+\[
+ J_+(A,A)=J_+(B,B)=0,\qquad J_+(A,B)=4\sqrt6/5 .
+\]
+Thus both individual null signals drop out of this contraction at quadratic amplitude. In the notation of section \ref{separate}, the surviving mixed shear is $(4\sqrt6/5)S(d)$. The angular coefficient cancels from the delay ratio. Conversion to conventional plus strain at large distance $R_{\rm obs}$ adds a factor $1/(\sqrt2 R_{\rm obs})$.
+
+\sub{How to separate quadratic order}
+If the measured response is $Y(\lambda,\mu)$, the centered combination
+\[
+ \frac{Y(h,h)-Y(h,-h)-Y(-h,h)+Y(-h,-h)}{4h^2}
+       =[\lambda\mu]Y+O(h^2)
+\]
+isolates the mixed Taylor coefficient for smooth response. This is a repeated controlled calculation. No assertion is made that a single astrophysical observation permits these interventions. One must check the endpoint condition of section \ref{endpoints} before treating an actual displacement as the null signal alone.
+
+\subsection{What has been established, and what remains}\label{limits}
+\tagg{Material response}A local active elastic law, coupled to gravity about a static self-gravitating background, gives a nonzero quadrupole without prescribing the exterior wave. Its first compactness correction includes motion of the free surface, gravitational redshift, volume compression and pressure. At the next frequency order even propagation across the source is important.
+
+\tagg{Gravitational propagation}The low-frequency expansion of the exterior quadrupole solution fixes the two nonanalytic power coefficients. The interior enters through a regular matching equation. In that regime the normalized result agrees with the earlier independent-multipole calculation. The absolute amplitude depends on the body.
+
+\tagg{Isolation}The frequency projection gives a nonzero asymptotic result using only the regular band. The delay test uses compact commands and assumes finite radiated energy of one command. No settling rate for the linear response is imposed in that proof. Neither test provides a noise forecast. A passive example with a continuum of arbitrarily slow modes demonstrates that an interior regularity condition has real content.
+
+\key{\textbf{The unresolved physical step is nonlinear evolution through the endpoints.} Linear response fixes the quadratic null flux. It gives no proof that the complete driven Einstein--solid solution remains smooth forever and ends as one bound remnant. Long-lived internal modes, ejected matter or a failure of uniform perturbation theory at late times would require further analysis.}
+
+\sub{A decisive numerical experiment}
+Solve the polar elastic boundary problem with a compact command and compute the outgoing news for a sequence of weak compactnesses. First compare $Q_*/Q_0$ with the slope $-179/59$ and the flat power curvature with $795R^2/413$. Then evaluate the delay ratio using the same command at increasing delays and both weights on sections \ref{ratio}--\ref{finite}. Each limit has a specified target. The coefficient of the log is read from the outgoing field, with no fit of an unknown interior logarithm permitted unless the response exhibits slow internal modes.
+
+To pass from null flux to total displacement, evolve the quadratic perturbations and check the independent endpoint diagnostic on section \ref{endpoints}. In particular the change of stored energy and the monopole loss must be accounted for in the same evolution. A calculation of the flux alone cannot pass this last test by construction.
+
+\sub{Verification archive}
+The enclosed scripts perform symbolic checks of the source, static and dynamic coefficients, radial resonance, angular readout, high-delay weights and counterexample. The series estimates, material regularity argument and endpoint hypotheses are analytic parts of the report. The exterior integration on section \ref{compute} is a separate numerical test. The archive contains no numerical stellar evolution or observational data.
+
+\subsection{Sources and conventions}\label{refs}
+\sub{Null memory and the earlier calculation}
+\bref{1}{https://doi.org/10.1103/PhysRevLett.67.1486}{D. Christodoulou. \emph{Nonlinear nature of gravitation and gravitational-wave experiments}. Phys.\ Rev.\ Lett.\ 67, 1486 (1991).}
+\bref{2}{https://arxiv.org/pdf/2303.07732}{L. Blanchet, G. Comp\`ere, G. Faye, R. Oliveri and A. Seraj. \emph{Multipole expansion of gravitational waves. Memory effects and Bondi aspects}. Eqs.\ (3.23)--(3.24).}
+\bref{3}{https://arxiv.org/pdf/2301.09395}{D. Trestini and L. Blanchet. \emph{Gravitational-wave tails of memory}. Eqs.\ (6.6a), (6.6c), (6.9)--(6.10).}
+\sub{Elasticity, stellar perturbations and scattering}
+\bref{4}{https://arxiv.org/pdf/gr-qc/0611108}{L. Andersson, R. Beig and B. G. Schmidt. \emph{Static self-gravitating elastic bodies in Einstein gravity}. Static reduction and free boundary, especially Sec.\ 3.}
+\bref{5}{https://arxiv.org/pdf/gr-qc/0211054}{R. Beig and B. G. Schmidt. \emph{Relativistic elasticity}. Material formulation and hyperbolicity.}
+\bref{6}{https://arxiv.org/pdf/1410.4894}{L. Andersson, T. A. Oliynyk and B. G. Schmidt. \emph{Dynamical compact elastic bodies in general relativity}. Theorem 3.3 and its compatibility assumptions.}
+\bref{7}{https://arxiv.org/pdf/2612.06782}{B. B. Le, S. Y. Lau, S. Ajith and K. Yagi. \emph{Polar perturbations of relativistic elastic stars with background shear}. Preprint. Eqs.\ (32)--(50) and Appendix B. The command and reference grading used here are additional constitutive choices.}
+\bref{8}{https://arxiv.org/pdf/gr-qc/0502028}{K. Martel and E. Poisson. \emph{Gravitational perturbations of the Schwarzschild spacetime. A practical covariant and gauge-invariant formalism}. Eqs.\ (4.23)--(4.26), (6.8).}
+\bref{9}{https://arxiv.org/pdf/1509.04702}{M. Casals and A. C. Ottewill. \emph{High-order tail in Schwarzschild spacetime}. Spin-two low-frequency expansion.}
+\sub{Endpoint conditions}
+\bref{10}{https://arxiv.org/pdf/1510.03386}{E. E. Flanagan and D. A. Nichols. \emph{Conserved charges of the extended Bondi--Metzner--Sachs algebra}. Eq.\ (4.6) and stationary limits.}
+\bref{11}{https://arxiv.org/pdf/1906.00913}{A. Ashtekar, T. De Lorenzo and N. Khera. \emph{Compact binary coalescences. Constraints on waveforms}. Eqs.\ (2.14)--(2.24), rest frames and boosts.}
+
+{\small\color{muted}This report follows \emph{Quartic gravitational memory} (19 December 2026). The elastic command, response calculation, delay test and counterexample are derivations in this memorandum. No claim of priority or independent peer review is made.}
+\end{document}
+

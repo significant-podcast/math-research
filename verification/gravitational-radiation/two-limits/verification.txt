@@ -1,0 +1,17 @@
+=== check_mass.py ===
+Principal stresses, inertias, longitudinal speeds and stiffness bound checked.
+Normal-energy identity and strictly positive kinetic margin 5 - 2 sqrt(6) checked.
+Causality excludes squared proper stretches <= 1/8 when W0-U <= 9 rho/8.
+Fourier constraint symbol and TT/trace curvature coefficients -1/4, +1/2 checked.
+Static lapse, hydrostatic shape, metric pressure and clock cancellations checked.
+=== check_master.py ===
+ell=2: all-angle linearized Einstein projections and sourced master identity checked.
+ell=4: all-angle linearized Einstein projections and sourced master identity checked.
+=== check_cone.py ===
+ell=2: angular factor 3, Hurwitz minors [3, 9], step coefficient 31/60
+ell=4: angular factor 45, Hurwitz minors [10, 345, 25725, 2701125], step coefficient 73/2160
+Cone kernels, vanishing moments and moving-average scale integrals checked.
+=== check_limits.py ===
+TT power, degree-four harmonic, mixed normalization and maximum verified.
+Off-diagonal Fourier coefficients 2520, 20544, ratio +107/105 and packet factor -107/105 verified.
+Full-cone moments through ell-1 and delayed centered excursion verified.

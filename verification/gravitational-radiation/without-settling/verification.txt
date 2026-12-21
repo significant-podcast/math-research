@@ -1,0 +1,34 @@
+Radial root, frequency and transverse wavenumber certified.
+Normalized static traction determinant = -472/13125.
+Quadrupole traction determinant and two amplitudes certified.
+Overlap in (0.45677839, 0.45677840).
+Radial force coefficient in (-2.65154631, -2.65154630).
+Orthogonality, harmonic decomposition and angular normalization checked.
+Sharp fourth-harmonic scattering bounds checked.
+Sourced master cancellation, flat Hessian and TOV identity checked.
+Inverse-transform constants, tail product, signs and ratio checked.
+Smooth window quadrature: 192 and 384 nodes agree to absolute 2e-12.
+m8(chi)        0.074776886417
+m9(chi)        0.058210630423
+I(old)         -0.00027919210995
+m8(new)        -1.8804131429e-16
+m9(new)        0.058210630423
+I(new)         -2.4916334411e-20
+residual norm  0.018951076471
+Constraint slope in (m-M)/(M eps^2): 0.04784990622
+eps        numerical ratio       difference from slope      change of settings
+0.040      0.04784122433            -8.6819e-06                 1.28e-11
+0.020      0.04784773618              -2.17e-06                 1.33e-11
+0.010      0.04784936374            -5.4248e-07                 1.04e-11
+0.005      0.04784977059            -1.3563e-07                 0
+Compatible collar, free traction and quadratic convergence checked.
+Exterior scaled amplitudes at kappa*r = 400 and 600.
+2    1/16    3.052919710    3.052892753
+2    1/64    3.064287952    3.064261745
+2    1/256    3.067541530    3.067515512
+2    1/1024    3.068380423    3.068354453
+4    1/16    118.354162822    118.350591932
+4    1/64    118.843611477    118.840113582
+4    1/256    118.972793936    118.969314627
+4    1/1024    119.005512319    119.002037681
+Two exterior harmonics checked. Finite-radius diagnostics only.

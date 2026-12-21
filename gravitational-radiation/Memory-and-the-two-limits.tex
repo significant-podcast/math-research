@@ -1,0 +1,966 @@
+% Self-contained manuscript. Compile with latexmk -pdf or run pdfLaTeX three times.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1.03in,headheight=15pt,headsep=17pt,footskip=30pt]{geometry}
+\usepackage{booktabs,array,enumitem,fancyhdr,xcolor,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{17394F}
+\definecolor{refblue}{HTML}{116068}
+\definecolor{sea}{HTML}{116068}
+\definecolor{copper}{HTML}{9A4325}
+\definecolor{muted}{HTML}{496175}
+\definecolor{pale}{HTML}{EDF5F4}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=refblue,urlcolor=refblue,pdfauthor={David S. Filippi, MD},pdftitle={Gravitational memory and the two limits}]{hyperref}
+\usepackage{bookmark}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{ink}\small\scshape Gravitational memory and the two limits}
+\fancyhead[R]{\color{ink}\small\scshape David S. Filippi}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\thesection}{\Roman{section}}
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand*\l@section[2]{\addpenalty\@secpenalty
+  \addvspace{.135em plus .06em}
+  \begingroup\@dottedtocline{1}{0em}{2.4em}{#1}{#2}\endgroup}
+\makeatother
+\setlist{leftmargin=*,itemsep=.18em,topsep=.35em}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.3em}
+\raggedbottom
+\allowdisplaybreaks[2]
+\widowpenalty=7000 \clubpenalty=7000
+\renewcommand{\arraystretch}{1.1}
+\newcommand{\sub}[1]{\subsubsection*{#1}}
+\newcommand{\tagg}[1]{\textbf{#1.}\enspace}
+\newcommand{\key}[1]{\par\smallskip\noindent #1\par\smallskip}
+\newcommand{\rr}[1]{\textcolor{refblue}{[#1]}}
+\newcommand{\bref}[3]{\par\hangindent=2.8em\noindent\makebox[2.8em][l]{\rr{#1}}\href{#2}{#3}\par}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}\newcommand{\F}{\mathcal F}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\bk}{\mathcal B}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\tr}{tr}\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\diag}{diag}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Sym}{Sym}\DeclareMathOperator{\Sp}{Sp}
+\DeclareMathOperator{\STF}{STF}\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\sech}{sech}
+\newcommand{\la}{\lambda}
+\title{\bfseries\color{ink} Gravitational memory and the two limits}
+\author{David S. Filippi, MD}
+\date{19 December 2026}
+\newcommand{\D}{\mathcal D}\newcommand{\M}{\mathcal M}
+\newcommand{\TT}{\mathrm{TT}}\newcommand{\tf}{\mathrm{tf}}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\J}{\mathcal J}\newcommand{\Cc}{\mathcal C}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\Jo}{\mathsf J}
+\newcommand{\area}{\mathcal A}
+
+\newcommand{\avg}[1]{\langle #1\rangle}
+\newcommand{\mix}[1]{[#1]_{12}}
+\newcommand{\mc}{\mathfrak m}
+\newcommand{\ms}{\mathsf s}
+\newcommand{\ud}{\partial_u}
+\newcommand{\cN}{\mathcal N}
+
+\newcommand{\rad}{\mathcal E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\defi}{\mathfrak d}
+\newcommand{\der}{\mathfrak D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\sob}{\dot H^1}
+\newcommand{\vv}{\boldsymbol v}
+\newcommand{\ep}{\epsilon}
+\begin{document}
+\maketitle
+\begin{center}
+\large\itshape Does the small-amplitude prediction persist at infinite time?
+\end{center}
+\noindent\textbf{Abstract}\par\smallskip
+{\small
+Take two small internal deformations of a self-gravitating solid. A gravitational wave can carry energy so late that no calculation on a fixed time interval sees it. A slower change of shear can also carry negligible energy and still alter the displacement. These are separate obstacles to exchanging the limits.
+
+\key{\textbf{Conditional result.} For a regular class of confined evolutions, the two iterated limits agree when the first variation radiates the quadratic work supplied to it. A weighted constraint estimate gives the energy bound. A retarded integral on the vacuum exterior gives the angular bound. The resulting observable is the electric displacement itself.
+
+\smallskip
+\textbf{Scope.} The energy argument needs weak gravitational data on a sequence of late slices. The angular argument needs uniform spatial control on outgoing null cones. The perturbative response must also satisfy an independent endpoint test. These conditions allow continuing material motion. I have not proved their propagation from the initial data of the programmed solid.}
+
+\tagg{What changes for the earlier experiment}A low-frequency packet has a direct work identity. For a general compact command a nonradiating linear mode could retain energy. I give a way to remove that possibility under explicit linear matching conditions. I also give a quantitative test of how much error an unmodified command can tolerate.
+
+\tagg{Why the qualification matters}A delayed shear pulse can preserve both iterated limits and spoil convergence along a simultaneous path. An additional estimate that excludes such excursions is given in the last section.
+\par}
+\begingroup\small
+\tableofcontents
+\endgroup
+\clearpage
+
+\section[Observable, assumptions and theorem]{Observable, assumptions and theorem\protect\footnotemark}
+\footnotetext{I wrote this paper in collaboration with ChatGPT (OpenAI). The collaboration included developing and checking mathematical arguments, reviewing the literature, running computational checks, and drafting the manuscript. I take sole responsibility for the paper. This disclosure follows Tomlinson, Torrance and Black, \href{https://arxiv.org/abs/2305.03722}{arXiv:2305.03722}, p.~2, n.~1.}
+\subsection{The observable and the normalization}\label{obs}
+Use $G=c=1$. The initial solution is a static spherical solid of mass $M$ and radius $R$. Choose the initial rest frame with zero shear and no incoming radiation. Let $C_{AB}$ be the shear, $N=\partial_u C$ the news and $m$ the Bondi mass aspect. Write $\avg{f}=\int f\dd\Omega/(4\pi)$. In vacuum near null infinity, for any real harmonic $b$ of degree $\ell\ge2$, the exact balance is \rr{1,2}
+\[
+ H_b=\tfrac14\avg{bD^A D^B C_{AB}}=m_b+F_b,\quad
+ m_b=\avg{b m},\qquad
+ F_b(u)=\tfrac18\int_{-\infty}^u\avg{b N:N}\dd v .
+\]
+For $C^E_{AB}=(D_AD_B-\gamma_{AB}D^2/2)\Phi$ and $L=\ell(\ell+1)$, $H_b=L(L-2)\avg{b\Phi}/8$. Set $\rad(n;J)=\int_J\avg{n:n}\dd u/8$ and omit $J$ for the full time axis. Its normalization agrees with the decrease of the averaged Bondi mass.
+
+\sub{The mixed experiment}
+Use two commands $\lambda A g(t)+\mu B h(t)$ with symmetric trace-free orientations $A,B$. For $s=(s_1,s_2)$ in $\{\pm1\}^2$ set $(\lambda,\mu)=\eps s$. Define
+\[
+ \der_\eps X=\frac1{4\eps^2}\sum_s s_1s_2 X_{\eps s},
+ \qquad [X]_{12}=\partial_\lambda\partial_\mu X|_0 .
+\]
+On fixed finite intervals take $N_{\eps s}/\eps\to n_s=s_1n_1+s_2n_2$ strongly in $L^2$ and assume the second mixed shear variation exists. Then
+\[
+ [F_b(u)]_{12}=\tfrac14\int_{-\infty}^{u}\avg{b\,n_1:n_2}\dd v .
+\]
+Use a common static start, or uniform control of the incoming time tail for profiles extending into the past. One must control the future separately.
+
+\key{The target is equality of $\lim_{\eps\to0}\lim_{u\to\infty}\der_\eps H_b(u)$ and $\lim_{u\to\infty}\lim_{\eps\to0}\der_\eps H_b(u)$. The mixed finite difference is essential. Comparing the two unscaled limits would miss the coefficient.}
+
+\subsection{A quantitative interchange theorem}\label{theorem}
+Suppose each sign experiment has the finite-time properties on section \ref{obs} and $n_s\in L^2$. Write $W_s$ for the coefficient of work supplied by the internal clock in direction $s$. The hypotheses below refer to the three independent estimates proved or reduced in this report.
+
+\tagg{Energy}Assume the work expansion, weak spatial metric and radiation matching conditions of sections \ref{slice} and \ref{annuli}, with the material on the causal branch of section \ref{speed}. The resulting late-time bound, for every fixed $U$, is
+\[
+ \limsup_{\eps\to0}\rad(N_{\eps s}/\eps;[U,\infty))
+ \le \rad(n_s;[U,\infty))+\defi_s,\qquad
+ \defi_s=W_s-\rad(n_s)\ge0 .
+\]
+If $\defi_s=0$, this is uniform smallness of the late normalized radiation in the limit. It is stronger than a uniform bound on total power.
+
+\tagg{Angular mass}With retarded data, a fixed vacuum tube and bounded radial and angular metric profiles as on section \ref{profiles}, finite radiated energy gives $m_{b,\eps s}(+\infty)=0$ at each amplitude. Hence for every sufficiently small $\eps_0$,
+\[
+ \sup_{0<|\eps|\le\eps_0}\frac{|m_{b,\eps s}(+\infty)|}{\eps^2}=0 .
+\]
+This is a uniform bound on the endpoint. It says nothing yet about a uniform time of approach. Independently require $\lim_{u\to\infty}[m_b(u)]_{12}=0$. Sections \ref{reverse}--\ref{reverse2} give sufficient perturbative tests.
+
+\key{If all four $\defi_s$ vanish, both iterated limits exist and equal
+\[
+                   \frac14\int_\R\avg{b\,n_1:n_2}\dd u .
+\]
+With nonzero deficits the limsup of the absolute error in the late-time-first procedure is at most $\norm b_\infty\sum_s\defi_s/4$. The small-amplitude-first value is unchanged.}
+
+The proof on section \ref{join} uses no interchange under an unbounded integral without a tail estimate. Equality of the two iterated limits is weaker than a joint limit with no restriction on the relation between amplitude and time.
+
+\subsection{How the hypotheses enter}\label{map}
+\sub{What the argument takes from the dynamics}
+The restrictions below are sufficient for this proof. They are not asserted to be necessary properties of every source.
+
+\begin{tabular}{@{}p{.235\linewidth}p{.69\linewidth}@{}}
+\toprule
+\textbf{Input} & \textbf{Role}\\
+\midrule
+Smooth solution family & Defines the four exact runs, fixed-cut variations, the material clock work and a complete null infinity.\\[4pt]
+Weak late slices & Gives a lower bound for the ADM mass minus the stored work. Only a sequence of complete slices tending to late time is needed per run.\\[4pt]
+Regular elastic state & Positive inertia and causal principal sound speeds bound the proper stretches and give a positive kinetic margin.\\[4pt]
+Radiation matching & Identifies the radiative part of the positive spatial energy with the Bondi flux on each fixed interval.\\[4pt]
+Linear work identity & Tests whether a quadratic reservoir remains available for a delayed release of radiation.\\[4pt]
+Bounded exterior profiles & Allows a nonzero stationary shear and time-dependent interior. Excludes an uncontrolled growth of the near-null geometry relative to a fixed vacuum tube.\\[4pt]
+Perturbation endpoint & Controls the solution obtained by differentiating first. An endpoint of each exact solution cannot be differentiated for free.\\
+\bottomrule
+\end{tabular}
+
+\sub{What remains a global problem}
+Local Einstein--elastic existence \rr{3} and weak-gravity static existence \rr{4} do not supply these hypotheses for all times. The clock is also an addition to the passive action. I assume regular continuation where an exact solution is used. The weak-slice and exterior estimates below reduce the required global information to specified spatial bounds and asymptotics. They do not prove absence of shocks or gravitational collapse.
+
+There is a benefit even when those conditions remain to be proved. Neither interior convergence to equilibrium, a spectral gap for all elastic modes, nor an assumed rate of decay of the news at infinity occurs among them.
+
+
+\section{The nonlinear energy estimate}
+\subsection{The body and its stored work}\label{body}
+Measure lengths in units of $R$ for Part II. Write $c_*=M/R=4\pi\rho/3\ll1$ in these units. In areal radius $x\le1$ put $b(x)^2=1-2c_* x^2$, $b_R=b(1)$. The prepared lapse, pressure and spatial metric are
+\[
+ N_*=(3b_R-b)/2,\quad p_*=\rho(b-b_R)/(2N_*),\quad
+ \gamma_*=\dd x^2/b^2+x^2\dd\Omega^2 .
+\]
+Use the matched Schwarzschild exterior. In Cartesian isotropic coordinates $\gamma_*=\varphi_*^4\delta$. Both $\gamma_*-\delta$ and $N_*-1$ and their derivatives of orders $j=0,1,2$ are bounded by $C c_*\langle r\rangle^{-1-j}$, with $\langle r\rangle=(1+r^2)^{1/2}$. Second derivatives can jump. We use $p_*\le C c_*\rho$, $p_*=0$ on the surface and $\dd(N_*p_*)=-\rho\dd N_*$ inside.
+
+\sub{The label action}
+Let $X$ label the isotropic ball $B$ with volume $\dd V_*$. Pull back the material rest metric $g^{(4)}+u^\flat\otimes u^\flat$ to $C_{\rm mat}$ and put $E=(\gamma_*^{-1} C_{\rm mat}-\Id)/2$, $J=\sqrt{\det(\Id+2E)}$. The action per label volume is
+\[
+ I\dd\Theta-\left[\rho-p_*(J-1)+U(E,a)+\Omega_* I+I^2/(2\bk)\right]\dd\tau ,
+\quad
+ U=\tfrac K2(\tr E)^2+\mu_s\tr[(E_{\tf}-a)^2] .
+\]
+Here $\tau$ is proper time, $\bk>0$, $\Omega_*=1/N_*$, $K=\rho/4$, $\mu_s=\rho/8$. The command is $a=\lambda A g(\Theta)+\mu B h(\Theta)$. Initially $I=0$, $\Theta=t$. The clock equation $\dd I/\dd\tau=-\partial_\Theta U$ starts at second order. For a regular finite command ending on every label, the frozen value satisfies, uniformly on $B$,
+\[
+ I=\eps^2 I_2+o(\eps^2),\quad
+ \dot I_2=2\mu_s N_*[(E_1)_{\tf}-a_1]:\dot a_1,\quad
+ W_s=-\int_B I_2(\infty)\dd V_* .
+\]
+Dots denote background coordinate time. The sign is important. A decrease of clock energy makes positive work available. Infinite duration commands require a separate estimate for this expansion.
+
+\subsection{A causal bound on material distortion}\label{speed}
+After the drive let $l_i>0$ be the principal stretches, $x_i=l_i^2$, $e_i=(x_i-1)/2$, $S=\sum x_i$. Set $U=U(E,0)$,
+\[
+ W_0=\rho+p_*+\Omega_* I+I^2/(2\bk)+U,\quad
+ H_i=U_{e_i},\quad D_i=x_i H_i,\quad A_{ii}=U_{e_i e_i}=5\rho/12 .
+\]
+The energy per reference volume is $W_0-p_*J$. The proper density is $W_0/J-p_*$, the pressures $p_*-D_i/J$. Differentiating along a principal compression with the remaining stretches and the frozen label fixed gives the longitudinal speed \rr{5}
+\[
+ c_i^2=\frac{D_i+A_{ii}x_i^2}{W_0-D_i}.
+\]
+Assume positive inertia $W_0>D_i$, $0\le c_i^2\le1$, and $7/8\le(W_0-U)/\rho\le9/8$. The last condition follows for sufficiently small compactness and drive. The sound conditions must hold in the evolved state.
+
+\tagg{Upper bound}Each $2D_i+A_{ii}x_i^2\le W_0$. Sum and use $\sum D_i=4U+3K\tr E\ge4U-9\rho/8$. This bounds $U/\rho$ and hence every $x_i$ by absolute constants.
+
+\tagg{Lower bound}Direct differentiation gives
+\[
+ \frac{H_i}{\rho}=\frac{3x_i+2S-9}{24},\qquad
+ \frac U\rho=\frac{\sum(x_i-1)^2+2(S-3)^2/3}{32}.
+\]
+Nonnegative speed gives $13x_i+2S\ge9$. If $\min x_i\le1/8$, then $S=59/16+z$, $z\ge0$, and $\max x_i\ge y=(S-1/8)/2$. The speed ceiling requires $W_0/\rho\ge(8y^2+(2S-9)y)/12$. This exceeds even the upper bound obtained by replacing $\sum x_i^2$ by $S^2$ and $(W_0-U)/\rho$ by $9/8$. The excess is
+\[
+ 19z^2/96+937z/768+11083/24576>0 .
+\]
+Thus $l_i^2>1/8$. This test of the principal waves alone gives necessary restrictions. It does not prove hyperbolicity in every direction.
+
+\subsection{The kinetic margin and confinement}\label{kinetic}
+For positive $D_i$ the positive elastic Hessian gives $H_i^2\le2A_{ii}U$ by Cauchy--Schwarz. With $d_i=D_i/W_0$, use $U\le W_0$ and the sound ceiling to get
+\[
+ d_i^2/2\le A_{ii}x_i^2/W_0\le1-2d_i,
+ \qquad d_i\le d_*=\sqrt6-2<1/2.
+\]
+The upper bound also holds for negative $D_i$. Express the slice normal in the material rest frame by its velocity components $w_i$ and Lorentz factor $\Gamma=(1-|w|^2)^{-1/2}$. A slice volume element occupied by the labels is $J\dd V_*/\Gamma$. Contracting their stress twice with the normal gives
+\[
+ e_{\rm slice}\frac J\Gamma
+    =\Gamma\left(W_0-\sum_i D_iw_i^2\right)-p_*J/\Gamma .
+\]
+\key{The first term is bounded below by $W_0+(5-2\sqrt6)(\Gamma-1)W_0$. Indeed the excess over this lower bound at the worst allowed $d_*$ is $d_* W_0(\Gamma-1)^2/\Gamma$. The pressure term must be retained through the gravitational calculation.}
+
+\sub{What this implies geometrically}
+Let $Y$ be the material embedding on a slice with spatial metric $g$. In orthonormal frames its spatial differential $F$ satisfies
+\[
+ \Id+2E=F^\top(\Id+\Gamma^2 vv^\top)F ,
+\]
+where $v$ is the material velocity in the normal frame, $|v|=|w|$. The upper stretch bound controls $F$ without any smallness assumption on $v$. If the slice metric is uniformly comparable to the Euclidean metric, the coordinate diameter of the connected material stays bounded by integration along label segments.
+
+Inversion-even data and a symmetry-preserving chart fix the center at the origin as long as the solution remains unique and embedded. Under these conditions a bound on diameter suffices for confinement on those slices. To draw a vacuum tube for all retarded times also requires a bound between the slices and a suitable exterior chart. A singularity, loss of the causal branch or fracture is outside this argument.
+
+\subsection{A lower bound on a complete slice}\label{slice}
+Assume a regular complete maximal slice diffeomorphic to $\R^3$, without interior boundaries or additional ends. Use an asymptotically Cartesian transverse spatial gauge of the ADM type \rr{6},
+\[
+ g=\gamma_*+h,\qquad h=t+u\delta,\qquad
+ \partial_i t_{ij}=0,\quad \tr_\delta t=0,\qquad \tr_g\mathsf K=0 .
+\]
+Here $u$ is the spatial trace variable in Part II only, $\mathsf K$ the extrinsic curvature. Use standard ADM falloff $h=O(r^{-1})$, $\partial h,\mathsf K=O(r^{-2})$ at spatial infinity on each slice, with well-defined mass and valid integrations by parts. Assume $\norm h_\infty\le\delta_0$ small and $\norm I_\infty\le\min(\rho,\bk)$, the latter automatic for a sufficiently small regular drive with fixed material constants. No uniform constant in the far falloff is required.
+
+Use an orientation-preserving one-to-one $Y=X+\xi$ with the bounds of section \ref{speed}. Center it by inversion symmetry and remove a constant rotation as on section \ref{rigid}. Define
+\[
+ D^2=\int_B\big(|\partial\xi|^2+\Gamma-1\big)\dd V_*,
+ \quad i=I/\rho,\quad w=\langle r\rangle^{-1/2},\qquad
+ \eta=c_* w+|h| .
+\]
+Let $\Delta M=M_{\rm ADM}-M$ and use Euclidean norms for the displayed gravitational terms.
+\key{\textbf{Slice estimate.} There exist $c,C>0$ independent of the slice for sufficiently small $c_*,\delta_0$, such that
+\[
+\begin{split}
+ \Delta M-\int_B I\dd V_*+C\rho\norm i_2^2
+ \ \ge\ & c\rho D^2\\
+ &+\frac1{16\pi}\int_{\R^3}(1-C\eta)
+       \left(\tfrac14|\partial t|^2+|\mathsf K|^2\right)\dd^3x .
+\end{split}
+\]
+Choose the smallness thresholds so $1-C\eta\ge1/2$.}
+The spatially varying weight is crucial. A fixed fractional loss on the radiative energy would leave room for spurious energy of the very order being measured. The next four pages derive the estimate. Gauge existence on arbitrarily late slices remains a separate condition.
+
+
+\subsection{Using the equilibrium lapse}\label{lapse}
+Define $\HH(g)=\int N_* R(g)\dd V_g$ and $P=\int N_* e_{\rm slice}\dd V_g$. The density in $P$ is the full matter density. Variation at $\gamma_*$ with $N_*$ fixed gives
+\[
+ D\HH_*[h]=16\pi\Delta M -8\pi\int_B N_*p_*\tr_*h\dd V_* .
+\]
+Indeed the boundary term at infinity is exactly the ADM difference. The bulk tensor is $\nabla^2N_*-\gamma_*\Delta_*N_*-N_*G^{(3)}_*$, equal to $-8\pi N_*p_*\gamma_*$ by the static spatial Ricci equation $\operatorname{Ric}_*=N_*^{-1}\nabla^2N_*+4\pi(\rho-p_*)\gamma_*$ inside and zero outside. There is no surface layer.
+
+The Hamiltonian constraint on the maximal slice gives, with $\HH_{\ge2}=\HH(g)-\HH(\gamma_*)-D\HH_*[h]$,
+\[
+ 16\pi\Delta M=16\pi\left(\Delta P+\tfrac12\int_B N_*p_*\tr_*h\dd V_*\right)
+ +\int N_*|\mathsf K|_g^2\dd V_g-\HH_{\ge2}.
+\]
+The flat quadratic coefficient of $\HH$ is $-\tfrac12\int h:DG^{(3)}_{\delta}[h]$. Rotating a Fourier covector to axis 3 makes $t$ a trace-free transverse $2$ by $2$ block. The symbol yields
+\[
+ \HH_{\ge2}=-\tfrac14\norm{\partial t}_2^2+\tfrac12\norm{\partial u}_2^2
+       +O\left(\int\eta|\partial h|^2\dd^3x\right).
+\]
+To see the error, integrate the derivatives of the connection by parts. What remains is quadratic in $\partial g$ with smooth metric coefficients times $N_*$, plus terms linear in $\partial g$ times $\partial N_*$. Beyond the flat quadratic part the absolute integrand after subtraction is bounded by a constant times
+\[
+ (c_*/\langle r\rangle+|h|)|\partial h|^2+
+ c_*\langle r\rangle^{-2}|h||\partial h|+c_*\langle r\rangle^{-3}|h|^2.
+\]
+Use $\int w|h|^2/\langle r\rangle^2\le16\int w|\partial h|^2$ by integrating the divergence of $xw/\langle r\rangle^2$, at least $w/(2\langle r\rangle^2)$. The same proof works with weight one.
+
+\subsection{Comparing the moved body with its labels}\label{rigid}
+For the fixed ball, geometric rigidity \rr{7} gives a single rotation such that, in rotated spatial coordinates,
+\[
+ \norm{\partial\xi}_{L^2(B)}
+ \le C\norm{\operatorname{dist}(\partial Y,SO(3))}_{L^2(B)} .
+\]
+Poincaré controls $\xi$ since its mean is zero. The ball radii are uniformly comparable. The equilibrium metric is isotropic, and rotating the spatial chart respects both the gauge and the weight. The velocity contribution to $F^\top F$ has norm at most $C|v|^2$, since $\Gamma^2 vv^\top\le |v|^2(\Id+\Gamma^2 vv^\top)$. Polar decomposition and section \ref{kinetic} give
+\[
+ \operatorname{dist}(\partial Y,SO(3))
+ \le C\big(|E|+|v|^2+c_*|\xi|+|h(Y)|\big) .
+\]
+Here one uses $|\sigma-1|\le|\sigma^2-1|$ for each nonnegative singular value. The term involving $\xi$ compares $\gamma_*(Y)$ with $\gamma_*(X)$.
+
+\sub{Two composition estimates}
+The set where $\det\partial Y<1/2$ or $|\xi|>1$ has measure $\le C\norm{\partial\xi}_2^2$. On its complement use injectivity and change variables into a fixed larger ball. For a component $f$ of $h$ or its trace variable this gives
+\[
+ \norm{f(Y)}_{L^2(B)}\le C\left(\norm{w^{1/2}\partial f}_2+\delta_0 D\right).
+\]
+For the difference one also has
+\[
+ \int_B |f(Y)-f(X)|\dd V_*
+ \le C\left(D\norm{w^{1/2}\partial f}_2+\delta_0 D^2\right).
+\]
+On the good set use the pointwise Sobolev inequality \rr{8} with $|\xi|$ times the sum of the maximal functions of the gradient at $X,Y$. Cut off outside a still larger ball, use the $L^2$ maximal inequality and the weighted Hardy bound. The pointwise bound holds at Lebesgue points, and the good-set Jacobian bound transports null sets. On the bad set use the supremum norm.
+
+Since $|v|^4\le2(\Gamma-1)$ and $U\ge c\rho |E|^2$, absorption now gives
+\[
+ D^2\le C\int_B(U/\rho+\Gamma-1)\dd V_*+C\int w|\partial h|^2\dd^3x .
+\]
+
+\subsection{Cancellation of the work of pressure}\label{pressure}
+In label variables the exact expression is
+\[
+ P=\int_B N_*(Y)\left[\Gamma(W_0-\textstyle\sum_i D_i w_i^2)-p_*\,J/\Gamma\right]\dd V_*,
+ \qquad J/\Gamma=\det\partial Y\,\frac{\sqrt{\det g(Y)}}{\sqrt{\det\gamma_*(X)}}.
+\]
+Using section \ref{kinetic}, keep a positive multiple of $U+\rho(\Gamma-1)$ and drop the nonnegative clock square for a lower bound. The terms still to compare with $P_*$ are
+\[
+ \rho(N_*(Y)-N_*(X)) +N_*(Y)\Omega_*(X)I
+            -N_*(Y)p_*(X)(J/\Gamma-1).
+\]
+The lapse Taylor remainder in the first term is $O(c_*\rho|\xi|^2)$, including across the original surface. The clock term differs from $I$ by at most $C c_* |I||\xi|$.
+
+\sub{Why the free surface matters}
+The expansion of $J/\Gamma-1$ begins with $\diver_*\xi+\tr_* h(X)/2$. Its error is bounded by a constant times
+\[
+ |\partial\xi|^2+|\xi|^2+|h(Y)|^2+|h(Y)-h(X)|.
+\]
+This follows by expanding the determinant polynomial on the bounded range of $\partial Y$ and the smooth volume factor near $\gamma_*$. No inverse material derivative is taken. The integrated shape terms vanish,
+\[
+ \int_B\big(\rho\,\xi\cdot\partial N_* - N_*p_*\diver_*\xi\big)\dd V_*=0 ,
+\]
+by the pressure equation and zero surface pressure. The metric term cancels exactly against the bulk first variation on section \ref{lapse}.
+
+The preceding composition estimates bound the integrated pressure errors by $C c_*\rho(D^2+\int w|\partial h|^2)$. Use Young's inequality for the clock and the last estimate on section \ref{rigid}. For sufficiently small $c_*,\delta_0$ this proves
+\[
+ \Delta P+\tfrac12\int_B N_*p_*\tr_*h\dd V_*
+ \ge \int_B I\dd V_*+c\rho D^2-C\rho\left(\norm i_2^2+\int w|\partial h|^2\right).
+\]
+
+\subsection{Controlling the negative trace energy}\label{trace}
+Subtract the two Hamiltonian constraints as coordinate densities and test with $u$. The linear flat operator is $-2\Delta u$, giving $2\norm{\partial u}_2^2$. The estimate must keep the coefficient on $|\partial t|^2$ small at large radius.
+
+\tagg{Geometric errors}Write $\sqrt g R=\partial(A(g)\partial g)+B(g)(\partial g)^2$ schematically, with smooth bounded tensor contractions. After integrating by parts, the difference from the flat linear operator paired with $u$ is bounded by the integral of a constant times
+\[
+\begin{split}
+ &|\partial u|\{(c_*/\langle r\rangle+|h|)|\partial h|+c_*|h|/\langle r\rangle^2\}\\
+ &+|u|\left(|\partial h|^2+c_*|\partial h|/\langle r\rangle^2+
+                  c_*^2 |h|/\langle r\rangle^4\right).
+\end{split}
+\]
+Hardy and Young bound this by a small fraction of $\norm{\partial u}_2^2$ plus $C\int(c_*^2w+|h|)|\partial h|^2$. The curvature-square term costs $C\int|h||\mathsf K|^2$.
+
+\tagg{Matter errors}In labels the background term is $\rho\int_B(u(Y)-u(X))\dd V_*$. The rest pairs $u(Y)$ with $e_{\rm slice}J/\Gamma-\rho$. Its absolute density is bounded by
+\[
+ C\rho\big(|\partial\xi|+|\xi|+|h(Y)|+|i|+\Gamma-1\big) .
+\]
+Indeed $E$ is bounded and $|E|\le C(|\partial\xi|+c_*|\xi|+|h(Y)|+|v|^2)$. Use the supremum bound for the velocity excess and section \ref{rigid} for the other terms. After absorbing small multiples of the trace norm one obtains
+\[
+ \norm{\partial u}_2^2\le C\int\eta(|\partial t|^2+|\mathsf K|^2)
+       +C(\rho^2+\delta_0\rho)D^2+C\rho^2\norm i_2^2 .
+\]
+For example, $\rho\delta_0 D\norm i_2$ costs $C\delta_0\rho D^2+C\delta_0\rho\norm i_2^2$. To retain the sharper displayed clock coefficient in this step, use the bad-set integral directly, bounded by $C\rho\delta_0\norm i_\infty D^2$, and use change of variables on the good set.
+
+Combining with sections \ref{lapse} and \ref{pressure}, using $\rho=3c_*/(4\pi)$ and $N_*\sqrt{\det g}=1+O(\eta)$, proves the slice estimate.
+
+
+\subsection{From spatial energy to Bondi energy}\label{annuli}
+Fix one amplitude and a sequence of slices satisfying section \ref{slice}, with the original conserved ADM mass $M$. For every finite retarded interval $J_0$ suppose its outgoing annuli go to $r=\infty$ with $h=o(1)$ uniformly, $|\partial r/\partial u|\to1$ and angular measure converging uniformly to the inertial one. Assume, after aligning the angular frames,
+\[
+ r\Pi^{\TT}\partial_r t\rightharpoonup -N,\qquad
+ r\Pi^{\TT}\mathsf K\rightharpoonup -N/2\qquad \text{in }L^2(J_0\times S^2).
+\]
+The projection is transverse trace-free on the screen normal to the radial direction. These are matching conditions. They follow, for example, from an outgoing shear term $C(u)/r$ with differentiable remainders small in these norms, $\partial_r u|_{\rm slice}\to-1$, lapse tending to one and negligible screen shift gradients. The trace drops out and we use the negative time-derivative convention for $\mathsf K$. One must verify the chart conditions in applying the result.
+
+\sub{An estimate with no loss at infinity}
+Restrict the nonnegative integral on section \ref{slice} to this annulus. Drop all but the projected radial derivative and projected extrinsic curvature. The weight tends to one. Weak lower semicontinuity gives the factor $(1/4+1/4)/(16\pi)=1/(32\pi)$ multiplying $\int_{J_0}\int_{S^2}|N|^2$. Exhaust the time axis only after taking the slice limit. Thus
+\[
+ \rad(N)\le-\int_B I(\infty)\dd V_*+ C\rho\norm{I(\infty)/\rho}_2^2 .
+\]
+For commands with tails this step also works if $I\to I(\infty)$ and $a\to0$ uniformly in the labels, stretches stay bounded and the kinetic margin persists at late times. The change of stored energy and principal stress matrix due to the residual command is $O(\rho\norm a_\infty)$ on this bounded strain range. Its contribution times $\Gamma$ is absorbed for the $\Gamma-1$ part and tends to zero for the unit part. Require the work expansion on section \ref{body} in label $L^2$ for these runs. Sections \ref{active}--\ref{active2} give sufficient conditions.
+
+\key{Consequently $M_B(+\infty)\ge M-\eps^2 W_s+o(\eps^2)$ and $\limsup_{\eps\to0}\rad(N_{\eps s}/\eps)\le W_s$. Subtract the energy through any fixed $U$ to obtain the first bound on section \ref{theorem}. No amplitude-independent choice of late slices was used.}
+
+\subsection{Closing the clock estimate for long drives}\label{active}
+For frequency packets the command never literally ends. Here is a sufficient way to derive the missing work expansion. It costs a stronger geometric hypothesis. Assume the small-metric slice conditions throughout the drive on a common foliation, with conserved ADM mass, bounded stretches and the passive kinetic margin of section \ref{kinetic} on the states visited. The latter holds in a fixed sufficiently small neighborhood of the reference strain. The null matching is only needed along a late sequence.
+
+For a fixed packet suppose the initial condition is retarded, $I(-\infty)=0$, and
+\[
+ |a|\le C|\eps|,\quad
+ \sup_X\left|\frac{\dd\tau}{\dd t}\partial_\Theta a\right|
+       \le |\eps|\,k(t),\qquad k\in L^1(\R)
+\]
+uniformly in small amplitudes, with $a\to0$ uniformly in the future. For Schwartz profiles this follows, for example, from uniform upper and positive lower clock rates, bounded proper-time rate and bounded phase on one fixed time slice. The exact equation gives
+\[
+ |\partial_t i|\le C|\eps| k(t)(|E|+|\eps|),\qquad i=I/\rho .
+\]
+Bounded strain first gives $\sup_t\norm i_\infty=O(|\eps|)$, sufficient for the clock smallness used in the slice argument.
+
+\sub{The active energy inequality}
+The perturbation of the material stress per reference volume is $O(\rho|\eps|)$ in rest axes because the new strain derivative is bounded by $C\rho|a|$ and the stretches are bounded. Its velocity contribution costs $C\rho |\eps|\,\Gamma |v|^2\le 2C\rho|\eps|(\Gamma-1)$. In the rest energy use
+\[
+ U(E,a)\ge\tfrac12 U(E,0)-C\rho|\eps|^2 .
+\]
+Thus the kinetic lower bound persists with a smaller fixed margin and an additive $C\rho\eps^2$ loss. The trace constraint in Part II acquires at worst a further $C\rho|\eps|$ density paired with $u(Y)$ and a small multiple of the velocity term. The composition inequality and Young's inequality absorb these with the same additive loss. Keep a fixed fraction of the strain term in the pressure calculation before applying rigidity. Dropping other positive terms yields, uniformly in time,
+\[
+ \norm{E(t)}_{L^2(B)}^2\le
+ C\big(\norm{i(t)}_1+\norm{i(t)}_2^2+\eps^2\big).
+\]
+
+\subsection{An integrable bound on the scaled work}\label{active2}
+Set $A=\sup_t\norm{i(t)}_1$, finite by the first uniform estimate. Since $\norm i_2^2\le\norm i_\infty\norm i_1$, the active inequality and the integrated clock equation imply
+\[
+ \sup_t\norm{E(t)}_2\le C(\sqrt A+|\eps|),\qquad
+ A\le C|\eps|\,\norm k_1(\sqrt A+|\eps|).
+\]
+Solving the quadratic inequality for $\sqrt A$ gives $A=O(\eps^2)$. Returning once more to the clock equation gives
+\[
+ \sup_t\norm{E(t)}_2\le C|\eps|,\qquad
+ \norm{\partial_t i(t)}_{L^2(B)}\le C\eps^2 k(t),\qquad
+ \sup_t\norm{i(t)}_{L^2(B)}\le C\eps^2 .
+\]
+In particular the correction to the ADM work bound is $O(\eps^4)$ at fixed material parameters. This uses $L^2$ label control. A uniform second-order expansion on every individual worldline would be stronger than needed.
+
+\sub{Taking the amplitude derivative under the clock integral}
+Assume the fixed-time first variation of the strain exists strongly in label $L^2$, with clock phase and proper-time rate converging uniformly in the labels to their background values at each fixed time. The exact equation at that time gives
+\[
+ \eps^{-2}\partial_t I(t)\ \longrightarrow\
+ 2\mu_s N_*\big[(E_1)_{\tf}-a_1\big]:\dot a_1
+                    \quad \text{in }L^2(B).
+\]
+The integrable majorant just proved permits integration over the full time axis in $L^2(B)$, first truncating and then bounding both tails by $C\int_{|t|>T}k(t)\dd t$. Consequently
+\[
+ -\eps^{-2}\int_B I(\infty)\dd V_*\longrightarrow W_s .
+\]
+
+\key{This supplies the work input for the long packet without assuming uniform second differentiability of the future clock state. The additional geometric restriction is significant. The weak slices must be available through the drive, and the rate hypothesis must hold uniformly in amplitude. The estimate gives no control of shocks or higher derivatives.}
+
+
+\section{Which commands radiate their work?}
+\subsection{Does linear radiation exhaust the work?}\label{work}
+At first order let $q$ denote the coupled metric and material perturbation. Define the trace-free readout $\mathcal R[q]=\int_B N_* (E_1[q])_{\tf}\dd V_*$ in isotropic label axes. The quadratic action changes by
+\[
+ 2\mu_s\,a_1:\mathcal R[q]-\mu_s \int_B N_* |a_1|^2\dd V_*
+\]
+per unit coordinate time. Since the second term is an endpoint term in the work integral, $W_s=-2\mu_s\int\dot a_1:\mathcal R[q]\dd t$. The material clock supplies exactly the generalized force paired with the measured strain.
+
+\sub{A power identity on a regular frequency interval}
+Use $\widehat f(\omega)=\int e^{i\omega t} f(t)\dd t$. Suppose that the real-frequency solution is regular, outgoing, and has no added free component. By rotation symmetry write $\widehat{\mathcal R}=\Gamma_R(\omega)\widehat a_1$ and
+\[
+ \widehat n=(-i\omega)^3\mathcal T(\omega)P_{\widehat a_1},
+ \qquad P_A=2\Pi^{\TT}A,\qquad
+ \avg{P_A:P_B}=\tfrac85 A:B .
+\]
+The last factor follows by averaging the second and fourth powers of the unit direction. For a periodic solution of the passive linearized equations driven at one nonzero frequency,
+\[
+ \boxed{\quad 2\mu_s\omega\,\operatorname{Im}\Gamma_R(\omega)
+                       =\tfrac15\omega^6|\mathcal T(\omega)|^2.\quad}
+\]
+Indeed multiply the linear Euler equations from the real time-independent quadratic action by $\dot q$ and integrate over a ball and one period. Quadratic bulk time derivatives integrate to zero. Surface work cancels by the linearized traction and metric junction conditions, including any moving-surface terms in the second variation. The remaining work is $2\mu_s a_1:\partial_t\mathcal R$. On the outer sphere take the outgoing limit. The two transverse modes have kinetic action density $|\dot h^{\TT}|^2/(64\pi)$ and equal gradient flux contribution, giving power $\int |n|^2\dd\Omega/(32\pi)$, consistent with the canonical flux \rr{9} with the Taylor factor $1/2$. The common real sinusoid average $1/2$ cancels. This proves the identity on the physical branch with no internal losses or horizons.
+
+\subsection{Which commands meet the identity?}\label{bands}
+\tagg{Packets}For smooth input spectra compactly supported on regular intervals away from zero, with the regular outgoing response, Plancherel gives
+\[
+ W_s=\int_{\R}2\mu_s\omega\operatorname{Im}\Gamma_R(\omega)
+                |\widehat a_1|^2\,\frac{\dd\omega}{2\pi}=\rad(n_s).
+\]
+One can also integrate the finite-radius energy identity directly since the first-order solution decays on each bounded region when its spectrum there is smooth and compact. This proves $\defi_s=0$ for these linear packets. The nonlinear infinite-duration clock condition of section \ref{annuli} is additional.
+
+\tagg{Compact commands}The same equality holds if the causal response and the derivatives needed in the balance are in $L^2_t$ on each finite cylinder in physical variables, with the outgoing condition almost everywhere in frequency. Apply the frequency calculation to the transformed equations almost everywhere, then integrate. No division by the input spectrum at its zeros is necessary. Alternatively the local quadratic energy tends to zero along a time subsequence, and the exterior term must be counted by its full outgoing flux.
+
+\sub{Why this can fail for an unmodified pulse}
+A trapped eigenmode can leave a point contribution to the absorptive response. Evaluating the identity only at regular real frequencies misses it. For instance a normalized conservative coordinate $q$ with $\ddot q+\omega_0^2 q=f$, zero past, retains $|\widehat f(\omega_0)|^2/2$ after the drive, by direct integration. It has zero outward power. This is a mathematical obstruction to the inference from an almost-everywhere identity. It does not establish such a mode in this star.
+
+Only the even quadrupole sector is driven at first order. A radial mode alone cannot contribute to this deficit. For the two orthogonal orientations used below a spherically symmetric linear energy form has no cross term. A positive diagonal deficit still matters because an exact nonlinear evolution may release that energy with an angular dependence.
+
+\key{For arbitrary compact commands, regularity near $\omega=0$ determines the long-delay coefficient but does not prove a global work identity. The following construction changes the base pulse while preserving its integral. It is a conditional way to avoid invisible modes, independent of their spacing.}
+
+\subsection{A compact pulse that removes interior poles}\label{filter}
+Use a vacuum sphere $x=b$ in Schwarzschild tortoise coordinate, and write $Z_b$ for the outgoing quadrupolar master field there. Denote by $q$ all the interior variables needed for the work calculation. Consider the following finite-interval reconstruction condition on the causal solution in a Laplace half-plane, $z=-i\omega$,
+\[
+ D(\omega)\widehat q[g]=U(\omega)\widehat g+
+                       V(\omega)\widehat Z_b[g].
+\]
+Assume time translation invariance, causal responses of at most exponential growth and uniqueness. The scalar $D$ and the two field-valued multipliers are entire with real-field symmetry $D(-\bar\omega)=\overline{D(\omega)}$ and likewise for $U,V$. Require $D(0)\ne0$ and bounds $C(1+|\omega|)^k e^{a|\operatorname{Im}\omega|}$ in the finite-body norms used for work, including finitely many derivatives. This is a condition on interior matching with \emph{given} tube value. The physical exterior still radiates.
+
+Choose real $g\in C_c^\infty$ of nonzero integral and set, up to a common translation into the future,
+\[
+                \widehat p=D\,\widehat g/D(0).
+\]
+The Paley--Wiener theorem \rr{12} makes $p$ real, smooth and compact, $\int p=\int g$. Multiplication by $D$ represents convolution with a compact distribution. Uniqueness and time translation invariance give exactly
+\[
+              \widehat q[p]=(U\widehat g+V\widehat Z_b[g])/D(0) .
+\]
+There is no division by the possibly small determinant on the real axis. This identity in the convergence half-plane also accounts for poles away from the real axis.
+
+\key{If the original $Z_b[g]$ is in $H^k_t$ for sufficiently many derivatives, the right hand side has an $L^2$ inverse. This follows directly by convolution with compact distributions, even when $q[g]$ itself is unbounded. The same holds for any fixed smooth superposition of delays of $p$. Thus this choice removes the interior obstruction to the work identity on section \ref{bands}.}
+It is a different experimental preparation from an arbitrary prescribed $p$. It requires linear information about the body but no choice of the gravitational logarithmic coefficient.
+
+\subsection{Testing the finite-interval construction}\label{filtertest}
+\sub{The outgoing boundary value}
+Normalize the outgoing scalar solution $X(z,x)\sim e^{-zx}$ at infinity. Choose the additive time origin at the tube. In consistent shear units the tube transfer from the scalar first news is $e^{zb} X(z,b)/z$ up to a nonzero constant. For a causal smooth seed suppose the news $n[g]$ and sufficiently many time derivatives are square integrable and $\widehat n[g]=O(\omega^3)$ at zero. Suppose also that
+\[
+ \frac{z^2 e^{zb}X(z,b)}{(1+z)^2}
+\quad\text{is bounded analytic for }\operatorname{Re} z>0 .
+\]
+The low-frequency factor is the quadrupole threshold and the high-frequency bound follows from the outgoing Volterra equation for an integrable potential. One direct low-frequency bound uses that same equation for $x\ge|z|^{-1}$ after removing the exponential. Below that radius the backward kernels are bounded by $C$ and $C|x-y|$ in the free terms, and by $|x-y|$ for the potential term in the stripped equation. Comparison with $C|z|^{-2}$ times the decaying static solution of the positive Zerilli potential, asymptotic to $x^{-2}$, gives the bound.
+
+For every $\delta>0$, $(1+z)^m\widehat n[g](z)/(z+\delta)^3$ belongs to the causal Hardy space $H^2$ for the required finite $m$. Its boundary $L^2$ norms are uniformly bounded by the threshold and derivative hypotheses. By Plancherel on vertical lines and Fatou the same bound holds with $\delta=0$. Multiply by the bounded factor above, taking $m=k+2$, to obtain $Z_b[g]\in H^k_t$. For a seed with a regular first variation on all finite cuts, the energy bound of Part II already gives the zeroth news norm by lower semicontinuity. Higher derivative bounds require corresponding input estimates.
+
+\sub{What remains to construct}
+One route to $D$ is to propagate regular center solutions to the tube, impose traction and junction conditions, fix residual gauge, and take the determinant of the resulting finite matrix. Its adjugate gives $U,V$. The static kernel, center regularity, transmission and exponential type must be checked in the chosen variables. A real-axis nonresonance assumption near zero alone would not justify the filter.
+
+
+\subsection{How to verify an interior determinant}\label{center}
+Here is a more detailed test for a candidate matching system. It specifies what the filter assumes and what can be proved from a radial reduction. It does not assert numerical or analytic certification of that system for the clock model.
+
+\tagg{Dimension check}In a polar quadrupole harmonic reduction in spacetime harmonic gauge one expects seven metric functions and two displacement functions. In a Cartesian decomposition the scalar $tt$ and spatial trace have orbital degree 2, the polar $ti$ and displacement vectors degrees 1 and 3, and the spatial trace-free part degrees 0, 2 and 4. At the center the Laplace principal part is onto between homogeneous polynomial degrees $n$ and $n-2$. The same holds for a strongly elliptic constant Navier principal part. In the Fischer inner product the adjoint is multiplication by the matrix symbol, which is injective on polynomial vectors by invertibility away from the origin. Rotation reduction preserves the assertion. This counts the possible leading regular data. It does not check lower-order compatibility at interfaces.
+
+\tagg{Boundary rows}A candidate count is two surface tractions and seven tube rows consisting of three harmonic constraints, three gauge conditions and one physical value $Z_b$. The metric and its junction data must first be transmitted across the moving surface. A successful construction must show that physical solutions admit the imposed gauge, constraints propagate, and no static regular solution survives the homogeneous rows. A gauge resonance could invalidate a particular reconstruction even when the physical problem is regular.
+
+\tagg{Growth test}Suppose regular seeds and particular columns are entire with polynomial bounds at $r_0=c/(1+|\omega|)$ from their scaled center series. Suppose that beyond $r_0$ the enlarged first-order radial system is
+\[
+ Y'=i\omega A(r)Y+B(r,\omega)Y,\qquad
+ |B|\le C(1+1/r),
+\]
+with $A$ bounded and symmetrized by a uniformly positive bounded matrix whose derivative is $O(1+1/r)$. Take polynomially bounded transmission and boundary maps. The derivative of the symmetrized norm is bounded by $C(1+1/r+|\operatorname{Im}\omega|)$ times that norm. Integration to the fixed tube costs only a polynomial times $e^{a|\operatorname{Im}\omega|}$. Determinants and cofactors preserve this form. Small $|\omega|$ is covered by regular analytic coordinates. This reduces the growth condition to explicit estimates on a finite interval.
+
+\section{An exterior estimate for the angular mass}
+\subsection{An auxiliary equation on the exact exterior}\label{sky}
+Work on the vacuum exterior of a fixed tube, in areal Bondi coordinates $(u,r,\theta^A)$. Use a flat comparison metric $\eta=-\dd u^2-2\dd u\dd r+r^2\gamma$ in those same coordinates. From $g^{(4)}-\eta$ retain $h_{uu}$, $h_{uA}$ and the round trace-free part of $h_{AB}$. Set the remaining components to zero. This defines an auxiliary field $h$ exactly, including the effects of all powers of the physical perturbation.
+
+For a single real harmonic use coefficients $f,j,G$ of $h_{uu}=fY$, $h_{uA}=jD_A Y$, $h_{AB}=r^2G\D_{AB}Y$, with $\D_{AB}=D_AD_B-\gamma_{AB}D^2/2$. Take linear combinations to implement the projection $\avg{b\,\cdot}$. Put $\mu_\ell=L-2$. The even master map of \rr{10}, Eqs.~(4.10)--(4.12),(4.23), at comparison mass zero reduces to
+\[
+ Z=rG+\frac{4rf}{L\mu_\ell}+\frac{4j}{\mu_\ell}.
+\]
+This follows by substituting $j_a-r^2\partial_aG/2$ in the gauge invariants. The $G$ derivatives cancel. At fixed retarded time the Bondi expansion gives $rG\to\Phi_b$, $j\to-\mu_\ell\Phi_b/4$, $rf\to2m_b$. Thus
+\[
+                    Z_\infty(u)=\frac{8m_b(u)}{L\mu_\ell}.
+\]
+In particular the shear cancels even if it is permanent.
+
+\sub{An exact sourced equation}
+Use the effective stress $DG_{\eta}[h]/(8\pi)$, with $DG_{\eta}$ the linearized Einstein operator at $\eta$. The flat Bianchi identity gives conservation. Write $Q^{ab},Q^a,Q^\flat,Q^\sharp$ for its harmonic projections as in \rr{10}, Eqs.~(4.17)--(4.20), $Q=\eta_{ab}Q^{ab}$ on the two-dimensional orbit space. By Eq.~(4.27), with our sign,
+\[
+\begin{split}
+ (2\ud\partial_r-\partial_r^2+L/r^2)Z=S,\qquad
+ S={}&-\frac{4Q^r}{\mu_\ell}+\frac{Q^\sharp}{r}\\
+ &-\frac{2}{L\mu_\ell}\left[-2r^2(\partial_r-\ud)Q
+               +2rQ^\flat+r(\mu_\ell-2)Q\right].
+\end{split}
+\]
+The comparison mass being zero eliminates $Q^{rr}$, which could contain a term quadratic in the news. The physical background mass remains in the source.
+
+\subsection{A sufficient spatial bound on the cones}\label{profiles}
+Write $q_{AB}=g^{(4)}_{AB}/r^2$, $j_A=g^{(4)}_{uA}$, $g^{(4)}_{ur}=-e^{2\beta}$, $\det q=\det\gamma$. Assume the usual differentiable inertial Bondi expansion on each fixed cut and smooth vacuum evolution for $r\ge a>0$. For a given solution suppose that
+\[
+ r(g^{(4)}_{uu}+1),\qquad j_A,\qquad r(q_{AB}-\gamma_{AB})
+\]
+are bounded uniformly in $u,r$, together with derivatives through order four in $r\partial_r|_u$ and round angular derivatives, with regular inverse $q$. The constant can depend on the amplitude. This is stronger than mere asymptotic flatness on each individual cut. Assume a static past or the retarded condition on section \ref{cone}.
+
+\tagg{Two radial identities}The determinant gives $\tr_\gamma(q-\gamma)=O(r^{-2})$. The hypersurface equation \rr{11} gives
+\[
+ \beta_r=\tfrac r{16}\tr[(q^{-1}q_r)^2],\qquad
+ \beta(\infty)=0,\qquad \beta=O(r^{-2}) .
+\]
+Define $P=r\ud q$. In the notation of \rr{11}, $U^A=-r^{-2}q^{AB}j_B$, $V=r+O(1)$. Its Eq.~(32) gives
+\[
+ |(\partial_rP)^{\tf_q}|\le C r^{-2},\qquad
+ |\tr_q\partial_r P|\le C r^{-2}|P| .
+\]
+Indeed the radial derivative of $rVq_r$ and the angular derivative of $\partial_r(r^2U)$ are $O(r^{-1})$ before division by $r$, and the other spatial terms are $O(r^{-2})$ there. The trace estimate follows by differentiating $\tr_qP=0$. Integrate from $P(\infty)=N$ using Gronwall. Pointwise in angle this gives
+\[
+ |P-N|+r|\partial_rP|\le C r^{-1}(1+|N|),\qquad
+ |\ud\beta|+r|\partial_r\ud\beta|\le C r^{-2}(|N|+r^{-1}).
+\]
+For the latter differentiate the radial integral for $\beta$ using $\ud q_r=\partial_r(P/r)$. These estimates allow terms linear in the news. They require no pointwise decay in retarded time. Angular derivatives of $P$ in a projected term may be integrated by parts onto the fixed test and bounded coefficients.
+
+\subsection{Separating the retarded source}\label{split}
+Put $\nu(u)=\avg{|N|^2}^{1/2}$. The useful sufficient source bound is
+\[
+ \boxed{\quad S=S_0+\ud S_1+S_2,\qquad
+ |S_0|\le C r^{-3},\quad |S_1|\le C r^{-2},\quad
+ |S_2|\le C r^{-2}\nu(u).\quad}
+\]
+It can be tested directly in place of the profile condition, with bounded $Z,\partial_r Z$ on a transition annulus. Here are details of the reduction from vacuum profiles. All estimates below are for fixed harmonic projections. Use a frame with angular vectors divided by $r$.
+
+\tagg{Radial equations}The $rr,rA$ equations and the mixed Einstein equation with indices $u$ up and $u$ down are the hypersurface equations \rr{11}. The latter can be combined with the former to eliminate the orbit shift terms. They contain only spatial derivatives, using the determinant condition. Their flat linear parts on the retained field are $O(r^{-4})$ in the frame. Indeed two slow derivatives of a retained $O(r^{-1})$ field cost $r^{-2}$, and each nonlinear correction carries another $r^{-1}$. The discarded trace and $ur$ fields start at $r^{-2}$. Equivalently, expand $G^u{}_a=0$ about flat space. At linear order these components are $-DG_{\eta}[h]_{ra}$. The same counting applies after $r\partial_r$. In particular
+\[
+ |Q|+r|\partial_r Q|\le Cr^{-4}.
+\]
+Keep $r^2\ud Q$ as a total derivative of a bounded $O(r^{-2})$ coefficient.
+
+\tagg{Angular components}In $R_{ur}$ and $R_{AB}$ the only time derivatives are those of $q,\beta$ with at most one time differentiation. This follows from $g^{uu}=g^{uA}=0$, $\Gamma^u_{r\alpha}=0$ and $\Gamma^\alpha_{\alpha u}=2\beta_u$. There is no product of two time derivatives in these components. After subtracting the flat linear terms, a fast term in the frame costs at most
+\[
+ C\big(r^{-1}(|\ud q_r|+r^{-1}|\ud q|)+
+             |\ud\beta_r|+r^{-1}|\ud\beta|\big).
+\]
+The discarded trace contributes the same sizes by the determinant. Hence
+$|Q^\flat|+|Q^\sharp|/r^2\le C(r^{-4}+r^{-3}\nu)$. For the orbit trace use the radial equations above, which avoid estimating a fast derivative by absolute value.
+
+\subsection{The mixed angular equation}\label{mixedr}
+One component needs extra care. A bound on $j_A$ alone gives no pointwise bound on $\ud j_A$. The projection $Q^r$ uses the difference of $rA$ and $uA$ components with lower indices, up to fixed harmonic factors. In $R_{uA}$ one can move the problematic derivative entirely to the outside.
+
+Let $s_{AB}=r^2 q_{AB}$ and $T_A{}^C=e^{-2\beta}s'_{AB}s^{BC}/2$, where the prime is $\partial_r|_u$. The identities
+\[
+ \Gamma^u_{uA}=\partial_A\beta+e^{-2\beta}j'_A/2,\qquad
+ \Gamma^u_{AB}=e^{-2\beta}s'_{AB}/2
+\]
+show explicitly how this works. In the Ricci expression $\partial_\alpha\Gamma^\alpha_{uA}-\partial_A\Gamma^\alpha_{u\alpha}$ the pure time derivative terms from $\alpha=u$ and the trace give $\ud(-\partial_A\beta+e^{-2\beta}j'_A/2)$. In the connection products $-\Gamma^C_{uu}\Gamma^u_{AC}$ supplies $-T_A{}^C\ud j_C$. The term in $\ud g_{uu}$ in $\Gamma^r_{uu}$ has multiplier $\Gamma^u_{Ar}=0$. Combine the displayed contributions as
+\[
+ \ud\left(-\partial_A\beta+\tfrac12 e^{-2\beta}j'_A-T_A{}^C j_C\right)
+                      +(\ud T_A{}^C)j_C .
+\]
+After subtracting the retained linear part $j'_A/2-j_A/r$ the bracket is $O(r^{-2})$ as a coordinate covector. The product outside it is $O(r^{-3}+r^{-2}\nu)$ after projection, since $s's^{-1}=2\Id/r+q'q^{-1}$.
+
+The remaining time derivatives are linear in those of $q,\beta$ and their spatial derivatives. The fast terms in the flat linear part cancel on subtraction. Each remaining coefficient of a first angular or radial derivative of $\ud q$ gains one extra inverse radius in the frame, just as on section \ref{split}. Angular integration by parts avoids differentiating the news. The scalar curvature multiplying $j_A$ involves neither $R_{uu}$ nor $R_{uA}$. Converting back to a coordinate angular covector therefore gives
+\[
+ Q^r=\ud O(r^{-2})+O(r^{-3}+r^{-2}\nu).
+\]
+Substitution into the auxiliary equation proves the split. Smooth bounded terms of size $C(r^{-3}+r^{-2}\nu)$ can be divided measurably between $S_0,S_2$ in proportion to the two bounds.
+
+
+\subsection{An integral with vanishing time moments}\label{cone}
+Choose a smooth radial cutoff $\chi$ zero at and within the tube and one beyond $2a$. Apply the flat operator to $\chi Z$. The additional terms are
+\[
+                  2\chi'(\ud Z-\partial_r Z)-\chi'' Z .
+\]
+The $\ud$ term goes into $\ud S_1$, the rest into $S_0$. The split on section \ref{split} is preserved with changed constants. This step avoids a boundary condition at the center, since the extended field vanishes there. Below, $S$ denotes this modified source.
+
+\sub{Retarded representation}
+Introduce $t=u+r$. The scalar field $(\chi Z)Y/r$ satisfies the ordinary flat three-dimensional wave equation with source $SY/r$. Taking the outgoing limit in the retarded spherical integral gives
+\[
+ Z_\infty(u)=\int_a^\infty(A_r*S(\cdot,r))(u)\dd r,\qquad
+ A_r(v)=\tfrac12 P_\ell(1-v/r)\,\mathbf 1_{[0,2r]}(v).
+\]
+Indeed at source radius $r$ the time lag in retarded coordinates is $r(1-\cos\theta)$. Integration around the line of sight gives the Legendre polynomial $P_\ell$ and changing variables to lag cancels the radial factor. This is a formula for the auxiliary field with its full effective source.
+
+For a static past, all nonspherical sources start at a common retarded time. At a finite observation radius $R_o$, the same spherical integral has lag range
+\[
+       2\max(r-R_o,0)\le v\le 2r
+\]
+and bounded Legendre factor with argument $(R_o^2+r^2-(R_o-r+v)^2)/(2R_o r)$. Pair with a compact smooth time test, transferring $\ud$ to the test. At fixed observation interval the effective lag length is uniformly bounded by the time since onset. Thus $Cr^{-2}$ suffices for dominated convergence to the stated formula, using Cauchy--Schwarz for $S_2$.
+
+For commands extending to the infinite past, require no homogeneous contribution and sufficient past integrability for this passage. Uniform rapid decrease of the weighted sources as $u\to-\infty$ and a retarded solution suffice. This restriction concerns the preparation, not future decay.
+
+\subsection{A bound for every moving average}\label{average}
+Let $\rho_h(v)=h^{-1}\rho_0(v/h)$ for a nonnegative smooth probability density supported in $(-1,0)$. Convolution samples the next $h$ units of time. Use $h\ge a$. For every $j<\ell$,
+\[
+ \int v^j A_r(v)\dd v=\tfrac12r^{j+1}\int_{-1}^{1}(1-z)^j P_\ell(z)\dd z=0 .
+\]
+Thus the long-time average of a nonspherical mode loses its low-order moments. Taylor expansion of the translated test with integral remainder and the triangle inequality give
+\[
+\begin{split}
+ \norm{A_r*\rho_h}_1&\le C r\min(1,(r/h)^\ell),\\
+ \norm{A_r*\rho_h}_2&\le C\sqrt r\min(1,(r/h)^{\ell+1/2}),\\
+ \norm{A_r*\rho_h'}_1&\le C\min(1,(r/h)^{\ell+1}).
+\end{split}
+\]
+For $r<h$ use $\int |v|^\ell |A_r|\le Cr^{\ell+1}$ and the corresponding derivative norm of the test. For $r\ge h$ the first two estimates use Young's inequality. In the third estimate transfer the derivative to $A_r$. Its two jumps and integrated absolute slope give bounded total variation independently of $r$. Using only $Cr/h$ here would give a divergent large-radius integral.
+
+\sub{Summing over all source radii}
+For $S_0,\ud S_1,S_2$ use respectively the first, third and second lines. Suppressing constants, integration from zero instead of $a$ for the near piece gives
+\[
+\begin{array}{ll}
+ S_0:& h^{-\ell}\int_0^h r^{\ell-2}\dd r+\int_h^\infty r^{-2}\dd r
+                    =(1+1/(\ell-1))/h,\\[3pt]
+ \ud S_1:&h^{-\ell-1}\int_0^h r^{\ell-1}\dd r+\int_h^\infty r^{-2}\dd r
+                    =(1+1/\ell)/h,\\[3pt]
+ S_2:&h^{-\ell-1/2}\int_0^h r^{\ell-1}\dd r+\int_h^\infty r^{-3/2}\dd r
+                    =(2+1/\ell)/\sqrt h.
+\end{array}
+\]
+The last line multiplies $\norm{\nu}_2$. Hence
+\[
+        \sup_t |(\rho_h*m_b)(t)|\le C_b(h^{-1}+h^{-1/2}\norm\nu_2).
+\]
+All constants here may depend on the profile bounds for this solution.
+
+\subsection{A pointwise endpoint with no settling rate}\label{endpoint}
+Put $e(t)=\norm{\nu}_{L^2(t,\infty)}$. Integrating the Bondi equation across any subinterval of $[t,t+h]$ and moving both angular derivatives onto $b$ gives
+\[
+ |m_b(t)-(\rho_h*m_b)(t)|
+ \le \tfrac14\avg{|\D b|^2}^{1/2}\sqrt h\,e(t)+\tfrac18\norm b_\infty e(t)^2 .
+\]
+The linear term is important even for tiny energy. Combine with the preceding page.
+\key{\textbf{Angular estimate for an exact solution.} For every $h\ge a$,
+\[
+ |m_b(t)|\le C_b\left(h^{-1}+h^{-1/2}\norm\nu_2\right)
+             +c_b\left(\sqrt h\,e(t)+e(t)^2\right).
+\]
+At fixed amplitude, finite radiated energy implies $e(t)\to0$. First let $t\to\infty$ at fixed $h$, then $h\to\infty$. It follows that $m_b(+\infty)=0$ for every fixed $\ell\ge2$ in the initial rest frame.}
+This gives an endpoint even for fields with no assumed pointwise decay in the source region. The proof only needs the nonspherical exterior, a vacuum tube and the retarded source split. A permanent spherical mass and permanent electric shear are permitted. In the case of a vanishing news tail after a finite time, the angular mass must already be zero then.
+
+\sub{Which uniformity did we get?}
+For every run satisfying the hypotheses the limiting mass harmonic is exactly zero. The supremum over amplitudes of that endpoint divided by $\eps^2$ is therefore zero, even when the constants in the finite-time bound grow with decreasing amplitude. The reverse ordering $\lim_{t\to\infty}\lim_{\eps\to0}$ must still be checked.
+
+A freely escaping massive fragment need not stay within a common vacuum tube. A boosted final object also violates confinement in the initial rest frame. The calculation cannot be used to discard ordinary memory from such sources. The conserved total mass alone would give no analogous angular conclusion.
+
+\subsection{Differentiating first}\label{reverse}
+For the small-amplitude-first calculation the relevant mass term is $[m_b]_{12}$, governed on finite intervals by
+\[
+ \ud [m_b]_{12}
+   =\tfrac14\avg{\D^{AB} b\,[N_{AB}]_{12}}
+                 -\tfrac14\avg{b\,n_1:n_2}.
+\]
+Finite first-order energy controls the second term. It does not bound the first. Here are two sufficient ways to complete this part of the argument.
+
+\sub{A time-domain criterion}
+Assume bounded spatial profiles as on section \ref{profiles} for the first two variations, including the mixed one, and retarded data. Require
+\[
+ p(t)=\avg{\D^{AB} b\,[N_{AB}]_{12}}\in L^2_t .
+\]
+If only this one projected news component is controlled, test the mixed equations about the spherical background directly in the selected harmonic. In a product of an undifferentiated background and a mixed field, only that harmonic of the mixed field contributes. The background is static, and its angular metric is round. In the bilinear forcing the time derivative terms involve the two first fields with at most one time derivative, apart from exterior total derivatives. Thus the split on section \ref{split} holds with $\nu$ replaced by a constant multiple of
+\[
+              |p|+\avg{|n_1|^2}^{1/2}+\avg{|n_2|^2}^{1/2}.
+\]
+More explicitly, differentiate the determinant and radial equations before estimating them. In $P$ the mixed trace comes from products of first fields. The trace-free transport term linear in the mixed field has spherical coefficients. The projected limit of $P$ is the electric projection of the mixed news, fixed by $p$. All remaining terms are products of known orders with the bounds on section \ref{profiles}. One can instead impose the source split on the mixed equation directly.
+
+The averaging proof is now unchanged. The oscillation over $[t,t+h]$ costs at most
+\[
+ \tfrac14\sqrt h\,\norm p_{L^2(t,\infty)}
+       +\tfrac14\norm b_\infty\norm{n_1}_{L^2(t,\infty)}\norm{n_2}_{L^2(t,\infty)}
+\]
+with spherical averaging in the norms. Taking the two time limits proves $[m_b(t)]_{12}\to0$. No derivative of an infinite-time limit has been used.
+
+\subsection{A frequency test at a single sphere}\label{reverse2}
+The preceding report, \emph{Memory without settling}, Part IV, from the low-frequency endpoint experiment through the far-limit calculation, gives another sufficient criterion. This version uses the mixed Schwarzschild master field, retaining $M$ in the operator. Its far limit is again $8[m_b]_{12}/(L\mu_\ell)$. Denote the tortoise radius by $x$, its inner tube by $a$, the potential by $V_\ell$ and the source in $u=t-x$ by $S_{\rm ret}$.
+
+Assume a retarded perturbation with
+\[
+ g=\partial_t Z(\cdot,a)\in L^2,\qquad
+ \norm{S_{\rm ret}(\cdot,y)}_1+\norm{S_{\rm ret}(\cdot,y)}_2
+                                      \le C(1+y)^{-2}.
+\]
+Let $X$ be outgoing of unit amplitude and $Y(a)=0,Y'(a)=1$ for the homogeneous radial equation. The outgoing Fourier coefficient at infinity is
+\[
+ A_\infty=\frac{\widehat g}{-i\omega X(a)}
+            +\int_a^\infty\frac{Y(y)}{X(a)}
+                           e^{i\omega y}\widehat S_{\rm ret}(\omega,y)\dd y .
+\]
+For clarity, the exterior estimates used here are $|X(a)|\asymp k^{-\ell}$ at $k=|\omega|\to0$ and
+\[
+ |Y(y)/X(a)|\lesssim \min(k^\ell(1+y)^{\ell+1},1/k)
+\]
+at low frequency. They follow by comparison to the growing and decaying static solutions out to $y\sim1/k$ and the outgoing Volterra estimate beyond. Splitting there gives an $O(1)$ source term at zero, and the boundary term is $O(k^{\ell-1}|\widehat g|)$. For $k$ bounded away from zero the Wronskian excludes real outgoing Dirichlet zeros, and the large-$k$ integral equation gives $|1/X(a)|+k|Y(y)/X(a)|\le C$. Thus $\omega A_\infty$ is square integrable there and $A_\infty\in L^1$ globally. Retarded matching fixes the integration constant from the past. Fourier inversion gives zero future endpoint.
+
+For regular band packets, one may instead use a bounded tube row for the differentiated mixed field, with nonzero determinant against the static decaying solution. The quadratic source is band limited. The particular solution's derivative at the tube is $O(k)$, by integrating $k|X(y)/X(a)|\,O((1+y)^{-2})$. The row then gives bounded $\widehat g$ near zero. These are linear transmission tests. Their validity for a specific free boundary must be checked.
+
+
+\section{Interchanging the limits and testing the result}
+\subsection{Proof of the two-limit statement}\label{join}
+Assume the conditions of section \ref{theorem}. Fix the command profiles, including any delay or frequency scale, throughout this argument. For each sign pair set $z_{\eps s}=N_{\eps s}/\eps$. Local strong convergence and the initial condition give
+\[
+ \rad(n_s)\le\liminf_{\eps\to0}\rad(z_{\eps s})
+     \le\limsup_{\eps\to0}\rad(z_{\eps s})\le W_s .
+\]
+Subtracting the integral through $U$ proves the tail inequality. When $W_s=\rad(n_s)$, split the difference of fields into the finite part and two tails. The inequality gives a vanishing upper bound for the tails as $U\to\infty$. Equivalently weak convergence plus convergence of the norms gives
+\[
+                       z_{\eps s}\longrightarrow n_s\quad\text{in }L^2(\R\times S^2).
+\]
+Cauchy--Schwarz on the difference of squares now yields a conclusion uniform in \emph{all} cuts for the flux,
+\[
+ \sup_u\left|\der_\eps F_b(u)-[F_b(u)]_{12}\right|
+ \le\frac{\norm b_\infty}{4}\sum_s\rad(z_{\eps s}-n_s)^{1/2}
+                  \big(\rad(z_{\eps s})^{1/2}+\rad(n_s)^{1/2}\big)\longrightarrow0 .
+\]
+
+\tagg{Time first}For each exact run section \ref{endpoint} gives $m_b(\infty)=0$. Thus the limiting displacement equals the limiting flux before taking a difference quotient. Apply the uniform flux convergence.
+
+\tagg{Amplitude first}Through each fixed cut the derivative is given by section \ref{obs} plus $[m_b]_{12}$. The independent perturbative endpoint test on section \ref{reverse} or \ref{reverse2} removes this term as the cut recedes.
+
+\key{Both iterated limits equal $\tfrac14\int_\R\avg{b\,n_1:n_2}\dd u$. If a deficit remains, keep the finite part of each flux, then bound the normalized future integral by $\norm b_\infty$ times its total normalized energy there. Letting $U\to\infty$ leaves at most $\norm b_\infty\sum_s\defi_s/4$ in absolute error. In that case the time-first procedure need not even have a unique amplitude limit.}
+
+\subsection{What survives in the quartic channel?}\label{quartic}
+Use the earlier orientations and the specific degree-four harmonic
+\[
+ A=\diag(-1,-1,2)/\sqrt6,\quad B=\diag(1,-1,0)/\sqrt2,\qquad
+ b_4=\tfrac{735\sqrt3}{16}(Z^2-\tfrac17)(X^2-Y^2)
+\]
+for direction $(X,Y,Z)$. Contraction gives $P_A:P_B=\sqrt3(1+Z^2)(X^2-Y^2)$, $\avg{b_4P_A:P_B}=1$ and $\norm{b_4}_\infty=135\sqrt3/16$. In this normalization $H_{b_4}=45\avg{b_4\Phi}$. In the case of work exhaustion denote the common limit of section \ref{join} by $\J(g,h)$. It is
+\[
+ \J(g,h)=\tfrac14\int\omega^6|\mathcal T|^2
+                 \overline{\widehat g}\widehat h\,\frac{\dd\omega}{2\pi}.
+\]
+The coefficient calculation uses the transfer input of the preceding elastic report, under regular static matching, nonzero static gain $Q_*$ and no additional internal threshold logarithm. In the real-frequency convention it reads
+\[
+ \frac{|\mathcal T|^2}{Q_*^2}=1+2\pi M|\omega|
+      -\frac{428}{105}M^2\omega^2\log(|\omega|R)+d\omega^2+o(\omega^2).
+\]
+The underlying scattering and multipole context is given by \rr{13,14}. This report tests passage to exact endpoints for that input. It does not rederive the transfer.
+
+\sub{The packet experiment}
+Take a real even smooth $F$ supported inside $1<|\xi|<2$, nonzero on an interval. With $\dd\sigma=\xi^6 F^2\dd\xi/(2\pi)$, let $r_\sigma$ be the orthogonal residual of $\xi^2\log|\xi|$ against $1,|\xi|,\xi^2$. Its norm is positive since its third derivative on a positive interval is nonzero. Choose $\widehat g=T F(T\omega)$, $\widehat h=T F(T\omega)r_\sigma(T\omega)$. Rescaling gives $T^{-5}$, and orthogonality removes the constant, cusp, analytic term and logarithm of the scale. Hence
+\[
+ \boxed{\displaystyle \lim_{T\to\infty} T^7\J(g,h)
+        =-\frac{107}{105}M^2 Q_*^2\norm{r_\sigma}_{L^2(\dd\sigma)}^2.}
+\]
+Here quartic counts $M^2QQ$ in the gravitational expansion. The measured coefficient is second order in the two deformation amplitudes.
+
+\subsection{The original disjoint commands}\label{delay}
+For a real smooth compact $p$ of integral $p_0\ne0$ pair $g=p$ with
+\[
+ h_{\phi,D}(u)=\int_1^2\phi(x)p(u-Dx)\dd x,\qquad
+ m_j(\phi)=\int_1^2 x^{-j}\phi(x)\dd x,\qquad \phi\in C_c^\infty(1,2).
+\]
+The two commands are disjoint at large $D$. With work exhaustion and both angular tests at each fixed $D$, the full endpoint has the expansion
+\[
+ \J(p,h_{\phi,D})=Q_*^2p_0^2
+ \left(\frac{2520M}{D^8}m_8(\phi)
+       +\frac{20544M^2}{D^9}m_9(\phi)\right)+o(D^{-9}) .
+\]
+Indeed the inverse transform of $|\omega|^\alpha$ at positive lag $s$ is $\Gamma(\alpha+1)\cos(\pi(\alpha+1)/2)/(\pi s^{\alpha+1})$ by exponential regularization. At $\alpha=7$ this gives $5040/(\pi s^8)$. Differentiation at $\alpha=8$ gives $-20160/s^9$. Polynomial terms have support at zero lag. The smooth delay weight allows the low-frequency expansion by rescaling, since its transform decreases rapidly and the full news power is integrable.
+
+Take a nonzero nonnegative $\chi\in C_c^\infty(1,2)$ and $\psi=x\chi'-7\chi$. Integration by parts gives $m_j(\psi)=(j-8)m_j(\chi)$. Thus
+\[
+ \boxed{\displaystyle
+ \lim_{D\to\infty}\frac{D\,m_8(\chi)}{8M m_9(\chi)}
+       \frac{\J(p,h_{\psi,D})}{\J(p,h_{\chi,D})}=\frac{107}{105}.}
+\]
+This formula concerns the full endpoint. A finite observation window has its own correction as derived in the preceding report. The sign difference from section \ref{quartic} comes from the lag transform.
+
+\key{For an unfiltered pulse with an unknown reservoir, $135\sqrt3\sum_s\defi_s/64$ is an upper bound on the possible absolute endpoint error under the angular hypotheses. A bound smaller than the predicted signal protects its sign at fixed $D$. Recovering the calibrated numerator requires an error $o(D^{-9})$. A fixed fractional bound on emitted energy would be insufficient.}
+
+\subsection{When can time and amplitude vary together?}\label{joint}
+The two iterated limits allow the time taken to reach the endpoint to depend arbitrarily on amplitude. A joint limit would apply to every path $\eps\to0$, $t\to\infty$. Under the strong flux convergence of section \ref{join}, its remaining necessary and sufficient condition is
+\[
+      \lim_{U\to\infty}\limsup_{\eps\to0}
+              \sup_{t\ge U}|\der_\eps m_b(t)|=0 .
+\]
+One cannot prove this by dividing the estimate on section \ref{endpoint} by $\eps^2$. Its linear oscillation term would cost a factor of order $1/|\eps|$ even for first-order radiation with a small normalized tail.
+
+\sub{A sufficient bound on the centered equation}
+Suppose the cutoff can be chosen on one fixed tube and the \emph{centered} source $\der_\eps S$ has the split of section \ref{split} with uniform constants and an envelope $\nu_{\eps,*}$ bounded in $L^2$ uniformly as $\eps\to0$. Put
+\[
+ p_\eps=\avg{\D^{AB} b\,\der_\eps N_{AB}},\qquad
+ a_\eps(t)=\norm{p_\eps}_{L^2(t,\infty)},\quad
+ d_\eps(t)=\tfrac14\sum_s\rad(z_{\eps s};[t,\infty)).
+\]
+Require $\lim_{U\to\infty}\limsup_{\eps\to0}a_\eps(U)=0$. The averaged estimate and the integrated centered Bondi constraint then give for $h\ge\max(1,a)$
+\[
+ \sup_{v\ge t}|\der_\eps m_b(v)|\le
+        C_b h^{-1/2}+c_b\sqrt h\,a_\eps(t)+\norm b_\infty d_\eps(t).
+\]
+First take $\limsup_{\eps\to0}$, then send $t$ to infinity at fixed $h$, and finally increase $h$. This proves the joint condition. For small positive $a_\eps(t)$ the choice $h=1/a_\eps(t)$ yields an error of order $\sqrt{a_\eps(t)}+d_\eps(t)$.
+
+\key{This stronger test requires control after the cancellation between the four runs. Four separate estimates on the first-order news do not imply it. No assertion of simultaneous convergence in the pulse delay $D$ or scale $T$ is made.}
+
+\subsection{A delayed excursion with both endpoints zero}\label{example}
+A counterexample at the level of the Bondi balance makes the quantifiers visible. Use the degree-four test on section \ref{quartic}. Put
+\[
+ T_{AB}=\D_{AB} b_4/(45\avg{b_4^2}),\qquad
+ \tfrac14\avg{b_4 D^AD^BT_{AB}}=1 .
+\]
+Let $f$ be a real smooth bump supported in $(-1,1)$ with $f(0)=1$. For nonzero $(\lambda,\mu)$ near zero prescribe shear
+\[
+ C_{AB}=\lambda\mu\, f(u-\tau) T_{AB},\qquad
+ \tau=1/(\lambda^2+\mu^2),
+\]
+and zero shear at the origin in parameter space. Integrate the mass equation from initial rest. On every bounded time interval the family vanishes for all sufficiently small parameters. The normalized radiated energy on the four rays is $O(\eps^2)$ and tends to zero, so the strong first-order test holds with zero first response.
+
+The exchange $X\leftrightarrow Y$ changes the sign of $b_4$ and leaves $T:T$ invariant. Therefore $\avg{b_4 T:T}=0$ and $F_{b_4}=0$ exactly. The projected mass and displacement are equal at every cut. It follows that
+\[
+ \der_\eps m_{b_4}(u)=\der_\eps H_{b_4}(u)
+           =f\big(u-1/(2\eps^2)\big).
+\]
+Both iterated limits are zero. Along $u=1/(2\eps^2)$ the value is one. The centered projected news has a fixed nonzero tail norm along an appropriate sequence.
+
+\sub{If all higher mass harmonics must vanish at the end}
+One can append a later, disjoint transition in electric shear of size $O(\lambda^2\mu^2)$. Let $B$ be the angular energy density already radiated and $\Pi$ remove degrees zero and one. For a smooth step with derivative of squared norm $c$, solve for its potential $v$ on degrees $\ell\ge2$,
+\[
+ \tfrac18 D^2(D^2+2)v=\Pi(B+c|\D v|^2/8).
+\]
+The linear operator is invertible there. The implicit function theorem from $H^{s+4}$ to $H^s$ for $s>1$ gives the small solution. Reflection symmetry keeps $v$ even under exchange of $X,Y$. The selected projection remains unchanged.
+
+This is a counterexample to a deduction from energy and endpoint information alone. No claim is made that an Einstein--elastic solution realizes these data.
+
+
+\subsection{What can one certify on a finite cut?}\label{finite}
+There is a useful one-sided test even without a spectral decomposition of the star. Assume the slice and exact angular conditions. Let
+\[
+ E^{\rm cap}_{\eps s}=-\int_B I_{\eps s}(\infty)\dd V_*+
+                         C\rho\norm{I_{\eps s}(\infty)/\rho}_2^2
+\]
+be the work bound from section \ref{annuli}. For a compact drive the frozen clock can be read on a finite slice. At any cut $U$ define the remaining normalized budget
+\[
+ R_{\eps s}(U)=
+ \frac{E^{\rm cap}_{\eps s}-\rad(N_{\eps s};(-\infty,U])}{\eps^2}\ge0.
+\]
+Each remaining angular flux is bounded by the corresponding energy times $\norm b_\infty$. Using the endpoint already proved,
+\[
+ \left|\der_\eps H_b(\infty)-
+       \big(\der_\eps H_b(U)-\der_\eps m_b(U)\big)\right|
+ \le\frac{\norm b_\infty}{4}\sum_s R_{\eps s}(U) .
+\]
+The expression in parentheses equals the measured integrated flux. If the interval given by this bound excludes zero, the sign at the exact endpoint is fixed. For a numerical certificate one would need an explicit upper choice of $C$ and errors on the measured quantities. The slice proof gives existence of $C$, without a numerical calibration.
+
+\sub{A limiting version with no unknown constant}
+For fixed $U$ the clock correction divided by $\eps^2$ is $O(\eps^2)$, so
+\[
+ \lim_{\eps\to0}R_{\eps s}(U)=W_s-\rad(n_s;(-\infty,U]).
+\]
+Thus one may bound the possible time-first result using a finite amount of linear radiation data and the supplied work. The resulting intervals shrink in width as $U$ increases. Taking their limiting width gives the deficit test on section \ref{join}. Equality of work and radiation is sufficient for every bounded angular weight. A specific signed weight may be insensitive to some of the missing energy.
+
+\key{For the physical experiment the crucial comparison is with the small, isolated degree-four coefficient. Certifying that most of the star's radiated energy has already departed can still leave the sign of that coefficient undetermined.}
+
+\section{Verification, open steps and sources}
+\subsection{What is proved and what is still missing}\label{audit}
+\sub{What the estimates establish}
+The proof supplies a nonspherical lower energy bound in a weak gravitational regime. It allows finite material distortion on the causal branch. Its large-radius weight recovers the precise radiated energy on fixed retarded intervals. The second proof uses the cancellations in a vacuum exterior to remove the angular mass at the endpoint. Together with linear work exhaustion and a separate perturbation endpoint they suffice for the two iterated limits. The low-frequency logarithm then contributes to permanent electric displacement.
+
+\sub{Three open steps for the specified solid}
+\tagg{Global geometry}Construct the late maximal slices and transverse chart with the required small metric and null matching. Establish regular embedded causal motion and enough control in the intervening spacetime for an exterior vacuum tube. The energy controls a first spatial derivative in $L^2$. In three dimensions this does not control the supremum of the metric or rule out concentration.
+
+\tagg{Exterior propagation}Deduce the spatial profile estimates of section \ref{profiles}, or the weaker retarded split on section \ref{split}, from global data of the material evolution. A smooth Bondi expansion separately on each cut is insufficient. For the reverse limit prove the projected mixed bound or verify the forced interior row and source norms on section \ref{reverse2}.
+
+\tagg{Work and mode coupling}For the original compact input, resolve the quadrupolar spectral measure seen by $\mathcal R$. A real mode matters only if the command couples to it. The compact filter of section \ref{filter} needs a verified finite-interval reconstruction. For packets, justify the nonlinear preparation and the uniform bounds used on sections \ref{active}--\ref{active2}.
+
+\key{There is no unconditional interchange theorem here for the specified Einstein--elastic initial data. There is a conditional derivation that separates the unproved global hypotheses from the limiting argument. The absence of an assumed final static state is a genuine weakening, but the spatial control still has to be earned.}
+
+\sub{Reproducibility}
+The companion archive includes this manuscript and symbolic checks of the material and gravitational coefficients, the flat master equation directly from the linearized Einstein tensor, the cone estimates, the angular projections and the two quartic calibrations. Its README distinguishes exact checks from assumptions. None of these programs simulates the global free-boundary evolution.
+
+\subsection{Primary sources and conventions}\label{refs}
+{\footnotesize
+\sub{Gravity, elasticity and energy}
+\bref{1}{https://arxiv.org/pdf/1510.03386}{\'E. \'E. Flanagan and D. A. Nichols. \emph{Conserved charges of the extended Bondi--Metzner--Sachs algebra}. Eqs.~(2.9)--(2.11) and (4.6).}
+\bref{2}{https://doi.org/10.1103/PhysRevLett.67.1486}{D. Christodoulou. \emph{Nonlinear nature of gravitation and gravitational-wave experiments}. Phys. Rev. Lett. 67, 1486 (1991).}
+\bref{3}{https://arxiv.org/pdf/1410.4894}{L. Andersson, T. A. Oliynyk and B. G. Schmidt. \emph{Dynamical compact elastic bodies in general relativity}. Local existence for the passive system.}
+\bref{4}{https://arxiv.org/pdf/gr-qc/0611108}{L. Andersson, R. Beig and B. G. Schmidt. \emph{Static self-gravitating elastic bodies in Einstein gravity}. Static construction at weak coupling.}
+\bref{5}{https://arxiv.org/pdf/gr-qc/0211026}{M. Karlovini and L. Samuelsson. \emph{Elastic stars in general relativity I}. Principal pressure and characteristic speed formulas, particularly Eqs.~(116)--(118).}
+\bref{6}{https://doi.org/10.1007/s41114-018-0016-5}{G. Sch\"afer and P. Jaranowski. \emph{Hamiltonian formulation of general relativity and post-Newtonian dynamics of compact binaries}. Spatial ADM decomposition.}
+\bref{7}{https://doi.org/10.1002/cpa.10048}{G. Friesecke, R. D. James and S. M\"uller. \emph{A theorem on geometric rigidity and the derivation of nonlinear plate theory from three-dimensional elasticity}. Geometric rigidity on a ball.}
+\bref{8}{https://doi.org/10.4064/sm-106-1-77-92}{B. Bojarski and P. Haj{\l}asz. \emph{Pointwise inequalities for Sobolev functions and some applications}. Studia Mathematica 106 (1993), 77--92.}
+\bref{9}{https://arxiv.org/pdf/1201.0463}{S. Hollands and R. M. Wald. \emph{Stability of black holes and black branes}. Eq.~(97) for the news contribution to canonical energy at infinity. No black-hole stability conclusion is invoked.}
+\sub{Exterior propagation and the transfer input}
+\bref{10}{https://arxiv.org/pdf/gr-qc/0502028}{K. Martel and E. Poisson. \emph{Gravitational perturbations of the Schwarzschild spacetime}. Sec.~IV, in particular the sourced master equation (4.27).}
+\bref{11}{https://arxiv.org/pdf/1609.01731}{T. M\"adler and J. Winicour. \emph{Bondi--Sachs formalism}. Eqs.~(24)--(32) for the hypersurface hierarchy and the evolution equation.}
+\bref{12}{https://math.mit.edu/~rbm/Problems4.pdf}{MIT 18.155, Problem Set 4. Statement of the Paley--Wiener--Schwartz theorem for compactly supported distributions.}
+\bref{13}{https://arxiv.org/pdf/1509.04702}{M. Casals and A. C. Ottewill. \emph{High-order tail in Schwarzschild space-time}. Low-frequency scattering context.}
+\bref{14}{https://arxiv.org/pdf/2301.09395}{D. Trestini and L. Blanchet. \emph{Gravitational-wave tails of memory}. Multipolar context for logarithmic interactions.}
+}
+{\footnotesize\color{muted}The prepared model, transfer and delay observable are from the preceding papers \emph{Elastic-source.pdf} and \emph{Memory-without-settling.pdf}. The conditional estimates developed here are research calculations, subject to independent review.}
+\end{document}

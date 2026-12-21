@@ -1,0 +1,22 @@
+
+check_radiation.py
+Coefficients per M: late news 48, polarized flux 1260, mixed memory -5760.
+TT quartic map: rank 15. All 15 sphere averages equal (8/5) A:B.
+Kernels p=4,5,8: all leading minors positive at size 6 and after compression to 4.
+
+check_memory.py
+Mixed coefficient -5760 M. Polarization ranks 4, 4, combined 5.
+Normalized squared singular values of plus: (27,27,16,16)/86.
+
+check_entropy.py
+Rank 1 error strictly between 29915/1000000 and 29916/1000000.
+Rank 2 error strictly between 1039/1000000 and 1040/1000000.
+Temporal entropy strictly between 0.0103645 and 0.0103646 bits.
+Crossing exponent strictly between 1.9522931 and 1.9522932.
+
+check_jacobi.py
+Five-coordinate area equations and null constraint verified.
+Symplectic Lie algebra rank verified as 6 + 4 = 10.
+Distinct free-ray triple product is positive.
+
+All four sets of assertions passed.

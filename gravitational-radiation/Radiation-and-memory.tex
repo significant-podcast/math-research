@@ -1,0 +1,789 @@
+% Self-contained manuscript. Compile with latexmk -pdf or run pdfLaTeX three times.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1.03in,headheight=15pt,headsep=17pt,footskip=30pt]{geometry}
+\usepackage{booktabs,array,enumitem,fancyhdr,xcolor,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{17394F}
+\definecolor{refblue}{HTML}{116068}
+\definecolor{sea}{HTML}{116068}
+\definecolor{copper}{HTML}{9A4325}
+\definecolor{muted}{HTML}{496175}
+\definecolor{pale}{HTML}{EDF5F4}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=refblue,urlcolor=refblue,pdfauthor={David S. Filippi, MD},pdftitle={What gravitational radiation remembers}]{hyperref}
+\usepackage{bookmark}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{ink}\small\scshape Gravitational radiation and memory}
+\fancyhead[R]{\color{ink}\small\scshape David S. Filippi}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\thesection}{\Roman{section}}
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand*\l@section[2]{\addpenalty\@secpenalty
+  \addvspace{.135em plus .06em}
+  \begingroup\@dottedtocline{1}{0em}{2.4em}{#1}{#2}\endgroup}
+\makeatother
+\setlist{leftmargin=*,itemsep=.18em,topsep=.35em}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.3em}
+\raggedbottom
+\allowdisplaybreaks[2]
+\widowpenalty=7000 \clubpenalty=7000
+\renewcommand{\arraystretch}{1.1}
+\newcommand{\sub}[1]{\subsubsection*{#1}}
+\newcommand{\tagg}[1]{\textbf{#1.}\enspace}
+\newcommand{\key}[1]{\par\smallskip\noindent #1\par\smallskip}
+\newcommand{\rr}[1]{\textcolor{refblue}{[#1]}}
+\newcommand{\bref}[3]{\par\hangindent=2.8em\noindent\makebox[2.8em][l]{\rr{#1}}\href{#2}{#3}\par}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}\newcommand{\F}{\mathcal F}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\bk}{\mathcal B}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\tr}{tr}\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\diag}{diag}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Sym}{Sym}\DeclareMathOperator{\Sp}{Sp}
+\DeclareMathOperator{\STF}{STF}\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\sech}{sech}
+\newcommand{\la}{\lambda}
+\title{\bfseries\color{ink} What gravitational radiation remembers}
+\author{David S. Filippi, MD}
+\date{19 December 2026}
+
+\begin{document}
+\maketitle
+\begin{center}
+\large\itshape Christodoulou memory, hereditary tails and arithmetic tensor geometry
+\end{center}
+\noindent\textbf{Abstract}\par\smallskip
+{\small
+\textbf{Question.} How much of an earlier burst does a later burst need in order to predict their joint displacement memory? We work with the asymptotically flat Einstein equations and their retarded expansion around Minkowski spacetime.
+
+\key{\textbf{Two independent calculations give the same answer.} A past and a future variation of the mass quadrupole contribute a mixed radiative quadrupole proportional to
+\[
+ -5760 M\,\STF((AB+BA)/2)
+             \int\!\!\int\frac{g(s)h(t)}{(s+t)^8}\,ds\,dt .
+\]
+Here $s,t$ are positive distances in retarded time from a common cut. The coefficient follows both from projecting the scattered flux and from the complete separated-pulse term of the published 4PN tail-of-memory formula.}
+
+\tagg{Exact prediction}Every nonzero past envelope is distinguishable by some later envelope at this order. No finite-dimensional continuous source summary suffices for all continuations. This does not allow a detector to reconstruct the source of a single event.
+
+\tagg{Approximate prediction}For $[a,2a]$ and its reflection, two temporal modes leave a relative Hilbert--Schmidt error between $0.001039$ and $0.001040$ in $L^2$ quadrupole coordinates. The arithmetic correlation theorem gives a sharp lower bound for two competing factorizations. Sections \ref{energy}--\ref{octaves} compare energy and logarithmic weighting.
+
+\tagg{Detector check}The final expansion of an initially comoving ball measures Bondi flux in a vacuum limit. Its volume records the timing of the flux. Exact plane waves give a separate test of the distinction between detector state and hereditary radiation.
+\par}
+\begingroup\small
+\tableofcontents
+\endgroup
+\clearpage
+
+\section[The nonlinear memory and its open tensor]{The nonlinear memory and its open tensor\protect\footnotemark}
+\footnotetext{I wrote this paper in collaboration with ChatGPT (OpenAI). The collaboration included developing and checking mathematical arguments, reviewing the literature, running computational checks, and drafting the manuscript. I take sole responsibility for the paper. This disclosure follows Tomlinson, Torrance and Black, \href{https://arxiv.org/abs/2305.03722}{arXiv:2305.03722}, p.~2, n.~1.}
+\subsection{Which memory is being tested?}\label{memory}
+Christodoulou's effect is a contribution to permanent displacement from the energy carried by the radiation itself \rr{9,10}. Work in ordinary asymptotically flat GR. For perturbation theory expand the gravitational field around $\eta_{\mu\nu}$ using the retarded multipolar post-Minkowskian construction \rr{11,12}. The field generated by the source includes its monopole. The flat four-dimensional retarded Green function by itself has no interior tail. In this expansion a later interaction of the outgoing field with the long-range gravitational field produces one. Holding the physical metric exactly Minkowski would remove the interaction altogether.
+
+Write $N_{AB}$ for the Bondi news, $\F=\tfrac18\int N:N\,du$ for its accumulated flux in the mass-aspect convention, and $\bk$ for the polarized flux. We use $G=c=1$.
+\sub{An angular operator that makes the distinction testable}
+Set $\mathcal D_{AB}=D_AD_B-\tfrac12 q_{AB}D^2$, with $q$ the unit-sphere metric. For a scalar $f$ define
+\[
+ \mathcal M f=8\mathcal D\,[D^2(D^2+2)]^{-1}\Pi_{\ge2}f .
+\]
+Since $D^AD^B\mathcal D_{AB}=\tfrac12D^2(D^2+2)$, the gravitational null part of the electric shear change is $\mathcal M\F$. The ordinary mass-aspect change and any matter flux enter separately. No magnetic shear has been recovered from this equation. We compare the same physical cuts, transporting the Bondi frame, source axes and detector dyad together. Changing the cuts is a different experiment.
+
+\sub{The full news expansion}
+Let $N_j$ denote symmetric $j$-linear coefficients of the news in specified radiative inputs about a no-news background. Use the convention $N(f)=\sum_{j\ge1}N_j(f,\ldots,f)$. The normalized polarization of order $n$ of the null memory is
+\[
+ \sum_{j=1}^{n-1}\binom{n}{j}^{-1}
+ \sum_{|I|=j}\mathcal M\bk\big(N_j(f_I),N_{n-j}(f_{I^c})\big).
+\]
+Only the displayed partitions occur. On a time grid each retarded integral is a lower triangular matrix on sample or cell indices. Multiplication at a common retarded time contracts the two operands with the same time index. The final integral contracts it with the measure. This gives a recurrence for the readout once $N_j$ are supplied.
+
+For $L^2(du\,d\Omega)$ news, $\norm{\bk(X,Y)}_{L^1(d\Omega)}\le\norm X_2\norm Y_2/8$. Thus absolute convergence of a news expansion in this norm suffices for its flux Cauchy product. This estimate establishes continuity under strong refinement. The price of the resulting tensor cannot supply the missing convergence of the Einstein iteration.
+
+
+\subsection{What counts as a retained distinction}\label{scope}
+Fix the type of a cut, including the frames or their transformation rules. For a prefix $h$ and a legal continuation $k$, let $M(k,h)$ be a specified scalar evaluation. Include all allowed preparations and final tests among the contexts. Two prefixes are equivalent when replacing one by the other changes no such evaluation and preserves the set of legal contexts.
+
+\sub{The operational test}
+If the contexts include all typed pre- and post-compositions, replacement is a congruence. Indeed, a test of the glued prefix is already a test of the original prefix with the extra factors attached. For only right contexts this proves only right stability. We use two-sided contexts or explicit equalities of induced maps below. Reassociation, inverse frame changes at a seam and product-preserving subdivisions are harmless. Refinements that expose a new outcome or alter the dynamics require a new test.
+
+Any linear factorization $M(k,h)=b(k)^{\mathsf T}a(h)$ through $d$ coordinates has every finite matrix of responses of rank at most $d$. Conversely the span of the functions $M(\cdot,h)$ is a minimal linear state space for these evaluations. A rank larger than one excludes a single common intermediate line, even if arbitrary row and column scales are allowed. Distinct columns alone refute a claim of identical endpoint predictions. A full Cauchy state, a map on all detector preparations, and the state of one detector are different endpoints.
+
+\sub{The placed tensor test}
+Use the compatible logarithmic functionals of OpenAI \rr{1}. At distinct sites $S$, group co-located indices. Let $D_I(q)$ share one $q$-valued index on $I$, and $E_{xy}(q)=D_{\{x,y\}}(q)$. Write $d_{xy}=|x-y|$ and use binary logarithms for resources. Then
+\[
+ W(S)=\sqrt{2\pi}\,\E\max_{x\in S}g\cdot x,\quad
+ H(D_I(q))=W(I)\log_2q,\quad H(T\otimes U)=H(T)+H(U)
+\]
+for standard Gaussian $g$. Restrictions are local linear maps. If a sum of $m$ networks has resource budgets $c_j$ including every nonlocal factor, local contraction and direct sums imply
+\[
+ H(T)\le W(S)\log_2\!\left(\sum_{j=1}^m2^{c_j/W(S)}\right)
+ \le\max_j c_j+W(S)\log_2m .
+\]
+Use the output sites for this sum after bounding each term by compatibility. At two sites $H=d\log_2\rank T$. Nonzero scalar factors disappear. A table of separate experiments is a diagnostic of a proposed factorization. It does not authorize coherent superposition of those experiments.
+
+\tagg{Convention}For distributed tests choose labeled storage points in an auxiliary Euclidean plane, or unit vectors of a specified observer's sky with chord distances. Time order constrains edges separately. Neither assignment is a distance between two spacetime events. All coincident ports cost zero for nonzero tensors.
+
+
+\subsection{The flux tensor with all three legs open}\label{bondi}
+Use $G=c=1$, Bondi gauge, $N_{AB}=\partial_u C_{AB}$. In a fixed frame at future null infinity, the asymptotic balance equation is \rr{4,5}
+\[
+ \partial_u m=\tfrac14 D_AD_BN^{AB}-\tfrac18 N_{AB}N^{AB}-4\pi\mathcal T_{uu}.
+\]
+Here $\mathcal T_{uu}=\lim r^2T_{uu}$. Define the polarization
+\[
+ \bk(X,Y)(\hat n)=\tfrac18\int X_{AB}Y^{AB}du,\qquad
+ \F(N)=\bk(N,N).
+\]
+The mixed coefficient of the square is $2\bk$. The integrated equation reads $D_AD_B\Delta C^{AB}=4\Delta m+4\F+16\pi\int\mathcal T_{uu}du$. Angular inversion on electric parity uses $\tfrac12 D^2(D^2+2)$ on the shear potential. Its degrees zero and one are constraints. In particular a change of total vacuum flux cannot leave both initial and final total Bondi masses fixed.
+
+\sub{Exact finite problem}
+Take $T$ independent real time profiles and both polarizations of tensor harmonics $2\le\ell\le L$. Let $G_{ij}$ be the time Gram matrix and $Y_a$ a real orthonormal tensor basis. Keep scalar tests $Z_c$ through $2L$. The open array is
+\[
+ B_{ia,jb,c}=\tfrac18G_{ij}\int_{S^2} Z_c\,Y_a:Y_b\,d\Omega .
+\]
+This specifies an exact implementation. Orthonormalize in time. In angle, integrate products exactly, for example by longitude Fourier summation with more than $4L$ nodes and Gauss--Legendre quadrature in $\cos\theta$ with $2L+1$ nodes. The integrand is scalar of degree at most $4L$. After the azimuthal average it is a polynomial of that degree or less. No point samples are added to the data.
+
+Write $n=(L+1)^2-4$, $C=(2L+1)^2$, $A=2Tn$. The two input flattenings have rank $A$ by the positive constant test. The output rank is $C$ by the multiplication argument on the next page. If the test is only the monopole, the exact two-port cost is $d_{xy}\log_2 A$.
+
+\sub{A constraint on interpretation}
+Disjoint past and future \emph{news} have zero cross term. For news presented in chronological order, an additive angular accumulator suffices. In fact the entire flux is already determined by the integrated balance if shear, mass and matter flux are supplied. Large rank between two independent input copies does not force temporal memory. A physical cross-cut test needs a mechanism by which earlier and later sources contribute to the \emph{same} outgoing news. Scattering provides one on section \ref{tail}.
+
+
+\subsection{A three-site lower bound for all flux modes}\label{angular}
+Let $x,y$ store the two news inputs and $z$ the scalar test. Put $W=(d_{xy}+d_{yz}+d_{zx})/2$. For the complexified tensor, every compatible Euclidean price satisfies
+\[
+ \boxed{d_{xy}\log_2 A+(W-d_{xy})\log_2 C
+ \ \le H(B)\le\ d_{xy}\log_2(2T)+W\log_2 C.}
+\]
+Real networks obey the same lower bound by complexification. The possible gap is $d_{xy}\log_2(C/n)$, bounded as $L$ grows. For collinear sites the lower bound is exact by sending both outer legs to the middle at their flattening dimensions.
+
+\sub{Proof by balancing a tight support}
+For a three-tensor with local dimensions $d_1,d_2,d_3$, suppose its nonzero triples have injective integer weights on each leg adding to zero and admit a probability distribution uniform on each marginal. These are the tightness and balancing conditions. Tensor it with one wire of size $d_i$ on the two legs opposite $i$ for each $i$. The enlarged support remains tight by large-base coding. Independent uniform wire labels give three uniform marginals of size $D=d_1d_2d_3$. Strassen's tight-support theorem \rr{3} gives diagonal subrank $D^{k-o(k)}$ in $k$ copies. Monotonicity, followed by subtraction of the three wire prices, gives
+\[
+ H\ \ge\ \sum_i(W-d_{jk})\log_2 d_i,\qquad \{i,j,k\}=\{1,2,3\}.
+\]
+The auxiliary wires cancel in an inequality. They are not additional observables.
+
+Complexifying the real trace-free tensor field gives independent spin $+2,-2$ components. On the unit spinor sphere in $\C^2$ these are forms of bidegree $(L+2,L-2)$ and its reverse in spinor and conjugate spinor \rr{6}. Indeed each spin harmonic is a Wigner matrix coefficient of bidegree $(\ell+2,\ell-2)$ up to sign convention. Raise both degrees by multiplying by powers of the unit squared norm. Independence and the dimension $n$ give equality. Scalar output has bidegree $(2L,2L)$.
+
+In monomials the support is $(i,a),(i,b),a+b$, with $i$ a time and helicity label. The two-coordinate exponent rectangles are complementary. Every output occurs. Encode $a,b,-(a+b)$ in a large base with opposite higher digits for $i$ on the inputs. For each coordinate independently draw $p$ uniformly on $[0,1]$, then draw conditionally independent binomials of degrees $m$ and $2L-m$ at that $p$. Each count and their sum is uniform on its own range by beta integration. Choose $i$ uniformly. This proves the lower bound. For the upper bound evaluate both fields at $C$ unisolvent scalar interpolation sites, contract $2T$ components per site and interpolate. This is a restriction of $D_{xyz}(C)\otimes E_{xy}(2T)$.
+
+
+
+\subsection{Shared data, independent wires}\label{shared}
+\sub{A restriction with an exact answer}
+Choose $n$ directions on which evaluation of a single complex spin-2 section of bandlimit $L$ is invertible. Greedily choose a direction where a remaining nonzero section does not vanish. In real coordinates this gives two independent polarization values per direction. The degree-$2L$ scalar reproducing kernels at the same directions are permitted output tests. After time whitening and local frame choices the restriction is
+\[
+ \tfrac18\sum_{a=1}^n\sum_{i=1}^{2T}X_{ai}Y_{ai}Z_a
+ \quad\sim\quad D_{xyz}(n)\otimes E_{xy}(2T).
+\]
+It costs exactly $W\log_2 n+d_{xy}\log_2(2T)$. Changing the spin dyad rotates the two components together. For tests restricted to degrees $\ge2$, choose four of the directions affinely independent, possible by an arbitrarily small perturbation. Subtract combinations of their evaluation tests to annihilate degrees zero and one. Set the first input to zero there. This yields the same construction with $n-4$ directions, preserved by invertible electric memory multipliers.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,thick,draw=sea,font=\sffamily\small]
+\foreach \i in {0,8}{
+\coordinate (x) at (\i,0);\coordinate (y) at (\i+3.1,0);\coordinate (z) at (\i+1.55,1.8);
+\ifnum\i=0
+\draw[sea] (x)--(\i+1.55,.62)--(y) (\i+1.55,.62)--(z);
+\node[fill=sea,text=white,inner sep=2.3pt] at (\i+1.55,.62) {$a$};
+\else
+\draw[sea] (x)--node[below] {$i$}(y)--node[right] {$j$}(z)--node[left] {$k$}(x);
+\fi
+\foreach \p/\ang in {x/180,y/0,z/90}{\fill[ink] (\p) circle (2pt) node[anchor=\ang+180,inner sep=4pt] {$\p$};}
+}
+\node[ink] at (1.55,-.78) {One shared index};
+\node[ink] at (9.55,-.78) {Three independent indices};
+\end{tikzpicture}
+\end{center}
+{\small\color{muted}The center on the left denotes index equality. It carries no geometric location. For equal alphabet sizes the two costs are in ratio $1:2$ on any nondegenerate triangle.}
+
+\sub{A test that the three individual cut capacities miss}
+Take $L=2$, $T=2$ and an equilateral triangle of side one. The full ranks are $(20,20,25)$. Consider a proposed decomposition into three single-wire terms of sizes $8,13,13$ on $xy,xz,yz$, each with a fixed third factor. Summed cut capacities are $(22,22,27)$. Yet
+\[
+ 8^{2/3}+2\cdot13^{2/3}<16<(20^2\cdot25)^{1/3}
+\]
+violates the spectral sum inequality on section \ref{angular}. This rules out that compression. The terms are candidates for a mathematical decomposition only. If the fields and readout are already stored locally by direction, pointwise multiplication itself needs no intersite wire.
+
+
+\section{The separated-pulse calculation and its analytic range}
+\subsection{Two pulses interrogate the same history}\label{tail}
+Let $M>0$ be the stationary mass monopole. Vary a canonical STF quadrupole by
+\[
+ Q(u)=A\,g(-u)+B\,h(u),\qquad
+ g,h\in C_c^\infty(a,b),\quad 0<a<b.
+\]
+The letters $A,B$ denote constant real trace-free symmetric three-matrices. All source jets vanish near the central cut. These are independent directions in the radiative multipole functional. No assumption says that a prescribed isolated binary can produce every such input.
+
+In geometrized units the first monopole-scattering term in the radiative quadrupole is \rr{12}, Eq.\ (6.10),
+\[
+ U=Q''+2M\int_0^\infty Q^{(4)}(u-\tau)
+       [\ln(\tau/(2b_0))+11/12]\,d\tau+\cdots.
+\]
+For positive $t$ the past pulse gives
+\[
+ U_-^{\rm tail}(t)=-12M A\!\int_a^b\frac{g(s)}{(s+t)^4}ds,\qquad
+ \dot U_-^{\rm tail}(t)=48M A\!\int_a^b\frac{g(s)}{(s+t)^5}ds .
+\]
+Four integrations by parts remove the length scale and constant because the supports are separated. With $P_A=2\Pi^{\rm TT}_{\hat n} A$ the quadrupolar news is obtained by applying this angular map to $\dot U$. The only contribution linear in $M$ to the polarized cross flux in this sector is past tail times future direct news. Retardation kills the reverse term. Integrating $h'''(t)$ by parts gives a factor $5\cdot6\cdot7$.
+\key{\[
+ \bk_{-+}^{[M]}(\hat n)=1260M\,(P_A:P_B)(\hat n)\,K_8(g,h),\quad
+ K_p(g,h)=\int_a^b\!\!\int_a^b\frac{g(s)h(t)}{(s+t)^p}ds\,dt .
+\]
+The superscript includes $M$. The mixed difference of the physical square is twice the displayed polarization.}
+At finite resolution, with basis $\phi_i$ and quadrature nodes $s_\alpha$, use entries\[
+\sum_{\alpha\beta} w_\alpha w_\beta \phi_i(s_\alpha)\phi_j(s_\beta)/(s_\alpha+s_\beta)^8.
+\] This construction is a restriction of the retarded integral, with a prescribed time order. Constant or polynomial quadrature moments can be integrated instead. The kernel is smooth on this rectangle. Convergent positive quadratures preserve any fixed nonzero minor on sufficiently fine meshes.
+
+
+\subsection{The 4PN calculation closes the loop}\label{fourpn}
+The direct angular computation gives
+\[
+ P_A:P_B=4\left[\tr(AB)-2(A\hat n)\cdot(B\hat n)
+              +\tfrac12(\hat n A\hat n)(\hat n B\hat n)\right].
+\]
+Its mean is $\tfrac85 A:B$. Its degree-two part is $-\tfrac{48}{7}\hat n\,C\,\hat n$ where $C=\STF((AB+BA)/2)$. To check, homogenize the bracket to degree four with powers of $r^2=x\cdot x$. In $q=H_4+r^2H_2+r^4H_0$ one has $H_0=\Delta^2 q/120$ and $H_2=(\Delta q-20r^2H_0)/14$. These give the stated mean and degree-two coefficient. Since $\mathcal D(\hat n C\hat n)=P_C$,
+\[
+ \left[\mathcal M(2\bk_{-+}^{[M]})\right]_{\ell=2}
+    =2\cdot1260M\cdot\frac{8}{24}\cdot\frac{-48}{7}\,P_C K_8
+    =-5760M\,P_C K_8 .
+\]
+The signal survives removal of the two lowest degrees. With $A=B=\diag(-1/2,-1/2,1)$, $C=A/2\ne0$.
+
+\sub{Independent evaluation of the radiative moment}
+Take the full $M\times Q\times Q$ expression of Trestini and Blanchet \rr{12}, Eq.\ (6.6c), at $u>b$. Subtract the two individual outputs from the joint output. Every single-time product has zero mixed part by disjoint supports. Terms with an instantaneous endpoint factor vanish. Of the two possible orders in the nested term only one survives. It is
+\[
+ \frac{8M}{7}C\int_a^b\!\int_a^b h^{(4)}(t)g^{(4)}(s)
+          \left[\ln\frac{s+t}{2r_0}-\frac{1613}{270}\right]ds\,dt .
+\]
+Eight integrations by parts produce $-7!/(s+t)^8$, so the mixed radiative moment is exactly $-5760M C K_8$. Applying the TT map reproduces the first calculation, including its sign. The constants and both arbitrary length scales have disappeared.
+
+\key{The two routes agree for the entire separated-pulse mixed term in this specified cubic quadrupole sector. The coefficient is an analytic check on the physical identification. Tensor price cannot distinguish it from any other nonzero coefficient.}
+The cited paper already relates the nested term to tail-corrected memory in Eqs.\ (6.9)--(6.10). The additional use here is to isolate a common operator on disjoint intervals and determine its exact and approximate information requirements. The 4PN designation is relative to the leading waveform. There is no claim about every interaction at that order.
+
+
+\subsection{Which source summaries fail?}\label{rank}
+\tagg{Theorem}On any fixed separated windows as above, the map from a past quadrupole envelope to all future mixed memory tests is injective for a nonzero angular component. Its linear rank is unbounded under refinement.
+
+For $p>0$ the Laplace representation uses $\mathcal Lg(\lambda)=\int_a^b e^{-\lambda s}g(s)ds$ and reads
+\[
+ K_p(g,h)=\frac1{\Gamma(p)}
+ \int_0^\infty \lambda^{p-1}\mathcal Lg(\lambda)\mathcal Lh(\lambda)d\lambda.
+\]
+Thus $K_p(g,g)>0$ for every real nonzero $g$. A vanishing transform forces every polynomial moment to vanish by analyticity, hence $g=0$. On any $m$ independent smooth profiles the response matrix is positive definite. This gives $d\log_2m$ on a separated two-site placement, with exact linear cut dimension $m$. Adding $k$ fixed linear endpoint conditions still permits such a subspace by starting with $m+k$ profiles and taking a kernel.
+
+\sub{An explicit equal-endpoint experiment}
+Compare $g$ with $-g$. Both vanish with every derivative at the cut. Their self-flux contributions from a linear waveform are equal, including its tail. A common future $h=g$ separates them in the mixed coefficient. If finitely many linear radiative readings at the cut are also required to agree, choose $g$ in their common kernel first. These claims concern the source and stated perturbative readings. The full gravitational data on a Cauchy surface could already contain the distant scattered radiation.
+
+A continuous summary through $d$ real numbers sufficient for all those responses must be injective on every open $m$-dimensional family. Invariance of domain excludes $m>d$. An autonomous state that predicts the joint flux also predicts the mixed term by comparing with zero continuation and zero past. Discontinuous encodings, a full field state and a nonlinear response law whose perturbative coefficients are unavailable are outside this argument.
+
+\sub{Which distinct labels actually occur?}
+The angular map on $\Sym^2(\R^5)$ has rank $15$. Its three irreducible summands of degrees $0,2,4$ each occur once, and the axial example on section \ref{fourpn} gives a multiple of $(1-\cos^2\theta)^2$, with all three present. Equivalently, the accompanying script checks the determinant in quartic coordinates. Null memory drops the trace and retains $14$ dimensions. At $m$ independent time modes the input ranks are both $5m$, even after projection, since $A\odot A$ cannot be proportional to $I_5$ for a nonzero $A$. The two-time kernel can be diagonalized separately from the angular map.
+
+
+\subsection{What a single polarization keeps}\label{det}
+Choose the viewing direction $e_z$ and an orthonormal screen dyad. In STF source space use the Frobenius-orthonormal basis
+\[
+ E_0=\diag(-1,-1,2)/\sqrt6,\quad E_+=\diag(1,-1,0)/\sqrt2,
+ \quad E_{xy},E_{xz},E_{yz},
+\]
+where $E_{ij}=(e_i e_j^{\mathsf T}+e_j e_i^{\mathsf T})/\sqrt2$. Denote the cross polarization by $E_{xy}$. Keep the entire null memory of the quadrupole flux, including degree four, and contract with the unit plus tensor. In this basis the bilinear form $J_+(A,B)=E_+:\mathcal M(P_A:P_B)(e_z)$ is
+\[
+ J_+=\begin{pmatrix}
+ 0&c&0&0&0\\ c&0&0&0&0\\0&0&0&0&0\\0&0&0&-d&0\\0&0&0&0&d
+ \end{pmatrix},
+ \qquad c=\frac{4\sqrt6}{5},\quad d=\frac{16\sqrt2}{15}.
+\]
+For the cross contraction put the $c$ entries at $(1,3),(3,1)$ in one-based indexing and replace the final two-by-two block by $\left(\begin{smallmatrix}0&-d\\-d&0\end{smallmatrix}\right)$. To reproduce these entries take the ordinary Hessian of $8(H_2/24+H_4/360)$ from section \ref{fourpn} at the pole and contract with the chosen polarization. The difference between ambient and spherical Hessians is a pure screen trace.
+
+\key{One real polarization sees four of the five source directions in this bilinear experiment. Two polarizations together have no common blind source direction. For one polarization the squared singular values normalized to sum to one are
+\[
+ p_{\rm ang}=(27,27,16,16)/86.
+\]}
+The kernel for plus alone is $\R E_{xy}$. Rotating the dyad transports the result by an orthogonal source rotation. The four singular values are independent of this choice. Averaging these amplitudes before testing would change the question.
+
+For arbitrary $m$-mode vector quadrupoles in each window the plus response is $2520M K_8\otimes J_+$ with the legs regrouped by past and future, hence rank $4m$. For separately supplied envelope and orientation on each side it is a genuine four-input tensor. No hidden copy of the source is required. This distinction drives the arithmetic test on section \ref{cross}. These statements refer to the null contribution, before the addition of any ordinary memory.
+
+
+
+\subsection{Convergence, reuse and refinement}\label{analysis}
+\sub{A stable retarded integral}
+Let $k(t)=\ln(t/(2b_0))+\kappa$ for $t>0$. On $[0,T]$ take data zero before the initial cut. For integer $j\ge0$, $C=k(T)$, the substitution $t=Te^{-x}$ gives
+\[
+ \norm{k^j}_1\le T j!\sum_{i=0}^j |C|^i/i!.
+\]
+This bounds every retarded $L^p\to L^p$ convolution norm, $1\le p\le\infty$. Cutting away $(0,\delta)$ costs $O(\delta(1+|\ln\delta|^j))$ in fixed units. Damping by $e^{-\eps t}$ costs at most $\eps T\norm{k^j}_1$. On the half-line an exponential norm with rate $\sigma>0$ gives the bound $\int_0^\infty e^{-\sigma t}|k(t)|^jdt<\infty$. It does not give a uniform infinite-past estimate as $\sigma\downarrow0$.
+
+For the first log use cell weights $w_i=A((i+1)h)-A(ih)$, $A(t)=t[k(t)-1]$, $A(0)=0$. Their absolute sum is at most $\norm k_1$. Sampling continuous $f=Q^{(4)}$ incurs grid error at most $\norm k_1\omega_f(h)$ with modulus of continuity $\omega_f$. A nested convolution uses the same weights for each inner sum. Products are bounded by multiplying sup norms. Differentiating noisy input data is outside this estimate.
+
+\sub{Strong compression when a gap separates pulses}
+Put $c=(a+b)/2$ and $q=(b-a)/(3a+b)<1$. Expand
+\[
+ (s+t)^{-p}=\sum_{j\ge0} A_j(s-c)^j(t+c)^{-p-j},\quad
+ A_0=1,\quad A_{j+1}=-\frac{p+j}{j+1}A_j.
+\]
+Retain $r$ moments of the past. For $q<\rho<1$, the operator norm error on $L^2(a,b)$ is at most
+\[
+ (b-a)(a+c)^{-p}(q/\rho)^r(1-\rho)^{-p}.
+\]
+Bound the binomial tail at $\rho$, then multiply the uniform kernel error by interval length. The same estimate holds on orthogonal compressions and positive quadratures of correct mass. Singular values thus decay at least geometrically for a fixed separation. Exact unbounded rank is compatible with small numerical rank.
+
+Alternatively use $z_\lambda(u)=\int_{-\infty}^u e^{-\lambda(u-v)}Q(v)dv$, so $z_\lambda'=Q-\lambda z_\lambda$. The Laplace integral on section \ref{rank} yields a continuum of reusable modes across separated windows. The inverse powers after integration by parts must not be continued through a coincident-time singularity without the original boundary terms.
+
+
+\subsection{The spectrum when the windows touch}\label{mellin}
+On the full positive half-line use smooth compact envelopes with the homogeneous Sobolev norm of their zero extensions,
+$\norm g^2_{\dot H^{7/2}}=\int|\omega|^7|\widehat g(\omega)|^2d\omega/(2\pi)$.
+Complete this test space. The following spectrum belongs to the cross response in this norm. No Hamiltonian is involved.
+
+Set $F(x)=g'''(e^x)$, $H(y)=h'''(e^y)$ with one common unit of time. Six integrations by parts give
+\[
+ K_8(g,h)=\frac1{7!}\int_{\R^2}
+       \frac{F(x)H(y)}{4\cosh^2((x-y)/2)}\,dx\,dy .
+\]
+The multiplier of the convolution is $\pi\xi/\sinh(\pi\xi)$ by substituting $v=e^x$ in the Fourier transform and using the beta integral. For the same variables
+\[
+ \norm g_{\dot H^{7/2}}^2=\int_\R \xi\coth(\pi\xi)
+                  |\widehat F(\xi)|^2\frac{d\xi}{2\pi}.
+\]
+Indeed apply the half-derivative difference formula $(2\pi)^{-1}\iint|f(s)-f(t)|^2/(s-t)^2$ to $f=g'''$. Its normalization follows by Fourier transform of the difference. Opposite signs of $s,t$ contribute $\norm F_2^2/\pi$. For both positive the transformed weight is $1/(4\sinh^2((x-y)/2))$. Expand it as $\sum_{n\ge1}n e^{-n|x-y|}$ off the diagonal. The symbol is $2\sum_{n\ge1}\xi^2/(n^2+\xi^2)/\pi=\xi\coth(\pi\xi)-1/\pi$ \rr{14}. These terms add as claimed.
+
+Writing $g(e^x)=e^{3x}G(x)$ gives $F=(\partial_x+1)(\partial_x+2)(\partial_x+3)G$. The resulting norm on $G$ is equivalent to $H^{7/2}(\R)$, and the product symbol has no real zero. Density therefore gives the full weighted Fourier space.
+\key{The Riesz operator for $K_8$ is multiplication by $\displaystyle\frac{\pi}{5040}\sech(\pi\xi)$. Its spectrum is $[0,\pi/5040]$, with no eigenvalue at zero. It is injective and has no bounded inverse on its range.}
+On $(0,b)$ the rescaling $g_\delta(s)=\delta^3 g(s/\delta)$ preserves the critical norm and the form. These functions tend weakly to zero. Near-extremizers can be rescaled into any such interval, so the essential norm there is also $\pi/5040$. Below the critical exponent the form is unbounded by scaling, above it compact on bounded intervals with zero-extension norms by compact Sobolev embedding. This is a statement about a coefficient. Arbitrarily rapid pulses need not lie in the regime of a post-Newtonian approximation.
+
+
+\subsection{A retarded realization of the tail factor}\label{coulomb}
+Hold fixed the positive energy parameter $M$ and phase scale $R$. For $\Re z>0$ set
+\[
+ D_\ell(z)=\frac{\Gamma(\ell+1+2Mz)}{\ell!}
+    e^{-2Mz\operatorname{Log}(2Rz)},\qquad
+ D_{\ell+1}=\left(1+\frac{2Mz}{\ell+1}\right)D_\ell .
+\]
+Taking $z=\eps-i\omega\to-i\omega$ at $\omega>0$ gives
+$e^{\pi M\omega}\Gamma(\ell+1-2iM\omega)e^{2iM\omega\ln(2R\omega)}/\ell!$, the leading Coulomb factor in \rr{13}, Eqs.\ (30)--(31). Negative frequencies use conjugation. The scale is a time convention. Evolving an actual binary with varying parameters is a separate problem.
+
+\sub{A kernel and its domain}
+Substitute $x=2Mzv$ in the gamma integral for real $z>0$, then use analyticity in the right half-plane. This yields
+\[
+ D_\ell(z)=\frac{(2Mz)^{\ell+1}}{\ell!}\int_0^\infty v^\ell e^{-z\tau(v)}\,dv,
+ \qquad \tau(v)=2M[v-\ln v+\ln(R/M)] .
+\]
+On smooth compact data the corresponding time action is the integral of $v^\ell f^{(\ell+1)}(u-\tau(v))$ times $(2M)^{\ell+1}/\ell!$. The minimum delay is $\delta=2M[1+\ln(R/M)]$. The kernel is retarded in this phase convention for $R\ge M/e$. Otherwise an overall time shift is required. This condition on the written transform is not a bound on source size.
+
+Uniform Stirling asymptotics \rr{14} give $|D_\ell(z)|\le C(1+|z|)^{\ell+1/2}e^{-\delta\Re z}$ on the closed right half-plane with the origin filled by continuity. Hence the Abel multipliers are uniformly bounded $H^{s+\ell+1/2}\to H^s$ for $0<\eps\le1$ and converge strongly on each input by domination. The derivative loss is sharp for the mathematical multiplier. Its high-frequency use is an extrapolation of a selected factor.
+
+\sub{Order recurrence}
+At fixed $z$ expand $D_\ell=\sum_{n\ge0}d_n(2Mz)^n$. Let $c_1=\psi(\ell+1)-\operatorname{Log}(2Rz)$ and $c_j=\psi^{(j-1)}(\ell+1)/j!$ for $j\ge2$, with $\psi$ the digamma function. Log differentiation gives $d_0=1$ and $nd_n=\sum_{j=1}^n j c_jd_{n-j}$. The nearest gamma pole gives radius $\ell+1$ in $2Mz$ at fixed $z$. This is not a series uniform in frequency.
+
+
+\subsection{Where the resummation fails and succeeds}\label{testtail}
+\sub{A mismatch at the next order}
+Let $L_b=\gamma_E+\operatorname{Log}(2b_0z)$, $\kappa=11/12$. The radiative quadrupole divided at the multiplier level by the direct $Q''$ has first correction $2Mz(\kappa-L_b)$. Matching it fixes $R=b_0 e^{7/12}$ within this phase comparison. The Coulomb factor then predicts at order $2M^2z^2$ the bracket
+\[
+  (\kappa-L_b)^2+\psi'(3).
+\]
+Laplace transformation of the actual tail of tail \rr{12}, Eq.\ (6.6a), gives instead
+\[
+ L_b^2+\pi^2/6-(11/6)L_b+(107/105)L_{r_0}+124627/44100 .
+\]
+The transform follows by differentiating $\Gamma(1+\alpha)z^{-1-\alpha}$ at zero. A residual logarithm remains. The leading nonspinning anomalous dimension in \rr{13}, Eqs.\ (24), (32)--(34), is $-214(M\omega)^2/105$. Its factor $(Rz)^{\gamma_2}$ restores precisely the missing $2M^2z^2(107/105)\operatorname{Log}(Rz)$. This checks the coefficient of the log only. Finite parts, matching and other interactions still matter.
+
+\sub{A cancellation test after summing the frozen factor}
+For whole-time flux of $D_2 Q'''$ the weight is $\omega^6 |D_2|^2$. Put $P(y)=(1+4M^2y)(1+M^2y)$, $x=2\pi M\omega$. Gamma recurrence and reflection give
+\[
+ |D_2|^2=(x\coth x+|x|)P(\omega^2).
+\]
+Away from zero time separation the inverse transform of the parenthesis is $-\int_0^\infty \lambda e^{-\lambda t}\,d\mu$, for $t>0$ and $d\mu=2M d\lambda+\sum_{n\ge1}\delta_{n/(2M)}$. This follows from the partial fractions of $\coth$ and the Abel transform of $|\omega|$ \rr{14}. Apply $(-\partial_t^2)^3P(-\partial_t^2)$. The separated kernel becomes
+\[
+ \int_0^\infty \lambda^7 P(-\lambda^2)e^{-\lambda(s+t)}d\mu(\lambda).
+\]
+Choose future continuations $h_j=P(-\partial^2)g_j$, still smooth with the same compact support. Integration by parts squares the factor $P(-\lambda^2)$. The Laplace Gram argument proves unbounded exact rank for every $M>0$. The leading continuous contribution divided by eight is $1260M/(s+t)^8$. The phase has canceled. The calculation establishes persistence in this model, without promoting it to an all-order solution of GR.
+
+
+
+\subsection{Which conclusions survive a change of model?}\label{limits}
+\sub{A criterion that needs only a low-frequency cusp}
+For a real stationary scalar waveform response $H$, suppose $W_0(\omega)=\omega^6|H(\omega)|^2$ is even, tempered and an ordinary function near zero with
+\[
+ |H(\omega)|^2=1+2\pi M|\omega|+o(|\omega|),\qquad M>0 .
+\]
+No stationary completion with this property has a uniformly finite-rank mixed whole-time flux on \emph{all} compact pulses on opposite half-lines, even excluding a fixed interval about the cut.
+
+Indeed let $K$ be the inverse transform of $W_0$. Finite rank for $K(s+t)$ on $s,t>a$ puts the translates $K(\cdot+s)$ in a finite-dimensional space of distributions on $t>a$, by smooth approximation of point tests. The span is closed and stable under differentiation by difference quotients. A common constant-coefficient differential equation follows by Cayley--Hamilton. Thus $K$ is an exponential polynomial for arguments above $2a$, with no growing exponent by temperateness. Evenness controls the other tail. The compact central remainder transforms to an entire function. Half-line exponential polynomials transform to meromorphic terms and possible boundary distributions at real poles. Local boundedness at zero removes singular terms there. Hence $W_0$ would be analytic near zero, contrary to its nonzero $|\omega|^7$ coefficient. A phase-only tail would not meet this argument.
+
+\sub{A separate check in linearized gravity}
+Ma and Zhang \rr{15}, Theorem 1.1, give sharp late-time profiles for spin fields on Schwarzschild. In their spin-two quadrupole setting take a fixed-radius mode with nonzero leading coefficient, $F(t)=Ct^{-7}+o(t^{-7})$. If one admits translated solutions and subsequent measurements of the same mode, at distinct $x_i>0$
+\[
+ \frac{L^7}{C}F\big(L(x_i+x_j)\big)\longrightarrow(x_i+x_j)^{-7}.
+\]
+The limiting matrix is positive definite by the Laplace proof. Any prescribed finite size therefore occurs with full rank at sufficiently late times. This check uses a curved background, separate from the Minkowski expansion. It concerns a waveform mode and does not imply a flux cusp.
+
+\sub{Stopping point}
+The exact Bondi law, a specified post-Minkowskian coefficient, a fixed-scale Coulomb multiplier and an exact plane wave carry different hypotheses. The common inverse-power operator was derived on a physical sector, not posited as a universal law. The arguments give no all-order convergence theorem, no source-independent control in a detector noise norm and no inference of inertial mass from sky data.
+
+
+
+\section{Stability, sharp crossing rate and certified bounds}
+\subsection{What the December theorem changes}\label{arith}
+Exact tensor prices ignore the size of a nonzero component. The December paper \rr{2} gives a way to ask which lower bounds persist when an approximation is allowed. Its particularly useful result here is the theorem called \emph{Correlation with shared labels}. All Hilbert norms in this part use the stated input coordinates, with the Frobenius norm on coefficients. There is no freely adjustable rescaling of the metric after the error is specified.
+
+\sub{An imported stability inequality}
+For a product $Y$ of uniform shared indices let $w(Y)=\sum_e W(I_e)\log_2 q_e$. For a tensor $X$ in the same format write $\gamma=|\langle X,Y\rangle|/(\norm X_F\norm Y_F)$. On a finite Euclidean configuration $S$, the paper constructs the needed modular flats in every finite dimension and proves, over $\R$ or $\C$,
+\[
+ \calP(X)+W(S)\log_2(\gamma^{-2})\ge w(Y),\qquad
+ \calP(X)=\sup_H H(X).
+\]
+The supremum is over ordinary systems on the whole ambient flat. One need not assume they agree on $X$. Any uniform upper bound on all prices therefore applies. For relative error $\eps<1$, $\gamma^2\ge1-\eps^2$ by orthogonal projection. A network with $m$ alternatives, largest budget $c$, must satisfy
+\[
+ \gamma^2\le \min\{1,\,m\,2^{(c-w(Y))/W(S)}\}.
+\]
+The result concerns products of shared labels. It cannot be applied to the raw news-squared tensor just because it has three indices.
+
+\sub{What to do with divisibility}
+The same paper treats $Y^{\otimes k}=Z+G+L$ with $Z$ dyadic of at most $B$ denominator bits, $G$ entrywise in $2^Q\Z$, and $\norm L_F/\norm Y_F^k\to0$. When $B/Q\to0$, a subexponential sum of wire networks for $Z$ needs largest cost at least $kw(Y)-o(k)$. In particular the normalized shared-label restriction of section \ref{shared} admits this test, as does the normalized area chain. For integral approximants congruent modulo two the paper gives a direct one-copy bound.
+
+\key{A gravitational waveform carries no distinguished divisibility grid. The physically relevant application uses real norm errors and correlation. Changing to nonorthogonal bases to whiten a kernel can exponentially distort an error over repeated copies. The following calculation keeps the singular values.}
+Use of these two OpenAI manuscripts is conditional on their mathematical results. The arguments below do not require interpreting any extremal tensor functional as a gravitational observable.
+
+
+\subsection{A cost law in the original norm}\label{entropy}
+Consider a product over fixed edges or shared labels $e$ of normalized factors
+\[
+ Y_e=\sum_j\sqrt{p_{ej}}\bigotimes_{x\in I_e}u_{ej,x},
+ \qquad \langle u_{ei,x},u_{ej,x}\rangle=\delta_{ij}.
+\]
+Factors at a common site use separate local coordinates. Allow finite or countable alphabets with finite entropy $h_e=-\sum_j p_{ej}\log_2 p_{ej}$. A two-leg factor is simply a Schmidt expansion. Repeated copies represent independent instances.
+
+\tagg{Consequence}If an approximation to $Y^{\otimes k}$, $Y=\bigotimes_e Y_e$, has cosine bounded below by a positive constant and is a sum of $2^{o(k)}$ wire networks of largest cost $c_k$, then
+\[
+ \liminf_{k\to\infty} c_k/k\ \ge\ \sum_e W(I_e) h_e.
+\]
+For products of pair factors alone the bound is achievable with relative error tending to zero. This is a rate for the specified Hilbert norm. It is not a count of classical observations.
+
+\sub{Proof}
+Scale the approximation optimally so that squared relative error is at most $1-\gamma_0^2$ with $\gamma_0>0$. Locally rotate into the displayed orthonormal bases. At every leg of a factor project onto sequences of the same empirical counts. A matched choice of counts gives a block with \emph{exactly equal} coefficients on a diagonal of multinomial size. Blocks are mutually orthogonal. Unmatched blocks have zero target.
+
+For a countable alphabet fix a finite head and also pin the positions and exact symbols of the remaining tail. This produces finite matched blocks. For head frequencies $n_j/k\to p_j$ their log dimensions divided by $k$ tend to $p_{\rm head}h(p_j/p_{\rm head})$ by the multinomial formula. Such typical blocks carry target squared mass tending to one, by the law of large numbers. For every large $k$ one of them has squared relative error at most $1-\gamma_0^2/2$, or the overall error bound fails. Projections are local and never increase the network budgets. Apply section \ref{arith} to that block, with only bounded correlation penalty and sublinear sum penalty. Let the finite heads exhaust the alphabets. This proves the bound without a uniform condition-number assumption.
+
+For a pair factor retain sequences with negative log probability at most $k(h_e+\delta)$. Their total probability tends to one and there are at most $2^{k(h_e+\delta)}$ of them. A wire of this size followed by local scaling realizes the retained tensor. Let $\delta$ decrease slowly. For a label shared among three or more sites no general matching wire construction is asserted.
+
+
+\subsection{A sharp test using four source inputs}\label{cross}
+For one polarization supply the earlier and later time profiles and their STF directions separately. This gives the following four-input null memory response.
+\[
+       (g,h,A,B)\longmapsto 2520M\,K_8(g,h)\,J_+(A,B).
+\]
+This is a restriction to separable quadrupoles, with independent choices of envelope and axis. Normalize in $L^2(a,b)$ and Frobenius STF coordinates. Let $p_j=\sigma_j^2/\sum_i\sigma_i^2$ from the singular values of $K_8$, $t=h(p)$ and $u=h(p_{\rm ang})$. The separated-window estimate implies $t<\infty$.
+
+\tagg{Test}Approximate $k$ copies by a sum of two tensors, one of rank at most $R_k$ across $(g,A)\mid(h,B)$, the other of rank at most $R_k$ across $(g,B)\mid(h,A)$. These are candidate algorithms, not physical branches. At any fixed required cosine strictly between zero and one, the optimal exponent is
+\[
+ \boxed{\displaystyle\lim_{k\to\infty}\frac{\log_2 R_k^{\rm opt}}k
+                         =\sqrt{t^2+u^2}.}
+\]
+With only the first cut, the exponent is $t+u$ by the single-pair Schmidt rate. In the finite, exact, $m$-profile problem the two-cut exponent is $\sqrt{(\log_2 m)^2+4}$ instead, since invertible changes reduce the factors to ranks $m$ and four.
+
+\sub{Why a Euclidean square root appears}
+For the lower bound select a matched typical block as on section \ref{entropy}. Its two uniform wire dimensions have log rates $t',u'$ approaching $t,u$. Put the time legs at $\pm e_1$ and the direction legs at $\pm e_2$ in a Euclidean plane. This placement is a proof device. The target price divided by $2k$ tends to $t'+u'$. The correlation bound keeps this requirement up to $o(1)$.
+
+Let $b=\sqrt{t'^2+u'^2}$. For either crossing, realize its rank factorization at centers $\pm\delta z_\pm$, $z_\pm=(t'e_1\pm u'e_2)/b$. Connect the exterior indices to their corresponding centers. If $\log_2R_k/k\le r<b$ along a subsequence, cost divided by $2k$ is at most
+\[
+ t'|e_1-\delta z_\pm|+u'|\pm e_2-\delta z_\pm|+\delta r+o(1)
+     =t'+u'-\delta(b-r)+O(\delta^2)+o(1).
+\]
+Small fixed $\delta$ contradicts the bound even after adding the two terms. For achievability truncate both factors to typical sequences and apply the sharp crossing decomposition of \rr{1} to padded dimensions $2^{k(t+\eta)},2^{k(u+\eta)}$ rounded up. Locally scale back and let $\eta\downarrow0$. This last step uses the exact upper theorem as well as the arithmetic lower theorem.
+
+
+\subsection{A certified continuous-window benchmark}\label{certificate}
+Take the scale-free test $s,t\in[a,2a]$ on opposite sides of the cut. Its choice fixes a mathematical test case, without fitting an astronomical timescale. Rescaling to $a=1$ multiplies the $L^2$ operator by an overall factor, irrelevant to normalized singular values. The following are strict enclosures for the continuous operator, not a sample fit.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Quantity} & \textbf{Lower} & \textbf{Upper}\\\midrule
+Best rank-one relative Hilbert--Schmidt error & 0.029915 & 0.029916\\
+Best rank-two relative Hilbert--Schmidt error & 0.001039 & 0.001040\\
+Time entropy $t$ in bits & 0.0103645 & 0.0103646\\
+Two-cut exponent $\sqrt{t^2+u^2}$ & 1.9522931 & 1.9522932\\\bottomrule
+\end{tabular}
+\end{center}
+\sub{Certificate by positive expansion}
+Let $x=(s-1)/(s+1)$, $0\le x\le1/3$, and transform isometrically using the square root Jacobian. Up to a factor $1/128$ the kernel is
+\[
+ (1-x)^7(1-y)^7(1-xy)^{-8}
+       =\sum_{i\ge0}c_i (1-x)^7x^i(1-y)^7y^i,\quad c_i=\binom{i+7}{7}.
+\]
+Keep $r=18$ terms. Use the Gram matrix $G_{ij}=\sqrt{c_i c_j}\int_0^{1/3}x^{i+j}(1-x)^{14}dx$. The positive remainder has trace bounded by
+\[
+ \frac{c_r}{(2r+1)3^{2r+1}}\left(1-\frac{r+8}{9(r+1)}\right)^{-1}.
+\]
+Each eigenvalue lies between its truncated value and that value plus this bound. Congruence by $\diag(c_i^{-1/2})$ makes the inertia test for $G-\lambda I$ rational. The exact squared norm before restoring $1/128$ is $128^2(2^{-14}-2\cdot3^{-14}+4^{-14})/210$ by direct integration.
+
+The script isolates four eigenvalues. The remaining normalized mass $\delta$ contributes at most $2\delta\log_2(2/\delta)$ bits by Jensen's inequality and $\sum\sqrt{p_j}<2$ from the trace bound. The logarithms are enclosed by a rational series with a remainder. These checks use exact integer comparisons.
+
+\key{Infinite exact rank coexists with an exceptionally small effective time dimension on these windows. The error is relative to the whole kernel. For specially canceling pulse pairs it need not control relative error of the measured scalar.}
+
+
+\subsection{Which input norm makes history expensive?}\label{energy}
+The short-window certificate used the quadrupole itself. The direct news is closer to an energy measurement. Write $f=g'''$, $j=h'''$ on the reflected and forward intervals, ignoring the known reflected sign in defining the coordinates. As on section \ref{mellin}, integration by parts gives
+\[
+ 5040\,K_8=\int_a^b\!\int_a^b f(s)j(t)\,(s+t)^{-2}\,ds\,dt .
+\]
+On finite intervals $f$ and $j$ each satisfy three zero moments of orders $0,1,2$. Conversely these conditions on compact smooth functions give compact smooth third primitives. Their closures in either norm below are the indicated moment kernels. To approximate in the kernel, correct an ordinary smooth approximation by three fixed test bumps with independent moments.
+
+\sub{Weight all of the radiated energy equally}
+Use $L^2(ds)$ for the direct news, proportional in squared norm to the energy in one fixed angular pattern. Put $B=b/a$. Unitary dilation gives a scalar $a^{-1}$ times the operator with kernel $(s+t)^{-2}$ on $[1,B]$, compressed on both sides to the moment kernel. On $[1,\infty)$ the unrestricted operator $T$ satisfies
+\[
+ \norm T_{\rm HS}^2=\int_1^\infty\!\int_1^\infty (s+t)^{-4}\,ds\,dt=\tfrac1{24},
+ \qquad \tr T=\int_1^\infty (2s)^{-2}\,ds=\tfrac14 .
+\]
+The positive trace factorization follows directly from $\int_0^\infty \lambda e^{-\lambda(s+t)}d\lambda$. Let $P_B$ be projection onto the moment kernel supported in $[1,B]$. These spaces increase to a dense union. Indeed any orthogonal function restricts to a polynomial of degree at most two on each interval, hence is one polynomial throughout and is zero by square integrability.
+
+Thus $P_BTP_B\to T$ in Hilbert--Schmidt norm by finite-rank approximation. The normalized singular spectra have uniformly bounded entropy as $B\to\infty$. For a normalized squared spectrum $p$ use $h(p)\le2\log_2\sum\sqrt p$ by Jensen. In particular
+\[
+ \limsup_{B\to\infty}h(p_B)\le
+ 2\log_2\left(\frac{1/4}{1/\sqrt{24}}\right)=\log_2(3/2).
+\]
+
+\key{At every fixed relative Hilbert--Schmidt tolerance a bounded number of temporal modes suffices as the dynamic range grows in the direct-news energy norm. The absolute norm still grows like $a^{-1}$ as the gap shrinks. The entropy bound also limits the repeated-copy cost on section \ref{cross}.}
+
+
+\subsection{A mode count per logarithmic interval}\label{octaves}
+Give equal measure to each logarithmic interval of direct news, using $L^2(ds/s)$ for the same $f,j$. This is an explicit alternative experimental weighting. Put $L=\ln(b/a)$ and $x=\ln(s/a)$. The operator for $5040 K_8$ is the compression to the three moment constraints of convolution on $[0,L]$ with
+\[
+ w(x)=\frac1{4\cosh^2(x/2)},\qquad
+ m(\xi)=\widehat w(\xi)=\frac{\pi\xi}{\sinh(\pi\xi)} .
+\]
+Let $T_L$ denote the compressed operator, $\lambda_i$ its eigenvalues, and $0<\eps<1$. Define the positive number $q_\eps$ by
+\[
+ \int_{|\xi|>q_\eps}m(\xi)^2d\xi
+     =\eps^2\int_{\R}m(\xi)^2d\xi .
+\]
+Then the least rank achieving relative Hilbert--Schmidt error $\le\eps$ and the temporal entropy satisfy
+\[
+ \boxed{\displaystyle r_\eps(L)=\frac{q_\eps}{\pi}L+o(L),\qquad
+ h(p_L)=\log_2 L+O(1).}
+\]
+
+\sub{Proof without a spectral approximation assumption}
+For each positive integer $k$,
+\[
+ \frac1L\tr T_L^k\ \longrightarrow\ \frac1{2\pi}\int_{\R}m(\xi)^k\,d\xi .
+\]
+For the uncompressed convolution on the interval the trace at $k=1$ is $Lw(0)$ by positive Fourier factorization. For $k\ge2$ integrate a cyclic product of $w$ over the box. Fix differences to the first coordinate. The available length for that coordinate, divided by $L$, tends to one and is bounded by one. The remaining product is integrable with integral $w^{*k}(0)$. Dominated convergence proves the formula. Compression by three constraints changes the trace of each power by at most three by interlacing, since $0\le m\le1$.
+
+In particular $S_L=\sum_i\lambda_i^2\sim L\int w^2=L/6$. Polynomial approximation on $[0,1]$ gives weak convergence of $L^{-1}\sum_i\lambda_i^2\delta_{\lambda_i}$ to the image of $m^2d\xi/(2\pi)$ under $m$. Above any positive threshold divide by the squared coordinate to count modes. There are no threshold atoms since $m$ is strictly decreasing on the positive axis. Squeezing the optimal threshold around $m(q_\eps)$ proves the rank law.
+
+Finally $p_i=\lambda_i^2/S_L\le1/S_L$, so $h(p_L)\ge\log_2 S_L$. The matching upper estimate follows from $\tr T_L\le L/4$ by the preceding Jensen bound. The logarithmic growth here and the bounded cost on section \ref{energy} concern the very same GR coefficient. The difference comes from the declared norm.
+
+\section{What actual detector comparisons retain}
+\subsection{The Bondi flux measured by a detector ball}\label{volume}
+This calculation uses a separate asymptotically flat vacuum spacetime. Take a freely falling observer initially at large radius $R$, asymptotically at rest in a specified Bondi frame, with a parallel triad. On a fixed retarded interval assume a uniform smooth wave-zone expansion, $r=R+O(1)$, $du/d\tau=1+O(R^{-1})$, and fixed limiting angle. The leading tidal input follows from Grant and Nichols \rr{4}, Eqs.\ (2.13)--(2.18), in the form
+\[
+ K=-E=\frac{1}{2R}\big(\partial_u N\oplus0\big)+O(R^{-2}).
+\]
+Here $N$ is the two-dimensional screen tensor. Use \emph{three} independent separations $X(0)=I_3$, $X'(0)=0$. With $V/V_i=\det X$, $B=X'X^{-1}$ and $\theta=\partial_\tau\ln V$, the Wronskian makes $B$ symmetric. In exact vacuum
+\[
+ B'=K-B^2,\qquad \theta'=-\tr B^2.
+\]
+The full three-dimensional trace eliminates the unknown subleading vacuum tidal trace. Projecting to a transverse disk at this order would require more information.
+
+On the fixed interval the integral equation gives $X=I+O(R^{-1})$, $B=O(R^{-1})$ uniformly. If $N_i=0$, a second substitution gives $B=(N\oplus0)/(2R)+O(R^{-2})$. Consequently
+\begin{align*}
+ R^2\theta_f&=-\tfrac14\int_{u_i}^{u_f}N:N\,du+O(R^{-1}),\\
+ R^2\ln(V_f/V_i)&=-\tfrac14\int_{u_i}^{u_f}(u_f-u)\,N:N\,du+O(R^{-1}).
+\end{align*}
+Nonzero initial news replaces $N$ by $N-N_i$ in these formulas for the same initial rest condition. Matter or a cosmological term changes the trace equation. The duration is held fixed as $R$ grows. No extrapolation to infinite proper time is involved.
+
+\key{The final expansion measures $-2\F$ after rescaling. The logarithmic volume measures the first time moment about the final cut. Both are relational quantities and survive changes of the orthonormal detector frame.}
+Polarizing this first identity gives the open flux tensor on section \ref{bondi}. This is an analytic link between two GR benchmarks. A price functional alone cannot obtain the factor $-2$, the sign, or the radial scaling.
+
+
+\subsection{Equal flux, different volume}\label{bursts}
+\sub{An explicit construction at null infinity}
+Use the free-news hierarchy of \rr{4}, Eqs.\ (2.20), (2.21) and (2.25). Start with $C=0$, spatially constant mass aspect $m$, and vanishing angular momentum aspect $J_A$ in that paper's convention. Pick one $\ell\ge2$ and a complete real orthonormal electric STF multiplet $T_j$, $1\le j\le 2\ell+1$. In a compact burst set
+\[
+ N(u,\hat n)=\sum_j f_j(u) T_j(\hat n).
+\]
+Choose each $f_j$ as an even pair of reflected, compact, individually zero-integral smooth pulses about the same burst center. Give different pairs disjoint subintervals and equal $L^2$ norm $\sigma$. Their primitives vanish in each gap and are odd about the center. Such functions are obtained from translated derivatives of bumps and their reflections.
+
+Thus $\Delta C=0$. Rotational invariance and integration of the addition identity give
+\[
+ \int N:N\,du=\sigma^2\sum_j T_j:T_j=\frac{(2\ell+1)\sigma^2}{4\pi}.
+\]
+The mass aspect ends spatially constant, with the required decrease. The first moment of $N:N$ about the burst center vanishes pointwise. Also $\int C\,du=0$. Integrating the mass equation once more shows $\int D_A m\,du=0$ over the burst. In the equation for $\partial_u J_A$ the linear shear contribution integrates to zero. Every bilinear term is proportional after time integration to $\int f_j\int^u f_k$, zero by disjoint primitive supports or the vanishing endpoint primitive square. Hence $J_A$ returns to zero. In a gap all three data and the next aspect $\mathcal E^{(0)}_{AB}$ are constant by those same equations.
+
+\sub{Change only the interval between the bursts}
+Keep the first burst fixed. Translate the entire second burst later by $\delta u>0$ within fixed cuts. The equations just used are autonomous. Both runs give identical final $C,m,J_A,\mathcal E^{(0)}_{AB}$ and identical angular flux. Nevertheless
+\[
+ \lim_{R\to\infty}R^2\big[\ln V_f^{\rm late}-\ln V_f^{\rm early}\big]
+      =2\,\delta u\,\F_2(\hat n)>0
+\]
+for matched initial balls. Less time remains for the second contribution to focus the ball. A common change of clock origin cannot change the separation of the bursts.
+
+\tagg{Scope}This is an exact construction for the listed asymptotic equations, with a conditional detector prediction for smooth realizations. It proves neither equality of the infinite Bondi hierarchy nor existence of two globally regular source interiors realizing prescribed bursts. The vacuum sandwich experiment supplies a separate unconditional local spacetime example.
+
+
+
+\subsection{An exact vacuum experiment}\label{jac}
+In Brinkmann coordinates take
+\[
+ ds^2=-2\,du\,dv+dx\cdot dx+x^{\mathsf T}K(u)x\,du^2,\qquad
+ K=K^{\mathsf T},\quad\tr K=0,\quad K\in C_c^\infty((0,T)).
+\]
+The only potential Ricci component is $R_{uu}=-\tr K$. Along the central timelike geodesic $(u,v,x)=(\tau,\tau/2,0)$ the transverse Jacobi equation is $X''=KX$ in the parallel screen, so $K=-E_\perp$. This is an exact sandwich wave \rr{7}. It need not have a Bondi completion.
+
+\sub{The open transfer and its refinement}
+Write $F(t,s)$ for the fundamental solution with generator $\left(\begin{smallmatrix}0&I\\K&0\end{smallmatrix}\right)$. It is symplectic by symmetry of $K$ and satisfies $F(t,r)F(r,s)=F(t,s)$. A grid of constant cells gives exact cell exponentials in chronological order. Choose time units to put separation and scaled velocity in a common norm. In the interaction picture remove $D(t)=\left(\begin{smallmatrix}1&t\\0&1\end{smallmatrix}\right)$ tensored with the screen identity. The generator becomes
+\[
+ B(t)\otimes K(t),\qquad B(t)=\binom{-t}{1}(1,t).
+\]
+The $j$th ordered integral has norm at most $M^j/j!$, $M=\int(1+t^2)\norm K\,dt$. Duhamel's formula bounds the difference between two interaction transfers by $e^{M+\tilde M}\int(1+t^2)\norm{K-\tilde K}\,dt$. Thus cell averaging converges and splitting constant cells is exactly invisible. This bound does not require commuting pulses.
+
+\sub{A smooth witness invisible to linearized transfer}
+Let $K=\eps f'''(t)\diag(1,-1)$ for nonzero real $f\in C_c^\infty(0,T)$. Its first three moments of degrees $0,1,2$ vanish, so the \emph{whole} first variation of $F$ vanishes. With $X(0)=I$, $X'(0)=0$ the first separation variation is $f'\diag(1,-1)$, and
+\[
+ X'(T)=-\eps^2 I\int_0^T(f'')^2dt+O(\eps^3).
+\]
+This follows by inserting the first variation and integrating by parts. In a flat continuation of duration $s$ the separation is $X(T)+s X'(T)$. It differs from the flat experiment although the endpoint metric germs agree. For small nonzero $\eps$ the terminal velocity block has rank two. Both \emph{full} transfers have rank four and the same two-site price. The observable is the comparison with an initially prepared detector. Equal final curvature places no requirement that detector states coincide.
+
+
+\subsection{A closed equation for area history}\label{area}
+Write $Y=X'$, $a=\det X$, $c=\det Y$, $Y\adj X=bI+S$, with $S$ trace free. Symplecticity gives $X^{\mathsf T}Y=Y^{\mathsf T}X$, so $S$ is symmetric, including by continuity at isolated caustics. Equivalently these coordinates are the five independent minors of a Lagrangian two-frame. Since $X\adj Y=bI-S$, differentiating gives
+\[
+ \boxed{a'=2b,\quad b'=c,\quad c'=-\tr(KS),\quad S'=aK.}
+ \qquad ac-b^2+\tfrac12\tr S^2=0 .
+\]
+The constraint follows by taking determinants. The linear evolution preserves the form on the entire five-space. Before caustics $a$ is a physical area ratio. Beyond them the formula transports oriented area.
+
+\sub{Exact summation and the price of each order}
+For initially comoving detectors $(a,b,c,S)=(1,0,0,0)$, eliminate $S,b,c$ to obtain
+\[
+ a(t)=1-\int_{0<v<u<t}(t-u)^2\,\tr[K(u)K(v)]\,a(v)\,dv\,du.
+\]
+At even order $2r$, put $t_{2r+1}=T$. The integrand on $t_1<\cdots<t_{2r}$ is exactly
+\[
+ (-1)^r\prod_{j=1}^r (t_{2j+1}-t_{2j})^2
+                    \tr[K(t_{2j})K(t_{2j-1})].
+\]
+Odd orders vanish. Absolute integrals are bounded by $(T\int\norm K_F)^{2r}/(2r)!$. This is a convergent causal recurrence with uniform tails on bounded $L^1$ sets.
+
+Polarize with one smooth independent STF profile in each of $2r$ successive disjoint windows. Only one permutation contributes to the mixed derivative. In each window retain a basis spanning the three moments through degree two in each of the two polarizations. Three translates of a normalized bump suffice by a Vandermonde determinant. A trace pairing has rank two. A link $(t-s)^2=t^2-2ts+s^2$ has rank three. At a slot these factors use independent polarization and time coordinates. The terminal time factor is a nonzero covector. Local maps therefore have sections onto every incident index space.
+
+\key{The coefficient tensor is mutually locally restrictable to a chain of independent wires with successive ranks $2,3,2,3,\ldots,2$. Its price is exactly $\sum_{j=1}^{2r-1}|x_{j+1}-x_j|\log_2 d_j$, with $d_j=2$ for odd $j$ and $3$ for even $j$. A cut after an even slot tests temporal information alone.}
+
+
+\subsection{When one label suffices}\label{helicity}
+Now expose initial separation and velocity at $x_0$, final pair at $x_{n+1}$, and one independently chosen polarization $P_j$ in each ordered window at $x_j$. Keep a fixed smooth nonnegative nonzero temporal envelope $f_j$ per window. The mixed derivative about the flat metric is
+\[
+ [D(T) B_n\cdots B_1]\otimes[P_n\cdots P_1],\qquad
+ B_j=\int f_j(t)B(t)\,dt=
+ \begin{pmatrix}-m_1&-m_2\\m_0&m_1\end{pmatrix},
+\]
+where $m_k=\int t^k f_j(t)dt$ in that window. The determinant $m_0m_2-m_1^2$ is strictly positive. Replacing a pulse by a delta would destroy this rank. In helicity coordinates $P=\left(\begin{smallmatrix}p&q\\q&-p\end{smallmatrix}\right)$ sends $\xi_\pm$ to $(p\pm iq)\xi_\mp$. There are exactly two alternating index strings. Local swaps identify the screen factor with one common binary label over $\C$.
+
+\key{With $\mathcal X$ the set of all port locations, the exact price is
+\[
+ H=W(\mathcal X)+d_{0,n+1}.
+\]
+One shared helicity label and a single endpoint phase-space wire suffice algebraically, however many windows occur.}
+Over $\R$ the screen contraction is a scalar multiple of $\tr_{\C/\R}\prod z_j$ after local conjugations. Its tensor square is equivalent to two direct-sum copies by $\C\otimes_\R\C\simeq\C\oplus\C$ and multiplicativity of regular trace. Its nonzero spectral point thus satisfies $F^2=2F$. At a repeated site multiplication has a section, so the same formula holds after grouping. A single location has zero price.
+
+\sub{Change the task by opening the pulse shapes}
+For $2r$ windows group neighboring pairs at sites $p_1,\ldots,p_r$ with endpoints $p_0,p_{r+1}$. Three temporal moments give the full space $\mathfrak{sl}_2$ at each slot. Products of two such matrices linearly span $M_2$, using the two off-diagonal matrix units and the traceless diagonal. The local multiplication therefore has a linear right inverse. The temporal factor becomes an open matrix chain. Its price is $\sum_{j=0}^r|p_{j+1}-p_j|$ in place of the endpoint distance. This exhibits shared and independent information in the same vacuum dynamics. Access to the separate pulse shapes drives the extra cost.
+
+A detector on one ray supplies no such spatial separation by itself. These costs apply to the declared distribution of data. Neither the count of derivatives nor the number of copies is elapsed time.
+
+
+\subsection{How much of the transfer is necessary?}\label{control}
+\tagg{Local reachability}For any fixed positive duration, smooth vacuum profiles have transfers with interior in $\Sp(4,\R)$ arbitrarily near free propagation. This remains true on the joint zero set of any finite list of fixed linear measurements of $K$.
+
+Use phase-by-screen order. Let $D_0=\diag(1,-1)$, $X_0=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$, $J=D_0X_0$. In interaction coordinates the tangent directions supplied by any free interval span
+\[
+ V=\mathfrak{sl}_2\otimes\mathrm{span}(D_0,X_0),\qquad
+ \mathfrak{sp}_4=V\oplus W_0,\quad W_0=\mathfrak{sl}_2\otimes I+\R I\otimes J.
+\]
+This follows from the three independent moments. Choose a middle pulse with interaction transfer $U=I+\eps A+O(\eps^2)$, $A=D_0\otimes D_0+2X_0\otimes X_0$. Variations before and after give $V+\Ad_{U^{-1}}V$ after translation to the identity. Modulo $V$, first differences give $[A,V]$. Bracketing with $X_0\otimes D_0,D_0\otimes X_0,J\otimes D_0,J\otimes X_0$ gives
+\[
+ 2J\otimes I-4I\otimes J,\quad -4J\otimes I+2I\otimes J,\quad
+ 2X_0\otimes I,\quad -4D_0\otimes I .
+\]
+Thus ten variations suffice by the inverse function theorem.
+
+\sub{Why an arbitrary finite linear summary still fails}
+Enlarge the measurements by the six moments. Choose an open subinterval $I_*$ on which their restriction rank is minimal among nonempty open intervals. Every smaller open interval realizes the same image. A combination vanishing there vanishes throughout $I_*$.
+
+Inside $I_*$ alternate active intervals with free gaps, beginning with a gap. Select successive cumulative interaction values $U_i$ so the spaces $(\Ad_{U_i^{-1}}-I)V$ together span the Lie algebra. Each new active interval allows an open set by the preceding argument. The span over any such set is full. An annihilating covector would, on differentiating in all directions, annihilate a conjugate of $[\mathfrak{sp}_4,V]=\mathfrak{sp}_4$. Thus at most ten choices suffice. Cancel all measurement values in one final interval by a fixed linear section. The pulses and correction can be arbitrarily small.
+
+If the constrained differential failed to be onto, a nonzero covector applied to the differential would be a combination of the measurements. On the first free gap it equals its free quadratic moment functional. By minimality it equals that functional on $I_*$. On the other gaps this annihilates all the displayed difference spaces, a contradiction. Apply the inverse theorem to ten measurement-free directions.
+
+
+
+\subsection{Five linear coordinates and ten parameters}\label{five}
+\sub{A minimal scalar continuation}
+For a prefix transfer $F=\left(\begin{smallmatrix}A&B\\C&D\end{smallmatrix}\right)$ and suffix $G=\left(\begin{smallmatrix}P&Q\\R&S\end{smallmatrix}\right)$ near free propagation put $L=CA^{-1}$, $H=P^{-1}Q$. Both are symmetric. In an open set without caustics, the area of an initially comoving pair after both is
+\[
+ \det(PA+QC)=\det P\det A\,[1+\tr(HL)+\det H\det L].
+\]
+The prefix features are $\det A$ times $(1,L_{11},L_{12},L_{22},\det L)$, with the analogous suffix features and a factor two on the off-diagonal term. The pairing is nondegenerate. By section \ref{control} each transfer ranges over an open set. Left lower and right upper symplectic shears respectively vary $L,H$ over open subsets of $\Sym_2$. The five polynomials are linearly independent there.
+
+\key{Area has exact continuation rank five, even with any prescribed finite list of linear curvature readings fixed at zero in both windows. At least one $5$ by $5$ matrix of allowed experiments is nonsingular. Under cut-frame rotations $H,L$ transform together. The scalar is unchanged.}
+The nonlinear summary $(\det A,L)$ uses four local coordinates. They vary independently by a block-diagonal symplectic scaling followed by a shear. The five features recover them. For the whole transfer, arbitrary calibrated initial and final vectors separate $F$ itself. By invariance of domain, a continuous summary that recovers it needs at least ten real coordinates locally, and charts on $\Sp(4,\R)$ suffice. The submersion supplies a continuous slice of profiles. One propagated separation-velocity state has only four components.
+
+\sub{What happens if arbitrarily strong profiles are allowed?}
+With duration free, all of $\Sp(4,\R)$ is reachable. Here is a control argument for this precise plane-wave family. Smooth profiles with free collars concatenate, giving a semigroup with interior. Its closure contains free drifts $e^{tF_0}$, $t\ge0$, and both signs of lower shears $e^{L_P}$ for STF $P$, by rescaling a smooth pulse to zero width at fixed integral. Here $F_0$ has upper block $I$ only, $L_P$ lower block $P$ only. Average the conjugates of $F_0$ by the two shears. The product formula gives forward flow of $F_0+L_{-k^2 I}$ where $P^2=k^2 I$. This oscillator is periodic. Two nonzero values of $k$ give the full drift line in the generated Lie algebra. Its conjugated STF directions span $V$, whose brackets complete $\mathfrak{sp}_4$. Thus the closure contains the connected group. For an open reachable set $O$ and any $g$, density gives a reachable $s\in gO^{-1}$, so $g\in sO$. This proof allows strong focusing and derives no preferred profile.
+
+
+\section{Primary sources and checks}
+\subsection{Primary texts and derivation notes}\label{bib}
+{\small
+The numbered titles link to the versions consulted. Equations without an external attribution are calculations for this memorandum. The two mathematical manuscripts are preprints. The applications below their stated theorems, including the bounds on the pulse experiments, require independent review.
+
+\sub{Tensor results}
+\bref{1}{https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/README.md}{OpenAI. \emph{Euclidean geometry in the asymptotic spectrum of tensors}. 24 November 2026 edition. Theorem 1.1, calculus of prices and sharp common crossing exponent.}
+\bref{2}{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex}{OpenAI. \emph{Arithmetic tensor geometry}. 11 December 2026 edition. See Euclidean flats for modular comparison, Modular approximation of shared labels, and Correlation with shared labels.}
+\bref{3}{https://arxiv.org/pdf/1709.07851}{M. Christandl, P. Vrana and J. Zuiddam. \emph{Universal points in the asymptotic spectrum of tensors}. Theorem 4.4, Eq.\ (29), restating Strassen's tight-support result.}
+
+\sub{Asymptotic geometry and detectors}
+\bref{4}{https://arxiv.org/pdf/2109.03832}{A. M. Grant and D. A. Nichols. \emph{Persistent gravitational wave observables. Curve deviation in asymptotically flat spacetimes}. Phys.\ Rev.\ D 105, 024056 (2022), corrected arXiv text. Eqs.\ (2.13)--(2.25).}
+\bref{5}{https://arxiv.org/pdf/2204.06571}{F. Capone, K. Nguyen and E. Parisini. \emph{Charge and antipodal matching across spatial infinity}. Eq.\ (2.3a) includes the matter term.}
+\bref{6}{https://arxiv.org/abs/2108.00736}{M. Stecconi. \emph{Isotropic random spin weighted functions on $S^2$ vs isotropic random fields on $S^3$}. Wigner columns and right spin.}
+\bref{7}{https://arxiv.org/html/2407.00174v3}{A. I. Harte, T. B. Mieling, M. A. Oancea and E. Steininger. \emph{Gravitational wave memory and its effects on particles and fields}. Phys.\ Rev.\ D 111, 024034 (2025), Sec.\ II.}
+\bref{8}{https://arxiv.org/abs/0706.3055}{T. Barbot, V. Charette, T. Drumm, W. M. Goldman and K. Melnick. \emph{A primer on the (2+1) Einstein universe} (2008). Symplectic and Lagrangian geometry.}
+\sub{Memory and hereditary radiation}
+\bref{9}{https://pubmed.ncbi.nlm.nih.gov/10044168/}{D. Christodoulou. \emph{Nonlinear nature of gravitation and gravitational-wave experiments}. Phys.\ Rev.\ Lett.\ 67, 1486 (1991).}
+\bref{10}{https://journals.aps.org/prd/abstract/10.1103/PhysRevD.45.520}{K. S. Thorne. \emph{Gravitational-wave bursts with memory. The Christodoulou effect}. Phys.\ Rev.\ D 45, 520 (1992).}
+\bref{11}{https://arxiv.org/pdf/2303.07732}{L. Blanchet, G. Comp\`ere, G. Faye, R. Oliveri and A. Seraj. \emph{Multipole expansion of gravitational waves. Memory effects and Bondi aspects}. JHEP 07 (2023) 123.}
+}
+
+\subsection{Checks and limits of the evidence}\label{checks}
+\bref{12}{https://arxiv.org/pdf/2301.09395}{D. Trestini and L. Blanchet. \emph{Gravitational-wave tails of memory}. Phys.\ Rev.\ D 107, 104048 (2023). See Eqs.\ (6.6a), (6.6c), (6.9) and (6.10).}
+\bref{13}{https://arxiv.org/pdf/2504.07862}{M. M. Ivanov, Y.-Z. Li, J. Parra-Martinez and Z. Zhou. \emph{Resummation of Universal Tails in Gravitational Waveforms} (2025). See Eqs.\ (24) and (27)--(34), including the scope of the proposed finite terms.}
+\bref{14}{https://dlmf.nist.gov/4.36}{NIST Digital Library of Mathematical Functions. Section 4.36, hyperbolic partial fractions.} See also \href{https://dlmf.nist.gov/5.4}{5.4, gamma modulus} and \href{https://dlmf.nist.gov/5.11}{5.11, gamma asymptotics}.
+\bref{15}{https://arxiv.org/pdf/2104.13809}{S. Ma and L. Zhang. \emph{Price's law for spin fields on a Schwarzschild background}. Theorem 1.1 and Remark 1.2.}
+
+\sub{Reproducible calculations}
+The source archive includes a plain Python runner and the exact inputs for each check. It requires Python 3 and SymPy. All interval statements on section \ref{certificate} are asserted by rational comparisons. There is no waveform dataset, random fit or parameter calibration.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.30\linewidth}p{.64\linewidth}@{}}
+\toprule
+\textbf{Script}&\textbf{What it verifies}\\\midrule
+\texttt{check\_radiation.py}&Log derivatives, angular quartic rank, angular averages and positive minors.\\
+\texttt{check\_memory.py}&Degree-two projection and the two polarization matrices from the full degree-two and degree-four memory.\\
+\texttt{check\_entropy.py}&Inertia brackets, positive remainder, optimal Hilbert--Schmidt errors, entropy and crossing exponent.\\
+\texttt{check\_jacobi.py}&Area coordinates, invariant quadratic form and Lie brackets. \\\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{How to interpret the bounds}
+The calculations concern exact response coefficients or a stated norm on functions. They are not estimates of recoverable bits at a real instrument. Source uncertainties, angular coverage, detector noise, finite sampling and degeneracies with other multipoles are separate inverse problems. The tensor lower bounds restrict a prescribed class of representations. Causal solution of the field equations with complete field data remains available.
+
+The greatest extrapolation to avoid is inferring that the full theory has been summed. The $M^2$ logarithm on section \ref{testtail} is an explicit countercheck against that inference. The most restrictive experimental assumption is independent variation of the envelopes. A finite-parameter source family need not realize the high-rank directions.
+
+\end{document}
