@@ -2,7 +2,7 @@
 
 Companion to [A survival-energy characterization of the Collatz conjecture](../../preprints/008-collatz/Collatz-Survival-Energy.pdf).
 
-The Python and C++ scripts, saved outputs and CSV data are extracted unchanged from the paper's checks bundle. Use Python 3.9 or later with SymPy. To check the printed table against the same LaTeX source without moving the polished manuscript, create a temporary working directory from this directory:
+The Python and C++ scripts, saved outputs and CSV data are extracted unchanged from the paper's checks bundle. Use Python 3.9 or later with SymPy. To check the printed table against the LaTeX source, create a temporary working directory:
 
 ```sh
 work=$(mktemp -d)

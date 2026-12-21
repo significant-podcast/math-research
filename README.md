@@ -19,7 +19,7 @@ In the era of powerful AI, a home hobbyist like myself is empowered to become th
 ## Navigation
 
 - [Research catalogue](CONTENTS.md)
-- [Computational verification](verification/README.md)
+- [Computational verification](verification/)
 - [Revision history](HISTORY.md)
 - [Licensing](LICENSE.md)
 - [Research collaborator instructions](AGENTS.md)
