@@ -1,0 +1,3 @@
+The 9 table rows and the printed routine agree with the supplied checks.
+All 78 witness checks and the short parity examples passed.
+Parity swap identities, modular powers and rational margins passed.

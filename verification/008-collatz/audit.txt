@@ -1,0 +1,6 @@
+All witnesses and all depths on shells m<=14 checked by exact integer powers.
+Parity bijection and inverse through k=13 verified.
+Both nontrivial Smith normal forms verified.
+Prefix parametrization and valuation identity checked.
+Penultimate survivors: [95592191, 127456254, 127456255]
+All relaxed ranks, m=26 and k>=26, independently checked by low-bit lifting.

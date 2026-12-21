@@ -1,0 +1,15 @@
+cells 64 support exponent 1 height 28 threshold 540
+von Mangoldt indices: []
+absolute second derivative <= [528.1572850857 +/- 2.21e-12]
+certified leaves 34 max depth 7 minimum slack lower bound [0.137987358999 +/- 7.19e-15] covered 28.0000000
+uniform order upper bound below [1.85185185185 +/- 1.86e-12]
+cells 512 support exponent 3 height 100 threshold 540
+von Mangoldt indices: [2, 3, 4, 5, 7]
+absolute second derivative <= [385489.8788688 +/- 2.84e-8]
+certified leaves 564 max depth 12 minimum slack lower bound [0.641088596255 +/- 4.96e-13] covered 100.000000
+uniform order upper bound below [1.85185185185 +/- 1.86e-12]
+cells 512 support exponent 5 height 200 threshold 504
+von Mangoldt indices: [2, 3, 4, 5, 7, 8, 9, 11, 13, 16, 17, 19, 23, 25, 27, 29, 31]
+absolute second derivative <= [1470737.202130 +/- 4.34e-7]
+certified leaves 1071 max depth 14 minimum slack lower bound [1.92684104028 +/- 3.30e-12] covered 200.000000
+uniform order upper bound below [1.98412698413 +/- 3.02e-12]

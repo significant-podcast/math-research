@@ -1,0 +1,29 @@
+Binary arrays of length 1 through 6, G in {1,2,3}
+  16380 cases, 13104 with r>0, 5852 with tr(S^3)>0
+  1303 with a positive sum of deleted coefficients
+  Any positive trace requires overlap. The finite converse is not assumed.
+Prime windows (4N,6N), with zero extension
+  N    G    r    tr(K^3)    tr(K^2 K^t)    tr(S^3)    sum_{s in T} F_s^o
+  36    10    4    0    0    0    0
+  36    1    4    273    1470    9366    375
+  72    16    3    0    0    0    0
+  72    1    3    51    14531    87288    6756
+  144    28    8    0    0    0    0
+  144    2    8    49665    847606    5184966    557162
+  240    43    12    0    0    0    0
+  240    3    12    636753    6589808    40812354    4871083
+Euler factors: 328 (p,s) cases, every prime p<=47 and s mod p
+  Direct five-variable enumeration also checked for p=2,3,5,7.
+Tensor signs: 162 cases, 1<=d,k<=6 and 0<=r<=d
+N=157: 46 primes, 7 pairs. All 46 one-prime deletions are distinct
+  and uniquely recovered among binary odd-Omega masks.
+  Full two-element fibre over all integers in the window:
+    (787, 929): r=0, complement r=7
+    (857, 859): r=1, complement r=6
+  Full five-element fibre among subsets of primes:
+    (691, 769, 857, 877, 919): r=0
+    (709, 751, 787, 929, 937): r=0
+    (709, 751, 857, 859, 937): r=1
+  Both polynomial identities hold. Residue counts agree for q=1,...,10.
+Multiplicative split and smooth convolution: 3000 cases.
+All finite identities passed. No limiting estimates were tested.

@@ -14,4 +14,4 @@
 
 ## Publication boundary
 
-The initial public collection is limited to the four expressly selected authored manuscripts and their PDF/TeX pairs. Do not publish additional manuscripts, checks, briefs, or archives without David's explicit selection. Keep the icosahedral coherence and related programme out of this public repository; it is private research.
+The initial public collection is limited to the four expressly selected authored manuscripts and their PDF/TeX pairs. Directly associated computational checks, source code, saved numerical outputs and reproducibility instructions for the four selected manuscripts are authorized in verification/, separate from polished manuscripts in preprints/. Do not publish additional manuscripts, briefs, narrative audits, or session archives without David's explicit selection. Keep the icosahedral coherence and related programme out of this public repository; it is private research.
