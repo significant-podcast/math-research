@@ -11,6 +11,7 @@ A series of mathematical investigations of hereditary gravitational radiation, h
 | An elastic source for quartic gravitational memory | [PDF](Elastic-source.pdf) | [TeX](Elastic-source.tex) |
 | Gravitational memory without settling | [PDF](Memory-without-settling.pdf) | [TeX](Memory-without-settling.tex) |
 | Gravitational memory and the two limits | [PDF](Memory-and-the-two-limits.pdf) | [TeX](Memory-and-the-two-limits.tex) |
+| Global continuation of the canonical quadrupole | [PDF](Global-continuation.pdf) | [TeX](Global-continuation.tex) |
 
 Each TeX file is self-contained. Compile with a standard TeX Live installation using `latexmk -pdf <filename>.tex`.
 

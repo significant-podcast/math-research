@@ -1,0 +1,437 @@
+% Standalone research note. Run pdfLaTeX twice.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,booktabs,array}
+\usepackage[margin=1in,headheight=15pt,headsep=17pt,footskip=30pt]{geometry}
+\usepackage{fancyhdr,xcolor}
+\definecolor{ink}{HTML}{15374D}
+\definecolor{teal}{HTML}{09636A}
+\definecolor{rust}{HTML}{923D20}
+\definecolor{pale}{HTML}{EEF5F5}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal,pdfauthor={David S. Filippi, MD},pdftitle={Global continuation of the canonical quadrupole}]{hyperref}
+\usepackage{bookmark}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{ink}\small\scshape Global continuation of the canonical quadrupole}
+\fancyhead[R]{\color{ink}\small\scshape David S. Filippi}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\thesection}{\Roman{section}}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\linespread{1.137}
+\raggedbottom
+\newcommand{\sect}[1]{\clearpage\section[#1]{\color{ink}#1}}
+\newcommand{\parh}[1]{\par\medskip\noindent\textbf{\color{teal}#1.}\enspace}
+\newcommand{\citep}[1]{\textcolor{teal}{[#1]}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ct}{\operatorname{CT}}
+\newcommand{\fp}{\operatorname{FP}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\TT}{\mathrm{TT}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\R}{\mathcal R}
+\newcommand{\A}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\V}{\mathcal V}
+\newcommand{\U}{\mathcal U}
+\newcommand{\T}{\mathcal T}
+\newcommand{\G}{\mathfrak g}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\id}{\mathsf I}
+\newcommand{\refitem}[3]{\par\smallskip\noindent\hangindent=2.4em\makebox[2.4em][l]{\citep{#1}}\href{#2}{#3}\par}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\newcommand{\PII}{\mathfrak P}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Z}{\mathsf Z}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\sour}{\mathbf e}
+\newcommand{\res}{\operatorname*{Res}}
+
+\newcommand{\Ord}{\mathcal O}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}Global continuation of the canonical quadrupole}\\[7pt]
+{\large\itshape Which branches survive in nonlinear gravitational memory?}\\[10pt]
+{\large David S. Filippi, MD\footnotemark}\\[.27em]
+{\small 21 December 2026}
+\end{center}
+\footnotetext{I wrote this paper in collaboration with ChatGPT (OpenAI). The collaboration included developing and checking mathematical arguments, reviewing the literature, running computational checks, and drafting the manuscript. I take sole responsibility for the paper. This disclosure follows Tomlinson, Torrance and Black, \href{https://arxiv.org/abs/2305.03722}{arXiv:2305.03722}, p.~2, n.~1.}
+\noindent\textbf{Abstract.}
+We continue the low-frequency transfer for a mass quadrupole in the harmonic finite-part prescription. The radial monodromy has four pairs of multipliers, three from the residual coordinates and one from the gravitational wave. The scalar transfer is meromorphic on a surface obtained by lifting their logarithms and the frequency logarithm. The decisive question is whether it descends to a single-valued function of frequency.
+
+\parh{A return experiment}Put $q=Mz$, with $z$ the Laplace frequency, and $\kappa=r_0/M>0$ with $r_0$ the matching scale. Start at small positive $q$, wind once around the first positive physical trace collision and return. For the original and returned transfers the calculation gives
+\[
+ \boxed{\quad H_{\rm I}^{-1}\longrightarrow 1,\qquad
+ H_{\rm II}^{-1}=-\frac{46}{45}\,\kappa q^2+o(q^2),\qquad q\downarrow0 .\quad}
+\]
+The loop encloses a point near $0.56110829994128$. The two-wave product that generates the mixed flux also changes sheets. A common change of retarded time cannot account for this.
+
+\parh{Global result}At large positive $q$ we find isolated physical collisions of both trace signs. Composing two such loops rules out a single-valued continuation of this germ on any full right half-plane. This obstructs even an impulse of exponential order whose support starts a finite time before zero.
+
+\parh{What remains possible}A different completion can agree to every perturbative order. We construct two such transfers with respectively zero and prescribed finite advance. The distinction is between equality of all coefficients and equality as analytic functions. These conclusions concern a particular normalization of a linear wave in a quadratic flux calculation. They provide no evidence that a physical source can signal into its own past.
+
+\parh{Reading guide}Sections I--III construct the continuation. Sections IV--VI prove the first return formula. Sections VII--IX treat high frequencies. Sections X--XI give the time-domain implications and checks.
+
+\sect{The question fixed by the observable}
+Set $G=c=1$, $M>0$ and fix $b_0,r_0>0$. For a canonical mass quadrupole $Q_{ij}=A_{ij}f(u)$ with $A$ symmetric and trace-free write the linear news in a fixed Bondi frame as
+\[
+ N'[Af]=2\Pi^{\TT}_{\hat n} A\,\T_M f,\qquad
+ \widehat{\T_M f}=z^3 H(q)\widehat f,\qquad z=0^+-\ii\omega,\quad q=Mz .
+\]
+The notation suppresses $\kappa=r_0/M$ and $\beta=b_0/M$. Positive real $z$ fixes the initial logarithm. Throughout, $H^{-1}$ denotes the scalar reciprocal. The Fourier convention is $\widehat f=\int\ee^{\ii\omega u} f(u)\dd u$.
+
+\parh{Why one wave suffices}In the Bondi convention of \citep{1}, the gravitational term in mass loss is $N:N/8$. The stationary background has no news. Each factor in the coefficient of two independent quadrupole amplitudes must therefore be linear in the quadrupole. For two profiles $f,h$ and tensors $A,B$ the mixed flux up to retarded time $U$ is
+\[
+ \frac{(2\Pi^{\TT}A):(2\Pi^{\TT}B)}4
+       \int_{-\infty}^U(\T_M f)(u)(\T_M h)(u)\dd u.
+\]
+After integrating over all time the frequency multiplier, with the angular factor removed, is $\omega^6\PII(q)/4$ where
+\[
+ \PII(q)=H(q)H(-q).
+\]
+Choose the two logarithms by conjugation on one open imaginary-frequency ray. On continuation they differ by a fixed $\pm\ii\pi$. The factor $(\beta q)^{-2q}$ represents the radiative clock. Dependence on $\beta$ cancels from the product. At finite time the two retarded legs must still be kept separately.
+
+\parh{The analytic input}Our starting point is the transfer defined in \emph{A retarded generator for monopole-dressed quadrupole memory}, Eqs.~(2)--(3), restated in Sec.~II. We hold fixed the canonical homogeneous moments of the harmonic multipolar post-Minkowskian algorithm \citep{2,3}. The original local expansion uses outgoing conditions and a finite part at each order. Neither a material boundary condition nor an ingoing condition at a horizon is imposed.
+
+\parh{Prior work}Monodromy gives the renormalized angular momentum of the separated black-hole equation \citep{4}. Parra-Martinez and Zhou identify the nearby branch points and exhibit exchange symmetry in a circular-orbit calculation \citep{5}. Their Fig.~S5 and discussion give the physical location $M\omega\simeq0.5611\ii$. The issue here is whether this exchange leaves the canonical Wronskian normalization invariant. A branch of an auxiliary exponent alone does not answer that question.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.085cm,font=\footnotesize,>=Stealth]
+\fill[pale] (2.9468,-7) rectangle (8.4803,19);
+\foreach \a in {-5,0,5,10,15} {
+ \draw[ink!18] (0,\a)--(11,\a);
+ \node[left,ink] at (0,\a){$\a$};
+}
+\draw[ink!75,->] (0,0)--(11.35,0) node[right] {$q$};
+\draw[ink!75,->] (0,-7)--(0,20) node[above right] {$10^3(T_Z+2)$};
+\draw[teal,very thick] plot coordinates {(0.00000,18.33352) (0.10774,17.43484) (0.21579,16.55330) (0.32353,15.68890) (0.43126,14.84167) (0.53932,14.01163) (0.64706,13.19881) (0.75479,12.40322) (0.86285,11.62488) (0.97059,10.86382) (1.07832,10.12005) (1.18638,9.39360) (1.29412,8.68449) (1.40185,7.99273) (1.50991,7.31834) (1.61765,6.66136) (1.72538,6.02179) (1.83344,5.39965) (1.94118,4.79497) (2.04891,4.20776) (2.15697,3.63804) (2.26471,3.08583) (2.37244,2.55116) (2.48050,2.03403) (2.58824,1.53447) (2.69597,1.05249) (2.80403,0.58811) (2.91176,0.14136) (3.01950,-0.28776) (3.12756,-0.69922) (3.23529,-1.09301) (3.34303,-1.46911) (3.45109,-1.82751) (3.55882,-2.16818) (3.66656,-2.49111) (3.77462,-2.79628) (3.88235,-3.08368) (3.99009,-3.35329) (4.09815,-3.60509) (4.20588,-3.83908) (4.31362,-4.05523) (4.42168,-4.25352) (4.52941,-4.43395) (4.63715,-4.59649) (4.74521,-4.74114) (4.85294,-4.86788) (4.96068,-4.97669) (5.06874,-5.06755) (5.17647,-5.14047) (5.28421,-5.19541) (5.39226,-5.23237) (5.50000,-5.25133) (5.60774,-5.25228) (5.71579,-5.23520) (5.82353,-5.20009) (5.93126,-5.14693) (6.03932,-5.07571) (6.14706,-4.98640) (6.25479,-4.87901) (6.36285,-4.75352) (6.47059,-4.60992) (6.57832,-4.44819) (6.68638,-4.26832) (6.79412,-4.07030) (6.90185,-3.85413) (7.00991,-3.61978) (7.11765,-3.36725) (7.22538,-3.09653) (7.33344,-2.80760) (7.44118,-2.50046) (7.54891,-2.17509) (7.65697,-1.83149) (7.76471,-1.46965) (7.87244,-1.08954) (7.98050,-0.69118) (8.08824,-0.27453) (8.19597,0.16039) (8.30403,0.61361) (8.41176,1.08513) (8.51950,1.57495) (8.62756,2.08310) (8.73529,2.60958) (8.84303,3.15439) (8.95109,3.71754) (9.05882,4.29904) (9.16656,4.89891) (9.27462,5.51713) (9.38235,6.15374) (9.49009,6.80872) (9.59815,7.48209) (9.70588,8.17385) (9.81362,8.88402) (9.92168,9.61259) (10.02941,10.35957) (10.13715,11.12498) (10.24521,11.90880) (10.35294,12.71106) (10.46068,13.53175) (10.56874,14.37089) (10.67647,15.22846) (10.78421,16.10449) (10.89226,16.99898) (11.00000,17.91192)};
+\foreach \a/\labelx in {2.9468/0.561108,8.4803/0.577212}{
+ \fill[rust] (\a,0) circle (2pt);
+ \draw[rust!60] (\a,1)--(\a,5.6);
+ \node[above,rust] at (\a,5.4){$\labelx$};
+}
+\node[ink] at (5.6,13){$T_Z<-2$};
+\node[ink] at (0,-11){$0.552$};
+\node[ink] at (11,-11){$0.586$};
+\end{tikzpicture}\par
+{\footnotesize The first two positive crossings of the physical trace, computed using Sec.~VII.}
+\end{center}
+
+\sect{Reconstructing the local transfer}
+Use harmonic radius $r=R_{\rm areal}-M$, $\rho=zr$, $m=q/\rho$. The background inverse metric density has entries
+\[
+ \G^{00}=-(1+m)^3/(1-m),\quad \G^{0i}=0,\quad
+ \G^{ij}=\delta^{ij}-m^2 n_i n_j .
+\]
+Write $S=A_{ij}n_i n_j$, $v_i=A_{ij}n_j$ and $U_{ij}=n_i v_j+n_jv_i$. In order, the seven components of the electric $J=2$ perturbation multiply
+\begin{align*}
+ 00 &: S,\qquad 0i: v_i,\quad n_iS-2v_i/5,\\
+ ij &: \delta_{ij}S,\quad A_{ij},\quad U_{ij}-2(\delta_{ij}S+A_{ij})/3,\\
+ &\hspace{28mm} n_i n_j S-(\delta_{ij}S+2U_{ij})/7+2A_{ij}/35 .
+\end{align*}
+The orbital degrees are $(2,1,3,2,0,2,4)$. With $D_\rho=\rho\partial_\rho$ the radial state $(f,D_\rho f)$ has dimension 14 before imposing the three harmonic constraints and their derivatives. The verification code obtains its rational equation from $\delta(R_{ab}-\partial_{(a}\Gamma_{b)})=0$, $\Gamma_b=g^{cd}\Gamma_{bcd}$. We use the eight-dimensional constrained space. The time dependence in this radial calculation is $\exp(zt)$ before including the outgoing radial factor.
+
+\parh{The four rows}For orbital degree $l$ let $j_l\sim\rho^l$ be the flat regular radial solution of $[D_\rho(D_\rho+1)-l(l+1)-\rho^2]j_l=0$. In slots $0,3,2,6$ numbered from zero apply
+\[
+ \W_l f=\rho^2(j_l f'-j_l'f)/[-(2l+1)] .
+\]
+These slots are unchanged by the harmonic completion of \citep{2}, Eq.~(78). For a flat radial particular solution the Green identity leaves precisely the decaying homogeneous coefficient $\ct\W_l f$, where the constant term uses powers of $\rho$ and $\log(\rho/(\kappa q))$. The seed is $\sour=(-6,0,0,0)^{\mathsf T}$. Take the derivative before extracting the constant term.
+
+\parh{Transfer}Let $Y$ propagate constrained states from $\rho=a>0$ and let $D$ be its counterclockwise monodromy about the large radial circle. Start with $\A=\log D/(2\pi\ii)$ near $D(0)=I$. Let $B$ contain the four outgoing columns normalized by $\ee^{-\rho}\rho^{-1-2q}$ and unit spatial amplitudes, and $\nu=(0,-1/2,1/3,-1/35)$. Then
+\begin{equation}
+ F(q)=\frac1{2\pi\ii}\oint \W Y\,\ee^{(\log(\kappa q)-\log\rho)\A}B\,\frac{\dd\rho}{\rho},
+ \qquad H(q)=(\beta q)^{-2q}\nu F(q)^{-1}\sour . \label{eq:transfer}
+\end{equation}
+At $q=0$ the flat rows on the four outgoing columns have determinant $-4725$. The flat limit of $H$ is one.
+
+\parh{Scope of the normalization}The outgoing condition supplies the solution space. The four rows fix the source. Replacing these rows by data prescribed on a timelike surface generally changes the answer. The continuation theorem is conditional on keeping these rows as part of the definition of the transfer.
+
+\sect{Global analytic continuation}
+\parh{A moving reference circle}For any bounded set $|q|<Q$ choose $a>3Q+1$. The harmonic radial coefficients are rational on a common annulus there. The positive ray from $a$ to infinity stays outside the moving finite singularities. The outgoing columns are holomorphic on the disk. Indeed, after factoring $\ee^{-\rho}\rho^{-1-2q}$ one has $u'=v$ and
+\[
+ v'-(2+4q/\rho)v=-P v-Ju,\qquad P,J=O_Q(\rho^{-2}).
+\]
+On a sufficiently distant ray the backwards Volterra kernel
+$\ee^{-2(s-\rho)}(\rho/s)^{4q}$ is bounded by $\ee^{-(s-\rho)}$ for $s\ge\rho$. Integrate $v$ first and then $u$ from its prescribed limit. The resulting linear iteration has contraction bound $O_Q(1/a)$ after increasing $a$. Continue to the desired anchor by the radial equation. Changing the anchor conjugates $D$ and transports the columns. The integrand in \eqref{eq:transfer} is single-valued in $\rho$, so the result agrees on overlaps.
+
+\parh{Four pairs}Residual harmonic coordinates solve three scalar wave equations of orbital degrees $1,2,3$. On the two-dimensional quotient the Zerilli scalar \citep{6} obeys an equation isospectral here to Regge--Wheeler by the rational Darboux map \citep{7}. The factorization can first be checked at generic $q$ and extended by analyticity, including through exceptional values of the change of variables. A constraint or gauge basis can be replaced locally at a singular minor. Equivalently the full radial evolution propagates analytic sections without choosing a global frame. In first-order master variables with constant Wronskian each pair has determinant one. Thus
+\[
+ \det(\lambda I-D)=\prod_{j=Z,1,2,3}(\lambda^2-T_j(q)\lambda+1),
+ \qquad 2\cos(2\pi\sigma_j)=T_j(q).
+\]
+Each $T_j$ is entire and even in $q$, directly from the equation on a fixed circle in $R_{\rm areal}/(2M)$. The gauge and quotient identities are checked over rational functions in the archive.
+
+\parh{The continuation surface}Lift $\log q$ and all four angles $\sigma_j$. The paired eigenvalues are $\ee^{\pm2\pi\ii\sigma_j}$. Away from crossings use the spectral projectors, rational in $D$ and the eigenvalues, to replace the exponential in \eqref{eq:transfer} by the sum of projectors times $\ee^{\pm(\log(\kappa q)-\log\rho)\sigma_j}$. At a finite collision away from zero the eigenvalues are nonzero and analytic in a local square-root parameter. Projectors have at most poles there. The contour integral, its minors and their ratios are therefore meromorphic on this surface. A collision of different pairs adds no further branching. Apparent poles can cancel. The correct test is the full scalar ratio on returning along a loop.
+
+\parh{Why this is a global construction}For any finite path avoiding zero and the discrete collision loci one may take one large circle for the whole path. At a collision a local parameter resolves the two roots of each quadratic. Thus even a singular matrix logarithm need not produce an essential singularity. One continues the spectral sum inside the contour. No choice of a global principal matrix logarithm is being made.
+
+\sect{Locating the first positive physical exchange}
+Put $x=R_{\rm areal}/(2M)$, $f=1-1/x$, $\lambda=2q$, $L=l(l+1)$. The physical pair uses $(l,j)=(2,2)$, the scalar pairs $(1,0),(2,0),(3,0)$. The master equation is
+\begin{equation}
+ (f y')'-\left[\lambda^2/f+L/x^2+(1-j^2)/x^3\right]y=0 .\label{master}
+\end{equation}
+Let $A\sim x^{1+j}$ be the regular solution at zero, $H_\pm\sim(1-x)^{\pm\lambda}$ the horizon solutions, and $W(u,v)=f(uv'-u'v)$. Reduction of order gives a companion $A\int \dd x/(fA^2)$ and a logarithmic residue $d=\res_{x=0}(fA^2)^{-1}$. Direct expansion gives $d=-1$ for the scalars and $d=(\lambda^2-16)/16$ for the physical pair. The origin loop adds $2\pi\ii d\, A W(A,\cdot)$ to the identity. Multiplication by the horizon monodromy, with $W(H_+,H_-)=-2\lambda$, gives
+\[
+ T=2\cos(2\pi\lambda)+\frac{2\pi d}{\lambda}\sin(2\pi\lambda)
+            W(A,H_+)W(A,H_-).
+\]
+The right side extends across resonances by the original contour definition.
+
+\parh{A computer-assisted isolation}The accompanying ball calculation gives a simple zero of $T_Z+2$ in
+\[
+ \boxed{0.5611082999412825138 < q_* < 0.5611082999412825139.}
+\]
+On $0<q\le0.561$ all four traces lie strictly between $-2$ and $2$. The physical derivative is negative on $[0.561,0.5612]$ and at the root is approximately $-1.29662435$. The other traces there are $-1.893385,-1.579750,-0.668383$ in order of increasing $l$. Section~XI details the bounds. This is the first positive real physical trace collision. A normalization pole can occur earlier.
+
+\parh{Bookkeeping of the return}Approach along the positive axis, detouring any poles or inter-pair coincidences without winding around another branch point. A small loop at $q_*$ affects only the physical exponents, initially $\sigma_-<0<\sigma_+$. Near their first half-integers the analytic continuations are
+\[
+ \sigma_-\longmapsto-1-\sigma_-=\sigma_+-1,\qquad
+ \sigma_+\longmapsto 1-\sigma_+=\sigma_-+1 .
+\]
+On relabelling by the original eigenlines, the negative line has gained $+1$ and the positive line $-1$. The distinction between following a label and identifying the final eigenline fixes the sign in the return calculation.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+\draw[ink!55] (0,0)--(10.8,0);
+\draw[teal,thick,->] (.3,.17)--(6.5,.17);
+\draw[teal,thick,->] (6.5,.17) .. controls (6.9,.17) and (7.05,.76) .. (7.7,.76) arc (90:-90:.76);
+\draw[teal,thick,->] (7.7,-.76) .. controls (7,-.76) and (6.9,-.17) .. (6.5,-.17)--(.3,-.17);
+\fill[rust] (7.7,0) circle (2pt) (9.7,0) circle (2pt);
+\node[above,ink] at (2.7,.22) {\small original branch};
+\node[below,ink] at (2.7,-.22) {\small returned branch};
+\node[above,rust] at (7.7,0) {\small $q_*$};
+\node[above,rust] at (9.7,0) {\small $0.577212\ldots$};
+\end{tikzpicture}\\[-1pt]
+{\footnotesize Schematic loop. The second physical collision stays outside.}
+\end{center}
+
+\sect{A determinant test that includes the gauge modes}
+Choose one outgoing column $p$ of unit news amplitude before the radiative phase and three residual coordinate columns $g_1,g_2,g_3$. Normalize them by their flat singular limits. Let $F(v)$ denote the four rows in \eqref{eq:transfer} applied to a column $v$ and write $G=[F(g_1),F(g_2),F(g_3)]$. Cramer's rule gives
+\begin{equation}
+ H^{-1}=(\beta q)^{2q}\frac{\det[F(p),G]}{\det[\sour,G]} .\label{ratio}
+\end{equation}
+The gauge space is invariant. A physical loop leaves $G$ unchanged. At $q=0$, $[\sour,G]$ is
+\[
+ P=\begin{pmatrix}
+ -6&1&3&3/25\\0&1&-1&-1/25\\0&5&0&1\\0&0&0&14
+ \end{pmatrix}.
+\]
+The last three columns are the flat Lie derivatives of the inverse metric density with scalar coordinate waves of degrees $2,1,3$ and unit singular coefficients.
+
+\parh{Effect of any integer shift}For a state $v$ on exponent line $\sigma$, the periodic part $\rho^{-\sigma}\W Yv$ has Laurent coefficients $W_k(v)$. Under a shift $k$ the substitution in the normalization is
+\begin{equation}
+  (\kappa q)^\sigma W_0(v)
+     \quad\longmapsto\quad(\kappa q)^{\sigma+k}W_k(v) . \label{shift}
+\end{equation}
+In particular, multiplying a previously computed constant term by a phase would give the wrong test. The loop selects a different radial coefficient.
+
+\parh{Coordinates at small mass}Use $S_0$ for the four raw constant Wronskians, and $R$ for the four coefficients of $\rho^l$ in component slots $4,1,0,3$ respectively. For both, keep log power zero with $t=\log\rho$. These are analytic coefficient maps given by stripping $\exp(t\A)$ on the right after applying the relevant rows. At $q=0$ they give eight independent coordinates. In particular $S_0$ is $W_0$ on an eigenline. In the scaled coordinates $(S_0,qR)$ let $L(q)$ be the matrix of $\A/q^2$. The Laurent recursion below gives
+\[
+ L(q)=\begin{pmatrix}D_s&0\\ J&D_r\end{pmatrix}+O(q^2),\qquad
+ P^{-1}D_sP=\begin{pmatrix}
+ -214/105&0&0&0\\
+ -4/35&-158/105&0&0\\
+ 52/35&0&-38/15&0\\
+ 0&0&0&-338/315
+ \end{pmatrix}.
+\]
+The eigenvalues of $D_r$ are the four opposite positive numbers. The eight limiting eigenvalues are simple. Hence all eight projectors are analytic at zero in the scaled frame. In particular the four negative lines have independent $S_0$ limits. The negative physical rate is $-214/105$, distinguished from the three coordinate rates by the invariant gauge subspace.
+
+\sect{The first return of the scalar transfer}
+The following finite algebra is implemented in \texttt{shift\_witness.py} and \texttt{return\_order.py}. Write each component as $\sum q^n\rho^p f_{np}(t)$. The flat left side at $(n,p,l)$ is $(\partial_t+p-l)(\partial_t+p+l+1)f_{np}$. Invert on polynomials in $t$. Fix the resonance constants by $(S_0,R)$ and the divergence equations. Of fourteen constants, six are dependent. The negative resonances have pivots $-5/3,-3,-1$ and the positive ones $7/3,21/5,36/7$. The code checks all three divergence equations at every retained power. Through mass order five it suffices to take $-5-n\le p\le9-n$ since each insertion lowers $p$ by at most one.
+
+\parh{Spectral coefficients}The log power one of the eight coordinate rows gives the unscaled matrix of $\A$. Write $A_n$ for its coefficient of $q^n$ and let $U_n$ be its upper-right block. The recursion gives $U_0=\cdots=U_4=0$, and $U_5$ has only its first column nonzero. In the scaled frame, project the initial $(\sour,0)$ onto the negative and positive physical lines of $L(0)$. The results are
+\[
+ v_-=(s,r),\quad v_+=(0,-r),\qquad
+ s=(45,-39,15,0)^{\mathsf T}/14,\quad r=(0,72,-15,13)^{\mathsf T}/214.
+\]
+Subtract analytic combinations of outgoing gauges from $p$ to eliminate its three negative gauge projections exactly. This is possible since their three limiting amplitudes form an invertible matrix. The physical projections are unaffected. The adjusted column has scaled lower limit zero, as does $v_-+v_+$. Thus the remaining positive gauge amplitudes are $O(q)$. Each positive eigenline has $S_0=O(q^2)$, so these terms contribute $O(q^3)$.
+
+In detail $P^{-1}s=(1,3/14,3,0)^{\mathsf T}$. The three negative gauge lines account for the last three coordinate directions in this frame. Removing them makes the limiting upper block equal to $s$. All four limiting positive lines lie in the lower block. Since the two displayed projections already sum to $(s,0)$, no other positive amplitude has a constant term.
+
+\parh{The shifted rows}In the unscaled frame the orders of the $S_0$ and $R$ blocks of $W_1$ are at least $(1,2)$, those of $W_{-1}$ at least $(1,4)$. For the physical positive line the $q^2$ term of $S_0$ vanishes because $U_5 r=0$ and $214/105$ is outside the spectrum of $D_s$. Also $[q^4]W_{-1,R}\,r=0$. The positive line therefore contributes $o(q^2)$ after its $-1$ shift. For the negative line the first surviving vector is
+\[
+ P^{-1}\left(([q]W_{1,S_0})s+([q^2]W_{1,R})r\right)
+ =(-46/45,-164/735,-666/245,-10/21)^{\mathsf T}.
+\]
+The determinant in \eqref{ratio} selects the first entry. Since $(\kappa q)^{\sigma_\pm}\to1$, Eq.~\eqref{shift} yields $H_{\rm II}^{-1}\sim-46\kappa q^2/45$. The original inverse tends to one. Thus the odd part in a local square-root parameter survives. This proves branching without assuming a particular leading power at $q_*$.
+
+\parh{Flux}The same two shifts occur at $-q$ by evenness of the traces. The returned reciprocal of $\PII$ is $(46\kappa/45)^2q^4+o(q^4)$. Its original limit is one. The multiplicative angular and derivative factors do not remove this monodromy.
+
+\sect{An oscillatory contour at large positive frequency}
+A finite collision excludes a tempered response of bounded advance. To address a response allowed to grow exponentially at late times, one needs information arbitrarily far to the right. We derive that information directly from \eqref{master}. The use of Bessel functions near the curvature singularity has precedents in quasinormal-mode calculations \citep{8}. We compute a composite trace here.
+
+\parh{Interior coordinate}Let $t=-x-\log(1-x)$, $\mu=j/2$ and $\phi=2\pi\lambda$. The inverse $x=1+W_0(-\ee^{-1-t})$ uses the principal Lambert function. On $\Re t>0$ it is analytic, periodic with period $2\pi\ii$ and winds clockwise about $x=1$ in one upward period. This follows from the inverse power series on $|\ee^{-1-t}|<1/\ee$, or by deformation from large $\Re t$. The limiting vertical segment $0<\Im t<2\pi$ avoids both singularities. In this coordinate
+\begin{align*}
+ u_{tt}&=(\lambda^2+V)u,\qquad V=f[L/x^2+(1-j^2)/x^3],\\
+ V&=\frac{\mu^2-1/4}{t^2}-\frac{A}{(2t)^{3/2}}+O(t^{-1}),\qquad
+ A=L-\frac{j^2-1}{3}.
+\end{align*}
+The expansion follows from $x=\sqrt{2t}-2t/3+O(t^{3/2})$.
+
+\parh{Exact trace identity}Normalize $u\sim t^{\mu+1/2}$ at zero. A clockwise loop at $x=0$ adds $c_j u$ to the companion $u\int u^{-2}\dd t$. The residues in Sec.~IV, with the new normalization and orientation, give
+\[
+ c_0=-4\pi\ii,\qquad c_2=\pi\ii(\lambda^2-16).
+\]
+Write $u_L(y)=u(\ii y)$ and $u_R(y)=u(\ii(y-2\pi))$, continued from the two ends. Reversing both loops preserves the composite trace by unit determinant and cyclicity. Comparing the horizon translate at $t=\ii\pi$ and at $t=-\ii\pi$ yields
+\begin{equation}
+ T=2\cos\phi-\ii c_j\, W_y(u_R,u_L)\big|_{y=\pi},\qquad
+ W_y(v,w)=vw'-v'w .\label{strip}
+\end{equation}
+Indeed the extra trace of the rank-one origin term is $c_j W_t(u,M_h u)$ with $M_h$ the clockwise horizon monodromy. At $t=-\ii\pi$ the two entries are the right and left solutions and $\partial_t=-\ii\partial_y$. For real $\lambda$ the Wronskian in \eqref{strip} equals $2\Re(\overline{u_L}u_L')$. This avoids subtraction of exponentially large horizon coefficients in the numerical check.
+
+\parh{Path and orientation}At large $\Re t$, $x-1$ is proportional to $-\ee^{-t}$ to first order. Moving up by $2\pi\ii$ therefore circles $x=1$ clockwise. The entire open segment used above follows by analytic continuation from the right. Only its two ends meet the critical value of the inverse. The choice of $x\sim\sqrt{2t}$ fixes the phases of both endpoint solutions.
+
+\sect{Separating the gravitational and coordinate crossings}
+On $0<y\le\pi$ the equation for the left solution has Bessel operator $\partial_y^2+\lambda^2-(\mu^2-1/4)/y^2$ and right side $R(y)u_L$ where
+\[
+ R(y)=-A\,\ee^{\ii\pi/4}(2y)^{-3/2}+O(1/y).
+\]
+Put $F(t)=\sqrt t\,J_\mu(t)$ and $G(t)=\sqrt t\,Y_\mu(t)$, with Wronskian $2/\pi$. The Volterra kernel for $s\le y$ is
+\[
+ \frac{\pi}{2\lambda}\left[G(\lambda y)F(\lambda s)-F(\lambda y)G(\lambda s)\right].
+\]
+With $k=|\lambda|$, define $p(y)=\min(1,ky)^{1/2+\mu}$ and
+$h(y)=\min(1,ky)^{1/2-\mu}(1+|\log\min(1,ky)|)$. In fixed horizontal strips as $\Re\lambda\to\infty$ the Bessel bounds \citep{9} give kernel bound $C p(y)h(s)/k$ since $h/p$ decreases. The same bound holds for the derivative divided by $\lambda$ at $y=\pi$. The operator in the weighted supremum norm with weight $p$ costs
+\[
+ \frac Ck\int_0^\pi h(s)p(s)s^{-3/2}\dd s=O(k^{-1/2}).
+\]
+The second iterate costs $O(k^{-1})$, the $O(1/y)$ remainder costs $O(k^{-1}\log k)$, and the bounds hold also at the right endpoint in its reflected coordinate.
+
+\parh{First correction on the real axis}Define
+\[
+ P_\mu=\frac\pi2\int_0^\infty t^{-1/2}J_\mu(t)^2\dd t,\qquad
+ Q_\mu=\frac\pi2\int_0^\infty t^{-1/2}J_\mu(t)Y_\mu(t)\dd t .
+\]
+Weber--Schafheitlin integration \citep{9}, Eq.~10.22.57, gives $P_1=P_0/3$, $Q_\mu=-P_\mu$ for $\mu=0,1$. For the latter use $Y_\mu=(\cos\pi\mu\,J_\mu-J_{-\mu})/\sin\pi\mu$ and the ratio of the mixed $J_\mu J_{-\mu}$ integral to the square integral, $\cos\pi\mu+\sin\pi\mu$, then take the integer limit.
+
+Factor out $\ee^{\ii\pi(\mu+1/2)/2}2^\mu\mu!\lambda^{-\mu-1/2}$ on the left. With $\epsilon=-A\ee^{\ii\pi/4}/(2^{3/2}\sqrt{\lambda})$, one iteration yields $(1-\epsilon Q_\mu)F+\epsilon P_\mu G$ at $\pi\lambda$, for both the value and the scaled derivative, to $O(\log\lambda/\lambda)$. Extending the integral past $\pi\lambda$ costs $O(1/\lambda)$. The right coefficients are conjugated, with derivative sign reversed. Substitution in \eqref{strip}, using phase $\pi\lambda-\mu\pi/2-\pi/4$, gives
+\begin{equation}
+ \boxed{\displaystyle T=-6\cos\phi+
+ \frac{4A P_\mu}{\sqrt{\lambda}}(\cos\phi+\sin\phi)
+ +O\left(\frac{\log\lambda}{\lambda}\right).}\label{asym}
+\end{equation}
+
+Here the phase follows from $F(\pi\lambda)=\sqrt{2/\pi}\cos(\pi\lambda-\mu\pi/2-\pi/4)+O(1/\lambda)$ and the corresponding sine for $G$. The first correction uses $\epsilon+\overline\epsilon=-A/(2\sqrt\lambda)$. Its sign can also be checked directly against \eqref{strip}.
+
+\sect{Why moving the inversion contour cannot cure the problem}
+The leading estimate $T=-6\cos\phi+O(|\lambda|^{-1/2})$ holds in fixed horizontal strips by the preceding norm bound. In particular it holds with one derivative on the real axis by Cauchy's estimate on a smaller strip. For clarity, before multiplying by $-\ii c_j$, the midpoint Wronskian on the positive axis is
+\[
+ (-1)^\mu(2^\mu\mu!)^2\frac{2}{\pi}\lambda^{-2\mu}
+ \left[\cos\phi-\frac{A P_\mu}{2\sqrt{\lambda}}(\cos\phi+\sin\phi)
+       +O(\lambda^{-1}\log\lambda)\right].
+\]
+Thus both spins contribute $-8\cos\phi$ at leading order in addition to the horizon term.
+
+\parh{Isolated collisions on every sufficiently distant period}At each root of $-6\cos\phi=\pm2$ we have $\sin\phi\ne0$ and $\cos\phi+\sin\phi\ne0$. The uniform derivative estimate gives a simple real root nearby for each channel. Equation~\eqref{asym} separates their positions at order $\lambda^{-1/2}$ since $A P_\mu/P_0$ equals $5/3$ for gravity and $7/3,19/3,37/3$ for the coordinates. Hence arbitrarily far to the right we can encircle a simple physical crossing of each sign while leaving the gauge logarithms unchanged.
+
+\parh{Two loops produce an integer shift}In the variable $q$, a simple crossing at $T_Z=2$ reflects an exponent as $\sigma\mapsto m-\sigma$ for even $m$. For $T_Z=-2$, $m$ is odd. Take based loops around one of each, with their connecting paths traversed back, in a proposed half-plane $\Re q>c$. Transport the resulting loops back to the original germ. Conjugation preserves the two parities. Composition translates the two physical logarithms by opposite nonzero integers. Use the orientation giving $k>0$ on the original negative physical line. The frequency logarithm is unchanged.
+
+\parh{The scalar obstruction}Suppose this composition fixed $H$. By \eqref{ratio} it would fix the determinant in the numerator of $H^{-1}$. Near zero expand this determinant into terms $c(q)\exp(\tau(q)\log q)$ with $c$ meromorphic and $\tau$ a sum of four exponents. Integer shifts enter $c$. The sum of all four negative exponents is uniquely minimal for small real $q>0$. A repeated eigenline gives zero determinant. Terms with a second eigenline from the same gauge pair use both signs of that pair and cannot attain the minimum.
+
+Wind the identity about zero repeatedly. Each term acquires powers of $\exp(2\pi\ii\tau)$. Group equal multipliers and use the Vandermonde determinant to isolate the unique minimum. Its original coefficient tends to a nonzero number by Sec.~V. Its translated coefficient tends to zero by \eqref{shift}, since $W_k$ is $O(q)$ on bounded unscaled data for $k\ne0$ and scaled eigenvectors cost at most $O(1/q)$. This contradiction excludes every single-valued meromorphic half-plane branch. For $\PII$ the doubled minimum is again unique and the same argument applies.
+
+\parh{Why $W_k$ is small}All flat solutions are a sum of regular and singular radial solutions, and their Wronskians against the regular solution are constant. Hence every nonzero Laurent row vanishes at zero mass. Analyticity gives the $O(q)$ bound used above for each fixed $k$. The positivity of $k$ on the negative physical line is enough because the additional factor $(\kappa q)^k$ then tends to zero.
+
+\sect{Finite advances and completion beyond every order}
+\parh{An obstruction for the specified analytic function}Suppose an impulse is supported in $[-T,\infty)$ with $T<\infty$, and multiplication by $\ee^{-ct}$ makes its late-time part tempered for some finite $c$. Translation by $T$ gives a causal distribution of exponential order. Its Laplace transform is holomorphic on a full right half-plane by testing against a smoothly cut off exponential there. Undoing the translation multiplies by the entire, nonzero factor $\ee^{Tz}$. Thus a bounded advance cannot realize the analytic continuation just constructed. The same argument applies after multiplication by $z^3$ to form the news. For a tempered impulse the finite collision alone suffices.
+
+If instead an early tail has unbounded extent but is tempered after weighting by $\ee^{a|t|}$ at negative times, and the late tail is tempered, its bilateral transform is holomorphic for $0<\Re z<a$. Agreement with the initial germ requires $a\le q_*/M$. This is a necessary condition only. A singularity at smaller real part could strengthen the bound.
+
+\parh{Two explicit completions with the same perturbative data}There is a sharp distinction if only the coefficients are prescribed. Let $h(q)$ denote the local transfer at the two fixed scale ratios. For $\Re q>0$ set
+\begin{align*}
+ \delta&=\delta_0/(1+|\log\kappa|+|\log\beta|),\qquad
+ E(q)=\exp[-\sqrt{\delta/q}],\\
+ \Phi(q)&=q(1-E(q))^2,\qquad
+ H_c(q)=h(\Phi(q)),\\
+ H_T(q)&=H_c(q)+\epsilon E(q)(\ee^{Tz}-1),\qquad T>0,\quad \epsilon\ne0\text{ real}.
+\end{align*}
+Use the principal square root and $\log\Phi=\log q+2\log(1-E)$. Since $|1-\ee^{-u}|\le|u|$ for $\Re u>0$, $|\Phi|\le\delta$. The lifted argument is bounded by $3\pi/2$. For sufficiently small $\delta_0$ the products $\Phi\log(\kappa\Phi)$ and $\Phi\log(\beta\Phi)$ are uniformly small. The local matrix inverse stays nonsingular, so $H_c$ is bounded and holomorphic on the entire right half-plane.
+
+Its inverse transform is causal. Indeed against a smooth test function supported strictly before zero, shifting the vertical line to the right makes the integral vanish by exponential decay and integration by parts. Boundedness also gives a tempered boundary distribution. The same argument applies to $\ee^{-Tz}H_T$. Along the positive real axis $\ee^{-Tz}H_T\to\epsilon$ at infinity, so no smaller advance suffices.
+
+As $q\to0$ at fixed scales, $E$ is smaller than every power in the closed right half-plane. The same holds at fixed $z$ as $M\to0$ with fixed lengths. Thus both transfers match all power-log coefficients, with $T$ fixed or proportional to $M$. Neither has been derived as canonical matching for Einstein's equations. They demonstrate how little even all perturbative orders determine about the front if exact analytic agreement is relaxed.
+
+\sect{Verification and numerical diagnostics}
+\parh{Trace certificate}The program \texttt{certify.py} uses complex ball arithmetic at 440 bits. It evaluates the three Frobenius series of Sec.~IV at $x=1/2$ through index 400. For $n>400$, $|\lambda|\le9/4$, subtracting $2c_{n-1}-c_{n-2}$ from the recurrence leaves coefficients with absolute sum at most $(10n+130)/(n(n-5))<1/25$. Induction gives $|c_n|\le(5/4)^n$, $|c_n-c_{n-1}|\le(5/4)^n/5$ from the checked terminal values. Geometric tails of ratio $5/8$ enclose the series and its scaled derivative.
+
+Set $w=q^2$. On $|q|\le2$ the first-order equation on $|x|=2$ in $(y,xy'/18)$ has angular row norm at most 18, giving $|T|\le 2\exp(36\pi)<10^{50}$. A 256-point Cauchy sum on $|w|=(9/8)^2$ encloses coefficients through degree 200. At index $j$ the aliasing error is at most $10^{50}4^{-j}a/(1-a)$ with $a=(9/16)^{512}$. For $|w|\le1$ the remaining tail is bounded by $2\cdot10^{50}4^{-201}$. The code separately bounds derivative tails. At $w=0$ the monodromy is the identity, and its determinant is one, so $T-2=O(w^2)$. Interval subdivision tests $(T-2)/w^2<0$ and $T+2>0$ up to the bracket region. The additional winding count in \texttt{counts.py} locates other trace collisions. This does not count zeros of the canonical determinant.
+
+\parh{Independent numerical return}For $b_0=r_0=M$, \texttt{sheet\_check.py} integrates the constrained harmonic system, diagonalizes the eight-state monodromy, and extracts the shifted modes directly. The last column should tend to $-46/45$. The table reports rounded numerical values.
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$q$ & $1/H_{\rm I}$ & $1/H_{\rm II}$ & $H_{\rm I}/(q^2H_{\rm II})$\\
+\midrule
+0.25 & 0.4386228 & -0.02781181 & -1.014514\\
+0.15 & 0.5648784 & -0.01318334 & -1.037261\\
+0.10 & 0.6475169 & -0.00669470 & -1.033903\\
+0.05 & 0.7611061 & -0.00195296 & -1.026378\\
+0.02 & 0.8667003 & -0.00035465 & -1.022985\\
+\bottomrule
+\end{tabular}
+\end{center}
+Two integration radii, $1$ and $1.35$, give the same displayed values. The numerical test checks the leading return law without certifying a local Puiseux coefficient at $q_*$.
+
+\parh{An additional candidate pole}For these scales, separate computations at radii $1.2$ and $1.6$ put a determinant zero near $q=0.51307742946$. The normalized determinant changes sign and the corresponding numerator stays near $3.02$ on samples $10^{-5}$ to either side. This is numerical evidence for a scale-dependent pole. No claim of root isolation or nearest singularity is made for this candidate. None of the noncancellation arguments requires it.
+
+\parh{A check at large frequency}At $q=512.125$ the leading cosine is zero. For the physical pair Eq.~\eqref{strip} gives $T\simeq0.72905$ compared with $0.80801$ from the first correction. The ratio rises from $0.374$ at $q=8.125$ to $0.902$ at $512.125$. Convergence is slow. The proof uses the asymptotic separation and does not assign a numerical threshold to it.
+
+\sect{Interpretation and sources}
+\parh{What the contour calculation permits}At every finite order in $M$ the original positive-lag discontinuity calculation remains valid. At fixed nonzero mass, inserting the continued transfer into a single negative-real-axis cut integral would require a separate contour argument. The other sheets and possible poles cannot simply be omitted. A single-valued exact source model could involve additional matching data. The singularities derived here do not characterize all Schwarzschild boundary problems. Nor would a failure of this analytic product, by itself, exclude every spectral factor with the same real-axis power.
+
+\parh{A distinction for a measurement}The real-frequency endpoint flux is insensitive to a common shift. A phase measurement with an independently timed source, or an observation before the endpoint, can distinguish responses that the endpoint alone cannot separate. The two completions in Sec.~X are mathematical examples. A measured finite precursor would require a check of source extent, clock calibration and interior response before interpretation as a failure of causal propagation.
+
+\parh{Realization in an exterior}A different input law can be implemented on a fixed timelike surface. The construction in the appendix separates this freedom from propagation in the vacuum exterior.
+
+\parh{Reproduction}The accompanying archive includes the original metric reduction, an exact Zerilli and gauge check, the local Laurent calculation, validated trace enclosures and independent floating-point diagnostics. The current argument assumes the harmonic finite-part normalization in Sec.~II. The statements about its scalar projection and high-frequency continuation are results of this working calculation, subject to independent verification.
+
+\parh{References}Links point to the versions used. The earlier working note supplies the observable conventions. All equations defining the continuation are repeated here.
+{\small
+\refitem{1}{https://arxiv.org/abs/2007.11562}{K. Mitman et al. \emph{Computation of Displacement and Spin Gravitational Memory in Numerical Relativity}. Eqs.~(19)--(21).}
+\refitem{2}{https://arxiv.org/abs/1310.1528}{L. Blanchet. \emph{Post-Newtonian Theory for Gravitational Waves}. Eqs.~(75)--(85), in particular the homogeneous completion in Eq.~(78).}
+\refitem{3}{https://arxiv.org/abs/2209.02719}{D. Trestini, F. Larrouturou and L. Blanchet. \emph{The Quadrupole Moment of Compact Binaries to the Fourth Post-Newtonian Order}. Eqs.~(2.4)--(2.8).}
+\refitem{4}{https://arxiv.org/abs/2412.06503}{Z. Nasipak. \emph{Connecting scattering, monodromy, and MST's renormalized angular momentum for the Teukolsky equation in Kerr spacetime}.}
+\refitem{5}{https://arxiv.org/abs/2612.17318}{J. Parra-Martinez and Z. Zhou. \emph{Priming black hole perturbations for the strong field}. Supplement, Fig.~S5 and discussion of exchange symmetry.}
+\refitem{6}{https://arxiv.org/abs/gr-qc/0502028}{K. Martel and E. Poisson. \emph{Gravitational perturbations of the Schwarzschild spacetime}. Eqs.~(4.23)--(4.26).}
+\refitem{7}{https://arxiv.org/abs/1702.06459}{K. Glampedakis, A. D. Johnson and D. Kennefick. \emph{The Darboux transformation in black hole perturbation theory}.}
+\refitem{8}{https://arxiv.org/abs/hep-th/0301173}{L. Motl and A. Neitzke. \emph{Asymptotic black hole quasinormal frequencies}. Complex-radius continuation and singular-endpoint Bessel matching.}
+\refitem{9}{https://dlmf.nist.gov/10.22\#E57}{NIST Digital Library of Mathematical Functions. Chapter 10, in particular \S\S10.7, 10.17 and Eq.~10.22.57.}
+}
+\clearpage
+\section*{\color{ink}Appendix\quad Realization on a finite worldtube}
+\addcontentsline{toc}{section}{Appendix. Realization on a finite worldtube}
+An important qualification to the obstruction is that the local wave equation itself admits causal propagation. Here is an explicit way to implement either completion of Sec.~X by changing the data supplied at a timelike surface. It requires no change in the exterior differential equation.
+
+Fix an areal radius $R>2M$. Use tortoise distance $x=R_*'-R_*(R)\ge0$ measured outwards from the tube, where $R_*'$ denotes the tortoise coordinate of the field point. Set $s=R+x$. The quadrupolar Zerilli potential of \citep{6} satisfies
+\[
+ V_M(x)=6/s^2+V_1(x),\qquad
+ V_1(x)=O_{M,R}\big((1+\log(s/R))/s^3\big).
+\]
+Indeed $R_{\rm areal}(x)=s+O_{M,R}(\log(s/R))$ and $V_M=6/R_{\rm areal}^2+O(M/R_{\rm areal}^3)$. In particular $\int_0^\infty x|V_1(x)|\dd x<\infty$.
+
+\parh{Normalized outgoing solution}Write $f_M=f_0 u$ with
+\[
+ f_0(x,z)=\ee^{-zx}\big[1+3/(zs)+3/(zs)^2\big].
+\]
+Then $f_M''=(z^2+V_M)f_M$, $u(\infty)=1$, and the equation for $u$ is
+\[
+ u(x)=1+\int_x^\infty V_1(y)u(y)
+ \left(\int_x^y \left[\frac{f_0(y,z)}{f_0(t,z)}\right]^2\dd t\right)\dd y .
+\]
+The roots of $w^2+3w+3$ have negative real parts. Consequently $|1+3/w+3/w^2|$ is bounded above and below by positive multiples of $(1+1/|w|)^2$ for $\Re w\ge0$, $w\ne0$. The inner integral is bounded by $C(y-x)$ uniformly on $\Re z>0$. Ordered iteration bounds $|u(0)|$ by $\exp(C\int_0^\infty y|V_1(y)|\dd y)$ and gives holomorphy there.
+
+\parh{A prescribed boundary response}Normalize the master amplitude so the asymptotic news is its time derivative. If $K$ is either $H_c$ or $H_T$, prescribe the tube value
+\[
+ Z(0,z)=z^2 f_M(0,z) K(Mz)\,\widehat Q(z).
+\]
+The outgoing solution $Z(x,z)=z^2 f_M(x,z)K(Mz)\widehat Q(z)$ has the desired news $z^3 K(Mz)\widehat Q(z)$ in the clock anchored to the tube. The multiplier $z^2 f_M(0,z)=(z^2+3z/R+3/R^2)u(0)$ is causal and polynomially bounded. Any prescribed advance lies in the boundary law. This is an engineered response. No interior stress tensor or elastic source realizing it has been established.
+
+\parh{Which statements are invariant}The anchored retarded coordinate subtracts the propagation time from the worldtube to the field point. A rigid offset between clocks can change an apparent front location. It cannot change the ratio of an analytically continued response to its original value after returning to the same frequency. That is the reason for using the loop test independently of any timing convention.
+\end{document}
