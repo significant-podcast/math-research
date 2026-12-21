@@ -1,0 +1,11 @@
+Real product, mod 156. Ranks (8, 7, 156) and isotropic affine Gramian.
+Stacked rank 14 intersection 1 restoration cost 142
+Sign sequence, mod 24. Ranks (11, 9, 24)
+Complex sequence, mod 72. Ranks (6, 4, 72) and isotropic affine Gramian.
+510 periodic sign words checked by integer elimination.
+Switches 0 rank 2 rank-two squared error 0.0
+Switches 1 rank 11 rank-two squared error 0.375
+Switches 2 rank 11 rank-two squared error 0.5625
+Switches 3 rank 11 rank-two squared error 0.659722222
+Power kernel, sampled max relative error 9.4378e-10
+Shared histories, lengths 1 to 5. Spectrum and collision probabilities verified.

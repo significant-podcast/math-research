@@ -1,0 +1,592 @@
+% Self-contained manuscript. Run pdfLaTeX three times, or use latexmk -pdf.
+% The companion Python checks are independent of compilation.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1.04in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{booktabs,enumitem,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{17394F}
+\definecolor{refblue}{HTML}{116068}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=refblue,urlcolor=refblue,
+ pdfauthor={David S. Filippi, MD},
+ pdftitle={How much information survives a change of composition?},
+ pdfsubject={Sharp bounds for mixed affine ranks and continuous encoders of gravitational memory},
+ pdfkeywords={Hankel rank, arithmetic parity, multilinear realization, gravitational memory, cobordism}]{hyperref}
+\usepackage{bookmark}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\setlist{leftmargin=*,itemsep=.16em,topsep=.3em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{ink}\small\scshape Information under a change of composition}
+\fancyhead[R]{\color{ink}\small\scshape David S. Filippi}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parindent}{1.3em}
+\raggedbottom
+\widowpenalty=9000 \clubpenalty=9000
+\newcommand{\lead}[1]{\par\smallskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}\newcommand{\N}{\mathbb N}
+\newcommand{\ee}{\varepsilon}\newcommand{\1}{\mathbf 1}\newcommand{\E}{\mathbb E}
+\newcommand{\ms}{\mathcal S}\newcommand{\mc}{\mathcal C}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\rank}{rank}\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\spn}{span}\DeclareMathOperator{\ord}{ord}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\paper}[2]{\href{https://github.com/significant-podcast/math-research/blob/main/#1.pdf}{\emph{#2}}}
+\title{How much information survives a change of composition?}
+\author{David S. Filippi, MD}
+\date{21 December 2026}
+\begin{document}
+\thispagestyle{plain}
+\makeatletter
+\begin{center}
+{\LARGE\bfseries\color{ink} How much information survives\\[.15em]
+a change of composition?}\\[.65em]
+{\large\@author}\\[.27em]
+{\small\@date}
+\end{center}
+\makeatother
+\begin{abstract}
+Suppose the translates of a sequence span at most $D$ dimensions and the
+dilates separately span at most $D$. We determine the largest dimension
+needed when the two operations can alternate. It is asymptotic to
+$e^\gamma D^2\log\log D$ for real or complex sequences and to
+$e^\gamma D\log\log D$ for rational sequences. Signs alone attain the
+second asymptotic. Separate mean-square approximations can fail even at
+rank one. Two isomorphic cyclic group laws can each have rank two and
+jointly have unbounded rank. We also determine the order of the continuous
+encoding dimension for a separated gravitational response and compute
+the singular values of the restriction to a shared history. These examples
+distinguish the cost of adding an operation from the question of whether
+the operation is physically available.
+\end{abstract}
+
+\section[The two operations]{The two operations\protect\footnotemark}\label{intro}
+\footnotetext{I wrote this paper in collaboration with ChatGPT (OpenAI).
+The collaboration included developing and checking mathematical arguments,
+reviewing the literature, running computational checks, and drafting the
+manuscript. I take sole responsibility for the paper. This disclosure follows
+Tomlinson, Torrance and Black~\cite[p.~2, n.~1]{TTB}.}
+A sequence of period $156$ can require eight coordinates to predict every
+translate and seven to predict every dilate. The two spans intersect in one
+dimension. Together they still lack $142$ of the $156$ coordinates needed
+when the next operation can be either addition or multiplication.
+We first ask how large this disparity can be.
+
+For $f\colon\N\to\C$, with $\N=\{1,2,\ldots\}$, put
+\[
+ A=\dim\spn_b f(n+b),\quad B=\dim\spn_a f(an),\quad C=\dim\spn_{a,b} f(an+b).
+\]
+The spans are over $\C$ in the variable $n$, with integers $a\ge1$, $b\ge0$.
+For real sequences the dimensions over $\R$ are the same. Every composition
+of the two kinds of update is affine, and every such affine map is available.
+For a set of values $\mathcal F\subseteq\C$ let
+\[
+ M_{\mathcal F}(D)=
+ \sup\{C(f): f(\N)\subseteq\mathcal F,\ A(f),B(f)\le D\}.
+\]
+
+\begin{theorem}\label{main}
+As the positive integer $D$ tends to infinity,
+\[
+\begin{aligned}
+ M_{\C}(D),\ M_{\R}(D)&\ \sim\ e^\gamma D^2\log\log D,\\
+ M_{\Q}(D),\ M_{\{-1,1\}}(D)&\ \sim\ e^\gamma D\log\log D .
+\end{aligned}
+\]
+Each supremum is a maximum. Periodic examples attain both leading
+constants asymptotically.
+\end{theorem}
+
+Here $\gamma$ is Euler's constant and logarithms are natural.
+The factor $\log\log D$ measures the largest possible ratio between
+the number of roots of unity of order dividing $q$ and the number of
+primitive roots of order $q$, subject to a bound on the latter.
+Rationality forces every occupied primitive order to occur in full.
+Sections~\ref{affine}--\ref{sharp} give the proof.
+
+\subsection{How the question arose}
+The distinction between a measured quantity and what can be recovered from it
+already occurs in the scalar Weil form. Under the Riemann hypothesis, a
+zero's order gives its spectral weight, while its translation eigenspace
+has dimension one. Passing to a trace realization changes the question
+about multiplicity~\cite[\S\S2--4]{Weil}.
+For prime indicators, the same finite Fourier observations can isolate the
+full prime mask among the admitted masks and leave large fibres among its
+subsets~\cite[\S\S1--2, 5]{AP}. The admissible class matters even when
+the observations are exact.
+
+Two other examples use the increments of a count. In the twin prime problem,
+a moving interval can hide a simultaneous arrival and departure. A uniform
+spectral estimate controls the resulting cancellations~\cite[\S\S3--4]{TP}.
+For Collatz trajectories, cutting a parity record changes what can be
+inferred about a first exit~\cite[\S\S3, 5, 9]{Collatz}. In each case the
+estimate concerns specified tests. Section~\ref{parity} shows directly
+how a family of well-controlled shifts can leave a single prescribed pair
+undecided.
+
+Two physical questions make the role of the next operation especially clear.
+A later pulse can test an earlier radiation profile, even when the pulses
+never overlap at the source. A mark on a boundary can be followed only
+if an admissible comparison acts on the sampled route. We treat these
+questions separately. The common construction is a space of responses
+to continuations. Its dimension, the norm of a restriction on that space,
+and the physical availability of a continuation are distinct issues.
+
+\section{What a state at a cut has to preserve}\label{states}
+Fix a set $X$ of inputs and operations on it. A \emph{context} is an expression with one open slot, used once, and all other inputs fixed. Include the empty context. Let $f$ be a scalar readout. Each row of $H$ asks one admissible question about $x$.
+\[
+             H_{c,x}=f(c[x]),\qquad W=\spn\{f\circ c:c\in\mc\}.
+\]
+Here and below a rank of an infinite matrix means the supremum of finite submatrix ranks. We count scalar coordinates with unlimited precision. A bit count would require a separate convention.
+
+\lead{What is classical}Hankel rank gives the dimension of a minimal linear realization for word and tree automata \cite{trees}. Switched linear systems already allow sequences of different operations \cite{switch}. Khovanov's universal construction tests boundary data against all complementary gluings and factors out the radical of that pairing \cite{cob}. The following argument is the common linear algebra behind these results.
+
+\lead{Exact realization}In the free vector space on $X$, identify two formal sums if their difference pairs to zero with every row. Extend each operation multilinearly on formal sums. The null space is preserved by each operation in each slot with other inputs fixed, because the extra operation can be absorbed into the context. By multilinearity the quotient therefore inherits the operations. For finite rank the quotient has dimension $\dim W$ by row-column rank equality. If the rank is infinite, no finite-dimensional realization is possible. Conversely, any realization by multilinear updates and a linear readout factors $H$ through its state space. Its dimension is at least the rank of $H$. For typed boundaries apply this argument separately at each type.
+
+If an old row space $W_0$ must remain readable, close \emph{every} old row under the new contexts. Write the resulting space as $W_1$. With finite dimensions, the minimum number of extra independent coordinates is $\dim W_1-\dim W_0$. An old summary can be sufficient for every old test and fail this closure condition at the first new test.
+
+\lead{One linear measurement with a noise budget}Let $S,T$ be linear maps from a finite-dimensional Hilbert space to the Hilbert spaces of old and desired observations. With gain budget $g$ and tolerance $\epsilon$, the fewest extra rows of $R$ ensuring
+\[
+ \norm{Tx}^2\le g^2\norm{Sx}^2+\epsilon^2\norm{x}^2+\norm{Rx}^2
+ \quad\text{for all }x
+\]
+is $n_+(D_0)$, the positive eigenvalue count of $D_0=T^*T-g^2S^*S-\epsilon^2 I$. Indeed, $\ker R$ must miss the positive eigenspace except at zero. Factoring the positive part $D_{0,+}=R^*R$ attains the bound. The output factors through $(gS,\epsilon I,R)$ by a contraction, defined first on its range \cite{doug}. The $\epsilon I$ term can then be omitted at error at most $\epsilon\norm{x}$. For repeated use, the added rows may themselves need further closure.
+
+\lead{Scope}A linear realization need not preserve positivity, locality or the operations of a symmetric monoidal category. Section~\ref{seam} gives an example in which preservation of composition on endomorphisms leaves an obstruction to closing a loop.
+\section{The full space of affine continuations}\label{affine}
+For the ranks $A,B,C$ of Section~\ref{intro}, a one-slot context built by addition and multiplication has exactly the form $n\mapsto an+b$. This follows by induction on the expression, since the slot occurs only once.
+
+The separate ranks $A$ and $B$ are the additive Hankel rank, including the identity, and the multiplicative Hankel or Helson rank. The separate finite-rank theories are classical \cite{levi,hel}. Sampling on progressions also occurs in the theory of $k$-regular sequences \cite{regular}.
+
+\begin{proposition}\label{classify}
+The following conditions are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Both $A$ and $B$ are finite.
+\item $C$ is finite.
+\item Apart from finitely many terms, $f$ agrees on each residue class of some period with a polynomial in $n$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $T$ denote the forward shift. If $A$ is finite, the cyclic space generated by $f$ under $T$ has a minimal polynomial. Its primary decomposition gives
+\begin{equation}\label{eq:primary}
+f(n)=u(n)+\sum_{z\in S}P_z(n)z^n,\qquad
+ d_z=1+\deg P_z,\qquad A=\ell+\sum_{z\in S}d_z.
+\end{equation}
+Here $S$ consists of distinct nonzero complex numbers, each $P_z\ne0$, and $\ell$ is the last nonzero index of $u$, or zero if it vanishes. The zero eigenvalue accounts for $u$. On the $z$ component, $(T-z)$ takes a first difference of the polynomial up to a nonzero scalar. This proves the dimension formula and uniqueness. Each component can be extracted by a polynomial in $T$, using the coprime primary factors.
+
+If $B<\infty$, a finite basis of dilates has only finitely many nonzero exponential bases in total. Take $a\equiv1$ modulo all orders of those ratios $z/w$ in \eqref{eq:primary} which are roots of unity. The $z^a$ then stay distinct as $z$ varies. Each occurs in $f(an)$, so each must lie in that finite union. Varying $a$ forces every $z$ to be a root of unity. Fourier expansion on residue classes gives the stated equivalence with quasi-polynomials. Substituting $an+b$ in \eqref{eq:primary} now gives only finitely many modes and degrees, with all transients supported on $[1,\ell]$. Thus $C$ is finite. The other implication follows by restriction.
+\end{proof}
+
+\lead{Exact count}Write $\mu_q=\{z:z^q=1\}$ and $Q_j=\{\ord(z):d_z\ge j\}$. Then
+\begin{equation}\label{eq:union}
+C=\ell+\sum_{j\ge1}\left|\bigcup_{q\in Q_j}\mu_q\right|.
+\end{equation}
+Indeed the shifts isolate every $n^{j-1}z^n$ for $j\le d_z$ and every transient coordinate through $\ell$. Dilation sends this mode to $a^{j-1}n^{j-1}(z^a)^n$. As $a$ varies, $z^a$ runs through $\mu_{\ord(z)}$. This also proves the converse inclusion. Counting the union avoids double counting lower orders.
+\section{Where the iterated logarithm enters}\label{upper}
+Define $\varphi$ to be Euler's totient and
+\[
+       L(X)=\max_{\varphi(q)\le X}\frac{q}{\varphi(q)}
+           \sim e^\gamma\log\log X.
+\]
+The proof uses the upper estimate for $L$. A small primorial gives the reverse estimate.
+
+\begin{theorem}\label{upperthm}
+For a nonzero sequence with $A,B$ finite,
+\begin{equation}\label{eq:bound}
+\begin{aligned}
+ C &\le \ell+B(A-\ell)L(AB),\\
+ C &\le \ell+(A-\ell)L(A) &&\text{if all } f(n)\in\Q .
+ \end{aligned}
+\end{equation}
+For rational $f$ the second inequality requires only finite $A$ and the condition that all nonzero characteristic roots be roots of unity.
+\end{theorem}
+
+\begin{proof}
+Fix $j$ and $q\in Q_j$. Let $k_{qj}$ be the number of primitive $q$th roots actually present at degree at least $j-1$ in \eqref{eq:primary}. Use only dilations by units modulo the least common multiple $m$ of the orders in $S$. They permute the roots and preserve the degrees. These dilations range transitively over primitive roots of order $q$, since units modulo $m$ map onto units modulo $q$ by the Chinese remainder theorem.
+
+Select a basis of at most $B$ such dilated sequences for their span. The union of their supports at degree at least $j-1$ must cover all primitive $q$th roots. Otherwise every combination would miss a root reached by one of the unit dilations. Thus
+\begin{equation}\label{eq:cover}
+\varphi(q)\le B k_{qj},\qquad
+      \sum_{j\ge1}\sum_{q\in Q_j}\varphi(q)\le B(A-\ell).
+\end{equation}
+For rational data the polynomials on residue classes have rational coefficients by interpolation on sufficiently late terms. Fourier inversion on these classes expresses each $P_z$ over the cyclotomic field. Galois conjugation carries it to $P_{z^v}$ for every unit $v$ \cite{cycl}. Degrees are preserved, so $k_{qj}=\varphi(q)$. This removes $B$ in \eqref{eq:cover}. Related uses of this Galois symmetry for rational signals appear in \cite{casper}. Bounding each union in \eqref{eq:union} by $\sum_{q\in Q_j}q$ proves \eqref{eq:bound}.
+\end{proof}
+
+\lead{Size of the totient factor}Prime-power factorization gives $\varphi(q)\ge\sqrt{q/2}$, with the only possible loss at the prime two. Consequently $q\le2X^2$ in $L(X)$. Primes above $\log X$ dividing $q$ number $O(\log X/\log\log X)$. Their factors $p/(p-1)$ have product $1+o(1)$. Mertens' product formula \cite{mert} bounds the smaller factors by $(e^\gamma+o(1))\log\log X$. For the reverse inequality, use $q=\prod_{p\le y}p$ with $y=\log X/(4\log\log X)$. Then $q\le y^y\le X^{1/4}$ for large $X$ and $\log y\sim\log\log X$.
+
+\section{Two constructions attaining the leading constants}\label{sharp}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Since $L\ge1$ is nondecreasing, Theorem~\ref{upperthm} gives $C\le D^2L(D^2)$ in general and $C\le DL(D)$ for rational values, including signs. Now $L(D^2)\sim L(D)\sim e^\gamma\log\log D$. In particular each set of possible ranks is a bounded nonempty set of integers, so its maximum exists.
+Let $D$ tend to infinity through integers. Put $y=\log D/(4\log\log D)$ and $M=\prod_{3\le p\le y}p$ over odd primes. Then $M\le D^{1/4}$ and
+\begin{equation}\label{eq:primorial}
+\frac{2M}{\varphi(M)}\sim e^\gamma\log\log D.
+\end{equation}
+Use $e_q(n)=\exp(2\pi i n/q)$. On a period $q$ the additive rank counts nonzero Fourier coefficients. A single primitive frequency implies $C=q$ by \eqref{eq:union}.
+
+\lead{Elementary Fourier fact}For an odd squarefree $m$, write $\chi_m$ for the product of the Legendre symbols at the prime divisors of $m$. Its Fourier support consists of precisely the units modulo $m$. At an odd prime the constant coefficient vanishes since there are equally many squares and nonsquares among units. Rescaling the argument relates all nonzero frequencies up to sign, so none vanishes. The character $\chi_4$ taking values $0,1,0,-1$ has the same property modulo four. The Chinese remainder theorem multiplies these supports for coprime moduli \cite{gauss}.
+
+\lead{Real sequences}Choose primes $s\le D/(4\varphi(M))$ and $p\le2D-1$, each asymptotic to its upper limit, by the prime number theorem \cite{pnt}. Eventually $y<s<p$. Put $Q=4Ms$, $\chi=\chi_4\chi_{Ms}$ and
+\[
+                  f(n)=\chi(n)\cos(2\pi n/p).
+\]
+The Fourier support modulo $Qp$ consists of the primitive modes of $\chi$ paired with the two frequencies $\pm1$ modulo $p$. Thus $A=2\varphi(Q)=4\varphi(M)(s-1)\le D$. Dilating multiplies $\chi$ by a scalar and ranges over all cosine frequencies modulo $p$ by taking $a\equiv1\bmod Q$. They are independent up to reflection, including the constant. Hence $B=(p+1)/2\le D$. All occupied frequencies are primitive modulo $Qp$, so
+\begin{equation}\label{eq:real}
+C=Qp\sim \frac{2M}{\varphi(M)}D^2.
+\end{equation}
+
+\lead{Pure signs}Let $R$ be the largest integer congruent to $2\bmod 2M$ at most $2(D-M)/\varphi(M)$. The rounding costs less than $2M$, so $R\sim 2D/\varphi(M)$. Let $h$ be $+1$ on the first half of $0,\ldots,R-1$ and $-1$ on the second. Use
+\[
+                f(n)=h(n)\chi_M(n)+1-\chi_M(n)^2.
+\]
+This takes only the two signs. A geometric sum shows that $h$ occupies exactly the odd frequencies. Since $(M,R)=1$, the product has a primitive frequency modulo $MR$, disjoint from the $M$-periodic correction. Thus $C=MR\sim 2MD/\varphi(M)$. Also $A\le R\varphi(M)/2+M\le D$ and $B\le R+2\le D$ eventually, by complete multiplicativity of $\chi_M$. This proves the two lower bounds, since the real example is also complex and the sign example is also rational.
+\end{proof}
+\section{When separate approximations are misleading}\label{approx}
+For a $q$-periodic sequence take $x,u,v$ independently uniform modulo $q$. Residue zero is allowed as a multiplier because it has positive representatives. Compare the tables
+\[
+        f(x+v),\qquad f(ux),\qquad F_{(u,v),x}=f(ux+v)
+\]
+under the mean square of all entries in the respective table. Relative Frobenius error is unchanged by averaging in place of summing.
+
+\lead{Flat spectrum}If all occupied Fourier modes of a nonzero $f$ are primitive modulo $q$, then $F^*F$ is a scalar multiple of the identity. Indeed, writing $f(x)=\sum_k c_ke_q(kx)$ gives
+\[
+ \E_{u,v}\overline{f(ux+v)} f(uy+v)
+ =\sum_k |c_k|^2\mathbf1_{\{q\mid k(y-x)\}}
+ =\mathbf1_{\{x=y\}}\sum_k |c_k|^2 .
+\]
+Consequently the least relative squared error at rank $r\le q$ is $1-r/q$. This holds for the real extremizers in \eqref{eq:real}. Even unstructured approximation requires a fraction $1-\ee^2$ of the exact dimension at relative error $\ee$.
+
+\lead{Exact updates impose more}Continue to assume that $f$ is nonzero and its Fourier support consists only of primitive frequencies. Suppose a feature map on $\Z/q\Z$ has linear updates for every translation and dilation, with a linear readout $g$ approximating $f$ on one period. If $\norm{g-f}_2<\norm{f}_2$, then $g$ has a nonzero primitive Fourier coefficient, by orthogonality. Its invariant row space must therefore have dimension $q$. An encoder with fewer coordinates cannot even beat the zero predictor under this exact update requirement.
+
+\begin{proposition}\label{appcounter}
+There are complex sequences of periods $q\to\infty$ whose two separate tables have rank-one approximations of relative error $o(1)$, while the mixed table has optimal relative rank-$r$ error $\sqrt{1-r/q}+o(1)$ uniformly for $0\le r\le q$.
+\end{proposition}
+
+\begin{proof}
+Take $q=\prod_{p\le y}p$, $m=\sum_{p\le y}1/p$ and $K(z)=\sum_{p\le y}\mathbf1_{\{p\mid z\}}$. For a uniform residue, $K$ has mean $m$ and variance at most $m$. For the product of two independent uniform residues the prime indicators are again independent, now with probabilities $2/p-1/p^2$. The mean is $2m-O(1)$ and variance at most $2m$. Set
+\[
+ f(z)=\begin{cases}
+  e_q(z), & K(z)<3m/2,\\
+  1, & K(z)\ge3m/2 .
+ \end{cases}
+\]
+As $m\to\infty$, Chebyshev's inequality gives mean-square errors $O(1/m)$ for the additive predictor $e_q(x)e_q(v)$ and the multiplicative predictor $1$. But $ux+v$ is uniform, so $F$ is within relative distance $O(m^{-1/2})$ of the flat table for $e_q$. The distance to rank at most $r$ is 1-Lipschitz and both tables have unit-modulus entries.
+\end{proof}
+
+This failure uses a change of sampling measure. It does not imply a corresponding impossibility under uniform pointwise error.
+
+\section{Two coordinates each, unbounded together}\label{two}
+The bound for integer arithmetic used a special fact. Every composition of shifts and dilations reduces to a single affine map. For arbitrary laws, even the exact separate dimensions can give no upper bound at all.
+
+\begin{theorem}\label{switchthm}
+Let $N\ge9$ be divisible by three and take $X=\Z/N\Z$. Write $\pi$ for the transposition of $1$ and $2$. Equip $X$ with ordinary addition and a second operation
+\[
+          x\star y=\pi^{-1}(\pi x+\pi y),\qquad
+          f(x)=\mathbf1_{\{x\equiv0\bmod3\}}-\tfrac13 .
+\]
+These are isomorphic abelian group laws with identity zero. Each law separately has continuation rank two. The joint rank is $N-1$.
+\end{theorem}
+
+\begin{proof}
+The three centred coset indicators span a plane and are precisely the ordinary translates. Since $\pi f=f$, the second plane is the first with its arguments permuted. Subtracting the two versions of the centered residue-one indicator gives $\delta_1-\delta_2$ up to sign. Its translates span the entire mean-zero space. All operations here preserve the mean because fixing an operand gives a permutation. Thus the bound is exact. If both individual ranks were one, the line through $f$ would be invariant under every update, so no such growth could occur.
+\end{proof}
+
+\subsection{The cost of switching}
+Take a continuation of $t+1$ translations, alternating the two laws starting with addition. Choose their labels independently and uniformly. Stack the resulting rows $f\circ c$, each normalized to unit Euclidean norm, and weight by the square root of the word probability. Denote the best rank-$r$ relative squared Frobenius error by $E_r(t)^2$. For $2\le r\le N-1$,
+\begin{equation}\label{eq:transition}
+1-(1-6/N)^t-\frac{2r}{N}\ \le\ E_r(t)^2\
+                 \le\ 1-(1-6/N)^t.
+\end{equation}
+In particular, if $t/N\to c$ and $2\le r=o(N)$, the error squared tends to $1-e^{-6c}$.
+
+\lead{Calculation}In the orthonormal Fourier basis $e_k(x)=N^{-1/2}e_N(kx)$, averaging conjugation by a uniform translation deletes off-diagonal entries. For the other law the same holds in the basis $\pi e_k$. In either starting basis $f$ has equal spectral weights at $N/3$ and $2N/3$. Reading a composition from the last label backwards, the first averaging step gives those two weights, denoted by $x^0$. Each change of basis followed by averaging maps the weights by the matrix
+\[
+        P_{kj}=|\ip{e_k}{\pi e_j}|^2,\qquad x^{t+1}=Px^t.
+\]
+Thus $x^t$ lists the squared singular values, in frequency order.
+
+Write $v=\delta_1-\delta_2$. The swap has matrix $I-vv^*$, so with $p_k=|\ip{e_k}{v}|^2=4\sin^2(\pi k/N)/N$ we have
+\[
+ P=I-2\operatorname{diag}(p)+pp^*,\qquad
+ x^{t+1}_k=(1-2p_k)x^t_k+p_k\ip{p}{x^t}.
+\]
+Since $0\le\ip{p}{x^t}\le4/N$, geometric summation bounds $x_k^t$ between $(1-2p_k)^tx_k^0$ and this quantity plus $2/N$. At the two initial modes $p_k=3/N$. Keeping those modes retains at least $(1-6/N)^t$ of the energy. Any $r$ modes retain at most that much plus $2r/N$, proving \eqref{eq:transition}. Already at $t=1$ every nonconstant mode is present.
+
+\lead{A distinction between two estimates}For this same example the stable rank, defined as the squared Frobenius norm divided by the squared operator norm, is $1/\max_k x^t_k$. For $t/N\to c<\infty$ this tends to $2e^{6c}$. Yet any limiting relative squared error strictly below $1-e^{-6c}$ requires order $N$ coordinates by \eqref{eq:transition}. A bound on the largest singular value alone can miss the cost distributed over the other directions.
+
+\section{What a protected boundary can remember}\label{seam}
+The icosahedral model compares histories with the same stationary law but different access to the route chosen at a crossing~\cite[Theorem~1.1 and \S\S15--17]{Rev}. We use it to distinguish three operations.
+
+\subsection{A parity bit and a transported vertex}
+In the candidate seam assignment of~\cite[pp.~8--9]{Protected}, consider the conditional experiment of~\cite[\S3.1]{Gap}. Fix the orientation word. Suppose the $m\ge1$ crossing bits $b_j$ are independent and fair before fixing the seam endpoints, and the endpoints impose exactly the constraint
+\[
+       \sum_{j=1}^m b_j=c\pmod2 .
+\]
+Every proper subset of the bits then has the same joint law for either value of $c$. Each assignment of $k<m$ bits has $2^{m-k-1}$ completions in either parity class. Across any cut, however, the \emph{sign} $(-1)^{\sum b_j}$ factors as a product of two signs. This readout has rank one and one bit suffices to update it. Across a cut with at least one bit on each side, the indicator of either parity has rank two, since its matrix on the two partial parities is a permutation matrix.
+
+A transported vertex requires a different test. If all permutations $g\in S_4$ are available, write $v=e_1-\mathbf1/4$ on the four vertices. The continuation matrix $H_{g,h}=\ip{v}{ghv}$ has rank three. The orbit of $v$ spans the full three-dimensional contrast space on both sides. The determinant sign has rank one. Even permutations alone can send vertex one to every vertex, so no rule using the sign alone recovers the transported mark.
+
+The $S_4$ calculation assumes access to all the indicated tests. In the crossing model, summing over an intermediate vertex can erase the place where a subsequent test would act. The analysis of the boundary instrument in~\cite[\S\S6, 9.1--9.2]{Boundary} distinguishes extensions with the same observed output and different access to that vertex. The physical question is whether a test acts on the \emph{same sampled route}. Rank alone cannot decide which extension is admissible.
+
+\subsection{Closing a loop}
+The cobordism example of~\cite[\S3]{CobLift} has a separate obstruction. Let $L$ be a two-dimensional logical space, $S$ a sixteen-dimensional syndrome space and $\mathcal U:L\otimes S\to X$ a unitary identification with the full carrier. On endomorphisms the map
+\[
+ \Lambda(f)=\mathcal U(f\otimes I_S)\mathcal U^\dagger
+\]
+preserves products, adjoints and the identity. Suppose it extended to a scalar-preserving symmetric strong monoidal functor respecting the compact structure, taking $L$ to $X$. Closing the identity by a cup and a cap computes its categorical trace. In finite-dimensional Hilbert spaces the scalar on the logical side is $2$ and the scalar on the full carrier is $32$. Preservation of the closed diagram would equate them. This rules out the stated extension. Restricting to a rank-two protected image changes the object and avoids this particular contradiction. The obstruction uses a closed diagram, beyond the original test of products of endomorphisms.
+
+\section{Many independent shifts can leave one pair open}\label{parity}
+In~\cite[\S\S9--10]{AP}, the number of pairs at distance two is written as a controlled term plus a signed Fourier remainder. A strict inequality at the endpoint is essential. The following calculation isolates the same need for strictness in a Gram matrix.
+Finite-valued sequences of finite additive rank are eventually periodic. Indeed a fixed linear recurrence on a finite alphabet has only finitely many consecutive blocks of its recurrence length. We now leave this regime. For the Liouville function $\lambda(n)=(-1)^{\Omega(n)}$, the table $\lambda(nh)$ factors exactly. Here $\Omega$ counts prime factors with multiplicity. The additive table behaves differently even on sparse selections. The following argument also limits what a large-rank theorem can say about twin primes.
+
+\begin{proposition}\label{liouville}
+Let $X\ge 3$ be an integer. Take arbitrary nonempty $P,Q\subseteq\{1,\ldots,X\}$ and $A_{n,h}=\lambda(n+h)$ on $P\times Q$. For every fixed $D>0$,
+\[
+ \norm{A}_{\rm op}\ll_D X(\log X)^{-D},\qquad
+ \frac{\norm{A}_F^2}{\norm{A}_{\rm op}^2}
+   \gg_D\frac{|P||Q|}{X^2}(\log X)^{2D}.
+\]
+\end{proposition}
+\begin{proof}
+Extend the sequence by zero outside $[1,2X]$. Reflection in the input coordinate turns the full table into a restriction of convolution on $\ell^2(\Z)$. Plancherel bounds its norm by the supremum of the exponential sum, to which Davenport's estimate applies \cite[p.~3]{mrt}. Coordinate restriction cannot increase the norm. Every entry has modulus one.
+\end{proof}
+
+Thus even after arbitrary deletions retaining $|P||Q|\ge X^2/(\log X)^B$ for fixed $B$, a fixed fraction of the energy requires more than every fixed power of $\log X$ in linear rank.
+
+\lead{Pin the unresolved pair}Suppose $|P|\ge X/(\log X)^B$. Let $v_h=(\lambda(n+h))_{n\in P}/\sqrt{|P|}$. Include $v_0,v_2$ and sample $m=\lfloor(\log X)^K\rfloor$ further distinct shifts uniformly from $3,\ldots,X$. For fixed $B,K>0$ their Gram matrix is
+\begin{equation}\label{eq:pinned}
+G=\begin{pmatrix}1&\rho\\ \rho&1\end{pmatrix}\oplus I_m+E,\qquad
+     \rho=\ip{v_0}{v_2},\qquad
+     \E\norm E_F^2\ll_{B,K,L}(\log X)^{-L}
+\end{equation}
+for every fixed $L>0$. Indeed, for every unit vector $u$, the mean of $|\ip{u}{v_h}|^2$ over the pool is at most $\norm{A}_{\rm op}^2/(|P|(X-2))$. Conditioning on one sampled column and excluding it from the pool costs a factor at most two. Sum over $O((m+2)^2)$ entries and take $D$ large. The pinned block is exact.
+
+\lead{At Chen's scale}Take $P$ to consist of primes $p\in[X/2,X-2]$ for which $p+2$ has one or two prime factors with multiplicity, all at least $X^{1/8}$. Chen's theorem gives $|P|\gg X/\log^2 X$ \cite{chen}. If $T_X$ counts twin starts there, then $\rho=2T_X/|P|-1$ exactly. At $\rho=-1$ the pinned block remains positive semidefinite. The large family of nearly orthogonal extra columns gives no strict separation from that endpoint. This is a limitation of \eqref{eq:pinned}, with no assertion that the endpoint actually recurs.
+\section{Two pulses and a continuum of modes}\label{gravity}
+The separated-pulse response and its exact rank were studied in~\cite[\S\S2--3]{Rad}. The quartic flux introduces a second inverse power of the lag and a timing ambiguity~\cite[\S\S1--2]{Quartic}. Here we isolate the cubic term. We need both its kernel and the moment constraints imposed by the choice of input coordinates.
+Use the canonical cubic $M\times Q\times Q$ term of Trestini and Blanchet \cite[Eq.~(6.6c)]{tb}. Choose two smooth quadrupole envelopes supported strictly on opposite sides of a cut. Write them as $a(x)$ and $b(y)$ in positive distances $x,y\in[\delta,T]$ from that cut. Read the mixed term after both pulses. Fix polarizations with a nonzero angular contraction and divide out that contraction and the overall constant.
+
+Local mixed products vanish because the pulses have disjoint supports. Each of the last three terms of the cited formula contains an instantaneous factor vanishing at readout. Only the time-ordered double integral contributes. An additive constant in its logarithm integrates to zero. One integration by parts in each variable, or four in each, gives
+\begin{equation}\label{eq:kernel}
+\begin{aligned}
+ \iint a^{(4)}(x)b^{(4)}(y)\log((x+y)/\tau_0)\,dx\,dy
+ &=-\iint \frac{a'''(x)b'''(y)}{(x+y)^2}\,dx\,dy\\
+ &=-7!\iint\frac{a(x)b(y)}{(x+y)^8}\,dx\,dy .
+\end{aligned}
+\end{equation}
+There are no boundary distributions because the packets are smooth and separated. The third derivatives are the leading news profiles up to constants and the early-time reflection sign. They have zero moments of orders $0,1,2$. Conversely any smooth compact profile with these moments has a smooth compact third primitive.
+
+\lead{Exact dimension}For $p>0$ the kernel $(x+y)^{-p}$ is the Gram kernel of the exponentials $e^{-\lambda x}$ in measure $\lambda^{p-1}d\lambda/\Gamma(p)$. Distinct exponentials are linearly independent, so evaluation at any number of distinct positive times gives a positive definite matrix. Equivalently its quadratic form on profiles is the weighted squared Laplace transform, positive on every nonzero profile. Compressing to three moment constraints preserves infinite rank.
+
+\lead{Change the operation}For $p>0$ and $h(t)=t^{-p}P(\log t)$ with $P$ a nonzero polynomial of degree $d$, the kernel $h(xy)$ has rank $d+1$ on an open positive interval. Indeed, removing the two nonvanishing factors leaves $P(\log x+\log y)$, whose translates span all polynomials of degree at most $d$ in $\log x$. But $h(x+y)$ has infinite rank. In any proposed finite dependence of translates, continue along the real axis toward the nearest singularity $x=-\min y$. Only that translate diverges. Remove it and repeat. This applies termwise to the positive-lag powers and logarithms in the expansion in~\cite[p.~1]{Retarded}, for fixed monopole order. A change of variables $x=e^u,y=e^v$ in the additive kernel leaves its rank unchanged.
+
+\lead{Scope}Equation \eqref{eq:kernel} is a perturbative coefficient for freely chosen canonical moments. The preparation of a pulse by a responding elastic source~\cite[\S\S2--4]{Elastic}, the distinction between settling and permanent displacement~\cite[\S\S2--4]{Settling}, and the exchange of the infinite-time and small-amplitude limits~\cite[\S\S1, 5]{Limits} require additional hypotheses. Continuing a frequency-domain transfer across branches~\cite{Global} raises another question. The estimates below assume no summation of the monopole expansion or global evolution theorem.
+
+\section{The dimension of a continuous encoding}\label{widthsec}
+The two-parameter order for \emph{linear} approximation appears in~\cite[\S7.2]{Gap}, with several choices of power and norm. We give a self-contained proof for the news kernel, allow any continuous encoder in the lower bound, and require an explicit update rule in the construction.
+Let $\mathcal V$ be the real subspace with vanishing moments of orders $0,1,2$ of $L^2([\delta,T],dx)$. Let $K$ be the compression to $\mathcal V$ of the operator with kernel $(x+y)^{-2}$. For the scalar response $\ip{g}{Kf}$ take $f,g\in\mathcal V$ with $\norm{f}_2,\norm{g}_2\le1$. The past is encoded continuously into $\R^r$. A decoder can use the entire future $g$ and may be arbitrary. Write $r_\ee$ for the smallest $r$ giving uniform absolute error at most $\ee/\delta$. This controls cancellations in an absolute norm.
+
+\begin{theorem}\label{widththm}
+For $R=T/\delta\ge2$, $H=\log(1/\ee)$ and all sufficiently small $\ee$, with absolute implicit constants,
+\[
+        r_\ee=\Theta\!\big(H\min\{\log R,H\}\big).
+\]
+Positive exponential modes with exact updates of their approximate state attain this order. The lower bound allows nonlinear continuous encoders.
+\end{theorem}
+\begin{proof}
+
+\lead{The width at one cut}At dimension $r$ the optimal worst-case error is precisely $s_{r+1}(K)$. Truncation to the first $r$ singular directions proves the upper bound. On the unit sphere of the first $r+1$ right singular directions, Borsuk--Ulam gives an antipodal pair $f,-f$ with the same code \cite{width,bu}. Choosing $g=Kf/\norm{Kf}$ forces an error of at least $\norm{Kf}$. This reasoning uses continuity only for the encoder.
+
+\lead{A uniform lower bound}Put $T_*=\min(T,\delta/\sqrt\ee)$ and $L=\log(T_*/\delta)$. Restrict to $[\delta,T_*]$ and put $x=\delta e^u$, $f(x)=F(u)/\sqrt{T_*}$, extending by zero outside. Then $\norm f_2\le\norm F_2$. The quadratic form becomes $T_*^{-1}$ times the convolution form on $[0,L]$ for
+\[
+ k(v)=(2\cosh(v/2))^{-2},\qquad
+ \widehat k(\xi)=\frac{\pi\xi}{\sinh(\pi\xi)}\ge e^{-\pi|\xi|}.
+\]
+The transform follows by $t=e^v$ in the beta integral, using angular frequency. Intersect the first $r+4$ Dirichlet sine modes with the three moment constraints, leaving dimension at least $r+1$. For unit $F$ therein, zero extension and Plancherel give $\E|\xi|\le\norm{F'}_2\le\pi(r+4)/L$ under $|\widehat F|^2d\xi/(2\pi)$. Jensen's inequality bounds the form below by $T_*^{-1}\exp(-\pi^2(r+4)/L)$. Applying the antipodal argument on this sphere forces
+\[
+ r+4\ \ge\ \frac{\log(T_*/\delta)}{\pi^2}\log\frac{\delta}{\ee T_*}
+ \ \ge\ \frac{H}{2\pi^2}\min\{\log R,H/2\}.
+\]
+Smooth packets give the same lower bound by approximating the finite subspace in $L^2$ and repairing its moments with three fixed independent smooth profiles.
+
+\lead{An update rule attaining the same order}An arbitrary low-rank matrix need not supply an update rule. Positive exponential approximation of power laws is well established \cite{mclean}. Here a choice of panels suffices for both relevant limits.
+
+\lead{Uniform scalar estimate}For $1\le t\le U$ approximate $t^{-2}=\int_0^\infty \lambda e^{-t\lambda}\,d\lambda$. Cut the integral at $A=4H$. The relative tail $(1+tA)e^{-tA}$ is $o(\ee)$. Use a first interval $[0,A/U]$ and then successive intervals $[a,\min(2a,A)]$ starting at $a=A/U$. Take $m=\lceil 4A\rceil$ Gaussian nodes per interval for the weight $\lambda\,d\lambda$. Their weights are positive. Each rule underestimates the integral for every $t>0$ by the even-derivative remainder formula \cite{quad}.
+
+Subtract the Taylor polynomial of degree $m-1$ at the midpoint on each interval, on which the rule is exact. Integral and quadrature remainder together, multiplied by $t^2$, are bounded on the first interval by $A^2(A/2)^m/m!$. On a later panel the bound is
+\[
+           3\,\frac{e^{-z} z^{m+2}}{2^m m!},\qquad z=ta .
+\]
+Indeed the exponential in the Taylor remainder is at most $e^{-ta}$ and the radius is at most $a/2$. By unimodality on the logarithmic axis, the sum of the numerators $e^{-z}z^{m+2}$ over doubling values of $z$ is at most
+\[
+              2\sup_{z>0} e^{-z}z^{m+2}+\Gamma(m+2)/\log 2 .
+\]
+Stirling's formula bounds the aggregate later error by $O(2^{-m}m^{3/2})$. Both errors are $o(\ee)$ independently of $U$. This gives $O(H(1+\log U))$ nodes.
+
+\lead{From lags to profiles}Take $t=(x+y)/(2\delta)$ and $U=\min(R,1/\ee)$, rescaling weights by $(2\delta)^{-2}$. On the approximated lags the error is at most $\ee/(x+y)^2$, with row integral at most $\ee/(2\delta)$. If longer lags exist, the nonnegative error is at most the original kernel there, with row integral at most $\int_{2\delta/\ee}^\infty z^{-2}\,dz=\ee/(2\delta)$. Symmetry and the Schur test give the required error. Orthogonal moment compression cannot increase it.
+
+\lead{Online composition}Each resulting rate $\rho$ stores $z_\rho(t)=\int_{-\infty}^t e^{-\rho(t-s)}f_{\rm past}(s)\,ds$. A block of duration $d$ sends $z_\rho$ to $e^{-\rho d}z_\rho+b_\rho$, where $b_\rho$ is that block's own integral at its exit. Affine maps compose exactly. The decoder pairs these states at the cut with the future exponential integrals and their weights. The error guarantee concerns one separated readout, with the cut and time units fixed.
+\end{proof}
+\section{What it costs to identify two histories}\label{diagonal}
+The common-history restriction in~\cite[\S6.4]{Gap} admits a sharp finite-window test. Take a finite partition by observed words $w$ of length $N$ with probabilities $p_w>0$. Give two independent histories the product measure. Identifying words sends
+\[
+ J_N:L^2(p\otimes p)\longrightarrow L^2(p),
+             \qquad (J_N F)(w)=F(w,w).
+\]
+The same formula holds on the symmetric square. Multiplication by a fixed unit invariant tensor preserves all norms, so the following calculation applies to that scalar sector of the lift.
+
+\begin{proposition}\label{diagthm}
+The nonzero singular values are exactly $p_w^{-1/2}$, one per word. For $g>0$, the least number of additional linear measurements $R$ required for
+\[
+       \norm{J_NF}^2\le g^2\norm{F}^2+\norm{RF}^2
+\]
+is $\#\{w:p_w<g^{-2}\}$. If the only allowed modification is to discard output words, the greatest retained probability at operator norm at most $g$ is
+\[
+                     M_N(g)=\sum_{p_w\ge g^{-2}}p_w .
+\]
+\end{proposition}
+\begin{proof}
+The normalized diagonal atom $\mathbf1_{(w,w)}/p_w$ maps to $p_w^{-1/2}$ times the normalized output atom. All off-diagonal coordinates vanish. Apply the positive-eigenvalue count of Section~\ref{states} or retain the eligible atoms directly.
+\end{proof}
+
+\lead{The stationary hold record}Use only the partition by hold indicators in the fair model of~\cite[\S17]{Rev} and~\cite[\S\S3.1, 6.4]{Gap}. Given any preceding path, the probability of a hold is $3/5$. Thus the indicators are independent, with symbol probabilities $3/5,2/5$. The maximal gain is $(5/2)^{N/2}$. Even if one asks only to retain typical words, bounded gain fails. Put
+\[
+ h=-\tfrac35\log(\tfrac35)-\tfrac25\log(\tfrac25).
+\]
+For $g_N=e^{\alpha N}$ the retained mass tends to zero if $2\alpha<h$ and to one if $2\alpha>h$. In fact $-\log p_w$ is a sum of $N$ independent bounded variables with mean $h$ per step, so Chebyshev's inequality applies to the event $-\log p_w\le 2\alpha N$. Retained probability is a weaker criterion than uniform accuracy on all inputs.
+
+\lead{The infinite limit}Let $F_N$ indicate agreement on the last $N$ hold bits. Then $\norm{F_N}^2=(13/25)^N$ on independent histories, while its restriction to a common history is identically one. This recovers the failure of closability on cylinder functions in these norms~\cite[\S6.4]{Gap}. The finite calculation explains how the singular limit develops. A physical restriction to a different domain or a dynamical coupling requires its own estimate. Merely improving a constant independent of $N$ cannot work.
+
+\clearpage
+\section{Restoration cost and finite checks}\label{checks}
+\lead{An exact restoration cost}In the real example $f=\chi\cos(2\pi n/p)$ of Section~\ref{sharp}, the additive span is a tensor product of the $\varphi(Q)$-dimensional primitive space with the plane of sine and cosine at frequency one. The multiplicative span is $\spn(\chi)$ tensored with the even functions modulo $p$. Their intersection is exactly the line through $f$. If both separate summaries are already present, the number of additional coordinates required for exact closure is
+\[
+                         Qp-A-B+1.
+\]
+At $Q=12$, $p=13$, this is $142$ additional coordinates. For this example $\chi=\chi_{12}=\chi_4\chi_3$. Indeed $8+7-1=14$ of the $156$ independent features are already present. The companion script checks the stacked row rank as well.
+
+\lead{Reproducible checks}The \href{https://github.com/significant-podcast/math-research/tree/main/verification/009-composition}{Python script} uses no external data. It forms every shift and dilation on each period and sums the Gramians of the affine blocks. It produced the following ranks.
+\begin{center}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Sequence & Period & $A$ & $B$ & $C$\\
+\midrule
+$\chi_{12}(n)\cos(2\pi n/13)$ & 156 & 8 & 7 & 156\\
+$h_8(n)\chi_3(n)+1-\chi_3(n)^2$ & 24 & 11 & 9 & 24\\
+$e_{72}(n)\mathbf1_{\{n\equiv1\bmod6\}}$ & 72 & 6 & 4 & 72\\
+\bottomrule
+\end{tabular*}
+\end{center}
+For the sign case the script also performs exact integer elimination. It checks all $510$ sign words of lengths one through eight, counting a repeated word separately at each length. In the cyclic example at $N=12$, enumerating all words of one to four labels gives ranks $2,11,11,11$. It agrees with the spectral recurrence. A quadrature test uses ordinary Gaussian nodes on the panel partition of Section~\ref{widthsec}, with the linear weight in the integrand. It tests the power kernel numerically, independently of the weighted-rule proof. For hold records of lengths one through five the script constructs the diagonal restriction in normalized atom bases and checks its spectrum. Collision probabilities are checked by integer arithmetic.
+
+\subsection{What the logarithms measure}
+In Theorem~\ref{main} the factor $\log\log D$ expresses the maximum disparity between all roots and primitive roots. In Theorem~\ref{widththm} the cost reaches order $\log^2(1/\ee)$ once $\log R$ is at least of order $\log(1/\ee)$. The first estimate counts modes under the action of integer dilations. The second counts the scales and frequencies needed to resolve a time kernel. Neither estimate supplies the missing strict inequality in Section~\ref{parity}.
+
+\lead{A question about uniform error}Proposition~\ref{appcounter} uses two sampling measures. A uniform version can be posed without choosing a measure. Suppose $|f|\le1$ on $\N$ and there are \emph{two} predictors $g_+,g_\times$ with $A(g_+), B(g_\times)\le D$, each within $\ee$ of $f$ in supremum norm. Each has exact linear updates for its own operation. For $0<\ee<1/4$, is there a bound depending only on $D$ and $\ee$ for the least $C(g)$ with $\|g-f\|_\infty\le 2\ee$? This asks for a single set of features with exact updates for both operations. Supremum error then controls every affine continuation with no accumulation of error. The average-error construction does not settle this question.
+
+The estimates leave open the twin prime conjecture, the physical admissibility of a marked boundary, and the global evolution of an Einstein--elastic source.
+
+\clearpage
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{4pt}\setlength{\parskip}{0pt}
+\bibitem{TTB} B. Tomlinson, A. W. Torrance and R. W. Black,
+\emph{ChatGPT and Works Scholarly: Best Practices and Legal Pitfalls in Writing with AI},
+4 May 2023. \arx{2305.03722}.
+
+\bibitem{Weil} D. S. Filippi, MD,
+\paper{preprints/004-weil-spectral-theory/Weil-Multiplicity}{Spectral multiplicity and first variation for the scalar Weil form}.
+Preprint, 20 December 2026.
+
+\bibitem{AP} D. S. Filippi, MD,
+\paper{preprints/005-arithmetic-parity/Arithmetic-Parity}{Arithmetic parity and the information content of spectral observables}.
+Preprint, 20 December 2026.
+
+\bibitem{TP} D. S. Filippi, MD,
+\paper{preprints/006-twin-prime-residue-energy/Twin-Prime-Residue-Energy}{A residue-energy characterization of the twin prime conjecture}.
+Preprint, 21 December 2026.
+
+\bibitem{Collatz} D. S. Filippi, MD,
+\paper{preprints/008-collatz/Collatz-Survival-Energy}{A survival-energy characterization of the Collatz conjecture}.
+Preprint, 21 December 2026.
+
+\bibitem{Rad} D. S. Filippi, MD,
+\paper{gravitational-radiation/Radiation-and-memory}{What gravitational radiation remembers}.
+Preprint, 19 December 2026.
+
+\bibitem{Quartic} D. S. Filippi, MD,
+\paper{gravitational-radiation/Quartic-memory}{Quartic gravitational memory}.
+Preprint, 19 December 2026.
+
+\bibitem{Elastic} D. S. Filippi, MD,
+\paper{gravitational-radiation/Elastic-source}{An elastic source for quartic gravitational memory}.
+Preprint, 19 December 2026.
+
+\bibitem{Settling} D. S. Filippi, MD,
+\paper{gravitational-radiation/Memory-without-settling}{Gravitational memory without settling}.
+Preprint, 19 December 2026.
+
+\bibitem{Limits} D. S. Filippi, MD,
+\paper{gravitational-radiation/Memory-and-the-two-limits}{Gravitational memory and the two limits}.
+Preprint, 19 December 2026.
+
+\bibitem{Rev} \emph{Icosahedral Coherence and the Emergence of Quantum Geometry.
+Accessible histories and the spectral gap of icosahedral transport}.
+Unpublished research memorandum, D. S. Filippi's icosahedral programme,
+Revision 6, 13 December 2026.
+
+\bibitem{CobLift} \emph{Logical Curvature, Modular Holonomy, and the Enrichment of Cobordism}.
+Unpublished research memorandum, D. S. Filippi's icosahedral programme,
+1 December 2026.
+
+\bibitem{Protected} \emph{Protected histories and the comparison gap.
+What a logical doublet remembers when its spatial frame returns}.
+Unpublished research memorandum, D. S. Filippi's icosahedral programme,
+19 December 2026.
+
+\bibitem{Gap} \emph{Which histories close the comparison gap?
+Sharp coercivity, readable transport and the geometry of histories}.
+Unpublished research memorandum, D. S. Filippi's icosahedral programme,
+19 December 2026.
+
+\bibitem{Boundary} \emph{Can a protected boundary carry a mark?
+What categorical composition permits at an icosahedral crossing}.
+Unpublished research memorandum, D. S. Filippi's icosahedral programme,
+20 December 2026.
+
+\bibitem{Retarded} \emph{A retarded generator for monopole-dressed quadrupole memory}.
+Unpublished research note prepared for D. S. Filippi, MD, 21 December 2026.
+
+\bibitem{Global} \emph{Global continuation of the canonical quadrupole.
+Which branches survive in nonlinear gravitational memory?}
+Unpublished research note prepared for D. S. Filippi, MD, 21 December 2026.
+
+\bibitem{trees} I. Maru\v{s}i\'c and J. Worrell, \href{https://www.jmlr.org/papers/v16/marusic15a.html}{Complexity of equivalence and learning for multiplicity tree automata}. JMLR 16 (2015), 2465--2500. Theorem 3 credits Bozapalidis and Louscou-Bozapalidou.
+\bibitem{switch} M. Petreczky, L. Bako and J. H. van Schuppen, Realization theory of discrete-time linear switched systems. \arx{1103.1343}.
+\bibitem{cob} M. Khovanov, Decorated one-dimensional cobordisms and tensor envelopes of noncommutative recognizable power series. \arx{2010.05730}.
+\bibitem{doug} R. G. Douglas, \href{https://home.agh.edu.pl/~rudol/Operat/DouglasFactorizationLemma.pdf}{On majorization, factorization, and range inclusion of operators on Hilbert space}. Proc. Amer. Math. Soc. 17 (1966), 413--415.
+\bibitem{levi} M. Laczkovich, \href{https://doi.org/10.1007/s00010-019-00686-1}{The Levi-Civita equation in function classes}. Aequationes Math. 94 (2020), 689--701. See Theorem A.
+\bibitem{hel} K.-M. Perfekt and A. Pushnitski, On Helson matrices: moment problems, non-negativity, boundedness, and finite rank. \arx{1611.03772}.
+\bibitem{regular} J.-P. Allouche and J. Shallit, \href{https://doi.org/10.1017/CBO9780511546563.017}{Automatic Sequences}, Chapter 16, $k$-regular sequences. Cambridge University Press.
+\bibitem{cycl} K. Conrad, \href{https://kconrad.math.uconn.edu/math5211s13/handouts/cyclotomic.pdf}{Cyclotomic extensions}. Background on the Galois action.
+\bibitem{casper} W. R. Casper and B. Orozco, Reconstructing rational functions on finite abelian groups with higher autocorrelations. \arx{2503.21022}.
+\bibitem{mert} J. D. Lichtman, Mertens' prime product formula, dissected. \arx{2002.03361}, Theorem 1.1.
+\bibitem{gauss} NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/27.10}{\S27.10, Periodic number-theoretic functions}.
+\bibitem{pnt} NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/27.12}{\S27.12, Prime number theorem}.
+\bibitem{mrt} K. Matom\"aki, M. Radziwi\l\l{} and T. Tao, An averaged form of Chowla's conjecture. \arx{1503.05121}. See the classical exponential-sum bound on page 3.
+\bibitem{chen} T. Tao, \href{https://terrytao.wordpress.com/2015/01/29/254a-supplement-5-the-linear-sieve-and-chens-theorem-optional/}{The linear sieve and Chen's theorem}, 254A Supplement 5 (2015), \S3.
+\bibitem{tb} D. Trestini and L. Blanchet, Gravitational-wave tails of memory. \arx{2301.09395}, Eq.~(6.6c).
+\bibitem{width} R. A. DeVore, R. Howard and C. Micchelli, \href{https://gwern.net/doc/cs/algorithm/1989-devore.pdf}{Optimal nonlinear approximation}. Manuscripta Math. 63 (1989), 469--478.
+\bibitem{bu} NPTEL, \href{https://archive.nptel.ac.in/content/storage2/courses/111101002/images/node206.html}{The Borsuk--Ulam theorem}, Theorem 12.9.
+\bibitem{mclean} W. McLean, Exponential sum approximations for $t^{-\beta}$. \arx{1606.00123}.
+\bibitem{quad} NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/3.5}{\S3.5(v), Gauss quadrature}, Eqs.~(3.5.19)--(3.5.20).
+\end{thebibliography}
+\endgroup
+\end{document}
