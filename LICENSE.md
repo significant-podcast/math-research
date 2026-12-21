@@ -1,6 +1,6 @@
 # Licensing
 
-Copyright © 2026 David S. Filippi.
+Copyright © 2026 David S. Filippi, MD.
 
 Original manuscripts, research notes, documentation, figures and prose are licensed under [Creative Commons Attribution 4.0 International](LICENSES/CC-BY-4.0.txt).
 
