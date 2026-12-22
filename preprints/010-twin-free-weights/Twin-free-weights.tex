@@ -1,0 +1,518 @@
+% Self-contained manuscript. Run pdfLaTeX three times, or use latexmk -pdf.
+% The companion Python checks are independent of compilation.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1.04in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{booktabs,enumitem,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{17394F}
+\definecolor{refblue}{HTML}{116068}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=refblue,urlcolor=refblue,
+ pdfauthor={David S. Filippi, MD},
+ pdftitle={Twin-free weights and marked divisor sums},
+ pdfsubject={Prime-supported weights, rough composite correlations and the parity problem},
+ pdfkeywords={twin primes, sieve methods, arithmetic parity, almost primes}]{hyperref}
+\usepackage{bookmark}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\setlist{leftmargin=*,itemsep=.16em,topsep=.3em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{ink}\small\scshape Twin-free weights and marked divisor sums}
+\fancyhead[R]{\color{ink}\small\scshape David S. Filippi}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parindent}{1.3em}
+\raggedbottom
+\widowpenalty=9000 \clubpenalty=9000
+\newcommand{\lead}[1]{\par\smallskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\I}{\mathcal I}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\ph}{\varphi}
+\newcommand{\E}{\mathbb E}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title{Twin-free weights and marked divisor sums}
+\author{David S. Filippi, MD}
+\date{22 December 2026}
+\begin{document}
+\thispagestyle{plain}
+\makeatletter
+\begin{center}
+{\LARGE\bfseries\color{ink}\@title}\\[.65em]
+{\large\@author}\\[.27em]
+{\small\@date}
+\end{center}
+\makeatother
+\begin{abstract}
+In $(2X/3,X-2)$ we give zero weight to every prime $p$ for which $p+2$ is prime, while
+increasing the weight of each remaining prime by at most
+$O((\log X)^{-1/2})$. The construction preserves specified midpoint
+divisor sums and leaves the weight unchanged whenever $p+2$ has a prime
+factor in $(X^{2/5},X^{9/20}]$. Within this range we recover a
+prime--semiprime discrepancy from a single correlation of rough composites.
+We also give a sufficient second-moment bound for a six-prime subcount.
+The bound and the sign of the discrepancy remain open.
+\end{abstract}
+
+\section[Which prime weights can the counts distinguish?]{Which prime weights can the counts distinguish?\protect\footnotemark}
+\footnotetext{I wrote this paper in collaboration with ChatGPT (OpenAI).
+The collaboration included developing and checking mathematical arguments,
+reviewing the literature, running computational checks, and drafting the
+manuscript. I take sole responsibility for the paper. This disclosure follows
+Tomlinson, Torrance and Black~\cite[p.~2, n.~1]{TTB}.}
+Suppose one counts primes $p$ for which $p+2$ has no prime factor
+at most $X^{1/3}$. Subtracting the products of two primes, with squares
+included, leaves precisely the twins. How much can one learn from that
+subtraction if one also knows many divisor sums?
+
+Write $P$ for the prime indicator, $P^-$ for the least prime factor,
+$\Omega$ for the number of prime factors with multiplicity, and $L=\log X$.
+Put
+\[
+ \I=\{n\in\mathbb Z:2X/3<n<X-2,\ 6\mid n+1\},\qquad
+ \Q=\{q\ \text{prime}:X^{2/5}<q\le X^{9/20}\}.
+\]
+Fix $K\ge1$ and $0.1<\alpha_1<\cdots<\alpha_K<0.2$.
+Let $\B$ be the set of primes in the union of the bands
+$[\exp(L^{\alpha_i}),\exp(2L^{\alpha_i})]$.
+The product $g(n)=\prod_{\ell\in\B,\,\ell\mid n+1}\ell$ records exactly
+which band primes divide the midpoint. Throughout, $\ell$ denotes a prime.
+
+\begin{theorem}\label{main}
+Let $Y=\exp(\sqrt L)$ and $k=\lfloor(\log L)/4\rfloor$.
+For all sufficiently large $X$ there is a weight $P'$ on $\I$ with
+\[
+ 0\le P'\le(1+O_K(L^{-1/2}))P,\qquad P'(n)P(n+2)=0.
+\]
+We have $P'(n)=P(n)$ if $n+2$ has a divisor $d$ with $1<d\le Y$,
+has a prime factor in $\Q$, or is composite with $\Omega(n+2)\le k$.
+Moreover, for every fixed $A>0$,
+\begin{equation}\label{tag}
+ \sum_g\left|\sum_{\substack{n\in\I\\g(n)=g}}(P'(n)-P(n))\right|
+       \ll_{A,K} X L^{-A}.
+\end{equation}
+\end{theorem}
+
+For example, let $b(g)$ be any function bounded by a fixed power of $L$.
+For $1<d\le Y$ the two sums of $b(g(n))P(n)$ and $b(g(n))P'(n)$
+over $d\mid n+2$ agree exactly. For $d=1$ they agree up to
+$O_A(XL^{-A})$ for every fixed $A$. We use the freedom to assign a weight slightly above one at some primes.
+
+\clearpage
+\section{Redistribution within a midpoint class}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Write $G=\exp(L^{0.22})$. The number of integers with $g(n)>G$ is
+$\ll_{A,K}XL^{-A}$. Indeed, for $h=L^{-0.2}$ it is at most
+\[
+ 2XG^{-h}\prod_{\ell\in\B}(1+\ell^{h-1})\ll_K Xe^{-L^{0.02}},
+\]
+by counting multiples of $g$ among $n+1\le X$ and using $\sum_{\ell\in\B}1/\ell=O_K(1)$.
+Here and below $g$ ranges over squarefree products of band primes, including $1$. For $g\le G$ let $\mathcal A_g$ consist of the primes $p\in\I$ with
+$g(p)=g$ and $P^-(p+2)>Y$. Set
+\[
+ M_g=\frac{\int_{2X/3}^{X-2}\dd u/\log u}{\ph(6g)}
+ \prod_{\substack{3<\ell\le Y\\\ell\nmid g}}
+ \left(1-\frac{1+\1_{\B}(\ell)}{\ell-1}\right)
+ \asymp_K\frac{X}{gL^{3/2}} .
+\]
+The estimate follows from Mertens' theorem. For squarefree $d$ with all
+prime factors above $Y$ let $A_g(d)$ count $p\in\mathcal A_g$ with
+$d\mid p+2$. Then
+\begin{equation}\label{base}
+ \sum_{g\le G}\sum_{d\le X^{0.45}}^{*}
+ |A_g(d)-M_g/\ph(d)|\ll_{A,K} XL^{-A},
+\end{equation}
+where the star imposes these restrictions and includes $1$.
+Indeed $p\equiv-1\bmod 6g$ and $p\equiv-2\bmod d$.
+At the remaining primes in the product exclude $-2$ and, in $\B$, also $-1$.
+Truncate inclusion-exclusion at consecutive depths near $(\log L)^2$.
+The first omitted main layer of order $j$ costs a relative
+$O((C\log L)^j/j!)$ against the unsifted mass. The extra modulus is
+$Y^{O((\log L)^2)}=X^{o(1)}$. All classes are reduced, so
+Bombieri--Vinogradov \cite[Thm.~17]{BV} and partial summation give \eqref{base}. Here and below a modulus $b$
+has at most $\tau(b)^{O(1)}$ assignments of labels and residue choices.
+Cauchy--Schwarz absorbs this weight using the trivial error
+$\ll (X/b)L^{O(1)}$ and the divisor moment bounds.
+
+Discard $p$ if any $q\in\Q$ divides $p+2$. By \eqref{base} this costs
+at most $(\log(9/8)+o(1))M_g$ up to errors summable as in \eqref{base}.
+To discard low factor counts put
+$J(p)=\sum_{Y<\ell\le X^{0.01}}\1_{\ell\mid p+2}$ and
+$\mu=\sum_{Y<\ell\le X^{0.01}}1/(\ell-1)=\tfrac12\log L+O(1)$.
+Expanding the square by \eqref{base} gives
+$\sum_{p\in\mathcal A_g}(J(p)-\mu)^2\le\mu M_g+e_g$
+with $\sum_g|e_g|\ll_{A,K}XL^{-A}$.
+Since $J\le\Omega(p+2)$ and $\mu-k\gg\log L$, the condition $J\le k$ costs $O(M_g/\log L)$ up to such errors.
+
+There remain $D_g\ge c_K X/(gL^{3/2})-|e'_g|$ eligible primes,
+with the same summed error bound. These primes all have composite right neighbors with more than $k$ factors.
+
+The twin count $T_g$ in the class is
+$\ll_K X/(gL^2)$ by the Selberg upper sieve \cite[Thm.~30]{Tao} on
+$p\equiv-1\bmod 6g$. Outside $6g$ there are two roots through $X^{0.001}$.
+With cutoff $X^{0.01}$ the floor cost is $X^{0.02+o(1)}$.
+The denominator retains a fixed fraction of the Euler product by Markov's
+inequality, since the mean log divisor for independent inclusions of
+probability $2/\ell$ is $\le0.002L+O(1)$.
+
+Delete all twin weights. On each eligible prime add
+$\min(T_g/D_g,C_K/\sqrt L)$, adding nothing for $D_g=0$ or $g>G$.
+For $C_K$ large enough the residual deficit for $g\le G$ is
+$(T_g-C_KD_g/\sqrt L)_+\le C_K|e'_g|/\sqrt L$.
+This proves \eqref{tag} and the pointwise assertions.
+\end{proof}
+
+\clearpage
+\section{Reconstruction from rough composites}
+Let a mark $a$ be a product of one prime from each band. Put
+$\nu=(\sum_a1/a)^{-1}$ and $w(n)=\nu\sum_{a\mid n+1}1$, summing only
+over marks. Then $w$ is a function of $g(n)$, $\nu\asymp_K1$ and
+$w\ll_K L^K$. For a left weight $F$ define
+\[
+ B(F)=\sum_{n\in\I}w(n)F(n)\1_{P^-(n+2)>X^{1/3}},
+ \qquad T(F)=\sum_{n\in\I}w(n)F(n)P(n+2).
+\]
+For large $X$ Theorem~\ref{main} gives the exact identities
+\begin{equation}\label{loss}
+ T(P')=0,\qquad B(P')=B(P)-T(P).
+\end{equation}
+Indeed, every composite in $B$ has exactly two prime factors. Hence the
+entire composite subtraction $B-T$ agrees for the two weights. The initial
+sifted mass $B$ can change. This limits deductions uniform over the stated
+class of weights. The construction uses the twin locations and supplies
+no estimate for their number.
+
+Consider now the marked sum
+\[
+ E(F,H)=\sum_{\substack{q\in\Q,\,m\ge1\\n=qm-2\in\I}}w(n)F(n)H(m).
+\]
+We have $E(P',H)=E(P,H)$ for every $H$. Use the normalization
+\[
+ C_2=\prod_{\ell>2}(1-(\ell-1)^{-2}),\quad
+ I=\int_{.4}^{.45}\frac{\dd t}{t(1-t)}=\log(27/22),\quad
+ S=\frac{2C_2 I X}{3L^2},\qquad D_X=\frac{E(P,P)}{S}-1 .
+\]
+The count $E(P,P)$ requires $n$ prime and $n+2$ a product of two
+primes. The following formula recovers its discrepancy from data with
+composite arguments on both sides.
+
+\begin{theorem}\label{recover}
+For $u>1$ put $Z_N(u)=\1_{P^-(u)>u^{1/N}}$ and
+$H_N(u)=Z_N(u)-P(u)$. For large integers $N$, with $\gamma$ Euler's
+constant,
+\begin{equation}\label{recovereq}
+ \limsup_{X\to\infty}
+ \left|\frac{E(H_N,H_N)}{S}-(e^{-\gamma}N-1)^2-D_X\right|
+ \le \exp\!\bigl(-(1/11-o(1))N\log N\bigr),
+\end{equation}
+where $o(1)$ tends to zero as $N\to\infty$. Each composite counted in $E(H_N,H_N)$ has
+fewer than $N$ prime factors, counted with multiplicity.
+\end{theorem}
+
+\lead{Sieve precision}
+For cutoff $y$ and level $y^s$, the relative error in the upper and lower
+sieve main terms used below is at most
+$\Delta(s)=\exp(-(1-o(1))s\log s)$ as $s\to\infty$.
+Here the local densities are $1/\ell$ for integers or $1/(\ell-1)$
+outside $6a$ for the shifted prime conditions. To verify the bound,
+let $r=1/\log s$ and take bands $(y^{r^{i+1}},y^{r^i}]$, $i\ge0$,
+through the last band containing primes. In band $i$ truncate inclusion-exclusion
+at the largest even $l_i\le s(1-3r)+2i$. Write $U_i$ for this upper
+sum, $C_i$ for its last layer, and $I_i$ for the avoidance indicator.
+Bonferroni gives $0\le U_i-I_i\le C_i$, whence
+\[
+ \prod_i U_i-\sum_i C_i\prod_{j\ne i}U_j
+ \le\prod_i I_i\le\prod_i U_i .
+\]
+All divisors used are at most $y^s$ since $\sum_i l_i r^i\le s$.
+Unique band assignment bounds the coefficients by $O_s(1+\log\log y)$.
+Under independent local densities, Mertens' theorem gives
+$\E I_i\gg r^{O(1)}$ and
+$\E C_i\le[C(1+\log(1/r))]^{l_i}/l_i!$.
+Since $l_i=l_0+2i$, Stirling's formula bounds the sum of
+$\E C_i/\E I_i$ by $\Delta(s)$. Independence across bands and
+$1+x\le e^x$ give the asserted precision for both products.
+
+\begin{proof}[Proof of Theorem~\ref{recover}]
+Write $t=\log_X q$ and divide $[.4,.45]$ into fixed bins $[u,v]$
+with disjoint interiors. For fixed small $\eta>0$ bound the left
+roughness cutoff from either side by $y_1=X^{(1\pm\eta)/N}$ and the right
+one by $y_2=X^{(1-v-\eta)/N}$ or $X^{(1-u+\eta)/N}$.
+Put $R_y(b)=\1_{P^-(b)>y}$, $c_i=e^{-\gamma}L/\log y_i$,
+$\dd\xi(t)=\dd t/(I t(1-t))$. The main terms for the bin, divided by $S$, are
+\begin{equation}\label{means}
+ \begin{array}{@{}lcc@{}}\toprule
+ \text{count}&\text{main term}&\text{sieve level}\\ \midrule
+ E(P,R_{y_2}) & c_2\int_u^v(1-t)\dd\xi(t)& X^{1/2-v-\eta}\\
+ E(R_{y_1},P)& c_1\int_u^v\dd\xi(t)& X^{0.49}\\
+ E(R_{y_1},R_{y_2})& c_1c_2\int_u^v(1-t)\dd\xi(t)& X^{0.49}\\ \bottomrule
+ \end{array}
+\end{equation}
+Each has relative sieve error $O(\Delta(s))$ for the least ratio of log
+level to log cutoff used, plus additive $o(1)$ as $X\to\infty$ with
+the auxiliary parameters fixed.
+
+In the first row a sieve divisor $d\mid m$ imposes
+$n\equiv-2\bmod qd$ and $n\equiv-1\bmod6a$. We omit primes of $6a$
+from the sieve. Bombieri--Vinogradov applies since
+$6aqd\le X^{1/2-\eta+o(1)}$. As $\nu\sum_a1/\ph(6a)\to1/2$,
+the unsieved main term is asymptotic to $(X/(6L))\int_u^v\dd t/t$.
+The sifting product is
+\[
+ \prod_{\substack{\ell\le y_i\\\ell\nmid6a}}
+ (1-1/(\ell-1))=(4C_2+o(1))\,e^{-\gamma}/\log y_i,
+\]
+uniformly over marks, by Mertens' theorem and $K$ fixed.
+
+For the last two rows sieve $n$. The congruences
+$qm\equiv 2\bmod d$ and $qm\equiv1\bmod6a$ specify one reduced class.
+Use bilinear Bombieri--Vinogradov \cite[Thm.~2.9]{Poly} on $qm$,
+with the prime variable $q$ supplying the Siegel--Walfisz property.
+In the reduced mean the omitted $d$ sharing a prime with rough $m$
+cost $\ll L^{O(1)}/y_2$ in reciprocal totients per $m$, by summing over
+its prime factors. The prime $m$ in the second row is automatically a unit.
+Count $m$ by the prime number theorem or by the integer sieve at $y_2$,
+respectively. In the latter case the summed floor cost is $X^{0.94+o(1)}$.
+Thus one integrates the densities $1/((1-t)L)$ and
+$e^{-\gamma}/\log y_2$ against $(X/6)\dd t/t$ and the left sifting product.
+This gives \eqref{means}.
+
+For the product endpoints use rectangles of relative mesh $L^{-B}$.
+An integer has at most two representations $qm$ in this range.
+Thus a boundary strip costs
+$\ll L^{O(1)}(XL^{-B}+X^{0.49+o(1)})$ by progression counting
+before using the distribution estimate on interior rectangles.
+Take $B$ large, then take enough log savings to absorb the number of
+rectangles and the divisor weights as in \eqref{base}.
+
+After the limit in $X$, shrink the bins and $\eta$ at fixed $N$.
+The least limiting sieve ratio is
+$N\min_{.4\le t\le.45}(1/2-t)/(1-t)=N/11$.
+Writing $a_N=e^{-\gamma}N$, the integrated main terms become
+$a_N,a_N,a_N^2$. Expand $E(Z_N-P,Z_N-P)$ and absorb the factor $O(N^2)$
+in the exponential error.
+\end{proof}
+
+\lead{The required accuracy}
+By \eqref{recovereq}, the target $\limsup_X D_X\le0$ is equivalent to
+\begin{equation}\label{limit}
+ \limsup_{N\to\infty}\limsup_{X\to\infty}
+ \left\{\frac{E(H_N,H_N)}{S}-(e^{-\gamma}N-1)^2\right\}\le0 .
+\end{equation}
+A relative error of order $1/N$ in the composite count would still allow
+an additive error of order $N$ in \eqref{limit}. The following example
+isolates a correlation arising in a single part of that count.
+
+\clearpage
+\section{A six-prime contribution}
+For fixed $N\ge6$, one part of $E(H_N,H_N)$ counts
+\begin{equation}\label{six}
+ \begin{gathered}
+ n=r r_2 r_3=qs_1s_2-2\in\I,\qquad q\in\Q,\qquad t=\log_X q,\\
+ X^{1/5}<r<r_2<r_3<X^{2/5},\qquad
+ X^{(1-t)/3}<s_1<s_2<X^{2(1-t)/3},
+ \end{gathered}
+\end{equation}
+with all six factors prime. Let $H$ denote this count weighted by $w(n)$.
+To isolate the correlation at shift two, fix the smallest prime $r$ and
+$m=s_1s_2$. In the following sums $r$ ranges over primes with
+$1/5<x=\log_X r<1/3$, and $2X^{.55}/3<m\le X^{.60}$ is unrestricted.
+Let $F_{rm;q}$ equal $w(n)$ if $n=qm-2\in\I$ has the left factorization
+in \eqref{six} with this $r$, and zero otherwise. Put
+\[
+ F_{rm}=\sum_{q\in\Q}F_{rm;q},\qquad t_m=\log_X(X/m),\qquad
+ U_{rm}=\frac{2C_2 X}{3mr\,t_m L^2}.
+\]
+Write $B_m$ for the indicator of $m=s_1s_2$ with primes
+$m^{1/3}<s_1<s_2$. Notice that $X/(mr)\ge X^{1/15}$.
+
+\lead{Weights and densities}
+On dyads $T<m\le2T$ put $W=\exp(L^{.24})$ and
+\[
+ R=(T/\sqrt X)^{1/2}\exp(-L^{.30}),\qquad
+ \omega_m=R_W(m)\left(\sum_{d\mid m,\ d\le R}\lambda_d\right)^2.
+\]
+Take the optimal Selberg coefficients \cite[Lemma~29]{Tao} on squarefree
+$W$-rough divisors with density $1/\ell$. Then $\lambda_1=1$,
+$|\lambda_d|\le1$, and $\omega_m=1$ whenever $B_m=1$.
+Define the ordered off-diagonal sum
+\[
+ \OO_X=\frac1S\sum_{r,m}\frac{\omega_m}{U_{rm}}
+              \sum_{\substack{q,q'\in\Q\\ q\ne q'}}F_{rm;q}F_{rm;q'} .
+\]
+Each pair requires $q'-q=rj$ and $r'_2r'_3-r_2r_3=mj$ for the same
+nonzero integer $j$. Define on $1/5\le x\le1/3$, $.4\le t\le.45$
+\begin{align*}
+ l(x)&=\max(x,.6-x),&
+ f(x)&=\int_{l(x)}^{(1-x)/2}\frac{\dd y}{y(1-x-y)},\\
+ z(t)&=\frac{2}{It(.5-t)},&
+ \rho(t)&=\frac{(\log2)(.5-t)}{2(1-t)} .
+\end{align*}
+Extend these functions continuously by endpoint values when needed.
+Write $\dd\sigma=z(t)\dd t\,\dd x/x$ on the rectangle.
+
+\begin{proposition}\label{bound}
+Set $v=f/(1-\rho)$ and $v_*=\max v$. Then
+\begin{equation}\label{sharp}
+ \OO_X+2v_* H/S\ \ge\
+ \Theta+o(1),\qquad
+ \Theta=\int\frac{f^2}{1-\rho}\dd\sigma=0.39961340776\ldots .
+\end{equation}
+In particular $\limsup_X\OO_X<\Theta$ would imply $\liminf_X H/S>0$.
+\end{proposition}
+
+\begin{proof}
+We first justify the three limiting means. For every continuous $J(x,t)$,
+evaluated in the sum at $(x,t_m)$, we have
+\begin{equation}\label{measure}
+ \frac1S\sum_{r,m}J(x,t_m)\,\bigl(\omega_m U_{rm},B_m U_{rm},\omega_m F_{rm}\bigr)
+ \longrightarrow\int J(x,t)(1,\rho(t),f(x))\dd\sigma .
+\end{equation}
+To see the first assertion,
+write $V(W)=\prod_{\ell\le W}(1-1/\ell)$. The Selberg quadratic form is
+\[
+ \sum_{d,e}\frac{\lambda_d\lambda_e}{[d,e]}
+ =\left(\sum_{d\le R}\frac{\mu^2(d)R_W(d)}{\ph(d)}\right)^{-1}
+ \sim \frac{1}{V(W)\log R},
+\]
+where $[d,e]$ is the least common multiple and $\mu$ is the
+M\"obius function. Indeed on rough divisors $d/\ph(d)=1+O(L/W)$
+and repeated factors cost $O(L/W)$ in harmonic mass. Up to
+$W^{3(\log L)^2}$ the unrestricted harmonic sum is $o(V(W)\log R)$.
+Above that point truncate the small-prime exclusions as in \eqref{base}
+and use partial summation. Expanding $\omega_m$ the same way gives mean
+$(1+o(1))/\log R$, with floor cost $X^{.1+o(1)}$ per dyad.
+Now $\log R/L=(.5-t_m)/2+o(1)$ and $\dd m/m=-L\dd t_m$.
+The prime number theorem gives the second assertion, since
+$\int_{1/3}^{1/2}\dd u/(u(1-u))=\log2$ for ordered pairs.
+
+For the third assertion expand the square and small exclusions, with
+$h=[d,e]$ and small-prime divisor $b$ coprime to $6a$.
+The left triple must satisfy
+\[
+ n\equiv-1\bmod 6a,\quad n\equiv-2\bmod qhb,\quad
+ 6aqhb\ll\sqrt X\exp(-(2-o(1))L^{.30}).
+\]
+Every prime of the modulus is outside the left factors.
+Apply \cite[Thm.~2.9]{Poly} to one prime and the product of the other two.
+On a mesh as in Theorem~\ref{recover} the separated prime interval has
+the Siegel--Walfisz property. A left order or product boundary strip has
+$O(XL^{2-B})$ triples by fixing two labels. For a dyadic $m$ boundary
+fix $q$ and count $O(XL^{-B}/q+1)$ multiples in the corresponding strip.
+The extra divisor weights are absorbed by Cauchy--Schwarz and divisor
+moments, since the left product has bounded multiplicity. For the means
+use reciprocal moduli. The omitted Bonferroni layer has factorial decay
+as in \eqref{base}. It suffices first to take rectangle tests, then use
+positivity to approximate continuous $J$.
+
+In the main term $1/\ph(h)=(1+O(L/W))/h$ with only log-power absolute
+costs. Also
+\[
+ \nu\sum_a\frac1{\ph(6a)}
+ \prod_{\substack{\ell\le W\\\ell\nmid6a}}
+ (1-1/(\ell-1))\sim2C_2 V(W).
+\]
+The left density is $f(x)\dd x/x$ in units of $X/(3L)$, by summing
+$r_3$ first and integrating $y=\log_X r_2$ over the indicated interval.
+The $q$ sum gives $\dd t/t$, and the square contributes
+$1/(V(W)\log R)$. Together these give \eqref{measure}.
+
+We have $H=\sum B_mF_{rm}+o(S)$. Indeed the changed cutoff affects
+only $s_1\asymp m^{1/3}$, a set of $m$ with reciprocal sum $O(1/L)$
+by summing $s_2\asymp s_1^2$ first. For $W$-rough $m$ we have
+$F_{rm}\ll U_{rm}$. If $r\mid m$ there are no solutions.
+Otherwise for each mark sieve $q$ and $(qm-2)/r$ on the specified
+progression modulo $6ar$. Outside $6arm$ there are two distinct roots.
+The omitted primes cost a bounded product. Use the Selberg argument
+of \S2 through $X^{.001}$ with divisor cutoff $X^{.01}$ in length
+$\gg X^{1/15-o(1)}$, then sum using $\nu\sum_a1/a=1$.
+
+Suppress subscripts and evaluate $v$ at $(x,t_m)$. The diagonal in
+$S^{-1}\sum\omega F^2/U$ is $O(L^{K+2}X^{-1/15})$ by \eqref{measure}, since $w\ll_K L^K$ and $1/U\ll L^2X^{-1/15}$.
+Since $\omega-B\ge0$, completing the square on this part gives
+\[
+ \sum\omega F^2/U\ \ge\
+ 2\sum\omega vF-\sum(\omega-B)v^2U-2\sum BvF .
+\]
+Apply \eqref{measure} to the first two terms and bound the last sum
+by $v_*(H+o(S))$ to obtain \eqref{sharp}.
+\end{proof}
+
+\clearpage
+\lead{Comparison with Cauchy--Schwarz}
+Put $Z=\int_{.4}^{.45}z(t)\dd t$ and $c=(\log2)/Z$.
+By \eqref{measure}, $H-S\int\rho f\dd\sigma$ equals
+$\sum(B-c\omega)(F-fU)+o(S)$. Cauchy--Schwarz with first weight
+$U/\omega$ on the nonzero rows gives
+\[
+ \left(H/S-\int\rho f\dd\sigma\right)^2
+ \le K_1\left(\OO_X-\int f^2\dd\sigma\right)+o(1),\qquad
+ K_1=\log(5/3)\left(\log2-\frac{(\log2)^2}{Z}\right).
+\]
+Indeed $B^2=B=B\omega$. Numerically $K_1=0.33858210\ldots$,
+$\int f^2\dd\sigma=0.38210124\ldots$ and
+$\int\rho f\dd\sigma=0.06446673\ldots$. The symmetric test gives positivity for an upper limit strictly below
+$0.39437583817\ldots$.
+Neither sufficient upper bound has been established.
+
+The threshold $\Theta$ has a simple extremal interpretation. In a model at
+fixed $(x,t)$ let $B$ be Bernoulli with mean $\rho$, and let
+$A\ge0$ have mean $f$. If $\E(AB)=0$, then $A=0$ on $B=1$ and
+$\E A^2\ge f^2/(1-\rho)$ by Cauchy--Schwarz. Equality holds for $A=v$
+on $B=0$. Integrating gives $\Theta$. This explains the limit of the
+argument using just the local means in \eqref{measure}. It makes no
+assertion that the extremizer occurs on the integers.
+
+\section{Finite checks and scope}
+For a finite check use one band $\{5,7,11,13\}$ and $Y=5$.
+Drop the restriction on $\Omega$ and the cap on the added weight.
+Transfer each class's twin mass equally to its primes with $p+2$
+composite, $P^-(p+2)>5$ and no divisor in $\Q$.
+Every one of the sixteen class totals is preserved exactly.
+The column headed $\Q$ counts left primes with a right factor in $\Q$.
+The final column counts tuples in \eqref{six} before marking.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$X$ & Twins & Recipients & Max.\ addition & $\Q$ & Six primes\\
+\midrule
+2\,400\,000  & 5\,100 & 13\,360 & $5/3$   & 2\,940 & 49\\
+12\,000\,000 & 20\,393 & 62\,919 & $3/4$ & 13\,144 & 191\\
+48\,000\,000 & 68\,857 & 236\,644 & $13/23$ & 50\,440 & 808\\
+\bottomrule
+\end{tabular}
+\end{center}
+The companion code uses exact rational weights and integer powers for
+the cutoffs. It checks the finite identities and evaluates the integrals
+by quadrature. The table gives no estimate of the asymptotic errors.
+
+Even a precise estimate of \eqref{six} leaves the other factorizations in
+\eqref{limit} to be controlled.
+Exact counts throughout the selected $q$ range still leave
+the ambiguity in \eqref{loss}. An argument specific to the prime indicator
+may use further information. The twin prime conjecture remains open.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{Poly} D.~H.~J. Polymath,
+\href{https://msp.org/ant/2014/8-9/ant-v8-n9-p03-s.pdf}{New equidistribution estimates of Zhang type},
+\emph{Algebra Number Theory} \textbf{8} (2014), 2067--2199.
+\bibitem{BV} T.~Tao,
+\href{https://terrytao.wordpress.com/2015/01/10/254a-notes-3-the-large-sieve-and-the-bombieri-vinogradov-theorem/}{254A, Notes 3: The large sieve and the Bombieri--Vinogradov theorem},
+10 January 2015.
+\bibitem{Tao} T.~Tao,
+\href{https://terrytao.wordpress.com/2015/01/21/254a-notes-4-some-sieve-theory/}{254A, Notes 4: Some sieve theory},
+21 January 2015.
+\bibitem{TTB} B.~Tomlinson, A.~W.~Torrance and R.~W.~Black,
+\emph{ChatGPT and Works Scholarly: Best Practices and Legal Pitfalls in
+Writing with AI}, \arx{2305.03722} (2023).
+\end{thebibliography}
+\end{document}
