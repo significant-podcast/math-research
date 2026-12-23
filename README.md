@@ -2,7 +2,7 @@
 
 This repository is an open record of a few independent investigations in mathematics and mathematical physics, undertaken in collaboration with AI.
 
-I am a physician by profession and an amateur hobbyist mathematician. Mathematics has been a lifelong enthusiasm, not my occupation. I pursue these investigations out of curiosity and for fun.
+I am a physician by profession and an amateur hobbyist mathematician. Mathematics has been a lifelong enthusiasm, but it is not my professional occupation. I pursue these investigations out of curiosity and for fun.
 
 I believe the mathematical results presented here to be correct to the best of my current understanding, except where explicitly identified as conjectural, conditional, incomplete, or erroneous. They have undergone varying degrees of mathematical and computational scrutiny, but have not been peer-reviewed.
 
