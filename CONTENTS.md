@@ -7,5 +7,4 @@
 | A residue-energy characterization of the twin prime conjecture | [PDF](preprints/006-twin-prime-residue-energy/Twin-Prime-Residue-Energy.pdf) | [TeX](preprints/006-twin-prime-residue-energy/Twin-Prime-Residue-Energy.tex) | [Checks](verification/006-twin-prime-residue-energy/) |
 | A survival-energy characterization of the Collatz conjecture | [PDF](preprints/008-collatz/Collatz-Survival-Energy.pdf) | [TeX](preprints/008-collatz/Collatz-Survival-Energy.tex) | [Checks](verification/008-collatz/) |
 | How much information survives a change of composition? | [PDF](preprints/009-composition/Composition.pdf) | [TeX](preprints/009-composition/Composition.tex) | [Checks](verification/009-composition/) |
-| Twin-free weights and marked divisor sums | [PDF](preprints/010-twin-free-weights/Twin-free-weights.pdf) | [TeX](preprints/010-twin-free-weights/Twin-free-weights.tex) | [Checks](verification/010-twin-free-weights/) |
 | [Gravitational radiation and nonlinear memory](gravitational-radiation/) | — | — | — |

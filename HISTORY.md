@@ -2,7 +2,7 @@
 
 ## 2026-12-22
 
-- Added [Twin-free weights and marked divisor sums](preprints/010-twin-free-weights/Twin-free-weights.pdf) and its [computational checks](verification/010-twin-free-weights/).
+- Withdrawn preprint 010 (Twin-free weights and marked divisor sums) at the author's request.
 - Documented the [manuscript format](AGENTS.md#manuscript-format) for numbered mathematics preprints.
 
 ## 2026-12-21

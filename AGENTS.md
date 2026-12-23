@@ -14,7 +14,7 @@
 
 ## Manuscript format
 
-For a numbered mathematics preprint, use [Composition.tex](preprints/009-composition/Composition.tex) as the layout example. [Twin-free-weights.tex](preprints/010-twin-free-weights/Twin-free-weights.tex) shows the same conventions in a short communication. For a paper in a subject collection, follow the neighboring manuscripts in that collection.
+For a numbered mathematics preprint, use [Composition.tex](preprints/009-composition/Composition.tex) as the layout example. For a paper in a subject collection, follow the neighboring manuscripts in that collection.
 
 ### Files and typesetting
 
