@@ -1,0 +1,7 @@
+General STF harmonic decomposition, energy and shear passed.
+Axial and crossed readouts, degree-four test and optimal bound passed.
+K 1 numerator = 2520
+K 2 numerator = 20544
+K 3 numerator = 739584*lag + 3533424
+K 4 numerator = 52756992*lag/7 - 2465280*pi**2 + 2382337184/49
+Optical work, trapped residues, and leading linewidth cancellation passed.
