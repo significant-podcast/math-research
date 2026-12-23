@@ -1,0 +1,8 @@
+angular derivatives 6.73
+linearized Ricci 8.02
+covariant matrix 15.77
+inverse 16.46
+state derivative 20.0
+gothic matrix 23.88
+(m - 1)**4*(m + 1)**5 24.31
+done 24.51

@@ -1,0 +1,924 @@
+% Standalone manuscript. Run pdfLaTeX twice.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,booktabs,array}
+\usepackage[margin=1in,headheight=15pt,headsep=17pt,footskip=30pt]{geometry}
+\usepackage{fancyhdr,xcolor}
+\definecolor{ink}{HTML}{17394F}
+\definecolor{teal}{HTML}{116068}
+\definecolor{rust}{HTML}{923D20}
+\definecolor{pale}{HTML}{EEF5F5}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal,pdfauthor={David S. Filippi, MD},pdftitle={Dynamic tides and the quadrupole response}]{hyperref}
+\usepackage{bookmark}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{ink}\small\scshape Dynamic tides and the quadrupole response}
+\fancyhead[R]{\color{ink}\small\scshape David S. Filippi}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\renewcommand{\thesection}{\Roman{section}}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\linespread{1.185}
+\raggedbottom
+\newcommand{\sect}[1]{\clearpage\section[#1]{\color{ink}#1}}
+\newcommand{\parh}[1]{\par\medskip\noindent\textbf{\color{teal}#1.}\enspace}
+\newcommand{\citep}[1]{\textcolor{teal}{[#1]}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ct}{\operatorname{CT}}
+\newcommand{\fp}{\operatorname{FP}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\TT}{\mathrm{TT}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\R}{\mathcal R}
+\newcommand{\A}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\V}{\mathcal V}
+\newcommand{\U}{\mathcal U}
+\newcommand{\T}{\mathcal T}
+\newcommand{\G}{\mathfrak g}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\id}{\mathsf I}
+\newcommand{\refitem}[3]{\par\smallskip\noindent\hangindent=2.4em\makebox[2.4em][l]{\citep{#1}}\href{#2}{#3}\par}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\newcommand{\PII}{\mathfrak P}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Z}{\mathsf Z}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\sour}{\mathbf e}
+\newcommand{\res}{\operatorname*{Res}}
+
+\newcommand{\Ord}{\mathcal O}
+
+\newcommand{\C}{\mathcal C}
+\newcommand{\TTF}{\mathrm{TF}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\EE}{\mathsf E}
+\newcommand{\J}{\mathcal J}
+\newcommand{\HHH}{H_\star}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\lgc}{\frac{1512394771238}{140390971875}}
+\newcommand{\llc}{\frac{3390466}{1157625}}
+
+\newcommand{\Ld}{\lambda_{\rm dyn}}
+\newcommand{\El}{\mathsf L}
+\newcommand{\Dyn}{\mathcal S}
+\newcommand{\wt}{\widetilde}
+\newcommand{\trac}{\boldsymbol{\tau}}
+\newcommand{\pr}{\partial_r}
+\newcommand{\lap}{\widehat}
+\newcommand{\B}{\mathcal B}
+\newcommand{\wapp}{\omega R}
+\begin{document}
+\linespread{1.13}\selectfont
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}Dynamic tides and the quadrupole response}\\[7pt]
+{\large\itshape Elastic resonances and the weak-gravity limit of radiated memory}\\[10pt]
+{\large David S. Filippi, MD\footnotemark}\\[.27em]
+{\small 21 December 2026}
+\end{center}
+\footnotetext{I wrote this paper in collaboration with ChatGPT (OpenAI). The collaboration included developing and checking mathematical arguments, reviewing the literature, running computational checks, and drafting the manuscript. I take sole responsibility for the paper. This disclosure follows Tomlinson, Torrance and Black, \href{https://arxiv.org/abs/2305.03722}{arXiv:2305.03722}, p.~2, n.~1.}
+\begin{abstract}
+For a self-bound Einstein--elastic sphere we calculate the frequency-dependent quadrupolar deformability to first order in mass without truncating in frequency. The result combines a gravitational potential integral, the direct shear stress and a two-by-two free-surface calculation. It determines the complete second-mass-order logarithmic coefficient of the normalized radiation transfer in a specified exterior basis. We certify seven polar modes through $\omega R=6$, isolate two zeros below $\omega R=3$ and derive the leading radiative widths.
+
+The widths matter for an arbitrarily weak gravitational field. At fixed radius a generic compact strain pulse gives a quadratic flux of order $M^2$ on every fixed time interval. One radiating elastic mode with nonzero excitation already gives a lower bound of order $M$ at infinite time. With the uniform linear energy estimate of the preceding note, the latter order is sharp. We exhibit smooth separated pulses for which the mixed endpoint can be computed in the weak-gravity limit.
+\end{abstract}
+\parh{Result in brief}Use $G=c=1$, $\C=M/R$, $p=zR$, $P=p^2$ and the Laplace convention $\Re z>0$. At fixed $p$ away from the unperturbed modes,
+\begin{equation}
+ \boxed{\frac{\Ld(z)}{R^5}=\C F(p)+O(\C^2),\qquad
+ F(p)=\frac{309}{826}-\frac{7900031}{19737270}p^2+
+ \frac{9116758163}{19925870580}p^4+O(p^6).}
+ \label{basic}
+\end{equation}
+The full function appears in Eq.~\eqref{closed}. Its Taylor radius in $p$ is $0.934964595396\ldots$. If $H_\star$ denotes the normalized transfer from a programmed strain to the news, the coefficient of $M^2\log(zR)$ in $\log H_\star$ is
+\begin{equation}
+ \boxed{\frac{214}{105}z^2+\frac85 R^4z^6 F(zR).}\label{log}
+\end{equation}
+The local expansion in the logarithm and the endpoint limit answer different questions. The former is regular at small frequency. The latter samples narrow lines at and beyond the first Taylor radius.
+
+\parh{Guide}For the frequency response see Secs.~III--IX. For the timing question see Sec.~XI. The radiative line calculation and the pulse-pair test are in Secs.~XIII--XIX. Sections~XX--XXIII extend the calculation in compactness and check it using the field equations.
+
+\clearpage\linespread{1.16}\selectfont\sect{Two experiments on the same body}
+In a tidal experiment a regular, externally applied gravitational wave excites the sphere. In an emission experiment local clocks change its preferred strain. These use the same interior equations and different forcing. Confusing them would give an incorrect tidal residue and an incorrect memory normalization.
+
+\parh{The solid}Use the model of \emph{An elastic source for quartic gravitational memory}. In areal radius the static metric is $-N^2\dd t^2+\gamma_*$, with
+\[
+ b=\sqrt{1-2\C r^2/R^2},\qquad N=(3b_R-b)/2,\qquad
+ \gamma_*=b^{-2}\dd r^2+r^2\dd\Omega^2,
+\]
+\[
+ \rho=\frac{3M}{4\pi R^3},\qquad
+ p_*=\rho\frac{b-b_R}{2N},\qquad b_R=b(R).
+\]
+Match to Schwarzschild at $R$. The pullback of the rest metric gives $E=(\gamma_*^{-1} C_{\rm mat}-\id)/2$ and $J=\sqrt{\det(\id+2E)}$. The stored energy per reference volume is
+\[
+ W=\rho-p_*(J-1)+\tfrac K2(\tr E)^2+\mu_s\tr(E_{\TTF}-a)^2,
+ \qquad k=\frac K\rho=\frac14,\quad s=\frac{\mu_s}\rho=\frac18 .
+\]
+The equilibrium density is constant. Perturbations compress. The surface has zero Lagrangian traction. Both $k$ and $s$ stay fixed as $\C\to0$ and $p_*/\rho=O(\C)$. For the tide $a=0$. For emission $a=A g(t)$ to first order, with $A$ a constant symmetric trace-free matrix in isotropic material labels. The redshift-compensated clocks of the previous model have zero first momentum variation. The profile is synchronized throughout the body. Frequencies in all numerical tables are dimensionless. A physical angular frequency is recovered as $\omega_{\rm phys}=c\,\Omega/R$.
+
+\parh{Conventions}Write $Y=A_{ij}n^in^j$ and $P_A=(D_AD_BY)_{\TTF}=2\Pi_{\hat n}^{\TT}A$, with $\Pi^{\TT}$ the tangential trace-free projector. The scalar news is defined by $N'_{AB}=(P_A)_{AB}\NN_g$. Retarded time is measured from the surface, $u=t-r_*+r_*(R)$, $r_*=r+2M\log(r/(2M)-1)$. We use
+\[
+ \lap{\NN}_g=Q_* z^3 H_\star(z)\lap g,\qquad
+ Q_*=\tfrac25 MR^2[1+O(\C)],\qquad H_\star(0)=1 .
+\]
+For a static tide $Q^{\rm ind}_{ij}=-\lambda\mathcal E_{ij}$ \citep{10}. At nonzero frequency it is essential to fix the basis separating the applied tide and the induced moment \citep{1,2,3}. We retain the preceding note's convention throughout.
+
+\sect{Fixing the exterior convention}
+Let $Z$ be the even quadrupole Zerilli--Moncrief scalar \citep{4} for harmonic $Y$, with outgoing amplitude equal to the shear coefficient of $P_A$. The vacuum equation in $w=M/r$, $f=1-2w$ is
+\[
+ \partial_{r_*}^2 Z=\left[z^2+\frac f{r^2}
+ \frac{24+24w+36w^2+18w^3}{(2+3w)^2}\right]Z .
+\]
+Use real even exterior columns $V,T$ in surface data $(Z,R\partial_{r_*}Z)$. Their static leading radial powers are $r^{-2}$ and $r^3$. Specifically the growing static solution is $r^3(1+3w-6w^3)/(1+3w/2)$. The regular interior trace at zero applied command is proportional to
+\begin{equation}
+ Z_{\rm reg}\ \sim\ T+18\Ld V .\label{con}
+\end{equation}
+Here $\sim$ denotes proportional data at the surface. The factor $18$ follows from $Z=r[K_{\rm met}+f(H_2-r K'_{\rm met})/(2+3w)]/3$. The growing metric tide $-\mathcal E r^2$ gives $-\mathcal E r^3/6$ at leading power, while $3 Q^{\rm ind}/r^3$ gives $3Q^{\rm ind}/r^2$.
+
+\parh{First variation in mass}At $M=0$ the columns are the pure power branches of the flat equation, analytic in $z^2$. At order $M$ the growing column continues with powers $M r^{2+2j}z^{2j}$ and no admixture of the decaying branch. This follows either by substitution or from the two-channel normalization in Sec.~\ref{logsec}. The order-$M$ growing column and order-zero decaying column therefore transport as vacuum solutions at the accuracy needed here. The mixed growing part of the first correction to the decaying column affects the comparison only at the next order. A common analytic rescaling equal to unity at $M=0$ leaves $F$ unchanged. Adding an order-$M$ decaying solution to the growing basis would change it.
+
+\parh{Consequences}At fixed $R$ the metric first responds to matter at order $M$. The displacement equation divided by $\rho$ is a flat elastic equation to leading order. Its input is the entire flat regular tide, including retardation across the body. The first gravitational variation must also include propagation on the perturbed monopole field. The two effects enter at the same order. We take the mass derivative first at fixed $p$, initially for small positive $p$. The resulting formula extends meromorphically in $p$. No small-compactness error bound uniform across all the poles or at arbitrarily large $|p|$ is implied.
+
+\sect{The regular gravitational wave}
+Use flat Cartesian coordinates and write $t=r/R$ for dimensionless radius in the radial formulas only. Normalize the incident transverse trace-free metric $h$ to $A$ at the center. An exact representation is
+\[
+ h_{ij}(X)=\frac52\int_{S^2}(\Pi_{\hat n}^{\TT}A)_{ij}\,
+    \ee^{z\hat n\cdot X}\frac{\dd\Omega_{\hat n}}{4\pi}.
+\]
+It is trace-free, divergence-free and obeys $(\Delta-z^2)h=0$. Isotropy and the two-dimensional range of the projector in five STF dimensions give $\langle\Pi^{\TT} A\rangle=2A/5$. The central tidal tensor is $\mathcal E_{ij}=-z^2 A_{ij}/2$, so the regular incident master amplitude relative to $T$ is $z^2/12$.
+
+\parh{Radial decomposition}With sphere metric $\sigma$ and $x=pt$ write
+\[
+ h_{rr}=H(x)Y,\qquad h_{ra}/r=J_1(x)D_aY,\qquad
+ h_{ab}/r^2=-\tfrac12 H(x)\sigma_{ab}Y+B(x)(P_A)_{ab}.
+\]
+The three amplitudes follow from the radial wave equation and the two divergence conditions. With $\theta=x\partial_x$,
+\begin{align}
+ H(x)&=\frac{15 i_2(x)}{x^2}=\sum_{j\ge0}h_j x^{2j},&
+ h_0&=1,\quad h_j=\frac{h_{j-1}}{2j(2j+5)},\nonumber\\
+ J_1&=(\theta+3)H/6,&
+ B&=\big[(\theta+3)J_1-H/2\big]/2.\label{inc}
+\end{align}
+Here $i_2$ is the modified spherical Bessel function regular at zero. The initial values are $1,1/2,1/2$. These metric functions are independent of the elastic wave speeds.
+
+\parh{Angular normalization}Let $I_A=\int Y^2\dd\Omega=8\pi(A:A)/15$. The integrated squared norms of $D Y$ and $P_A$ are $6I_A$ and $12I_A$. Define
+\[
+ D(x)=\frac{\langle h:h\rangle}{A:A}
+ =\frac15\{H^2+8J_1^2+8B^2\}
+ =1+\frac{x^2}{3}+\frac{16x^4}{315}+\cdots .
+\]
+Products in the Laplace formulas are bilinear. Complex conjugation is used later for physical power. Define the dimensionless tidal traction vector $f_p=(H(p),J_1(p))^T$ and the associated boundary functional
+\[
+ \B_p(v)=f_p^T\diag(1,6)\binom{v_r(1)}{v_t(1)} .
+\]
+Here $v_r,v_t$ multiply $Y n$ and $\nabla_\Omega Y$, respectively.
+
+\sect{Solving the free surface}
+Let $\xi=R[U(t)Y n+V_e(t)\nabla_\Omega Y]$. At leading order in $\C$, the TT incident field has zero bulk divergence and vanishing trace. Its only direct force on a homogeneous solid in this frame is a boundary traction \citep{5}. In dimensionless spatial variables the equation and the surface condition are
+\[
+ s\Delta v+(k+s/3)\nabla\Div v=P v,\qquad
+ \trac(v)=-s f_p,\qquad v=\xi/R,
+\]
+\[
+ \trac(U,V_e)=\left.
+ \binom{(k-2s/3)(U'+2U-6V_e)+2sU'}
+ {s(V_e'+U-V_e)}\right|_{t=1}.
+\]
+Primes here mean $t$ derivatives. The two squared speeds are $c_\ell^2=k+4s/3=5/12$ and $c_t^2=s=1/8$.
+
+\parh{A nonsingular basis at zero frequency}Put $\phi_c(t)=t^2 H(pt/c)$. The gradient of a regular scalar Helmholtz solution and its solenoidal poloidal counterpart have amplitudes
+\[
+ L_e=(\phi_{c_\ell}',\phi_{c_\ell}/t)^T,\qquad
+ T_e=(6\phi_{c_t}/t,\phi_{c_t}'+\phi_{c_t}/t)^T .
+\]
+A direct substitution verifies both solutions. As $P\to0$, $T_e\to3L_e$. Form
+\[
+ E=[L_e,(T_e-3L_e)/P],\qquad U_b=E(1),\qquad
+ D_b=\trac(E),\qquad d(P)=\det D_b .
+\]
+The two columns are regular and independent at zero and $d(0)=59/140$. For $p\ne0$ the scalar and solenoidal parts give all regular even quadrupole solutions by the Helmholtz decomposition. Cramer's rule gives the actual displacement $v=-s E D_b^{-1} f_p$. Define the scalar compliance
+\begin{equation}
+ \Dyn(p)= f_p^T\diag(1,6) U_b D_b^{-1} f_p,\qquad
+ \B_p(v)=-s\Dyn(p).\label{comp}
+\end{equation}
+Thus the entire material calculation at this order requires just a two-by-two inverse. The load oscillates across the body. Replacing $f_p$ by $f_0$ in this formula would keep the spectrum and change the measured residues.
+
+\parh{A necessary qualification}The applied gravitational wave strains the material directly even if its displacement vanishes in these coordinates. The boundary compliance is one of three contributions to the answer. Retaining it in isolation would give a spurious fourth-order pole at zero.
+
+
+\sect{What the monopole contributes}
+The difference of the gravitational fields of two balls of equal mass, with radii $R$ and $a<R$, gives a compactly supported first-order contrast. Differentiate in $M$ at zero \emph{before} sending $a$ to zero. This comparison avoids any boundary condition at a point singularity.
+
+\parh{Quadratic action}In isotropic Cartesian coordinates put $N=\ee^\Phi$ and $\gamma=\ee^{-2\Phi}\wt\gamma$ for the static weak field, $\wt\gamma=\delta+O(M^2)$. Perturb $\wt\gamma$ by the incident TT wave. With the unperturbed lapse and zero shift,
+\[
+ N\sqrt{\gamma}\,{}^{(3)}R(\gamma)
+ =\sqrt{\wt\gamma}\,[{}^{(3)}R(\wt\gamma)+4\wt\Delta\Phi-2|\wt\nabla\Phi|^2] .
+\]
+The divergence drops out for the difference of the two bodies, including their interfaces. The gradient square starts at $M^2$. In the kinetic term the coefficient of $\dot h:\dot h/(64\pi)$ is $\ee^{-4\Phi}$. Hence the gravity part of the flat inhomogeneous wave source, when tested against TT waves, is $4z^2\Delta\Phi\,h$ for the operator $z^2-\Delta_{\rm flat}$. Here $\Delta\Phi$ denotes the potential \emph{difference}. Changes in lapse, shift and longitudinal fields at mixed order pair to zero in the flat TT test. Equivalently, vary the quadratic action between two flat TT solutions, with the coefficient difference supported in the larger ball.
+
+\parh{Taking the small-ball limit}At radius $r<R$ the potential is $M[(r/R)^2-3]/(2R)$ and outside it is $-M/r$ to this order. Thus
+\[
+ \Delta\Phi\longrightarrow \frac MR\,\psi(t),\qquad
+ \psi(t)=\frac1t-\frac32+\frac{t^2}{2},\quad 0<t\le1 .
+\]
+The inner contrast over $r<a$ tends to zero in the weighted integral by local integrability. The response of the smaller ball per unit mass scales as $a^4 F(za)$, vanishing since the static response is regular. The same conclusion for the material overlap follows from the affine displacement $-AX/2$ that cancels the constant incident strain. At fixed $z$ the residual stress divided by density is $O((za)^2)$.
+
+\parh{Why the comparison measures the desired column}To first order in $M$ the common growing solution in Sec.~II is independent of the chosen surface. Its contribution subtracts exactly. A change in the first-order regular amplitude can be made to impose an outgoing difference wave. It leaves the induced decaying amplitude unchanged because the zeroth-order interior produces no decaying field.
+
+\sect{The frequency-dependent deformability}
+For a compact source tensor $S_{ij}$ of $z^2-\Delta_{\rm flat}$ the outgoing metric coefficient in direction $n$ is $\Pi_n^{\TT}\int \ee^{z n\cdot X} S\dd^3X/(4\pi)$. Pairing with $A$ and averaging over directions using Sec.~III gives its scalar shear coefficient $\int h:S\dd^3X/(8\pi A:A)$. Here
+\[
+ S=4z^2\Delta\Phi\,h+16\pi\,\delta T,\qquad
+ \delta T^{\TTF}=-2\mu_s[e_{\TTF}(\xi)+h/2]
+\]
+inside the ball, in TT pairings. Isotropic pressure drops out. The omitted small-ball terms vanish as in Sec.~V. One may use a flat harmonic inverse for the compact difference source before taking the radiative projection. This procedure only projects its on-shell radiation.
+
+The flat unit outgoing master is $\ee^{-zr}(1+3/(zr)+3/(zr)^2)$, with decaying coefficient $3/z^2$. By \eqref{con} the induced coefficient is $18\Ld z^2/12$. Thus the scalar outgoing shear amplitude in this center convention is $\Ld z^4/2$ at the order retained. Finally, transversality gives
+\[
+ \int_B h:e(\xi)\dd^3X=R^3 I_A\B_p(v).
+\]
+Combining the angular and radial factors gives the main result. Write
+\[
+ I(p)=\int_0^1 t^2D(pt)\dd t,\qquad
+ J(p)=\int_0^1 t^2\psi(t) D(pt)\dd t .
+\]
+Then
+\begin{equation}
+ \boxed{\displaystyle F(p)=
+ \frac{4P J(p)-12s I(p)+(16s^2/5)\Dyn(p)}{P^2}.}
+ \label{closed}
+\end{equation}
+This formula evaluates the first mass derivative at arbitrary frequency by two elementary moments and the boundary matrix \eqref{comp}. Its only possible nonzero poles come from the solid. Both moments are entire even functions of $p$.
+
+\parh{Evaluation without quadrature}With $D(x)=\sum d_j x^{2j}$,
+\[
+ I(p)=\sum_{j\ge0}\frac{d_j P^j}{2j+3},\qquad
+ J(p)=\sum_{j\ge0}\frac{3d_j P^j}{(2j+2)(2j+3)(2j+5)} .
+\]
+The most delicate point numerically is $P=0$, where separate terms of the numerator almost cancel. Use the combined Taylor series there.
+
+\sect{Recovering the static answer and going beyond it}
+For the chosen solid the three terms of the numerator in \eqref{closed} give the following rational coefficients. The separate entries display a cancellation that is invisible in a pure mode fit.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Contribution & $1$ & $P$ & $P^2$\\\midrule
+Monopole potential $4P J$ & $0$ & $2/5$ & $1/35$\\
+Direct stress $-12s I$ & $-1/2$ & $-1/10$ & $-8/735$\\
+Moving material $(16s^2/5)\Dyn$ & $1/2$ & $-3/10$ & $30911/86730$\\\midrule
+Total & $0$ & $0$ & $309/826$\\\bottomrule
+\end{tabular}
+\end{center}
+In particular the leading static deformation derived from a lapse tide in \emph{Interior matching} is recovered here with an incident gravitational wave. Removing the propagation term would leave a false $1/P$ singularity.
+
+\parh{The series}Using the recurrence \eqref{inc} and dividing only after combining all contributions gives
+\begin{align*}
+ F(p)={}&\frac{309}{826}-\frac{7900031}{19737270}P+
+ \frac{9116758163}{19925870580}P^2\\
+ &-\frac{1078783438706021}{2063224269206100}P^3+
+ \frac{126111264959838108449}{210897626737574526750}P^4+O(P^5).
+\end{align*}
+On the physical frequency axis $P=-(\omega R)^2$. The initial correction therefore increases the response. The pole information below determines the convergence disk, independently of any inference from a short sequence of coefficients.
+
+\parh{A second derivation}In a separate calculation we use the polar Einstein equations in Regge--Wheeler gauge. They contain a lapse force in the interior and a moving density edge, in place of the TT description of the same radiation. The Wronskian integral in Sec.~XXIII reproduces the first coefficients of $F$ in exact arithmetic. A third numerical check evaluates the Bessel functions directly and integrates the original radial moments, without the power series for $I$ and $J$.
+
+\parh{Mass ordering}At fixed $R$, $\Ld=M R^4 F(zR)+O(M^2R^3)$. Even though the new frequency correction carries two extra derivatives, it belongs to the same mass order as the static tide. It therefore contributes to the same second-mass-order logarithm.
+
+
+\sect{The logarithm at second mass order}\label{logsec}
+For completeness we give the part of the exterior construction that transfers the dynamical tide to the emitted wave. Put $q=Mz$, $L=\log(zR)$, $y=zr$ and $\theta=y\partial_y-w\partial_w$. Strip $r^{-2}$ from the master solution. Its two flat indicial exponents become $0,5$. In the convergent two-channel form of \emph{Interior matching}, the log-dependent denominator of the outgoing transfer is
+\begin{align*}
+ D_* &=(1,r_1)\exp(\mathsf A(q)L)\binom{1}{v_{\rm out}(q)},\qquad
+ r_1=-18z^5\Ld,\\
+ \mathsf A(q)&=
+ \begin{pmatrix}
+ -a_2 q^2+O(q^4)&O(q^7)\\
+ 4q/45+O(q^3)&a_2 q^2+O(q^4)
+ \end{pmatrix},\qquad
+ a_2=214/105 .
+\end{align*}
+The exterior factor is $\ee^{-2qL}$, so $\log H_\star=-2qL-\log D_*+$ log-free terms. Here $v_{\rm out}(0)=-1/45$, read from $[y^5]\ee^{-y}(1+y+y^2/3)$. The vacuum exponent agrees with \citep{6,7}. The off-diagonal coefficient is what couples to the elastic response.
+
+\parh{Reproducing the basis}Let $U(w)$ denote the potential numerator divided by $(2+3w)^2$ in Sec.~II. Define $P_0=2w/f$, $Q=6-2P_0-U/f$, $S=\left(\begin{smallmatrix}1&1\\0&5\end{smallmatrix}\right)$ and $\Delta=\diag(0,5)$. In $S$ coordinates the first-order perturbation matrix for the stripped wave and its $\theta$ derivative is
+\[
+ B_0=S^{-1}\begin{pmatrix}0&0\\ y^2/f^2-Q&-P_0\end{pmatrix}S .
+\]
+At $y^m w^n$ in component $ij$, let $\Pi$ retain terms with $m-n=\Delta_i-\Delta_j$. Let $J_0$ divide all others by $m-n-\Delta_i+\Delta_j$ and kill the retained terms. Recursively form
+\[
+ W=B_0+B_0 K_0-K_0\R,\quad \R=\Pi W,\quad
+ K_0=-(189/32)w^5 e_{12}+J_0W .
+\]
+These recursions converge locally by contraction in an absolutely weighted power-series norm. The inverse divisors cost at most one. Factoring $\diag(1,y^5)$ after the change $\id+K_0$ gives $\mathsf A$. The surface columns are those of $S(\id+K_0)$ with the stripped powers restored.
+
+\parh{Extraction}Since $r_1=O(M)$ and $\mathsf A^2=O(q^4)$, the coefficient of $L$ through mass order two in $-\log D_*$ is $a_2 q^2-(4/45)q r_1$. Equation~\eqref{log} follows. It is a local coefficient identity with a meromorphic continuation in $p$.
+
+\sect{The first three poles and two cancellations}
+Let $\El$ be the positive, traction-free flat elastic operator in the polar quadrupole sector. With the angular factor $I_A$ removed its mass norm and form are
+\[
+ \|v\|^2=\int_0^1 t^2(|U|^2+6|V_e|^2)\dd t,\qquad
+ \mathfrak a(v,v)=\frac1{I_A}\int_{B_1}
+ \big[k|\Div v|^2+2s|e_{\TTF}(v)|^2\big]\dd^3X .
+\]
+Korn's inequality, absence of rigid quadrupoles and compact embedding give real orthonormal modes $w_j$ with eigenvalues $\Omega_j^2>0$. The resolvent tested on boundary data gives
+\[
+ \Dyn(p)=\sum_j\frac{\B_p(w_j)^2}{P+\Omega_j^2}.
+\]
+This identity follows in the form space since the trace functional is bounded there. Set $b_j=\B_{i\Omega_j}(w_j)$. For a simple mode the residue in the variable $P$ is
+\begin{equation}
+ A_j=\res_{P=-\Omega_j^2}F=\frac{16s^2}{5\Omega_j^4}\,b_j^2 .
+ \label{residue}
+\end{equation}
+Both volume terms are entire before division by $P^2$. Consequently every visible mode has positive residue, even though the total response need not be a sum of positive simple fractions with constant numerators.
+
+\begin{center}
+\begin{tabular}{@{}crrr@{}}
+\toprule
+$j$ & $\Omega_j$ & $A_j$ & $A_j\Omega_j^4/5$\\\midrule
+1&0.934964595396&0.305202364658&0.046644297030\\
+2&1.756203320063&0.017651871097&0.033583033168\\
+3&2.997002293419&0.000002408879&0.000038868105\\\bottomrule
+\end{tabular}
+\end{center}
+There are exactly three poles on the positive frequency interval $0<\omega R\le3$. The first is the nearest singularity in the complex $p$ plane by self-adjointness. There are exactly two positive zeros in this interval,
+\[
+ 1.717263497645896127\quad\text{and}\quad 2.996987928488476679.
+\]
+The second is only $1.4365\times10^{-5}$ below the third pole. The small residue describes weak coupling to the gravitational wave. It does not remove this pole.
+
+\parh{What the bounds certify}Rational Taylor enclosures of $d(-x)$ and $d(-x)F(i\sqrt{x})$ followed by Bernstein subdivision prove the counts on $0\le x\le9$. The checks enclose each frequency within $10^{-23}$ of the longer decimal in the reference output, each residue within $10^{-20}$ and each zero within $10^{-17}$ of the values above. These are results for the mass derivative.
+
+\sect{Where the response vanishes}
+\noindent\textbf{\color{ink}The real coefficient $F(i\omega R)$ in the chosen tidal basis}\par
+\smallskip
+\noindent The dashed lines mark simple poles. Dots mark zeros of the full coefficient including the propagation term. The top panel shows the first two modes. The lower panel resolves the narrow interval around the third.
+\begin{center}
+
+\begin{tikzpicture}[font=\footnotesize]
+\fill[pale!52] (0,0) rectangle (14.600,4.300);
+\draw[ink!14] (0,0.358) -- (14.600,0.358);
+\node[anchor=east,text=ink] at (0,0.358) {$-1$};
+\draw[ink!14] (0,1.254) -- (14.600,1.254);
+\node[anchor=east,text=ink] at (0,1.254) {$-0.5$};
+\draw[ink!55] (0,2.150) -- (14.600,2.150);
+\node[anchor=east,text=ink] at (0,2.150) {$0$};
+\draw[ink!14] (0,3.046) -- (14.600,3.046);
+\node[anchor=east,text=ink] at (0,3.046) {$0.5$};
+\draw[ink!14] (0,3.942) -- (14.600,3.942);
+\node[anchor=east,text=ink] at (0,3.942) {$1$};
+\node[anchor=north,text=ink] at (0.0000,0) {$0$};
+\node[anchor=north,text=ink] at (1.6222,0) {$0.25$};
+\node[anchor=north,text=ink] at (3.2444,0) {$0.5$};
+\node[anchor=north,text=ink] at (4.8667,0) {$0.75$};
+\node[anchor=north,text=ink] at (6.4889,0) {$1$};
+\node[anchor=north,text=ink] at (8.1111,0) {$1.25$};
+\node[anchor=north,text=ink] at (9.7333,0) {$1.5$};
+\node[anchor=north,text=ink] at (11.3556,0) {$1.75$};
+\node[anchor=north,text=ink] at (12.9778,0) {$2$};
+\node[anchor=north,text=ink] at (14.6000,0) {$2.25$};
+\draw[rust,dashed] (6.06688,0) -- (6.06688,4.300);
+\node[anchor=north west,text=rust] at (6.06688,4.300) {$\Omega_1$};
+\draw[rust,dashed] (11.39581,0) -- (11.39581,4.300);
+\node[anchor=north west,text=rust] at (11.39581,4.300) {$\Omega_2$};
+\begin{scope}\clip (0,0) rectangle (14.600,4.300);
+\draw[teal,line width=1.0pt] plot coordinates {(0.0000,2.8202) (0.0007,2.8202) (0.0029,2.8202) (0.0065,2.8202) (0.0115,2.8203)
+(0.0180,2.8203) (0.0260,2.8203) (0.0353,2.8203) (0.0461,2.8203) (0.0583,2.8203)
+(0.0719,2.8203) (0.0869,2.8204) (0.1034,2.8204) (0.1212,2.8205) (0.1404,2.8206)
+(0.1610,2.8207) (0.1829,2.8208) (0.2063,2.8210) (0.2309,2.8212) (0.2569,2.8214)
+(0.2842,2.8216) (0.3128,2.8219) (0.3427,2.8223) (0.3739,2.8226) (0.4064,2.8231)
+(0.4401,2.8236) (0.4751,2.8241) (0.5112,2.8247) (0.5486,2.8254) (0.5871,2.8262)
+(0.6269,2.8270) (0.6677,2.8279) (0.7097,2.8289) (0.7528,2.8301) (0.7970,2.8313)
+(0.8422,2.8326) (0.8885,2.8340) (0.9358,2.8355) (0.9841,2.8372) (1.0334,2.8390)
+(1.0836,2.8409) (1.1347,2.8430) (1.1868,2.8452) (1.2397,2.8476) (1.2935,2.8501)
+(1.3482,2.8528) (1.4036,2.8557) (1.4598,2.8588) (1.5167,2.8620) (1.5744,2.8655)
+(1.6328,2.8692) (1.6918,2.8731) (1.7515,2.8772) (1.8117,2.8816) (1.8726,2.8863)
+(1.9340,2.8912) (1.9959,2.8963) (2.0584,2.9018) (2.1213,2.9076) (2.1846,2.9136)
+(2.2483,2.9200) (2.3124,2.9268) (2.3769,2.9339) (2.4416,2.9414) (2.5067,2.9493)
+(2.5720,2.9576) (2.6375,2.9663) (2.7032,2.9755) (2.7691,2.9852) (2.8350,2.9953)
+(2.9011,3.0060) (2.9673,3.0173) (3.0334,3.0292) (3.0996,3.0416) (3.1658,3.0547)
+(3.2318,3.0685) (3.2978,3.0831) (3.3637,3.0984) (3.4294,3.1145) (3.4949,3.1315)
+(3.5602,3.1494) (3.6252,3.1682) (3.6900,3.1882) (3.7544,3.2092) (3.8186,3.2313)
+(3.8823,3.2547) (3.9456,3.2795) (4.0085,3.3057) (4.0709,3.3334) (4.1329,3.3627)
+(4.1943,3.3938) (4.2551,3.4268) (4.3154,3.4618) (4.3751,3.4990) (4.4341,3.5386)
+(4.4925,3.5807) (4.5502,3.6256) (4.6071,3.6735) (4.6633,3.7246) (4.7187,3.7793)
+(4.7734,3.8379) (4.8271,3.9008) (4.8801,3.9682) (4.9321,4.0408) (4.9833,4.1190)
+(5.0335,4.2034) (5.0828,4.2946) (5.1311,4.3934) (5.1784,4.5007) (5.2247,4.6174)
+(5.2699,4.7447) (5.3141,4.8838) (5.3572,5.0363) (5.3992,5.2038) (5.4400,5.3885)
+(5.4797,5.5927) (5.5183,5.8193) (5.5557,6.0716) (5.5918,6.3537) (5.6268,6.6704)
+(5.6605,7.0276) (5.6929,7.4326) (5.7241,7.8940) (5.7541,8.4231) (5.7827,9.0336)
+(5.8100,9.7430) (5.8360,10.5741) (5.8606,11.5562) (5.8839,12.0000) (5.9059,12.0000)
+(5.9265,12.0000) (5.9457,12.0000) (5.9635,12.0000) (5.9799,12.0000) (5.9950,12.0000)
+(6.0086,12.0000) (6.0208,12.0000) (6.0316,12.0000) (6.0409,12.0000) (6.0489,12.0000)
+(6.0553,12.0000) (6.0604,12.0000) (6.0640,12.0000) (6.0662,12.0000)};
+\draw[teal,line width=1.0pt] plot coordinates {(6.0675,-10.0000) (6.0694,-10.0000) (6.0726,-10.0000) (6.0770,-10.0000) (6.0827,-10.0000)
+(6.0897,-10.0000) (6.0979,-10.0000) (6.1074,-10.0000) (6.1181,-10.0000) (6.1300,-10.0000)
+(6.1432,-10.0000) (6.1577,-10.0000) (6.1733,-10.0000) (6.1902,-10.0000) (6.2083,-10.0000)
+(6.2276,-9.4571) (6.2480,-8.1226) (6.2697,-7.0044) (6.2925,-6.0581) (6.3165,-5.2503)
+(6.3417,-4.5551) (6.3679,-3.9526) (6.3953,-3.4271) (6.4239,-2.9660) (6.4535,-2.5591)
+(6.4842,-2.1983) (6.5159,-1.8770) (6.5487,-1.5895) (6.5826,-1.3313) (6.6175,-1.0986)
+(6.6534,-0.8880) (6.6902,-0.6970) (6.7281,-0.5231) (6.7669,-0.3644) (6.8066,-0.2192)
+(6.8473,-0.0860) (6.8888,0.0366) (6.9313,0.1495) (6.9745,0.2538) (7.0187,0.3503)
+(7.0636,0.4398) (7.1093,0.5229) (7.1558,0.6003) (7.2031,0.6723) (7.2510,0.7396)
+(7.2997,0.8025) (7.3491,0.8614) (7.3991,0.9166) (7.4498,0.9683) (7.5010,1.0170)
+(7.5529,1.0628) (7.6053,1.1060) (7.6582,1.1466) (7.7117,1.1850) (7.7656,1.2213)
+(7.8200,1.2557) (7.8749,1.2882) (7.9301,1.3190) (7.9858,1.3482) (8.0417,1.3759)
+(8.0980,1.4023) (8.1546,1.4274) (8.2115,1.4512) (8.2687,1.4739) (8.3260,1.4956)
+(8.3836,1.5162) (8.4413,1.5360) (8.4991,1.5548) (8.5571,1.5728) (8.6151,1.5900)
+(8.6732,1.6065) (8.7313,1.6223) (8.7895,1.6375) (8.8476,1.6520) (8.9056,1.6659)
+(8.9636,1.6793) (9.0214,1.6922) (9.0791,1.7046) (9.1367,1.7165) (9.1940,1.7280)
+(9.2512,1.7391) (9.3080,1.7498) (9.3647,1.7602) (9.4210,1.7701) (9.4769,1.7798)
+(9.5326,1.7892) (9.5878,1.7982) (9.6426,1.8070) (9.6970,1.8156) (9.7510,1.8239)
+(9.8044,1.8320) (9.8574,1.8400) (9.9098,1.8477) (9.9617,1.8553) (10.0129,1.8627)
+(10.0636,1.8700) (10.1136,1.8771) (10.1630,1.8842) (10.2116,1.8912) (10.2596,1.8981)
+(10.3069,1.9050) (10.3534,1.9119) (10.3991,1.9188) (10.4440,1.9257) (10.4881,1.9327)
+(10.5314,1.9397) (10.5739,1.9469) (10.6154,1.9542) (10.6561,1.9617) (10.6958,1.9694)
+(10.7346,1.9774) (10.7724,1.9858) (10.8093,1.9945) (10.8452,2.0038) (10.8801,2.0136)
+(10.9139,2.0240) (10.9468,2.0353) (10.9785,2.0475) (11.0092,2.0608) (11.0388,2.0754)
+(11.0674,2.0915) (11.0948,2.1096) (11.1210,2.1299) (11.1462,2.1530) (11.1702,2.1795)
+(11.1930,2.2101) (11.2146,2.2460) (11.2351,2.2884) (11.2544,2.3392) (11.2725,2.4009)
+(11.2894,2.4771) (11.3050,2.5727) (11.3195,2.6952) (11.3326,2.8559) (11.3446,3.0728)
+(11.3553,3.3756) (11.3648,3.8169) (11.3730,4.4965) (11.3800,5.6231) (11.3857,7.6966)
+(11.3901,12.0000) (11.3933,12.0000) (11.3952,12.0000)};
+\draw[teal,line width=1.0pt] plot coordinates {(11.3962,-10.0000) (11.3973,-10.0000) (11.3992,-10.0000) (11.4019,-7.6487) (11.4053,-4.2006)
+(11.4095,-2.3273) (11.4145,-1.1977) (11.4201,-0.4644) (11.4266,0.0385) (11.4338,0.3984)
+(11.4417,0.6648) (11.4504,0.8676) (11.4598,1.0256) (11.4700,1.1511) (11.4808,1.2525)
+(11.4924,1.3356) (11.5047,1.4047) (11.5178,1.4627) (11.5315,1.5119) (11.5459,1.5541)
+(11.5610,1.5906) (11.5768,1.6223) (11.5933,1.6502) (11.6104,1.6747) (11.6283,1.6966)
+(11.6467,1.7161) (11.6658,1.7336) (11.6855,1.7493) (11.7059,1.7637) (11.7269,1.7767)
+(11.7485,1.7886) (11.7706,1.7996) (11.7934,1.8097) (11.8167,1.8190) (11.8406,1.8277)
+(11.8651,1.8357) (11.8900,1.8432) (11.9155,1.8503) (11.9416,1.8569) (11.9681,1.8632)
+(11.9951,1.8690) (12.0226,1.8746) (12.0506,1.8799) (12.0790,1.8849) (12.1078,1.8897)
+(12.1371,1.8943) (12.1668,1.8986) (12.1969,1.9028) (12.2273,1.9068) (12.2581,1.9106)
+(12.2893,1.9143) (12.3208,1.9179) (12.3527,1.9213) (12.3848,1.9246) (12.4172,1.9278)
+(12.4500,1.9309) (12.4829,1.9339) (12.5161,1.9368) (12.5496,1.9396) (12.5833,1.9424)
+(12.6171,1.9450) (12.6511,1.9476) (12.6854,1.9501) (12.7197,1.9526) (12.7542,1.9549)
+(12.7888,1.9572) (12.8235,1.9595) (12.8583,1.9617) (12.8931,1.9638) (12.9280,1.9659)
+(12.9630,1.9679) (12.9979,1.9699) (13.0329,1.9719) (13.0678,1.9738) (13.1027,1.9756)
+(13.1375,1.9774) (13.1723,1.9792) (13.2070,1.9809) (13.2416,1.9826) (13.2761,1.9842)
+(13.3105,1.9858) (13.3447,1.9874) (13.3787,1.9889) (13.4126,1.9904) (13.4462,1.9918)
+(13.4797,1.9933) (13.5129,1.9946) (13.5459,1.9960) (13.5786,1.9973) (13.6110,1.9986)
+(13.6431,1.9999) (13.6750,2.0011) (13.7065,2.0023) (13.7377,2.0035) (13.7685,2.0046)
+(13.7990,2.0057) (13.8290,2.0068) (13.8587,2.0078) (13.8880,2.0089) (13.9168,2.0098)
+(13.9452,2.0108) (13.9732,2.0118) (14.0007,2.0127) (14.0277,2.0136) (14.0542,2.0144)
+(14.0803,2.0153) (14.1058,2.0161) (14.1308,2.0169) (14.1552,2.0176) (14.1791,2.0184)
+(14.2024,2.0191) (14.2252,2.0198) (14.2474,2.0204) (14.2689,2.0211) (14.2899,2.0217)
+(14.3103,2.0223) (14.3300,2.0229) (14.3491,2.0234) (14.3676,2.0240) (14.3854,2.0245)
+(14.4025,2.0250) (14.4190,2.0254) (14.4348,2.0259) (14.4499,2.0263) (14.4643,2.0267)
+(14.4780,2.0271) (14.4911,2.0274) (14.5034,2.0278) (14.5150,2.0281) (14.5259,2.0284)
+(14.5360,2.0287) (14.5454,2.0289) (14.5541,2.0291) (14.5620,2.0294) (14.5692,2.0295)
+(14.5757,2.0297) (14.5814,2.0299) (14.5863,2.0300) (14.5905,2.0301) (14.5939,2.0302)
+(14.5966,2.0303) (14.5985,2.0303) (14.5996,2.0304) (14.6000,2.0304)};
+\end{scope}
+\fill[ink] (11.14313,2.15000) circle(1.55pt);
+\node[text=ink] at (7.3000,-.71) {$\omega R$};
+\end{tikzpicture}\par
+\begin{tikzpicture}[font=\footnotesize]
+\fill[pale!52] (0,0) rectangle (14.600,3.800);
+\draw[ink!14] (0,0.380) -- (14.600,0.380);
+\node[anchor=east,text=ink] at (0,0.380) {$-0.08$};
+\draw[ink!14] (0,1.140) -- (14.600,1.140);
+\node[anchor=east,text=ink] at (0,1.140) {$-0.04$};
+\draw[ink!55] (0,1.900) -- (14.600,1.900);
+\node[anchor=east,text=ink] at (0,1.900) {$0$};
+\draw[ink!14] (0,2.660) -- (14.600,2.660);
+\node[anchor=east,text=ink] at (0,2.660) {$0.04$};
+\draw[ink!14] (0,3.420) -- (14.600,3.420);
+\node[anchor=east,text=ink] at (0,3.420) {$0.08$};
+\node[anchor=north,text=ink] at (0.0000,0) {$-40$};
+\node[anchor=north,text=ink] at (1.8250,0) {$-30$};
+\node[anchor=north,text=ink] at (3.6500,0) {$-20$};
+\node[anchor=north,text=ink] at (5.4750,0) {$-10$};
+\node[anchor=north,text=ink] at (7.3000,0) {$0$};
+\node[anchor=north,text=ink] at (9.1250,0) {$10$};
+\node[anchor=north,text=ink] at (10.9500,0) {$20$};
+\node[anchor=north,text=ink] at (12.7750,0) {$30$};
+\node[anchor=north,text=ink] at (14.6000,0) {$40$};
+\draw[rust,dashed] (7.71855,0) -- (7.71855,3.800);
+\node[anchor=north west,text=rust] at (7.71855,3.800) {$\Omega_3$};
+\begin{scope}\clip (0,0) rectangle (14.600,3.800);
+\draw[teal,line width=1.0pt] plot coordinates {(0.0000,1.5490) (0.0009,1.5490) (0.0037,1.5491) (0.0083,1.5492) (0.0147,1.5493)
+(0.0229,1.5495) (0.0330,1.5497) (0.0449,1.5500) (0.0586,1.5504) (0.0742,1.5507)
+(0.0915,1.5511) (0.1106,1.5516) (0.1315,1.5521) (0.1542,1.5527) (0.1786,1.5533)
+(0.2048,1.5539) (0.2327,1.5546) (0.2624,1.5553) (0.2938,1.5561) (0.3268,1.5570)
+(0.3616,1.5578) (0.3980,1.5588) (0.4361,1.5598) (0.4757,1.5608) (0.5170,1.5619)
+(0.5599,1.5631) (0.6044,1.5643) (0.6504,1.5656) (0.6979,1.5669) (0.7470,1.5683)
+(0.7975,1.5698) (0.8495,1.5713) (0.9029,1.5729) (0.9577,1.5746) (1.0139,1.5763)
+(1.0715,1.5781) (1.1304,1.5800) (1.1905,1.5819) (1.2520,1.5839) (1.3147,1.5860)
+(1.3786,1.5882) (1.4437,1.5905) (1.5099,1.5929) (1.5772,1.5953) (1.6457,1.5979)
+(1.7152,1.6006) (1.7857,1.6033) (1.8572,1.6062) (1.9296,1.6092) (2.0030,1.6122)
+(2.0773,1.6155) (2.1524,1.6188) (2.2283,1.6223) (2.3050,1.6258) (2.3824,1.6296)
+(2.4605,1.6335) (2.5393,1.6375) (2.6188,1.6417) (2.6988,1.6460) (2.7793,1.6506)
+(2.8604,1.6553) (2.9420,1.6602) (3.0240,1.6653) (3.1064,1.6706) (3.1891,1.6761)
+(3.2722,1.6818) (3.3555,1.6878) (3.4391,1.6941) (3.5229,1.7006) (3.6069,1.7074)
+(3.6909,1.7144) (3.7751,1.7218) (3.8593,1.7295) (3.9435,1.7376) (4.0276,1.7460)
+(4.1117,1.7548) (4.1956,1.7640) (4.2794,1.7736) (4.3630,1.7837) (4.4464,1.7943)
+(4.5294,1.8054) (4.6122,1.8170) (4.6946,1.8293) (4.7766,1.8421) (4.8581,1.8556)
+(4.9392,1.8698) (5.0198,1.8848) (5.0998,1.9006) (5.1792,1.9172) (5.2580,1.9348)
+(5.3362,1.9534) (5.4136,1.9730) (5.4903,1.9938) (5.5662,2.0159) (5.6413,2.0393)
+(5.7155,2.0642) (5.7889,2.0906) (5.8614,2.1188) (5.9329,2.1488) (6.0034,2.1809)
+(6.0729,2.2152) (6.1413,2.2520) (6.2087,2.2914) (6.2749,2.3337) (6.3400,2.3793)
+(6.4039,2.4284) (6.4666,2.4815) (6.5280,2.5390) (6.5882,2.6013) (6.6471,2.6690)
+(6.7046,2.7428) (6.7608,2.8235) (6.8157,2.9118) (6.8691,3.0089) (6.9210,3.1158)
+(6.9716,3.2340) (7.0206,3.3651) (7.0681,3.5110) (7.1142,3.6741) (7.1586,3.8572)
+(7.2015,4.0636) (7.2428,4.2976) (7.2825,4.5642) (7.3206,4.8698) (7.3570,5.2224)
+(7.3917,5.6321) (7.4248,6.1120) (7.4561,6.6791) (7.4858,7.3559) (7.5137,8.1724)
+(7.5399,9.1701) (7.5644,10.4068) (7.5870,11.9655) (7.6080,12.0000) (7.6271,12.0000)
+(7.6444,12.0000) (7.6599,12.0000) (7.6736,12.0000) (7.6855,12.0000) (7.6956,12.0000)
+(7.7039,12.0000) (7.7103,12.0000) (7.7149,12.0000) (7.7176,12.0000)};
+\draw[teal,line width=1.0pt] plot coordinates {(7.7194,-10.0000) (7.7218,-10.0000) (7.7259,-10.0000) (7.7316,-10.0000) (7.7390,-10.0000)
+(7.7480,-10.0000) (7.7586,-10.0000) (7.7708,-10.0000) (7.7847,-10.0000) (7.8001,-10.0000)
+(7.8172,-10.0000) (7.8358,-10.0000) (7.8560,-8.7694) (7.8778,-7.3822) (7.9011,-6.2632)
+(7.9261,-5.3473) (7.9525,-4.5882) (7.9805,-3.9522) (8.0099,-3.4139) (8.0409,-2.9543)
+(8.0734,-2.5588) (8.1073,-2.2160) (8.1427,-1.9170) (8.1795,-1.6546) (8.2178,-1.4230)
+(8.2574,-1.2177) (8.2984,-1.0347) (8.3408,-0.8710) (8.3845,-0.7240) (8.4296,-0.5915)
+(8.4759,-0.4715) (8.5235,-0.3627) (8.5724,-0.2636) (8.6225,-0.1731) (8.6738,-0.0903)
+(8.7263,-0.0143) (8.7800,0.0556) (8.8348,0.1200) (8.8906,0.1795) (8.9476,0.2347)
+(9.0056,0.2858) (9.0647,0.3333) (9.1247,0.3775) (9.1858,0.4187) (9.2477,0.4572)
+(9.3106,0.4931) (9.3743,0.5268) (9.4389,0.5584) (9.5043,0.5881) (9.5705,0.6160)
+(9.6375,0.6423) (9.7052,0.6670) (9.7735,0.6903) (9.8426,0.7124) (9.9122,0.7332)
+(9.9825,0.7529) (10.0533,0.7716) (10.1246,0.7893) (10.1965,0.8061) (10.2687,0.8220)
+(10.3415,0.8372) (10.4146,0.8516) (10.4880,0.8653) (10.5618,0.8783) (10.6359,0.8908)
+(10.7102,0.9027) (10.7847,0.9140) (10.8594,0.9248) (10.9342,0.9351) (11.0092,0.9450)
+(11.0842,0.9544) (11.1593,0.9635) (11.2343,0.9721) (11.3094,0.9804) (11.3843,0.9883)
+(11.4592,0.9959) (11.5339,1.0032) (11.6084,1.0102) (11.6827,1.0169) (11.7568,1.0234)
+(11.8305,1.0296) (11.9040,1.0355) (11.9771,1.0412) (12.0498,1.0467) (12.1221,1.0520)
+(12.1939,1.0571) (12.2653,1.0620) (12.3361,1.0667) (12.4063,1.0712) (12.4760,1.0756)
+(12.5450,1.0797) (12.6134,1.0838) (12.6811,1.0877) (12.7480,1.0914) (12.8142,1.0950)
+(12.8796,1.0985) (12.9442,1.1018) (13.0080,1.1050) (13.0708,1.1081) (13.1328,1.1111)
+(13.1938,1.1140) (13.2539,1.1167) (13.3129,1.1194) (13.3709,1.1219) (13.4279,1.1244)
+(13.4838,1.1268) (13.5386,1.1290) (13.5922,1.1312) (13.6447,1.1333) (13.6960,1.1353)
+(13.7461,1.1373) (13.7950,1.1391) (13.8426,1.1409) (13.8890,1.1426) (13.9340,1.1443)
+(13.9778,1.1458) (14.0201,1.1473) (14.0612,1.1488) (14.1008,1.1501) (14.1390,1.1514)
+(14.1759,1.1527) (14.2112,1.1538) (14.2452,1.1550) (14.2776,1.1560) (14.3086,1.1570)
+(14.3381,1.1580) (14.3661,1.1588) (14.3925,1.1597) (14.4174,1.1604) (14.4408,1.1612)
+(14.4625,1.1618) (14.4828,1.1625) (14.5014,1.1630) (14.5184,1.1635) (14.5339,1.1640)
+(14.5477,1.1644) (14.5600,1.1648) (14.5706,1.1651) (14.5795,1.1654) (14.5869,1.1656)
+(14.5926,1.1658) (14.5967,1.1659) (14.5992,1.1659) (14.6000,1.1660)};
+\end{scope}
+\fill[ink] (5.09695,1.90000) circle(1.55pt);
+\node[text=ink] at (7.3000,-.71) {$10^6(\omega R-2.997)$};
+\end{tikzpicture}\par
+
+\end{center}
+\parh{Reading the curves}Ordinate ranges are clipped at the plot edges. The lower axis measures offsets from $2.997$ in millionths. The curves show the conservative, leading mass coefficient. Outgoing radiation displaces the poles from the frequency axis at nonzero compactness. A zero of the tidal coefficient does not imply zero emission under the separate programmed-strain experiment.
+
+\sect{The timing test for an incident tide}
+A question raised by a transfer between asymptotic amplitudes is whether a bounded negative-time response survives. Here the relevant clock has two propagation legs. For real $p\to+\infty$ the regular wave has
+\[
+ H(p)\sim\frac{15\ee^p}{2p^3},\quad J_1(p)\sim\frac{5\ee^p}{4p^2},
+ \quad B(p)\sim\frac{5\ee^p}{8p},\qquad
+ D(p)\sim\frac58\,\frac{\ee^{2p}}{p^2}.
+\]
+Since $\psi(1)=\psi'(1)=0$ and $\psi''(1)=3$, Laplace integration at the outer endpoint gives
+\[
+ I(p)\sim\frac5{16}\frac{\ee^{2p}}{p^3},\qquad
+ J(p)\sim\frac{15}{64}\frac{\ee^{2p}}{p^5}.
+\]
+For positive $p$ the displacement form plus $p^2$ times the mass norm controls the surface trace with cost $O(p^{-1/2})$. Using this estimate for both the load and the observation gives $\Dyn(p)=O(\ee^{2p}/p^5)$. Therefore
+\begin{equation}
+ \boxed{\lim_{p\to+\infty} p^7\ee^{-2p} F(p)=\frac{15}{16}(1-4s)=\frac{15}{32}.}
+ \label{front}
+\end{equation}
+
+\parh{Sharp support}On every closed half-plane $\Re p\ge\sigma>0$ the incident wave grows at most as $\ee^{t\Re p}$ by its angular integral. The form-space resolvent costs at most a constant times $1+|p|$ there, by bounding $(1+\mu)/|\mu+p^2|$ over $\mu\ge0$. Thus $\ee^{-2p}F$ is analytic with polynomial growth on each such half-plane. Its inverse Laplace distribution is causal. A strictly later front would force extra exponential decay on the positive axis, contradicting \eqref{front}. In dimensional time the infimum of the support of the coefficient $F(zR)$ is exactly $-2R$.
+
+\parh{Physical interpretation}A wave that encounters the near surface first can scatter there without making the extra trip to the center and back. The two-way center reference assigns that response an apparent advance $2R/c$ in ordinary units. The one-way offset in \emph{Interior matching} referred to an internally programmed source. These are different experiments. Neither test detects an arrival before the appropriate surface light cone. The calculation here differentiates at $M=0$ first. It gives no fixed-$M$ large-frequency asymptote.
+
+\sect{The transfer from a synchronized strain}
+Now switch off the incident tide and apply the preferred strain $A g$. Use $R=1$ units for time and radius in the following sections. For a unit transformed command set $X=t(1,1/2)$ in radial and tangential amplitudes. This represents the affine displacement $AX_{\rm cart}$ and has $\|X\|^2=1/2$. In the sense of forms,
+\[
+ \mathfrak a(X,v)=2s\B_0(v),\qquad
+ v_{\rm cmd}=(\El+P)^{-1}\El X=X-P(\El+P)^{-1}X .
+\]
+Here $\El X$ is a surface load. The total source stress in the TT pairing is $2\rho s[A-e_{\TTF}(v_{\rm cmd})]$. There is no incoming wave to scatter off the monopole in this calculation. The angular identity in Sec.~VI now gives the flat leading command response
+\begin{equation}
+ \boxed{\begin{aligned}
+ H_0(p)&:=\lim_{\C\to0}H_\star(p)
+ =4s\ee^{-p}\B_p\big((\El+P)^{-1}X\big)\\
+ &=8s^2\ee^{-p}\sum_j
+ \frac{\B_p(w_j)\,a_j}{\Omega_j^2(P+\Omega_j^2)},\qquad a_j=\B_0(w_j).
+ \end{aligned}}\label{command}
+\end{equation}
+The factor $\ee^{-p}$ translates the flat center convention to the surface retarded time. To compute this without any mode sum use $\B_p(X)=H+3J_1$ and
+\[
+ \ee^p H_0(p)=\frac{4s}{P}
+ \left[H+3J_1-2s f_p^T\diag(1,6)U_bD_b^{-1}f_0\right].
+\]
+Thus $H_0(0)=2\|X\|^2=1$. The first correction is
+$\ee^p H_0=1-(795/826)P+O(P^2)$, in agreement with the separate finite-size calculation in \emph{An elastic source for quartic gravitational memory}.
+
+\parh{Different matrix elements}The tidal pole measures $b_j^2$. The emission pole measures $a_j b_j$. The energy deposited by a pulse is proportional to $a_j^2$. A small overlap with gravitational radiation can give a long emission time even when the final emitted energy is appreciable. Our first three modes have both overlaps nonzero. The interval checks use the surface vector from the null space of $D_b$ and do not infer visibility from a rounded decimal pole.
+
+
+\sect{How the poles move when radiation is allowed}
+The real poles of $F(i\omega)$ belong to a conservative derivative at zero mass. They do not describe an infinite response of the coupled radiating system at fixed mass. We determine their leading widths by imposing the outgoing condition.
+
+\parh{Local continuation near a mode}Fix $p_0=i\Omega_j\ne0$. On a vacuum collar impose the outgoing metric boundary map. To continue it analytically, tilt the large-radius integration ray slightly so $\Re(p\,\dd r_*/\dd t_{\rm ray})>0$ in a neighborhood of $p_0$. The weighted Volterra series converges normally there, since the coefficient remaining after the outgoing factor decays as $r^{-2}$. Contour deformation on the overlap identifies the outgoing branch. Transport back to the collar is over a finite interval. This works in the reduced harmonic metric equations as well, using the static radial frame of the preceding note. At $\C=0$ the outgoing harmonic channels are free spherical waves. Their values at a real positive collar radius have no zero at nonzero real frequency by the incoming--outgoing Wronskian.
+
+The regular-center outgoing flat metric problem is invertible there. Eliminating the metric for small $\C$ leaves an analytic perturbation of the form pencil $\El+p^2$. The metric due to the solid is $O(\C)$ for bounded displacement. The harmonic constraint has the same homogeneous uniqueness by perturbation at zero mass. Projection onto an isolated simple elastic mode leaves one analytic scalar denominator with simple zero. This argument is local to each frequency. It also gives a uniform $O(\C)$ news multiplier on compact frequency sets avoiding the flat modes, using the regular static normalization at zero.
+
+\parh{Why the polar modes are simple}A two-dimensional null space would require the longitudinal column to have both tractions zero. For $\phi(t)$ proportional to the ordinary spherical Bessel function $j_2(\Omega t/c_\ell)$, the tangential condition gives $\phi'(1)=\phi(1)\ne0$. The radial condition reduces to $\Omega^2=8s=1$. But for $x^2=12/5$ the alternating series bounds
+\[
+ j_2(x)\ge x^2(1-x^2/14)/15,\qquad x j_3(x)\le x^4/105
+\]
+give $xj_2'(x)-j_2(x)=j_2(x)-xj_3(x)>0$. Thus the kernel has dimension one. Self-adjointness then yields a simple resolvent pole. The five angular copies are counted separately, with a single pattern fixed here.
+
+\sect{The leading radiative linewidth}
+Near the mode, use a real, even, locally analytic vacuum basis reducing to the same flat columns. For the conservative problem the growing mode is admitted and its amplitude is prescribed. The metric can again be eliminated at $\C=0$ because a regular flat solution with zero growing amplitude vanishes. Equivalently one uses the analytic regular interior data and prescribes their regular master component at the collar. Denote the real conservative frequency by $\Omega_j(\C)=\Omega_j+O(\C)$. Locally
+\[
+ \frac{\Ld}{R^5}=\frac{\C A_j+O(\C^2)}{p^2+\Omega_j(\C)^2}
+      +O(\C)
+\]
+with analytic regular part. A local change of basis by an analytic term at order $\C$ cannot alter the leading residue. At a finite mode this formula specifies a local conservative parametrization. It does not require the power series at zero to converge up to the pole.
+
+\parh{Outgoing condition}In units $R=1$ the ratio of growing to decaying components of the flat outgoing solution is $-p^5/45$. This follows by expanding $\ee^{-p r}(1+3/(pr)+3/(pr)^2)$ at small $r$, with the even solution as the decaying column. Thus the outgoing condition on the matched data gives, near the root,
+\[
+ p^2+\Omega_j(\C)^2+\frac25\C A_j p^5+
+ O(\C^2+\C|p^2+\Omega_j(\C)^2|)=0 .
+\]
+The term proportional to the detuning can be absorbed into the analytic normalization of the denominator. It follows that the pole of the outgoing problem near $+i\Omega_j$ is
+\begin{equation}
+ \boxed{p_j=i\Omega_j(\C)-\C\gamma_j+O(\C^2),\qquad
+ \gamma_j=\frac{\Omega_j^4 A_j}{5}=\frac{16s^2}{25} b_j^2.}\label{width}
+\end{equation}
+There is a conjugate pole near $-i\Omega_j$. For a mode visible in the programmed waveform the news has that same pole. For the first mode $\gamma_1=0.04664429702972\ldots$. Restoring units, its amplitude decay time is asymptotic to $R/(c\C\gamma_1)$. We have not calculated the conservative frequency shift in this formula.
+
+\parh{Independent check}A period-averaged work identity below determines the same width from the forced pole residue. In particular the imaginary part of the physical response, which represents radiative loss, arises without adding a viscosity to the elastic constitutive law.
+
+\sect{Why the endpoint starts one mass order earlier}
+Write $\mathcal T_{\C}(p)=\lap{\NN}_g(p)/\lap g(p)$, with time and frequency in units of $R$ and $1/R$. Let $g$ be a fixed real, smooth compact pulse. From Eq.~\eqref{command} the pole of $\mathcal T_\C$ has residue
+\[
+ \C\,r_j+O(\C^2),\qquad
+ r_j=-\frac{8s^2}{5}\ee^{-i\Omega_j}a_j b_j .
+\]
+Indeed away from the mode $\mathcal T_\C/\C\to(2/5)p^3H_0(p)$. Integrate on a fixed small circle around $i\Omega_j$ to read the residue. After subtracting the simple pole the remainder is uniformly $O(\C)$ on a smaller disk by the maximum principle.
+
+\parh{The line area}Let $W_j$ be two small fixed real frequency windows around $\pm\Omega_j$ containing no other mode. If $b_j\ne0$, integrate the squared pole using \eqref{width} and the transform convention $\hat g(p)=\int\ee^{-pt}g(t)\dd t$. The two peaks give
+\begin{equation}
+ \lim_{\C\downarrow0}\frac1{2\pi\C}
+  \int_{W_j}|\mathcal T_\C(i\omega)\hat g(i\omega)|^2\dd\omega
+ =\frac{|r_j|^2}{\gamma_j}|\hat g(i\Omega_j)|^2
+ =4s^2 a_j^2|\hat g(i\Omega_j)|^2 .\label{area}
+\end{equation}
+The uniform regular part has squared integral $O(\C^2)$, and its cross term vanishes in the scaled limit by Cauchy--Schwarz. The factor $b_j^2$ has cancelled. It sets both the peak strength and the width.
+
+\parh{A consequence using just one mode}By positivity and Parseval,
+\[
+ \liminf_{\C\downarrow0}\frac1{\C}\int_{\mathbb R}|\NN_g(u)|^2\dd u
+ \ \ge\ 0.34170905049\,|\hat g(i\Omega_1)|^2 .
+\]
+The displayed decimal is rounded downward. In contrast, on any fixed finite cut the integral up to the cut is $O(\C^2)$. To see this, divide the elastic evolution by $\rho$ as in the interior problem. On a fixed time interval the initial-boundary estimates are uniform at $\C=0$. The metric forcing and its conormal jump carry $\C$, while the elastic displacement and its time derivatives are bounded. Thus the metric trace is $O(\C)$ with its time derivatives. The vacuum outgoing Volterra estimate on a fixed far-right line, or finite-time radiation propagation, gives the same order for the news. For example, take $A=\diag(-1/2,-1/2,1)$. With $\mu$ the polar direction cosine,
+\[
+ P_A:P_A=\tfrac92(1-\mu^2)^2
+ =\tfrac92\left[\tfrac8{15}-\tfrac{16}{21}P_2(\mu)+\tfrac8{35}P_4(\mu)\right].
+\]
+Here $P_\ell$ denotes a Legendre polynomial. Both the quadrupole and the degree-four component survive the removal of the monopole and dipole in the electric null memory. The discrepancy therefore affects the observable shear contribution as well as the integrated energy.
+
+\sect{A work identity and the remaining modes}
+We give a second argument that also treats modes whose first-order radiation overlap might vanish. For $R=1$ put $m_A=3 I_A/(4\pi)$. The term of the quadratic Hamiltonian linear in the command is $g\ell$, where
+\[
+ \ell=-2\int_{B_1}N\mu_s\tr(A E_{1,\TTF})\dd V_*,\qquad
+ E_1=\tfrac12\gamma_*^{-1}(h_{\rm sp}+\mathcal L_\xi\gamma_*).
+\]
+Define $\chi_\C(p)=-\ell(Y_p)/(\C m_A)$ on the harmonic state of unit drive. Instantaneous terms proportional to $g^2$ average to zero in the work. At zero compactness
+\[
+ \chi_0(p)=(2s)^2\sum_j\frac{a_j^2}{p^2+\Omega_j^2}.
+\]
+For real frequency off isolated singularities the outgoing work balance is
+\begin{equation}
+ |\mathcal T_\C(i\omega)|^2=-2\C\omega\,\Im\chi_\C(i\omega).
+ \label{optical}
+\end{equation}
+
+\parh{Normalization and boundary terms}Pair the canonical equations of the quadratic action with the time derivative of the state on a large finite ball. The lapse and shift multipliers pair with the vanishing linearized constraints on that derivative. The free surface has no external work. Taking the period average of the derivative of the stored energy leaves $\langle\dot g\,\ell\rangle$. At large radius choose the leading radiation gauge with $h_{ij}^{\TT}=\Re[\ee^{i\omega u}(P_A)_{ij}\mathcal T_\C/(i\omega r)]+O(r^{-2})$. An exterior gauge generator proportional to $\ee^{i\omega u}/(i\omega r)$ sets the leading temporal components to zero, and the harmonic constraint then forces the leading spatial tensor to be transverse and trace-free. The generator can be cut off away from the star.
+
+In this gauge the only surviving flux from the gravitational gradient form is $-\int_{S_r}\partial_r h^{\TT}:\dot h^{\TT}\dd S/(32\pi)$, up to terms vanishing at infinity and total time derivatives. Background coefficient corrections are $O(1/r)$ and trace or divergence terms have vanishing leading symbol. Thus the mean flux is $12 I_A|\mathcal T_\C|^2/(64\pi)$. The mean driving work is $-\C m_A\omega\,\Im\chi_\C/2$. Equating them gives \eqref{optical}. Evaluating this identity at the center of a bright peak recovers \eqref{width} from the residues of $\chi_0$ and $\mathcal T_\C/\C$.
+
+
+\sect{The endpoint as a discrete spectral sum}
+Let $\mathcal A_{\rm rad}$ contain the elastic modes whose continued outgoing poles have strictly negative real parts for all sufficiently small positive $\C$, with the threshold allowed to depend on the mode. Every $b_j\ne0$ suffices. This definition also admits a mode that radiates only at a higher order. The argument uses the uniform weak-compactness estimate of \emph{Interior matching}, applied also to the time derivative,
+\begin{equation}
+ \|\NN_g\|_2^2\le c\,\C\|g'\|_1^2,\qquad
+ \|\partial_u\NN_g\|_2^2\le c\,\C\|g''\|_1^2 . \label{uniform}
+\end{equation}
+Those estimates concern the linearized solid, with the mass factor divided out of its displacement equations. They rely on the positivity of the constrained energy at sufficiently small $\C$.
+
+\parh{Sum formula}For real smooth compact commands,
+\begin{equation}
+ \boxed{\lim_{\C\downarrow0}\frac1\C
+ \int_{\mathbb R}\NN_g\NN_h\dd u
+ =4s^2\sum_{j\in\mathcal A_{\rm rad}}a_j^2
+ \Re\!\left[\hat g(i\Omega_j)\overline{\hat h(i\Omega_j)}\right].}
+ \label{sum}
+\end{equation}
+To verify it, first set $h=g$. For each fixed $j$, analyticity of the simple pole position gives either a pole on the imaginary axis identically or a definite sign of its real part for all small positive $\C$. A growing physical mode is excluded by the positive conserved quadratic energy. Near $+i\Omega_j$ write the singular part of $\chi_\C$ as
+\[
+ \frac{A_\C-i B_\C}{p+\eta_\C-i\beta_\C},\qquad
+ A_\C\to0,\quad B_\C\to\frac{4s^2 a_j^2}{2\Omega_j},\qquad
+ \beta_\C\to\Omega_j .
+\]
+The regular part tends to a real function on the axis. When $\eta_\C>0$, the negative imaginary part on the axis is
+$(\eta_\C B_\C+(\omega-\beta_\C)A_\C)/(\eta_\C^2+(\omega-\beta_\C)^2)$.
+The even term tends to a delta of weight $\pi\lim_{\C\downarrow0}B_\C$. The odd part vanishes weakly by subtracting the test value at its center. If $\eta_\C$ vanishes identically, positivity in \eqref{optical} forces $A_\C=0$ and this pole contributes no radiated density. The news itself is in $L^2$.
+
+Equation~\eqref{optical} now gives \eqref{area} for all radiating pairs. On compact intervals away from them the regular contributions vanish in the scaled limit. The omitted high-frequency integral above $|\omega|=L$ after scaling is bounded by $c\|g''\|_1^2/L^2$ by \eqref{uniform}. This proves the limit without a uniform lower bound on the widths. Polarization gives \eqref{sum}.
+
+\sect{How much do seven modes determine?}
+Exact polynomial enclosures certify every polar frequency up to $\omega R=6$. Both the constant preferred-strain command and the incident TT wave couple to all seven. The last column is the coefficient in the scalar endpoint sum for a unit spectral sample.
+\begin{center}
+\begin{tabular}{@{}crrr@{}}
+\toprule
+Mode & $\Omega_j$ & $\gamma_j=b_j^2/100$ & $4s^2a_j^2$\\\midrule
+1 &0.9349645954&0.0466442970&0.3417090505\\
+2 &1.7562033201&0.0335830332&0.4713301641\\
+3 &2.9970022934&0.0000388681&0.0686447595\\
+4 &3.5956699834&0.0026991999&0.1880257880\\
+5 &4.3113025236&0.0001376853&0.2406765503\\
+6 &5.3992407783&0.0007937175&0.1025693146\\
+7 &5.8017817752&0.0000261674&0.1875909676\\\bottomrule
+\end{tabular}
+\end{center}
+The third mode is particularly instructive. Its leading damping is about $1/1200$ of that of the first. Its endpoint weight is about one fifth of the first for equal command Fourier amplitudes. A mode can be nearly invisible in a short observation and still matter for the full memory.
+
+\parh{Rigorous remainder}Using the affine field of Sec.~XII and the spectral theorem gives two sum rules over \emph{all} flat elastic modes,
+\[
+ \sum_j \frac{4s^2 a_j^2}{\Omega_j^2}=\mathfrak a(X,X)=5s,\qquad
+ \sum_j \frac{4s^2 a_j^2}{\Omega_j^4}=\|X\|^2=\tfrac12 .
+\]
+Let $S_7(g,h)$ denote the first seven terms in \eqref{sum} and $S(g,h)$ its limit. The remaining radiating modes form a subset of the remaining elastic modes. Integrating the pulse transform by parts once or twice therefore gives
+\[
+ \boxed{\begin{aligned}
+ |S-S_7|&\le0.037055704409377\,\|g'\|_1\|h'\|_1,\\
+ |S-S_7|&\le0.000320149109840\,\|g''\|_1\|h''\|_1 .
+ \end{aligned}}
+\]
+The certification divides the interval in $x=\Omega^2$ into seven narrow root brackets and eight complementary gaps. A degree-72 series for each boundary entry and an explicit factorial tail give a determinant error below $10^{-53}$ on $[0,36]$. Bernstein signs exclude roots in the gaps. Interval derivatives and signs at the bracket ends isolate simple roots. The two identities then bound the omitted spectral weight.
+
+All norms use dimensionless time. The constants are rounded upward. No assumption that the unknown modes all radiate was made. The bounds are absolute and need not be small relative to a result engineered to cancel.
+
+\sect{Two disjoint pulses and the order of the limits}
+The quadratic null-flux observable in the Bondi convention of \citep{8} is $\F_U=\frac18\int_{-\infty}^U N:N\dd u$. For commands $\epsilon A g$ and $\eta B h$ the mixed term is
+\[
+ [\epsilon\eta]\F_U=\frac{P_A:P_B}{4}
+ \int_{-\infty}^U\NN_g(u)\NN_h(u)\dd u .
+\]
+The background news vanishes. Only the first variations enter. Retain $R=1$ and take a smooth pulse $\phi$ with nonzero spectral value at the first mode. We can prepare a compact pulse that filters out every other flat mode. Take $\phi$ real, even, nonnegative and supported in $|t|<\pi/(2\Omega_1)$, with positive integral. Define
+\begin{equation}
+ \hat g(p)=
+ \frac{d(p^2)\hat\phi(p)}
+ {(p^2+\Omega_1^2)d'(-\Omega_1^2)\hat\phi(i\Omega_1)} .
+ \label{filter}
+\end{equation}
+The pole is removable and $\hat g(i\Omega_1)=1$. The determinant is entire of exponential type at most $1/c_\ell+1/c_t$ in $p$, with polynomial growth on the imaginary axis, by the regular Bessel integrals and the removable division at zero. Multiplication by the bump transform gives the bounds of the compact-support Fourier theorem. Hence $g$ is real, even and smooth with compact support. A common shift puts the experiment after any starting time.
+
+\parh{Exact signed test}Set $h(t)=g(t-\Delta)$ with $\Delta$ larger than the support diameter. By \eqref{sum},
+\[
+ \lim_{\C\downarrow0}\frac1\C\int\NN_g\NN_h\dd u
+ =4s^2 a_1^2\cos(\Omega_1\Delta),\qquad
+ 4s^2 a_1^2=0.34170905049596\ldots .
+\]
+The sign can therefore reverse for widely separated commands. This formula can also be obtained without the full work identity. On a small window about any other mode divide $\hat g$ by a test transform nonzero on that window. Its supremum there tends to zero with the window width. Apply \eqref{uniform} to the test pulse, use \eqref{area} at the first mode and then remove the high-frequency tail.
+
+\parh{The limits}For a pulse exciting the first mode, divide the scalar squared-news integral by $\C$. Sending $\C$ to zero first at fixed cut, then the cut to infinity, gives zero. Taking the cut to infinity first gives $S(g,g)>0$. Both unscaled limits are zero. This failure of commutation is in the \emph{weak-gravity} limit at quadratic command order. The separate nonlinear small-amplitude limit at fixed gravity remains open.
+
+\sect{A radial action beyond the first mass order}\label{radact}
+Take $R=1$, $\int Y^2\dd\Omega=1$. Use the material action in slice variables \citep{9}. In Regge--Wheeler gauge write the lapse, spatial metric and radial shift as
+\[
+ N\ee^{uY},\qquad
+ \ee^{-2uY}(b^{-2}\ee^{2hY}\dd r^2+r^2\ee^{2jY}\dd\Omega^2),
+ \qquad \beta^r=zD Y .
+\]
+Here $u$ is a lapse amplitude. The displacement is $U Y\partial_r+V_s D^A Y\partial_A$, with $V_s$ an angular coordinate amplitude. Set $v=\log N$, $w_s=p_*/\rho$, $\alpha=N/b$, $\delta=Nb$. The radial and mean tangential strains and quadratic invariants are
+\begin{align*}
+ E_r&=U'-(b'/b)U+h-u,\qquad E_t=U/r-3V_s+j-u,\qquad e=E_r+2E_t,\\
+ E_2&=E_r^2+2E_t^2+12V_s^2+3[U/(rb)+rb V_s']^2 .
+\end{align*}
+Pair opposite frequency legs in the quadratic action. Define $X=h-u-D'+b'D/b$ and $Y_s=j-u-D/r$. After angular integration the radial integrand times $8\pi$ is
+\begin{align*}
+ \mathcal I={}&G-6\C\alpha r^2 W_2-\frac{P\alpha r^2}{2N^2}
+ \left[-4XY_s-2Y_s^2+\frac{3D^2}{b^2r^2}\right.\\
+ &\hspace{41mm}\left.{}+6\C(1+w_s)\big((U+D)^2/b^2+6r^2V_s^2\big)\right],\\
+ G={}&\alpha(h^2/2+6hj-6u^2)+\delta r^2\left[j'^2-u'^2\right.\\
+ &\left.{}+2(2j-h)\big((1/r+v')j'-v'u'\big)
+ +\tfrac12(2j-h)^2(1/r^2+2v'/r)\right],\\
+ W_2={}&(1+w_s)\left[\tfrac12 u^2+Uu'+6V_s u+v'U(3u-h-2j+6V_s)\right.\\
+ &\left.{}+\tfrac12\big(v''-(2/r-b'/b)v'\big)U^2\right]
+ -\tfrac12 w_s(h+2j-2u)^2+\tfrac k2 e^2+s(E_2-e^2/3).
+\end{align*}
+Outside, omit both material terms. The two shift factors in the kinetic energy have opposite signs on the paired legs, giving the factor $-P$.
+
+\parh{Derivation}For lapse $N_g$ and spatial metric $\gamma$, set $\bar\gamma=N_g^2\gamma$. The static gravitational integrand reduces up to divergences to $\sqrt{\bar\gamma}[\bar R-2|\nabla\log N_g|_{\bar\gamma}^2]$. Radial Gauss decomposition gives $G$. Pull the hydrostatic terms $-(\rho+p_*)N_g\dd V_*+p_*N_g\dd V_\gamma$ back along the displacement flow. Integrate the Lie derivatives of the volume density by parts using $p_*(1)=0$ and $w_s'=-(1+w_s)v'$. This gives the first two terms of $W_2$. The kinetic terms follow from the extrinsic curvature and normal material velocity.
+
+\sect{The first compactness correction to dispersion}
+Use the Euler equations of $\mathcal I$. The momenta $\partial\mathcal I/\partial U'$ and $\partial\mathcal I/\partial V_s'$ vanish at the surface. Match $u,j$ and the two momenta
+\begin{align*}
+ \pi_u&=-2\delta r^2[u'+v'(2j-h)]-6\C\alpha r^2(1+w_s)U,\\
+ \pi_j&= 2\delta r^2[j'+(2j-h)(1/r+v')].
+\end{align*}
+The last term of $\pi_u$ accounts for the moving density edge. The shift equation supplies a check. At $r=1$, set $f=1-2\C$. In vacuum $h=0$ and the exterior data obey
+\[
+ K_{\rm met}=2(j-u),\qquad K'_{\rm met}=(\pi_u+\pi_j-4fj)/f,\qquad
+ 3D=f(K'_{\rm met}+2u+K_{\rm met})-\C K_{\rm met}.
+\]
+Use $H_2=-2u$ in the master formula of Sec.~II and
+$\partial_{r_*}Z=K_{\rm met}-3(2+2\C+2\C^2)Z/(2+3\C)$.
+For $J_Z=(Z,\partial_{r_*}Z)^T$, Eq.~\eqref{con} gives $\Ld=\det(T,J_Z)/(18\det(J_Z,V))$ in these units.
+
+\parh{Coefficient solution}Normalize $[r^2]u=1$ at the center. At order $\C^n P^m$ put $d=n+m$ and let $B_d$ denote independent polynomials of degree at most $d$ in $r^2$. Use
+\[
+ (u,j,h)\in r^2 B_d,\qquad D\in r^3 B_d,\qquad
+ (U,V_s)\in (rB_{d+1},B_{d+1}),\qquad [r]U=2V_s(0).
+\]
+The flat metric equations first eliminate $h=rj'-2j+$ known terms, then solve algebraically for $j$ and by the radial Laplacian for $u$. Divide the solid equations by $\C$ and solve the free traction problem. The shift equation divided by $P$ then fixes $D$ algebraically. Substitution checks every residual through $(n,m)=(2,1)$. Only $n\le1$ displacements enter. The analytic regular solution near zero is unique with this normalization by the interior construction of \emph{Interior matching}. The gauge change at degree two removes the angular trace-free field first and then the mixed angular components without dividing by frequency.
+
+\parh{Result}The exact arithmetic in \texttt{coeff2.py} gives
+\[
+ \boxed{\frac{\Ld}{R^5}=\C F(p)+\C^2
+ \left[-\frac{843757}{438606}+\frac{157639749161}{74722014675}P+O(P^2)\right]+O(\C^3).}
+\]
+The separate calculation in \texttt{static2.py} fixes the external growing tide to unit lapse amplitude and recovers the same static correction. In the scale-free even normal form, diagonal resonant rescalings begin at $q^2=\C^2P$ and hence affect $\Ld/R^5$ only from $\C^3P$ onward. Growing-to-decaying admixtures start at $\C^5$ and the reverse admixture changes the ratio only quadratically in $\Ld$. An unrestricted redefinition of the applied tide could change these coefficients.
+
+\sect{What this adds to the mass expansion}
+Let $G_2(p)$ denote the coefficient of $\C^2$ in $\Ld/R^5$. The radial action has supplied its constant and quadratic terms. With $q=\C p$, $r_1=-18p^5[\C F(p)+\C^2G_2(p)+\cdots]$, the same two-channel calculation gives one further order in the log expansion.
+
+\parh{Third mass order}Put $d_A=\mathsf A_{11}$, $c_A=\mathsf A_{21}$ and $v=v_{\rm out}$. The log derivative of the inverse denominator at $L=0$ is
+\[
+ -\frac{d_A+\mathsf A_{12}v+r_1(c_A-d_Av)}{1+r_1 v}
+ =-d_A-r_1c_A+2d_A r_1v+r_1^2 c_A v+O(\C^4).
+\]
+Here $d_A=-a_2 q^2+O(q^4)$, $c_A=4q/45+O(q^3)$ and $v(0)=-1/45$. Consequently
+\begin{equation}
+ \boxed{[\C^3 L]\log H_\star=
+ \frac85 p^6 G_2(p)-\frac{4a_2}{5}p^7 F(p)
+                         -\frac{16}{25}p^{11} F(p)^2 .}
+ \label{third}
+\end{equation}
+The square of the generator starts at order $q^4$. The square of the projected first derivative also starts at mass order four. No squared logarithm occurs in the log response through mass order three. These statements concern the logarithm of the normalized transfer.
+
+\parh{Explicit coefficients}The new data imply
+\begin{align*}
+ [\C^2 L]\log H_\star&=
+ \frac{214}{105}p^2+\frac{1236}{2065}p^6
+ -\frac{31600124}{49343175}p^8+O(p^{10}),\\
+ [\C^3 L]\log H_\star&=
+ -\frac85\frac{843757}{438606}p^6
+ -\frac{4a_2}{5}\frac{309}{826}p^7
+ +\frac85\frac{157639749161}{74722014675}p^8+O(p^9).
+\end{align*}
+The frequency dependence of the second mass coefficient is determined by \eqref{closed}. At third mass order $G_2$ remains to be evaluated beyond the terms shown. Both local expansions lose uniformity across shrinking resonances. Sections~XV--XIX show why this matters even if every desired low-frequency coefficient is available.
+
+\sect{Checks in a second gauge}
+The following details specify the independent first-order calculation in \texttt{polarstar.py}. Use $R=1$ and the perturbations $h_{tt}=(-g_{tt})P_gY$, $h_{rr}=g_{rr}H_gY$, $h_{tr}=zj_gY$ and $h_{ab}=r^2 K_gY\sigma_{ab}$ in Regge--Wheeler gauge. For the regular flat master $T=r^3H(pr)$ set
+\[
+ K_g=T'+3T/r,\quad j_g=rT'+T,\quad
+ P_g=H_g=K_g+P(r^2K_g-rj_g)/2 .
+\]
+Let $(U,V_e)$ be physical radial and angular displacement amplitudes. Define
+\begin{align*}
+ \theta_e&=U'+2U/r-6V_e/r+P_g/2+K_g,\\
+ F_e&=(k-2s/3)\theta_e+2s(U'+P_g/2),\quad
+ G_e=(k-2s/3)\theta_e+2s(U/r+K_g/2),\\
+ A_e&=2s V_e/r,\qquad B_e=s[V_e'+(U-V_e)/r].
+\end{align*}
+Use zero surface values of $F_e,B_e$ and solve the two material equations
+\begin{align*}
+ F_e'+(2F_e-2G_e+6A_e-6B_e)/r&=P(U+j_g)-P_g'/2,\\
+ B_e'+3B_e/r+(G_e-5A_e)/r&=P V_e-P_g/(2r).
+\end{align*}
+The $j_g$ in the radial equation is required by the shift. Write $(-g_{tt},g_{rr})=(1+2\C u,1+2\C v)$ at first order with $(u,v)=((r^2-3)/2,r^2)$ inside and $(-1/r,1/r)$ for the exterior continuation. In the latter set material terms to zero. Define
+\begin{align*}
+ H_s={}&24s r V_e-\frac{r^2}{2}\big[u'(K_g'+2P_g/r)+2uP(K_g-j_g/r)\\
+ &\hspace{43mm}{}-2vPj_g/r+12B_e+6F_e\big],\\
+ f_K={}&H_s/r+u'K_g+6U,\qquad
+ f_j=H_s+2v(P_g+K_g)+(v'-u')j_g-12rV_e.
+\end{align*}
+The first variation of $(K_g,j_g)$ has these inhomogeneous terms in a traceless system. Subtract the two solutions, inside minus exterior, and take the determinant against the regular flat solution. The flat determinant for growing and decaying columns is $-10$. The lower endpoint vanishes by regularity and the pure exterior continuation, giving
+\[
+ F(p)=\frac1{180}\int_0^1 [j_g\,\Delta f_K-K_g\,\Delta f_j]\dd r .
+\]
+The script checks the integral against direct surface matching, including the displaced density jump, through $P^5$. A further substitution of the action solution into the covariant field equations tests all seven bulk components and both junction identities through $\C^2P$.
+
+\sect{Scope and sources}
+\parh{Scope}The all-frequency formula is a mass derivative in a specified basis. The next compactness coefficient is computed through $p^2$. The endpoint sum uses the uniform linear energy argument of the previous note and the outgoing work identity. The one-mode lower bound uses just the local radiative line and positivity. The estimates do not settle the nonlinear evolution or determine the ordinary memory from a change of mass aspect. No astrophysical equation of state or measured stellar parameter is inferred from this prepared sphere.
+
+\parh{Reproduction}The \href{https://github.com/significant-podcast/math-research/tree/main/verification/gravitational-radiation/dynamic-tides}{verification directory} contains the Bessel and traction calculation, rational root and residue enclosures, two gauges for the first mass coefficient, radial-action and direct curvature checks at the next order, and the figure generator. It tests the numerical and symbolic claims. The analytic continuation and energy arguments require mathematical review.
+
+\parh{Prior work}Model and normalization follow D.~S.~Filippi, \href{https://github.com/significant-podcast/math-research/blob/main/gravitational-radiation/Elastic-source.pdf}{\emph{An elastic source for quartic gravitational memory}} and the preceding paper \href{https://github.com/significant-podcast/math-research/blob/main/gravitational-radiation/Interior-matching.pdf}{\emph{Interior matching and the quadrupole response}}. The independent literature below supplies context, definitions and cross-checks of specific ingredients.
+{\small
+\refitem{1}{https://arxiv.org/abs/2409.18034}{T. Katagiri, K. Yagi and V. Cardoso. \emph{On relativistic dynamical tides: subtleties and calibration}.}
+\refitem{2}{https://arxiv.org/abs/2511.05139}{N. Andersson, R. Counsell, F. Gittins and S. Ghosh. \emph{The tidal response of a relativistic star}.}
+\refitem{3}{https://arxiv.org/abs/2403.03254}{A. Hegade K. R., J. L. Ripley and N. Yunes. \emph{Dynamical tidal response of non-rotating relativistic stars}.}
+\refitem{4}{https://arxiv.org/abs/gr-qc/0502028}{K. Martel and E. Poisson. \emph{Gravitational perturbations of the Schwarzschild spacetime}. Eqs.~(4.23)--(4.26) and Sec.~VI.}
+\refitem{5}{https://arxiv.org/abs/2403.16550}{E. Belgacem, M. Maggiore and T. Moreau. \emph{Coupling elastic media to gravitational waves: an effective field theory approach}.}
+\refitem{6}{https://arxiv.org/abs/2504.07862}{M. M. Ivanov, Y.-Z. Li, J. Parra-Martinez and Z. Zhou. \emph{Resummation of Universal Tails in Gravitational Waveforms}. Eq.~(24).}
+\refitem{7}{https://arxiv.org/abs/2602.08833}{A. Cipriani, A. Nagar, F. Fucito and J. F. Morales. \emph{From the confluent Heun equation to a new factorized and resummed gravitational waveform for circularized, nonspinning, compact binaries}. Eq.~(178).}
+\refitem{8}{https://arxiv.org/abs/2007.11562}{K. Mitman et al. \emph{Computation of Displacement and Spin Gravitational Memory in Numerical Relativity}. Eqs.~(19)--(21).}
+\refitem{9}{https://arxiv.org/abs/2004.03641}{J. D. Brown. \emph{Elasticity Theory in General Relativity}. Sec.~VIII.}
+\refitem{10}{https://arxiv.org/abs/0711.2420}{T. Hinderer. \emph{Tidal Love numbers of neutron stars}. Eqs.~(1), (4) and (5).}
+}
+\end{document}

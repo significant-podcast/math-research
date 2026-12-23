@@ -1,0 +1,2 @@
+Gauge map has rank 6. All three constraints and all seven second-order field equations vanish identically.
+Zerilli equation verified over Q(m,rho). Constraint rank is 6, remains 6 after adding the residual and rises to 8 after adding the two independent master data. Both annihilate the gauge map.

@@ -1,0 +1,16 @@
+Direct Laurent expansion
+  [q^2 x^-2] y = -214*L/105
+  [q^4 x^-2] y = 22898*L**2/11025 + 3390466*L/1157625
+  [q^6 x^-2] y = -4900172*L**3/3472875 - 725559724*L**2/121550625 - 1512394771238*L/140390971875
+  [q^6 x^3 L] y = 128/45
+Characteristic calculation
+  sigma through q^6 = 153440219802466*q**6/15021833990625 - 3390466*q**4/1157625 + 214*q**2/105
+  [q^4 x^3] in the decaying eigenmode = -224/321
+  static decaying admixture in the growing eigenmode = -21/107
+Static matching in the mass-quadrupole convention
+  [q^6 log q] log H_body = 8*Lambda/5 + 1512394771238/140390971875
+  [q^4 log q] log(H_body/H_canonical) = -16
+Higher-order checks for an even boundary row
+  [q^7 log q] log H_body = -856*Lambda/525 - 128/225
+  [q^8 log^2 q] log H_body = 1712*Lambda/525 + 256/225
+All rational identities passed.

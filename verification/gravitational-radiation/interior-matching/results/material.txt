@@ -1,0 +1,6 @@
+static a,b,c,d = [-191/59, 101/59, -11/59, 147/59]
+lambda/(MR^4), leading = -(36*k*s**2 + 93*k*s - 105*k + 4*s**2 - 8*s)/(35*s*(57*k + 4*s)) = 309/826
+18 lambda/(MR^4) = 2781/413 ; tidal log factor = 1236/2065
+static command correction = -179/59
+center-to-surface time / R through C^2 = 16*C**2/5 + 5*C/3 + 1
+flat limit of (zR)^4 H = 15/8

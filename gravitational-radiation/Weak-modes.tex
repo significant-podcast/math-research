@@ -1,0 +1,429 @@
+% Standalone manuscript. Run pdfLaTeX twice.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,booktabs,array}
+\usepackage[margin=1in,headheight=15pt,headsep=17pt,footskip=30pt]{geometry}
+\usepackage{fancyhdr,xcolor}
+\definecolor{ink}{HTML}{17394F}
+\definecolor{teal}{HTML}{116068}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal,pdfauthor={David S. Filippi, MD},pdftitle={Energy and lifetime of almost nonradiating elastic modes}]{hyperref}
+\usepackage{bookmark}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{ink}\small\scshape Almost nonradiating elastic modes}
+\fancyhead[R]{\color{ink}\small\scshape David S. Filippi}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\renewcommand{\thesection}{\Roman{section}}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\linespread{1.185}
+\raggedbottom
+\newcommand{\sect}[1]{\clearpage\section[#1]{\color{ink}#1}}
+\newcommand{\parh}[1]{\par\medskip\noindent\textbf{\color{teal}#1.}\enspace}
+\newcommand{\citep}[1]{\textcolor{teal}{[#1]}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\refitem}[3]{\par\smallskip\noindent\hangindent=2.4em\makebox[2.4em][l]{\citep{#1}}\href{#2}{#3}\par}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\Alg}{\overline{\mathbb Q}}
+\newcommand{\cc}{\mathbb C}
+\newcommand{\bmat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\al}{\alpha}
+\newcommand{\be}{\beta}
+\newcommand{\bG}{G_0}
+\newcommand{\dlt}{\Delta}
+\newcommand{\Kp}{\mathbb K}
+\newcommand{\sG}{\mathcal Z}
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\T}{\mathcal T}
+\newcommand{\J}{\mathcal I}
+\newcommand{\N}{\mathcal N}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\e}{\mathrm e}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\avg}[1]{\langle#1\rangle}
+\newcommand{\prev}{\textit{Exceptional modes}}
+\begin{document}
+\linespread{1.19}\selectfont
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}Energy and lifetime of almost\\[3pt] nonradiating elastic modes}\\[9pt]
+{\large\itshape Uniform radiation estimates from a real-frequency measurement}\\[10pt]
+{\large David S. Filippi, MD\footnotemark}\\[.27em]
+{\small 22 December 2026}
+\end{center}
+\footnotetext{I wrote this paper in collaboration with ChatGPT (OpenAI). The collaboration included developing and checking mathematical arguments, reviewing the literature, running computational checks, and drafting the manuscript. I take sole responsibility for the paper. This disclosure follows Tomlinson, Torrance and Black, \href{https://arxiv.org/abs/2305.03722}{arXiv:2305.03722}, p.~2, n.~1.}
+\begin{abstract}
+At fixed radius a weakly coupled quadrupole can radiate a finite share of its deposited energy on an extraordinarily long timescale. For the linearized Einstein--elastic sphere with $k=1/4$, $s=1/8$, we separate the total energy, the curve of accumulated energy and the rate of approach to its limit. We work under the energy, analyticity and matching estimates of the preceding notes.
+
+A zero of the imaginary part of an inverse response on the real frequency axis supplies a nonnegative scalar $d_j$. Both the displacement of the outgoing pole from that center and the square of its radiation amplitude factor through $d_j$. Taylor expansion of the remaining factors is uniform in the lifetime. For one pulse, a single real rate per sufficiently narrow line suffices to recover accumulated flux at every cut to any fixed order. At infinite time and bounded pulse delays even this rate drops out, apart from a possible correction for exactly trapped modes. We give an ordinary power expansion outside an at most countable set of compactness values.
+
+A separate interval calculation certifies the minimum scaled coupling and the longest leading half-energy time through $x=4\cdot10^{10}$. An individual power bound on radiation coupling at arbitrarily high frequency remains open.
+\end{abstract}
+\parh{Reading guide}Sections~I--VI establish the expansion and identify the information it needs. Sections~VII--IX treat infinite time and the stronger question of relaxation. Sections~X--XIII give the numerical certificate and a bound for an arbitrary smooth input.
+
+\linespread{1.23}\selectfont
+\setlength{\parskip}{2pt}
+\sect{The physical distinction}
+Set $\eps=GM/(Rc^2)$, $u=ct_{\rm ret}/R$, $\tau=\eps u$, and $x=\omega R/c$. Fix one real quadrupolar angular pattern and a smooth compactly supported strain command $g$. Write $\widehat g(p)=\int\e^{-pu}g(u)\dd u$. The scalar first variation of the Bondi news satisfies $\widehat\N_g=\T_\eps\widehat g$. We study
+\[
+ \J_\eps(U,\Delta)=\int_{-\infty}^{U}\N_g(u)\N_h(u-\Delta)\dd u.
+\]
+For $h=g$, $\Delta=0$ write $E_\eps(U)$. The fixed angular projection of this quadratic null flux gives the corresponding contribution to permanent gravitational memory. We leave changes of the mass aspect and higher variations of the driving amplitude separate.
+
+Let $x_j>0$ be the free elastic frequencies. With normalized radial and tangential surface values $U_j,V_j$ put
+\[
+ a_j=U_j+3V_j,\quad W_j=a_j^2/16,\quad
+ \gamma_j=b_j^2/100,\qquad r_j=-\e^{-ix_j}a_jb_j/40 ,
+\]
+where $b_j$ is the radiation coupling of Sec.~X. The earlier work gives $0<c\le W_j\le C$ and $|r_j|^2=W_j\gamma_j$. The leading slow-time radiation from one positive frequency and its conjugate is
+\begin{equation}
+ \frac{E_{j}^{\rm lead}(U)}{\eps}
+     = W_j|\widehat g(ix_j)|^2(1-\e^{-2\gamma_j\tau_+}).
+ \label{lead}
+\end{equation}
+For $\gamma_j>0$ the integral of $2\gamma_j\e^{-2\gamma_j\tau}$ over $\tau\ge0$ is one. Thus reducing the coupling reduces the initial power and lengthens the lifetime by reciprocal factors. The deposited weight also involves the pulse sample, which can be extremely small at high frequency.
+
+\parh{The difficulty}A Taylor estimate on the exponent at fixed $\tau$ can cost a factor $1/\gamma_j$ when maximized over time. We instead locate the resonance on the real axis at the actual compactness. The true time variable of a narrow line can then be retained while its corrections are expanded. A strict expansion with compactness-independent profiles in $u,\eps u$ makes a stronger demand.
+
+\sect{Analytic inputs and normalization}
+We state the hypotheses imported from the earlier linear analysis, so the argument can be assessed separately. Write $P_j=1+x_j$. A polynomial estimate allows $C P_j^K$, with the constants allowed to depend on a fixed differentiation order. A rapid estimate allows $C_L P_j^{-L}$ for every $L$. All pulses are fixed, smooth, compactly supported and translated to causal starts.
+
+\parh{Energy and poles}Use the estimates of \prev, Secs.~VI--XIV. For each fixed integer $a\ge0$,
+\[
+ \norm{\partial_u^a\N_g}_2\le C_a\sqrt\eps\,\norm{g^{(a+1)}}_1 .
+\]
+The $x_j$ have gaps $\gtrsim P_j^{-1}$ and polynomial counting growth. On disjoint disks of polynomially small radii about $\pm ix_j$, and for $|\eps|\le cP_j^{-K}$, the continued transfers $\T_\eps/\eps$ and the normalized work susceptibility $\chi_\eps$ have one possible simple pole per disk, at the same $p_j$ in the positive disk. Their residues and subtracted regular parts have polynomial bounds with each fixed derivative. We may shrink any of these disks by fixed powers. For real positive $\eps$, $\Re p_j\le0$, and
+\begin{align*}
+ p_j&=ix_j+\eps(-\gamma_j+i\delta_j)+O_j(\eps^2),\\
+ R_j=\res_{p_j}\T_\eps&=\eps r_j+O_j(\eps^2),\qquad
+ c_j=\res_{p_j}\chi_\eps,\qquad c_j(0)=W_j/(2ix_j).
+\end{align*}
+Negative poles follow by conjugation. We use the prior nonvanishing $b_j\ne0$ for the stated sphere when discussing countability and convergence in the flat problem.
+
+\parh{Work and regular radiation}The real-frequency work identity and its local meromorphic continuation are
+\begin{align}
+ |\T_\eps(i\omega)|^2&=2\eps\,\Re[i\omega\chi_\eps(i\omega)],\label{work}\\
+ \T_\eps(p)\T_\eps(-p)&=\eps p\{\chi_\eps(p)-\chi_\eps(-p)\}.\label{opt}
+\end{align}
+We use the pole-subtracted wave estimate specified in Sec.~IV, including the earlier regular low-frequency estimates. These are physical hypotheses on the linearized matching problem. A general sequence of complex poles with no work identity need not satisfy the conclusions.
+
+
+\sect{A center and width on the real frequency axis}
+Fix a mode and suppress $j$. We divide out the common pole and form two regular functions.
+\[
+ D(p)=\frac{W}{2p\chi_\eps(p)},\qquad
+ C(p)=\frac{\T_\eps(p)}{\eps p\chi_\eps(p)}.
+\]
+The value of $C$ at $\eps=0$ uses the analytic continuation of $\T_\eps/\eps$. The residue $c(0)$ has modulus $\gtrsim P^{-1}$, so $(p-p_j)\chi_\eps(p)$ stays bounded away from zero by an inverse power on smaller disks. Both functions are analytic there with polynomial derivative bounds. At zero compactness $D(ix)=0$, $D'(ix)=1$, where primes differentiate $p$.
+
+\parh{Theorem 1}There is a unique real $\nu$ near $x$ with $\Im D(i\nu)=0$. Write $C_*=C(i\nu)$. Then
+\begin{align}
+ d=D(i\nu)&=\frac{\eps W}{4}|C_*|^2\ge0,\label{d}\\
+ p_j&=i\nu-d L,\qquad R_j=\eps C_* A,\label{fact}\\
+ L(0)&=1,\quad A(0)=W/2,\quad C_*(0)=2r/W .
+\end{align}
+The factors are real analytic in $\eps$ with polynomially bounded derivatives and $\Re L\ge1/2$ on polynomially small windows. In particular $d/\eps\to\gamma$.
+
+\parh{Proof}At $\eps=0$ the frequency derivative of $\Im D(i\omega)$ at $x$ is one. Shrink the disks until $|D'-1|\le1/4$, then the compactness window until the center shift fits inside. The real implicit equation gives the asserted center and derivative bounds. Dividing \eqref{work} by $|p\chi|^2$ proves \eqref{d} by continuity. The identity $D(p_j)=0$ gives
+\[
+ L=\left(\int_0^1 D'(i\nu+t(p_j-i\nu))\dd t\right)^{-1},
+ \qquad C(p_j)=C_*+d B,\qquad
+ B=-L\int_0^1 C'(i\nu+t(p_j-i\nu))\dd t .
+\]
+Taking the residue in $\T_\eps=\eps W C/(2D)$ gives
+\[
+ A=\frac{W}{2D'(p_j)}
+        \left(1+\frac{\eps W}{4}\overline{C_*}B\right).
+\]
+All formulas extend through $C_*=0$. There the pole is removable in the news and has no radiative contribution. \hfill$\square$
+
+\parh{A numerical distinction}The slope of $\Im D(i\omega)$ is close to one, independently of the width. Finding the center therefore avoids a scan on a mesh finer than the lifetime's reciprocal. Resolving a tiny value of $C_*$ at this center can still require high arithmetic precision.
+
+\sect{An expansion uniform over the entire lifetime}
+Use a fixed smooth switch $S$, zero before $0$ and one after $1$, $0\le S\le1$. Given any integer $m\ge0$, take a cutoff $X_\eps\asymp\eps^{-\eta}$ in the free spectral gaps with $\eta>0$ sufficiently small for the polynomial windows above. The earlier pole-subtraction estimate, in any fixed $H^a(\RR)$, is
+\begin{align}
+ \N_g(u)&=2S(u)\Re\sum_{x_j\le X_\eps}R_j\widehat g(p_j)\e^{p_ju}
+   +\sum_{k=1}^{m+1}\eps^k B_{g,k}(u)+O_{H^a}(\eps^{m+2}).\label{old}
+\end{align}
+Here $B_{g,k}$ are regular, compactness-independent coefficients in $H^a\cap L^1$. They come from subtracting the switched poles before differentiating the transfer. The earlier estimate uses the energy bound to discard the tail beyond $X_\eps$ to arbitrary order. It retains the exact complex exponents.
+
+\parh{Theorem 2}In \eqref{old} replace the complex summand by
+\begin{equation}
+ \eps C_{*,j}\e^{i\nu_j u}
+ \sum_{k=0}^{m}\eps^k [z^k]\left\{
+ A_j(z)\widehat g(p_j(z))\exp(-L_j(z)v)\right\}_{v=d_j u}.
+ \label{new}
+\end{equation}
+Extract coefficients at fixed $v$. Only the real-frequency data $\nu_j,C_{*,j}$ are retained at the actual compactness. All coefficients in braces use derivatives at zero. The wave error is $O_{g,a}(\eps^{m+3/2})$ in $H^a$, uniformly down to arbitrarily small positive widths.
+
+\parh{Proof}On the chosen windows the first $m+1$ derivatives of the expression in braces are bounded by $C_N P_j^{-N}(1+v)^{m+1}\e^{-v/2}$ for every $N$. This follows by Sec.~III, rapid decrease of the pulse transform on the pole disks and $\Re L_j\ge1/2$. Fixed time derivatives introduce only polynomial losses, absorbed by larger $N$. On $u\ge0$ the crucial cancellation is
+\begin{equation}
+ \eps |C_{*,j}|\,\norm{f(d_j u)}_{L^2(\dd u)}
+       =2\sqrt{\eps/W_j}\,\norm f_{L^2(\dd v)} \quad(d_j>0).
+ \label{cancel}
+\end{equation}
+At $d_j=0$ the summand is zero. Taylor's remainder therefore costs $O_N(\eps^{m+3/2}P_j^{-N})$ per line, summable at every fixed order. The same estimate applies on the switch interval. \hfill$\square$
+
+\sect{Accumulated flux at any observation time}
+Let $\widetilde{\N}_g$ be the approximation in Sec.~IV. Cauchy--Schwarz gives
+\begin{align*}
+ |\J_\eps-\widetilde\J_\eps|
+ &\le\norm{\N_g-\widetilde{\N}_g}_2\norm{\N_h}_2
+       +\norm{\widetilde{\N}_g}_2\norm{\N_h-\widetilde{\N}_h}_2
+ =O_{g,h}(\eps^{m+2}).
+\end{align*}
+The estimate is simultaneous in all cuts and delays, including infinite observation time, because restriction decreases the norm and translation preserves it. Equation~\eqref{cancel} is why its constants do not involve the minimum positive width.
+
+\parh{A direct energy formula}Write $\rho_j=-\Re p_j=d_j\Re L_j$ and $\beta_j=\Im p_j$. The two conjugate cross products of one real ring, integrated with a sharp start at zero, give exactly
+\begin{equation}
+ \eps\,w_j(\eps)|\widehat g(p_j)|^2(1-\e^{-2\rho_j U_+}),\qquad
+ w_j(\eps)=\frac{4|A_j|^2}{W_j\Re L_j},\quad w_j(0)=W_j .
+ \label{diag}
+\end{equation}
+The expression is zero for $d_j=0$, including at infinity. The weight is regular. The bounded switch correction, all remaining ring products, and all terms involving regular waves contribute $O_g(\eps^2)$ in total. Indeed ring amplitudes are $O_N(\eps P_j^{-N})$. For nonconjugate pairs the integral has modulus bounded by $2/|p_j^\pm+p_k^\pm|$ plus a bounded switch correction. Free frequency spacing and the smaller pole disks bound this by a polynomial. For a ring times a regular wave use the latter's $L^1$ norm. For two regular waves use $L^2$.
+
+Since $w_j$, the samples and $L_j$ have the stated derivative bounds, replacing $\Re L_j$ by one in the decay costs $O(\eps\poly(P_j))$ uniformly by $\sup_{v\ge0}v\e^{-v/2}<\infty$. Hence
+\begin{equation}
+ \boxed{E_\eps(U)=\eps\sum_{x_j\le X_\eps} W_j|\widehat g(ix_j)|^2
+       (1-\e^{-2d_j U_+})+O_g(\eps^2).}\label{cut}
+\end{equation}
+Replacing $d_j$ by $\eps\gamma_j$ here without a relative estimate would lose the stated rate. For fixed $j$ that replacement is valid. The issue is uniformity in $j$.
+
+
+\sect{Only one real scalar for each very weak line}
+\parh{Theorem 3}Fix $m\ge0$, one pulse, or two with $|\Delta|\le D_0$ fixed as a bound. For absolute error $O(\eps^{m+2})$ in the unnormalized flux at every cut, the following procedure suffices. For lines with
+\[
+                    d_j\le \eps^{2m+1}
+\]
+retain only $d_j$ at the actual compactness. For other lines, Taylor data of finite order at zero suffice. One can classify the lines by evaluating the real scalar first. A fixed multiplicative overlap between the two tests is harmless.
+
+\parh{Very weak lines}Keep only their opposite-sign, same-line integrals. Put $D_U=(U-\max(0,\Delta))_+$. Their exact sharp-switch contribution is
+\[
+ \eps\,w_j\Re\!\left[\widehat g(p_j)\overline{\widehat h(p_j)}
+            \e^{i\beta_j\Delta}\right]\e^{-\rho_j|\Delta|}
+                        (1-\e^{-2\Re L_j\,v}),\qquad v=d_j D_U .
+\]
+Taylor expand the expression after $\eps$ through degree $m$ at fixed $v$, then substitute $v=d_jD_U$. All derivatives of the final factor are uniformly bounded up to polynomial losses. Other factors are regular by Secs.~III--V, and the samples give rapid bounds. If $d_j=0$ use zero even at the endpoint.
+
+The discarded interactions have a summable estimate. An amplitude on one of these lines is $O_N(\sqrt{\eps d_j}\,P_j^{-N})=O_N(\eps^{m+1}P_j^{-N})$ by \eqref{fact}. Every other ring amplitude is $O_N(\eps P_k^{-N})$. Use the nonresonant denominator and bounded switch estimates of Sec.~V or the $L^1$ norm of the regular wave. Their products cost $O(\eps^{m+2})$ in total. The error of \eqref{old} paired with the true or approximating wave is smaller still.
+
+\parh{Frequency precision}For these very weak lines the fast oscillatory boundary terms have just been bounded absolutely. Hence their center frequencies need no lifetime-scale precision in the bounded-delay phase. The scalar $d_j$ itself must still be found to the needed relative accuracy, which can require a highly accurate solution of the center equation.
+
+\parh{Remaining lines}Here $\rho_j\ge\eps^{2m+1}/2$. Replace $p_j,R_j\widehat g(p_j)$ in their rings by Taylor polynomials through degree $3m+3$. Shrink $\eta$ so the exponent error $O(\eps^{3m+4}P_j^K)$ is below $\rho_j/2$. The $L^2$ error from the exponent is bounded by a constant times the original line norm without its switch times $|p_j-\widetilde p_j|/\rho_j$, by integrating $u^2\e^{-\rho_j u}$. The amplitude error costs $O_N(\eps^{3m+4}P_j^{-N}\rho_j^{-1/2})$. Both suffice after summation and Cauchy--Schwarz.
+
+\sect{Infinite time and exactly trapped modes}
+\parh{Theorem 4}For bounded delays and any $m\ge1$ there exist compactness-independent coefficients $B_k(\Delta)$ such that
+\begin{align}
+ \J_\eps(\infty,\Delta)
+ &=\sum_{k=1}^{m}\eps^k B_k(\Delta)-\mathcal D_\eps(\Delta)
+       +O_{g,h,D_0}(\eps^{m+1}),\label{endpoint}\\
+ \mathcal D_\eps(\Delta)
+ &=2\eps\Re\!\!\sum_{\substack{x_j\le X_\eps\\d_j=0}}
+           p_j c_j\widehat g(p_j)\widehat h(-p_j)\e^{p_j\Delta} . \label{defect}
+\end{align}
+Here the cutoff may depend on the order. For $\Delta<0$ interchange the commands and reverse the delay. A nonzero width, however small, entails no subtraction. Exact trapping in the windows is possible only at an at most countable set of positive compactness values, since each real analytic $d_j$ has derivative $\gamma_j>0$ at zero. We do not assert such values occur for this sphere.
+
+\parh{Proof}For $\Delta\ge0$ the endpoint is the upward imaginary-axis integral, divided by $2\pi i$, of
+\[
+ \T_\eps(p)\T_\eps(-p)\,\psi(p),\qquad
+ \psi(p)=\widehat g(p)\widehat h(-p)\e^{p\Delta}.
+\]
+Above the cutoff in absolute frequency, the integral is $O_N(\eps X_\eps^{-N})$ by the derivative energy estimates and Plancherel. In each retained disk replace the diameter by the upward left semicircle. This adds to the new integral the residues of the poles strictly to the left when reconstructing the original integral. By \eqref{opt}, at $p_j$ with $\rho_j>0$ the residue is $\eps p_j c_j\psi(p_j)$. Its conjugate supplies the other half. When $d_j=0$ the news pole is removable and there is no residue.
+
+Add all continued residue terms and subtract \eqref{defect}. On the arcs and intervening axis, the transfers and all fixed derivatives have polynomial bounds on the chosen windows, using the regular low-frequency input at zero. The pulse factors decrease rapidly, also on the small arcs. The same bounds hold for the continued residues after multiplication by the samples, for bounded delays. Taylor expand to order $m$ and extend the coefficients to infinite frequency using rapid tails. The arcs contribute only from order two on. Since $p_j(0)c_j(0)=W_j/2$,
+\[
+ B_1(\Delta)=\sum_j W_j\Re\!\left[\widehat g(ix_j)\overline{\widehat h(ix_j)}\e^{ix_j\Delta}\right].
+\]
+This proves \eqref{endpoint}. \hfill$\square$
+
+\sect{How much accuracy in a lifetime is necessary?}
+For $a,b>0$ and $r=\max(a/b,b/a)>1$, direct maximization gives
+\[
+ \sup_{U\ge0}|\e^{-2aU}-\e^{-2bU}|=(1-r^{-1})r^{-1/(r-1)}
+          \le \e^{-1}|\log(a/b)|.
+\]
+At $a=b$ the error is zero. At exactly one zero rate it is one. On $0\le U\le T$ the simpler $2T|a-b|$ always suffices. Thus a finite-time experiment has a natural tolerance, while the full accumulation curve of a significant line needs relative rate accuracy.
+
+\parh{A sharp criterion for the first remainder}For every fixed real smooth compact pulse, the sum of \eqref{lead} over all $j$ has uniform absolute error $O_g(\eps^2)$ for $E_\eps(U)$ if and only if some fixed $C,K$ give
+\begin{equation}
+ \frac{|d_j-\eps\gamma_j|}{d_j+\eps\gamma_j}
+       \le C\eps P_j^K \label{rel}
+\end{equation}
+on sufficiently small polynomial windows $0<\eps<cP_j^{-K'}$. Indeed the supremum above is comparable to $|a-b|/(a+b)$, also by testing $U=1/(2(a+b))$. Sufficiency follows from \eqref{cut}, shrinking the cutoff and using rapid decay.
+
+\parh{Necessity}Subtract \eqref{cut} from the proposed estimate, dropping both tails beyond the cutoff in the leading sums. Divide the resulting difference of sums without their outer $\eps$ by $\eps$. This family of continuous quadratic forms on each fixed-support smooth pulse space is pointwise bounded. Baire's theorem gives uniform control by a finite squared derivative seminorm. Indeed some common sublevel set contains a neighborhood of one pulse. Use the second difference about it and rescale.
+
+To isolate line $j$, put $P(x)=x^6F(x)$ with $F$ of Sec.~X. For a fixed bump $\phi$ of integral one use the transform
+\[
+ \frac{P(x)}{P'(x_j)(x-x_j)}\,\widehat\phi(i(x-x_j)).
+\]
+It selects $x_j$ with value one and vanishes at all other signed free frequencies. It has uniformly bounded time support after a fixed translation and polynomially growing derivative seminorms. Indeed $P$ is a finite sum of polynomials times exponentials. Divide $P(x)-P(x_j)$ by $x-x_j$ using polynomial division and the integral of each exponential derivative. This gives bounded translations of derivatives of the modulated bump with polynomial costs, since $|F'(x_j)|\gtrsim x_j$. Twice the real part in time retains the positive sample modulus. Now $W_j\gtrsim1$ and the supremum test give \eqref{rel} whenever $j$ lies below the cutoff.
+
+\sect{Does every pulse have a power-law relaxation rate?}
+At leading order the energy yet to radiate on the slow clock, divided by compactness, is
+\[
+ T_g(\tau)=\sum_j W_j|\widehat g(ix_j)|^2\e^{-2\gamma_j\tau}.
+\]
+The sequence is summable and each $\gamma_j>0$. Consequently $T_g(\tau)\to0$ for each fixed smooth compact pulse, however uneven the individual lifetimes. For every $s>0$, Tonelli's theorem also gives
+\begin{equation}
+ \int_0^\infty \tau^{s-1}T_g(\tau)\dd\tau
+ =\frac{\Gamma(s)}{2^s}\sum_j W_j|\widehat g(ix_j)|^2\gamma_j^{-s}.
+ \label{moment}
+\end{equation}
+The two sides are allowed to be infinite.
+
+\parh{Theorem 5}The following three statements are equivalent.
+\begin{enumerate}
+\item There are $c,K>0$ with $\gamma_j\ge cP_j^{-K}$ for every $j$.
+\item For every compact smooth $g$, $T_g$ decreases faster than every inverse power of $\tau$.
+\item For every such $g$ there exists even one $s_g>0$ with $T_g(\tau)=O_g(\tau^{-s_g})$ as $\tau\to\infty$.
+\end{enumerate}
+If the first statement fails, on any fixed support interval with nonempty interior a residual set of pulses violates every power bound.
+
+\parh{Proof}The first implies the second by maximizing $v^s\e^{-v}$ and using rapid decay. The second implies the third. For the converse, in the real smooth space supported in a fixed interval consider the closed sets
+\[
+ \left\{g:\sup_{\tau\ge1}\tau^{1/m}T_g(\tau)\le L\right\},
+             \qquad m,L\in\mathbb N,\quad m,L\ge1 .
+\]
+If they cover the space, one has interior. The triangle inequality for $\sqrt{T_g}$ and rescaling give a common finite derivative seminorm bounding $\tau^{1/(2m)}\sqrt{T_g(\tau)}$. Use a fixed real bump of integral one times $\cos(x_j u)$ and $\sin(x_j u)$. Together their squared samples at $x_j$ sum to at least $1/2$. Test at $\tau=1/\gamma_j$ for $\gamma_j\le1$. Since $W_j\gtrsim1$, $\gamma_j^{-1/m}$ is bounded by a power of $P_j$. Conversely if no floor exists all the displayed closed sets have empty interior. \hfill$\square$
+
+This identifies exactly what the individual gap question controls in the leading dynamics. The endpoint identity by itself contains no such time-moment assertion.
+
+
+\sect{Direct calculation of the two radiation extrema}
+We use the flat elastic determinant of the specified homogeneous sphere and the conventions of the earlier paper \emph{Separation of two spectra in elastic quadrupole radiation}. Set
+\[
+ y=\al x,\quad z=\be x,\quad \al=\sqrt{12/5},\quad \be=\sqrt8,\quad
+ t=x^2-1,\quad q(v)=j_2(v),\quad C_v=vq'(v)-q(v).
+\]
+The positive roots of $F$ and the radiative numerator $G$ are given by
+\begin{align*}
+ F/8&=(2tq(y)+C_y)(4tq(z)+C_z)-3C_y C_z,\\
+ G&=(4tq(z)+3C_z)q(x)+C_z C_x .
+\end{align*}
+In particular $x^6 F$ is an exponential polynomial, as used in Sec.~VIII. The surface direction and the homogeneous normalization factor at a free root are
+\begin{align*}
+ U_0&=4tq(z)+C_z,\qquad V_0=C_z,\\
+ D_0&=U_0^2+6V_0^2-
+ x^{-2}\left[\frac9{10}(U_0-3V_0)^2+3V_0^2\right].
+\end{align*}
+The normalized direction is $\sqrt{2/D_0}(U_0,V_0)$ up to sign. Thus $b=15[(U+2V)q(x)+VC_x]/x^2$ gives
+\begin{equation}
+ \boxed{\gamma=\frac{9G(x)^2}{2x^4D_0},\quad
+ W=\frac{(U_0+3V_0)^2}{8D_0},\quad
+ \tau_{1/2}=\frac{\log 2}{2\gamma}.}\label{rates}
+\end{equation}
+The terms involving $C_v$ here are spherical Bessel combinations, unrelated to the ratio $C(p)$ in Sec.~III.
+
+\parh{Why search again?}A search ordered by $x\,\dist(x,\{G=0\})$ need not capture the smallest damping rate. The extra powers of frequency in \eqref{rates} change the ordering, and so does $D_0$. The earlier shortlist of pairs with scaled gap at most four did not certify the smallest absolute rate. We therefore use a wider test tied directly to $x^4|b|$, then compare $\gamma$ itself.
+
+\sect{A finite test for the two minima}
+Let $H=4\cdot10^{10}$. For $8000\le x\le H$ we retain all free frequencies with $x^4|b|\le3000$. Outside this set
+\[
+ x^8 b^2>9\cdot10^6,\qquad \gamma>\frac{3000^2}{100 H^8}
+ =1.373291015625\cdot10^{-80}.
+\]
+Both thresholds exceed the corresponding winning values found below.
+
+\parh{Longitudinal centers}From Sec.~II of the earlier paper, every such root with $|U|>|V|$ is within $4/x$ of $a=n\pi/\al$. Write
+\[
+ G_0=\cos x\cos z+\sqrt2\sin x\sin z,\quad
+ |G-G_0|\le4/x,\qquad |G'_0|\le3 .
+\]
+The formulas for $j_2$ give $|V_0|<1.001$, $|U_0|\le\sqrt2 x+3$ and $\sqrt{D_0}\le1.416x$. Therefore $x|G(x)|\le3000\cdot1.416/(15\sqrt2)<201$ and $x|G_0(a)|<217$. Put
+\[
+ A_0=1/\al,\quad B_0=\be/\al,\quad f(t)=\tfrac12+
+       \arg(\cos\pi t+i\sqrt2\sin\pi t)/\pi ,
+\]
+using a continuous argument. Then $|G_0(a)|\ge2\dist(B_0n-f(A_0n),\mathbb Z)$. Since $x>2n$, the required index satisfies
+\[
+              n\dist(B_0n-f(A_0n),\mathbb Z)<64 .
+\]
+All such indices are within $1\le n\le2\cdot10^{10}$.
+
+\parh{Transverse centers}For $|U|\le|V|$, $\sqrt{D_0}\le\sqrt7\cdot1.001$, so $x|G(x)|<0.05$. At the corresponding center $a=m\pi/\be$ within $4/x$, $x|\cos a|<16.1$. For the nearest odd integer $h$ to $2m/\be$ this gives $|m/\be-h/2|<8.1/m$ since $x>m$. Hence $|m^2-2h^2|<114$. When $m\ge40$ that norm bound implies $2m/3<h<3m/4$. The inverse step $(m,h)\mapsto(3m-4h,3h-2m)$ preserves the norm and oddness of $h$, keeps both coordinates positive and decreases $m$. Forward enumeration from $1\le m<40$, $1\le h<30$ odd is exhaustive.
+
+\parh{Explicit check of the bounds}For the elementary estimates used above, put $w=1/z$. Then $q(z)=w[(3w^2-1)\sin z-3w\cos z]$, $C_z=(5w-12w^3)\sin z+(12w^2-1)\cos z$. Thus $|4tq(z)|\le\sqrt2 x+1.5$ and $|C_z|<1.001$ in the high range. Together with $D_0\le U_0^2+6V_0^2$ these give the stated constants.
+
+\sect{Interval certificate and the longest lifetime}
+\parh{Theorem 6, finite range}For $0<x_j\le H$ the smallest $x_j^8 b_j^2$ occurs only at the fundamental, and lies in
+\[
+ [2.723703802886113450,\ 2.723703802886113451].
+\]
+The smallest $\gamma_j$ occurs only at longitudinal center index $n=16728799498$. Its enclosures are
+\begin{align*}
+ 33924154139.3132316814451732 &\le x_j\le33924154139.3132316814451733,\\
+ 2.2259980849983 &\le10^{82}\gamma_j\le2.2259980849984,\\
+ 1.5569357072480 &\le10^{-81}\tau_{1/2,j}\le1.5569357072481,\\
+ 0.1250000000023588 &\le W_j\le0.1250000000023589 .
+\end{align*}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Mode or center & $x$ & $\gamma$ & $\tau_{1/2}$\\
+\midrule
+Fundamental & $0.934965$ & $0.0466443$ & $7.43014$\\
+$n=714537$ & $1.44900\cdot10^6$ & $1.70647\cdot10^{-50}$ & $2.03093\cdot10^{49}$\\
+$n=46991632$ & $9.52938\cdot10^7$ & $3.67960\cdot10^{-65}$ & $9.41879\cdot10^{63}$\\
+$n=12215298463$ & $2.47713\cdot10^{10}$ & $5.29248\cdot10^{-82}$ & $6.54841\cdot10^{80}$\\
+$n=16728799498$ & $3.39242\cdot10^{10}$ & $2.22600\cdot10^{-82}$ & $1.55694\cdot10^{81}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Table entries are rounded. The center index is distinct from the ordinal of a mode in the combined spectrum.
+
+\parh{Verification}The integer filter of Sec.~XI gives 3961 candidate longitudinal centers before trimming. Of these, 3199 remain, together with 620 transverse centers. The program checks 3819 disjoint windows of radius $10/a$ and encloses all free roots there. Below 8000 it isolates all 11145 roots, including a series exclusion near zero. It evaluates \eqref{rates} with rational intervals, compares the upper endpoint of each winner against the lower endpoints of all competitors and uses the exclusions of Sec.~XI. The archive supplies precision and filter details.
+
+These are leading $\eps\to0$ coefficients. In physical time the leading multiplier is $R/(c\eps)$. At a specified positive compactness the actual width must be checked before extrapolating a lifetime of this size.
+
+\sect{How much energy can still be missing?}
+The earlier stiffness sum rule is $\sum W_j/x_j^2=5/8$. It follows by projecting the affine displacement $(r,r/2)$ onto the free modes. For the leading law, writing $g_j=\widehat g(ix_j)$, Cauchy--Schwarz gives
+\[
+ \sum_{x_j>X} W_j|g_j h_j|
+ \le\left(\sum_{x_j>X} W_j|g_j|^2\right)^{1/2}
+      \left(\sum_{x_j>X} W_j|h_j|^2\right)^{1/2}.
+\]
+In particular, by $p$ integrations by parts for any integer $p\ge1$,
+\begin{equation}
+ \boxed{\sum_{x_j>X} W_j|g_j|^2\le
+              \tfrac58 X^{2-2p}\norm{g^{(p)}}_1^2.}\label{energytail}
+\end{equation}
+This bound applies at every cut, including arbitrarily late times. It covers all unsurveyed frequencies without an assumption on their lifetimes. A narrower first factor follows by subtracting any certified partial sum of $W_j/x_j^2$ from $5/8$.
+
+\parh{An explicit bound for the remaining energy}For $x_j\le H$, Theorem~6 gives $2\gamma_j\ge0.05447\,x_j^{-8}$. For integer $p\ge2$ put $r=(p-1)/4$. At any $\tau>0$,
+\begin{equation}
+ T_g(\tau)\le\frac58\norm{g^{(p)}}_1^2
+ \max\left\{\left(\frac{r}{0.05447\,\e\,\tau}\right)^r,\ H^{2-2p}\right\}.
+ \label{tail}
+\end{equation}
+Indeed, factor $W_j/x_j^2$ out of the summand. Below the cutoff maximize $x^{2-2p}\e^{-0.05447\tau/x^8}$ by setting $v=x^{-8}$. Above the cutoff use survival at most one. The maximum suffices because both regions draw on the same $5/8$.
+
+For $p=2$ the entire contribution from modes above $H$ is at most
+\[
+             3.90625\cdot10^{-22}\norm{g''}_1^2 .
+\]
+The derivative norm depends on the actual command. For one chosen high mode the same integration by parts bounds its energy by $W_j x_j^{-2p}\norm{g^{(p)}}_1^2$. A long lifetime alone does not imply a significant excitation. A command deliberately concentrated there may, of course, have a large derivative norm.
+
+
+\parh{An excitation that puts all leading energy in one mode}Take the real pulse constructed in Sec.~VIII at $n=16728799498$. The exponents of $P(x)$ there have frequencies in $[-(\al+\be),\al+\be]$. A bump of support length $\ell>0$ gives a pulse of duration at most $2(\al+\be)+\ell$, independently of the mode. With unit sample modulus its entire leading endpoint weight is the $W_j$ in Sec.~XII. Its remaining fraction is exactly $\e^{-2\gamma_j\tau}$ at leading order. The construction permits large derivatives. Scaling the pulse down to stay in the linear regime leaves that fraction unchanged.
+
+\sect{Scope, dependencies and reproducibility}
+\parh{What was resolved}The energy carried by a weakly radiating line can be kept to any prescribed absolute order under the stated linear estimates. For bounded relative delays the unresolved narrow lines require just the scalar in \eqref{d}. For the endpoint the coefficients in \eqref{endpoint} use only derivatives at zero and the subtracted term counts exactly trapped poles. These claims concern smooth compact pulses held fixed in the compactness limit. The constants can depend on their derivatives.
+
+\parh{What remains}A fixed-order Taylor approximation of $C_*$ at zero may be arbitrarily inaccurate in relative terms at a very small nonzero $C_*$. The real-axis construction assumes the needed response data can be evaluated with adequate precision. For a given nonzero value one can refine a validated enclosure until it excludes zero and meets a relative tolerance. Exact zero detection is a separate question. The procedure has no proven uniform cost bound. In particular, \eqref{rel} is a criterion whose validity for this sphere is still open.
+
+The all-frequency polynomial floor of Sec.~IX would follow from the real positive zero-separation case of the Ehrenpreis--Montgomery conjecture for $x^{12}F(x)G(x)$, in conjunction with the earlier exclusion of a common free zero. See \href{https://www.math.u-bordeaux.fr/~ayger/ehrenpreis_yger_v3.pdf}{A.~Yger, \emph{A conjecture by Leon Ehrenpreis about zeroes of exponential polynomials}, Conjecture 1.4}. The finite range in Theorem~6 gives no extrapolation to that assertion.
+
+\parh{Prior work}The normalization and work identity are those of \href{https://github.com/significant-podcast/math-research/blob/main/gravitational-radiation/Dynamic-tides.pdf}{\emph{Dynamic tides and the quadrupole response}}, Secs.~XII--XVII. The uniform linear energy estimate, simple-pole continuation and regular radiation bounds are used in the form recorded in \emph{No exceptional modes in the elastic quadrupole}, Secs.~VI--XV. Its nonvanishing argument uses the complex Schanuel statement. \emph{Quantitative bounds for elastic quadrupole radiation}, Secs.~I--V, gives the affine sum rule, normalization and command-coupling bound. The earlier paper \emph{Separation of two spectra in elastic quadrupole radiation}, Secs.~I--II, gives the center estimates. The new lifetime computation adapts the interval implementation in \emph{The signed phase of weakly radiating elastic modes} with a different exclusion test.
+
+\parh{Reproduction}Run \texttt{python lifetimes.py} in the \href{https://github.com/significant-podcast/math-research/tree/main/verification/gravitational-radiation/weak-modes}{verification directory}. The second calculation, \texttt{python precision.py}, increases the interval precision from 38 to 48 decimal places. Both codes keep the phase sweep in integer arithmetic. They check the finite theorem. The proofs of the analytic results are separate.
+\end{document}

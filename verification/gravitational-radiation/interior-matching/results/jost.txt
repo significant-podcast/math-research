@@ -1,0 +1,27 @@
+w = 0.10   x_max = 0.002   outer = 90   step = 0.25   order = 154   digits = 76
+F = 1.101749102184202376619296
+filter  7, shift 0, B = 0.0888340224014995372036438466, abs error = 5.487e-5
+filter  7, shift 1, B = 0.0888709034766835376022464239, abs error = 1.799e-5
+filter  9, shift 0, B = 0.0888884638812857015336485873, abs error = 4.250e-7
+filter  9, shift 1, B = 0.0888887725335686407713654741, abs error = 1.164e-7
+filter 12, shift 0, B = 0.0888888888872997785097377698, abs error = 1.589e-12
+filter 12, shift 1, B = 0.0888888888886823794658492448, abs error = 2.065e-13
+passed absolute tolerance 1e-11
+w = 0.10   x_max = 0.00002   outer = 100   step = 0.22   order = 190   digits = 95
+F = 1.101749102184202376619296
+filter  7, shift 0, B = 0.0888895538400312871726194586, abs error = 6.650e-7
+filter  7, shift 1, B = 0.0888893112989877778232562976, abs error = 4.224e-7
+filter  9, shift 0, B = 0.0888888888289286952574597213, abs error = 5.996e-11
+filter  9, shift 1, B = 0.0888888888737175019627551303, abs error = 1.517e-11
+filter 12, shift 0, B = 0.0888888888888888871617256679, abs error = 1.727e-18
+filter 12, shift 1, B = 0.0888888888888888886771607930, abs error = 2.117e-19
+passed absolute tolerance 1e-17
+w = 0.20   x_max = 2E-7   outer = 100   step = 0.22   order = 190   digits = 95
+F = 1.302597187306267653855373
+filter  7, shift 0, B = 0.0888889729526668765867519998, abs error = 8.406e-8
+filter  7, shift 1, B = 0.0888889327182322601231500922, abs error = 4.383e-8
+filter  9, shift 0, B = 0.0888888888889174670608355581, abs error = 2.858e-14
+filter  9, shift 1, B = 0.0888888888888969380222447789, abs error = 8.049e-15
+filter 12, shift 0, B = 0.0888888888888888888889115685, abs error = 2.268e-23
+filter 12, shift 1, B = 0.0888888888888888888888920331, abs error = 3.144e-24
+passed absolute tolerance 1e-22

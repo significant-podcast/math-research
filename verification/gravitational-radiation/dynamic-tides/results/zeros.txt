@@ -1,0 +1,5 @@
+One simple root in x on 9/4 to 27/8
+One simple root in x on 9/2 to 9
+Response zero in omega R = 1.717263497645896127 +/- 1e-17
+Response zero in omega R = 2.996987928488476679 +/- 1e-17
+Both zeros simple. The pole enclosures in ttmatter are disjoint.

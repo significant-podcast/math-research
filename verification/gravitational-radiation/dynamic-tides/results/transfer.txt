@@ -1,0 +1,4 @@
+[C^2 L] = 8*F*p**6/5 + 214*p**2/105
+[C^3 L] = -16*F**2*p**11/25 - 856*F*p**7/525 + 8*G*p**6/5
+linewidth = 16*b**2*s**2/25 ; two-peak area = 4*a**2*s**2
+Two independent series agree through p^10.
