@@ -1,0 +1,8 @@
+Flat boundary matrix: Matrix([[-6, 1, 3, 3/25], [0, 1, -1, -1/25], [0, 5, 0, 1], [0, 0, 0, 14]])
+Coefficients of the physical amplitude: [1, 0, 214*eta/105 + 107077/9800, -4, 22898*eta**2/11025 + 163641287*eta/4630500 + 4*v_regular + 221127278051/15558480000]
+Log of the amplitude relative to the fixed scalar: [0, 0, 214*eta/105 + 107077/9800, -4, 15131534*eta/1157625 + 4*v_regular - 353788460099/7779240000]
+Log shift with finite-part scale: [0, 0, 214*eta/105, 0, 15131534*eta/1157625]
+Difference from the scalar at order four: 16*eta
+Regular vector resonance: 4*t + v_regular
+Sensitivity of the amplitude logarithm to v_regular: 4
+Flat matching, scalar scale shift, 4 x 4 excess, and full harmonic shift verified.

@@ -21,9 +21,11 @@
 \raggedbottom
 \newcommand{\sect}[1]{\clearpage\section[#1]{\color{ink}#1}}
 \newcommand{\parh}[1]{\par\medskip\noindent\textbf{\color{teal}#1.}\enspace}
-\newcommand{\citep}[1]{\textcolor{teal}{[#1]}}
+\makeatletter
+\newcommand{\citep}[1]{{\color{teal}[\def\sep{}\@for\rr:=#1\do{\sep\hyperlink{ref.\rr}{\rr}\def\sep{,\,}}]}}
+\makeatother
 \newcommand{\dd}{\,\mathrm d}
-\newcommand{\refitem}[3]{\par\smallskip\noindent\hangindent=2.4em\makebox[2.4em][l]{\citep{#1}}\href{#2}{#3}\par}
+\newcommand{\refitem}[2]{\par\smallskip\noindent\hangindent=2.4em\makebox[2.4em][l]{\hypertarget{ref.#1}{\color{teal}[#1]}}#2\par}
 \newcommand{\RR}{\mathbb R}
 \newcommand{\QQ}{\mathbb Q}
 \newcommand{\Alg}{\overline{\mathbb Q}}
@@ -56,10 +58,14 @@ from Quadrupolar Radiation to All Monopole Orders}\\[10pt]
 \end{center}
 \footnotetext{I wrote this paper in collaboration with ChatGPT (OpenAI). The collaboration included developing and checking mathematical arguments, reviewing the literature, running computational checks, and drafting the manuscript. I take sole responsibility for the paper. This disclosure follows Tomlinson, Torrance and Black, \href{https://arxiv.org/abs/2305.03722}{arXiv:2305.03722}, p.~2, n.~1.}
 \begin{abstract}
-A single retarded linear quadrupole calculation determines the electric null memory at every order $M^nQQ$. We evaluate the angular inverse explicitly. For the elastic sphere the time integral can also be obtained from the work done during the command, with a subtraction for energy trapped indefinitely. This gives a way to compute the endpoint without resolving the smallest linewidth. For a fixed axisymmetric pattern the entire angular strain follows from one number, the total radiated energy. We specify the additional endpoint condition under which this gives the total electric displacement memory.
+Two quadrupole pulses can have no interference in their total radiated energy and still leave an interference term in the permanent displacement. We compute that term at every monopole order $M^nQQ$ from one retarded linear response. For separated pulses we give the kernel through $M^4$ and isolate its dependence on the definition of the quadrupole. For an elastic sphere we replace the infinite radiation integral by the work done during the drive, less the contribution of exactly trapped modes. This retains the full contribution of arbitrarily narrow radiating lines. The result gives electric null memory. We state the extra condition for total electric displacement memory.
 \end{abstract}
 
-\parh{Main result}Let $\sg(u)$ be the symmetric trace-free tensor giving the first variation of the news, $N^{(1)}=2\pr\sg$. With $G=c=1$ and retarded time in units of length, the answer in direction $\n$ is
+\parh{From the burst to its tails}In 1991 Christodoulou \citep{1} identified a permanent displacement produced by the radiation itself. Wiseman and Will \citep{2} evaluated it in the quadrupole approximation by integrating products of waveforms differentiated in retarded time. Blanchet and Damour \citep{3} distinguished this accumulation from the scattering of the waves by the mass. The two effects meet when one uses the full flux, as advocated by Favata \citep{4}.
+
+In their 2023 preprint, Edison and Levi \citep{5} used scattering amplitudes to compute the scale dependence of the squared quadrupole through fourth order in mass. Edison \citep{6} checked that running one order further. We ask how that scale dependence enters a permanent displacement, first for a prescribed harmonic moment and then for a drive applied to matter.
+
+\parh{The endpoint}Let $\sg(u)$ be the symmetric trace-free tensor giving the first variation of the news $N^{(1)}=2\pr\sg$. In geometric units the angular law \citep{2,3,9} is
 \begin{equation}
 \boxed{\displaystyle
  \Delta C^{\rm null}_{QQ}(\n)=
@@ -67,18 +73,33 @@ A single retarded linear quadrupole calculation determines the electric null mem
  \tfrac35(\n^T\sg\n)\sg-\tfrac8{15}(\sg\n)\otimes(\sg\n)
  \right]\dd u .}\label{master}
 \end{equation}
-The observed strain is $\Delta C/\ar$. For a fixed axisymmetric source, with plus along the meridian, restoring physical units gives
+For a fixed axisymmetric pattern, set plus along the meridian. Restoring units, the strain $\Delta C/\ar$ at polar angle $\theta$ is
 \begin{equation}
  \boxed{\displaystyle
  \Delta h_+^{\rm null}=-\frac{G E_{\rm GW}^{QQ}}{4c^4\ar}
  \sin^2\theta\,(3-\cos^2\theta),\qquad
  \Delta h_\times^{\rm null}=0 .}\label{ax}
 \end{equation}
-For this angular pattern, a mode that radiates a fixed energy contributes the same permanent signal however long it takes to radiate. A finite observation can miss nearly all of it.
-
-\parh{Scope}The canonical hierarchy is coefficientwise. The quadrupole refers to the source. Its quadratic flux produces electric memory in degrees two and four. The matched sphere has a separate finite-compactness formula. Both describe the term quadratic in excitation. Section~XIII gives the test for an additional ordinary memory.
 \linespread{1.22}\selectfont
 \setlength{\parskip}{2pt}
+\clearpage
+\pdfbookmark[1]{What the endpoint measures}{overview}
+\section*{\color{ink}What the endpoint measures}
+Consider two pulses with orthogonal tensor patterns on a stationary spherical background. Vary their relative delay. The energy integrated over the sky is independent of the delay. A pair of freely falling masses in a particular direction can nevertheless register a change in their final separation. The angular average removes an interference term that the displacement retains. Section~\ref{sec:pulses} gives the patterns and a degree-four projection that isolates this term.
+
+\parh{Which frequency tends to zero?}Write $\Omega$ for the frequency of the memory and $\omega$ for a frequency of the waves producing it. Suppressing tensor indices, the Fourier transform of the flux contains
+\[
+ \int \widehat N(\omega)\widehat N(\Omega-\omega)\frac{\dd\omega}{2\pi}
+ \ \longrightarrow\ \int|\widehat N(\omega)|^2\frac{\dd\omega}{2\pi}
+ \qquad(\Omega\to0).
+\]
+For real square-integrable news this follows from continuity of translations in $L^2$. All internal frequencies remain. The leading infrared terms from $n$ successive scatterings of the emitted memory studied by Akhtar and Sturani \citep{14} scale as $\Omega^{n-1}\log^n|\Omega|$ up to constants and a choice of scale. For $n\ge1$ multiplication by $\Omega$ sends these terms to zero at fixed regular source. Scattering \emph{before} the flux is formed can change the residue of the memory pole.
+
+\parh{Which quadrupole is fixed?}The universal tails of the linear waveform admit resummed descriptions \citep{7,8}. Using them for an assigned input also requires a normalization. Sections~\ref{sec:scalar}--\ref{sec:cal} compare two such choices, reconstruct the harmonic result directly from the Schwarzschild master equation, and give a combination of the third and fourth kernels that removes analytic calibration. Our mass expansion at fixed canonical moment is coefficientwise. The question is which part of a measured coefficient comes from propagation and which part comes from the definition of the drive.
+
+\parh{How long must one wait?}A mode can carry finite energy while its radiation rate tends to zero. Equation~\eqref{ax} already shows why discarding such a mode can change the answer. For the matched sphere, Eq.~\eqref{workend} computes the infinite-time correlation from work over a finite interval and a spectral subtraction. Only a mode of exactly zero width qualifies for subtraction. The hypotheses enter in Secs.~\ref{sec:body}--\ref{sec:trapped}.
+
+\parh{What the detector records}The source quadrupole generates memory in degrees two and four. The flux fixes the null part. Section~\ref{sec:total} specifies when a change of the Bondi mass aspect supplies an additional displacement.
 
 \sect{What survives the quadratic variation}
 Use a single Bondi frame. Write $\gamma_{ab}$ for the unit sphere metric, $D$ for its derivative, $C_{ab}$ for the shear and $N_{ab}$ for the news. To allow dimensionless time in the stellar calculation set $U=\ell_0 u$ with $U$ a length and $N=\partial_U C$. Take $\ell_0=1$ in geometric coordinates and $\ell_0=R$ for time measured in light crossing units. Define
@@ -86,7 +107,7 @@ Use a single Bondi frame. Write $\gamma_{ab}$ for the unit sphere metric, $D$ fo
  \E_{ab}=D_aD_b-\tfrac12\gamma_{ab}D^2,\qquad
  \M=8\E[D^2(D^2+2)]^{-1}\Pi_{\ell\ge2}.
 \]
-Here $\Pi_{\ell\ge2}$ removes the monopole and dipole. Write $C^E=\E\Phi$ for the electric shear. The Bondi constraint in vacuum at future null infinity is \citep{1,2}
+Here $\Pi_{\ell\ge2}$ removes the monopole and dipole. Write $C^E=\E\Phi$ for the electric shear. The Bondi constraint in vacuum at future null infinity is \citep{9,10}
 \[
  \partial_U m=\tfrac14D^aD^bN_{ab}-\tfrac18 N:N.
 \]
@@ -101,7 +122,7 @@ Our model has no material flux through null infinity. A prescribed incoming wave
 \[
  [\lambda^2]\F=\frac{\ell_0}8\int N^{(1)}:N^{(1)}\dd u .
 \]
-No term contains the second-order news. This identity holds at every mass order and for each finite cut. The flux has a well-defined infinite-cut limit whenever the first variation is square integrable. The existence of this limit alone says less about $\Delta m$.
+The second-order news drops out. Cunningham et al. \citep{13} likewise obtain leading mass-ratio memory from first-order amplitudes. This identity holds at every mass order and for each finite cut. The flux has a well-defined infinite-cut limit whenever the first variation is square integrable. The existence of this limit alone says less about $\Delta m$.
 
 \parh{Separation of angle and time}On a spherical background each mass-quadrupole component has the same scalar transfer $\T$. Let $A_a$ be constant real symmetric trace-free matrices spanning the inputs. Put
 \[
@@ -138,7 +159,7 @@ since the anticommutator of two trace-free symmetric $2\times2$ blocks is scalar
 \begin{equation}
  \boxed{\Delta C^{\rm null}_{QQ}(\n)=\ell_0\sum_{a,b}\I_{ab}\B_{\n}(A_a,A_b).}\label{gram}
 \end{equation}
-This proves \eqref{master}. The constant harmonic instead measures energy. Integration of the mass loss gives
+This gives \eqref{master}, equivalently Eq.~(2.31c) of \citep{9}. The constant harmonic instead measures energy. Integration of the mass loss gives
 \begin{equation}
  \frac{G E_{\rm GW}^{QQ}}{c^4}=\frac{\ell_0}{5}
  \sum_{a,b}(A_a:A_b)\I_{ab}=\frac{\ell_0}{5}\int\sg:\sg\dd u .\label{en}
@@ -177,7 +198,7 @@ Equality is attained with $d=\sqrt3\,a/2$ and $e=v=w=0$ throughout. The same bou
 This controls any interference involving a collection of omitted lines by their energy and the energy of the retained signal.
 
 \sect{One retarded generator for every mass order}
-Use a fixed canonical quadrupole $Q=\sum_a A_a f_a$, a monopole $M$ in length units and no further independent moments. In harmonic coordinates write the relaxed vacuum equation for $h^{\mu\nu}=\sqrt{-g}g^{\mu\nu}-\eta^{\mu\nu}$ with nonlinear source $\Lambda(h)$. Use the canonical multipolar post-Minkowskian prescription \citep{3}. Its retarded operator $\mathcal R$ takes the finite part at $B=0$ of
+Use a fixed canonical quadrupole $Q=\sum_a A_a f_a$, a monopole $M$ in length units and no further independent moments. In harmonic coordinates write the relaxed vacuum equation for $h^{\mu\nu}=\sqrt{-g}g^{\mu\nu}-\eta^{\mu\nu}$ with nonlinear source $\Lambda(h)$. Use the canonical multipolar post-Minkowskian prescription \citep{15}. Its retarded operator $\mathcal R$ takes the finite part at $B=0$ of
 \[
  \Box_{\rm ret}^{-1}[(r/r_0)^B S]
 \]
@@ -194,17 +215,17 @@ For $J_k=[M^k]D\Lambda[h_M]$, the successive fields satisfy
 \]
 Apply the radiative-time transformation before taking the far-field limit. The extraction map carries mass dependence of its own. Since $J_0=0$, each order requires finitely many operations. This prescription uses the exterior normalization of the canonical seed throughout.
 
-\parh{The coefficient of any order}Let $\sg_j=[M^j]\sg_M$, with $\sg_0=Q^{(3)}$. Equations \eqref{gram} and \eqref{ret} give
+\parh{The coefficient at any order}Let $\sg_j=[M^j]\sg_M$, with $\sg_0=Q^{(3)}$. Equations \eqref{gram} and \eqref{ret} give
 \begin{equation}
  \boxed{\displaystyle
  [M^n]\Delta C^{\rm null}_{QQ}(\n)=
  \sum_{j=0}^{n}\int_{\RR}\B_{\n}(\sg_j,\sg_{n-j})\dd u .}\label{all}
 \end{equation}
-For example the $M^2QQ$ term contains twice the flat wave paired with the second tail, plus the square of the first tail. Omitting either loses part of the answer. At general $n$ both the exterior propagation and its interference are included. This bypasses the second variation of the bulk metric only for this integrated flux observable.
+At order $M$ this implements the radiative-quadrupole substitution of Trestini and Blanchet \citep{11}, Eqs.~(6.9)--(6.10), and Blanchet et al. \citep{12}, Eq.~(2.10). At $M^2$ the first tail squared, as in \citep{14}, Eq.~(2.42), combines with twice the pairing of the flat wave and the second tail. The squared logarithms cancel in the flux.
 
-The expansion is formal in $M$ at fixed $Q$. A local continuation at each frequency does not justify summing the series inside a whole-axis integral. We use no such interchange.
+The expansion is formal in $M$ at fixed $Q$. A local continuation at each frequency does not justify summing the series inside a whole-axis integral. Parra-Martinez and Zhou \citep{19} analyze branch points and cancellations for a test-mass waveform. The continuation of a fixed harmonic input is a separate question \citep{27}.
 
-\sect{Scalar recursion and separated pulses}
+\sect{Scalar recursion and separated pulses}\label{sec:scalar}
 Use $\widehat f(p)=\int\ee^{-pu}f(u)\dd u$ and $p=0^++i\omega$. Write $\widehat{\T_M f}=p^3H(M,p)\widehat f$ with $H(0,p)=1$. For fixed smooth compact pulses, Plancherel gives
 \begin{align}
  [M^n]\I_{ab}
@@ -214,7 +235,7 @@ Use $\widehat f(p)=\int\ee^{-pu}f(u)\dd u$ and $p=0^++i\omega$. Write $\widehat{
  L_k&=2\Re[M^k]\log H,\qquad
  P_0=1,\qquad P_n=\frac1n\sum_{k=1}^n k L_k P_{n-k} .\label{rec}
 \end{align}
-Here $P_n=[M^n]|H|^2$ follows by differentiating the exponential. A common time shift drops out. With $q=Mp$, $B_0=\gamma_E+\log(2b_0p)$, $L=\gamma_E+\log(2r_0p)$, $a=214/105$ and $c_*=\pi^2/3+116761/29400$, the known tails \citep{4} give
+Here $P_n=[M^n]|H|^2$ follows by differentiating the exponential. A common time shift drops out. With $q=Mp$, $B_0=\gamma_E+\log(2b_0p)$, $L=\gamma_E+\log(2r_0p)$, $a=214/105$ and $c_*=\pi^2/3+116761/29400$, the tails of Marchand, Blanchet and Faye \citep{16}, Eq.~(4.8), give
 \begin{align*}
  \log H&=q(11/6-2B_0)+q^2(aL+c_*)+O(q^3),\\
  P_1&=2\pi|\omega|,\qquad P_2=\omega^2(2\pi^2-2a\Re L-2c_*).
@@ -234,15 +255,163 @@ This follows termwise by differentiating the inverse transform of complex powers
 \end{equation}
 The finite-part scale $r_0$ is held fixed with the canonical moment. The underlying news is causal. Correlating two complete waveforms naturally produces a two-sided kernel.
 
-\parh{One more coefficient}Taking the additional canonical input $[q^4]\log H=bL+c_4$, $b=15131534/1157625$, from the earlier retarded-generator note, the real constant $c_4$ has no discontinuity at this order. The fourth jump divided by $\pi$ is $b+2a(aL+c_*-\pi^2)$ with $p=y$ in $L$. Hence
-\[
- [M^4]K_M(d)=\frac1{d^{11}}\left(
- \frac{2382337184}{49}-2465280\pi^2+
- \frac{52756992}{7}\log\frac{2r_0}{d}\right).
-\]
-This last check uses the specific earlier harmonic normalization.
+\parh{The fourth logarithm}Write $[q^4]\log H=bL+c_4$. The constant has no cut at this order. The harmonic prescription \citep{22} and the exterior running \citep{5,6,7,8} give, respectively,
+\begin{equation}
+ b_{\rm H}=\frac{15131534}{1157625}
+ =16+b_{\rm ext},\qquad b_{\rm ext}=-\frac{3390466}{1157625}.
+ \label{split}
+\end{equation}
+The same difference occurs in the matched sphere \citep{23}, Sec.~XV. We derive it next without using either computed transfer as input.
 
-\sect{The original two-pulse observable}
+\sect{Origin of the extra 16 in harmonic normalization}\label{sec:derive}
+\begingroup
+\linespread{1.13}\selectfont
+\parh{The exterior solution}Measure lengths in units of $1/p$ for real $p>0$. Write $x=pR_{\rm areal}$, $\rho=pr=x-q$ in harmonic radius, $w=q/x$, $F=1-2w$, $D_x=x\partial_x$ at fixed $q$. For the even quadrupole use the Zerilli--Moncrief function $Z$ of \citep{20}, Eqs.~(4.23)--(4.26). Setting $Y=x^2 Z/3$ gives
+\begin{align*}
+ D_x(D_x-5)Y
+ &= -\frac{2w}{F}(D_x-2)Y+
+ \left(U-6+\frac{x^2}{F^2}\right)Y,\\
+ U&=\frac{24+24w+36w^2+18w^3}{F(2+3w)^2}.
+\end{align*}
+Expand first in mass, then in radius. On $x^j w^k y_{jk}(\log x)$ the two left factors act as $\partial_t+j-k$ and $\partial_t+j-k-5$ with $t=\log x$. Each right-hand term uses a lower $k$ or a lower $j$. Set $y_{00}=1$ and set the higher diagonal constants to zero at $t=0$. Polynomial inversion gives
+\[
+ y_{22}=-\frac{214}{105}t,\qquad
+ y_{44}=\frac{22898}{11025}t^2+\frac{3390466}{1157625}t .
+\]
+The regular branch begins at $j=5$. It cannot enter these coefficients. Since $x^j w^k=q^kx^{j-k}$, the diagonal is the coefficient of $x^0$. In its logarithm $y_{44}-y_{22}^2/2$ is linear. The multiplier restoring a \emph{unit} diagonal is the reciprocal. Its scale logarithm is therefore $(aq^2+b_{\rm ext}q^4)t$ through fourth order.
+
+\parh{Comparison with the running}With $\xi=M\omega$, the result for $\kappa=I_{ij}(\omega)I_{ij}(-\omega)$ in Edison and Levi \citep{5}, Eq.~(6.33), and Edison \citep{6}, Eq.~(5.8), reads through fourth order
+\[
+ \frac{\dd\log\kappa}{\dd\log\mu}
+ =-4\xi^2\left(\frac{107}{105}+\frac{1695233}{105^3}\xi^2\right).
+\]
+Half of this expression, written with $q=i\xi$, is $aq^2+b_{\rm ext}q^4$. This compares the real logarithmic coefficients per amplitude. The running of a square does not determine the phase of the wave or the normalization of a prescribed harmonic moment. In the scaled exterior problem the outgoing amplitude for a fixed scalar seed depends on $q$ alone, apart from the common radiative factor $(b_0p)^{-2q}$ \citep{22}. Its logarithm contributes a scale term only at order $q$. Hence at fourth order the scale slope can be read from the multiplier fixing the input.
+
+\parh{Recovering the metric}For $\Lambda_2=2+3w$ the vacuum Regge--Wheeler gauge reconstruction \citep{21}, App.~B, with time derivative scaled to one, gives
+\begin{align*}
+ K&=\frac{6+6w+6w^2}{\Lambda_2 x}Z+\frac{F}{x}D_xZ,\quad
+ H_0=H_2=D_x K+\frac{\Lambda_2}{F}(3Z/x-K),\\
+ H_1&=D_x Z+\frac{2-6w-3w^2}{F\Lambda_2}Z .
+\end{align*}
+
+\clearpage
+\subsection*{\color{ink}Restoring harmonic coordinates}
+Set $m=q/\rho$, $D=\rho\partial_\rho$, $G_0=-(1+m)^3/(1-m)$ and $S=\n^TA\n$ for a trace-free pattern $A$. In Cartesian coordinates the perturbation of the inverse metric density before the gauge correction has entries $a_0 S$, $c_0 n_i S$, $g_0 n_i n_j S$. Undoing the change of radial coordinate and taking the density variation gives
+\[
+ a_0=G_0(K+H_2),\quad c_0=(1+m)^2 H_1,\quad
+ g_0=(1-m^2)(K-H_2),\qquad x=\rho+q .
+\]
+Add the Lie derivative of the background density along the vector with components $uS$ and $v(A\n)_i+h[n_i S-2(A\n)_i/5]$. The divergence of this Lie derivative is the negative scalar wave operator in density form on each coordinate. Thus with
+\[
+ \mathcal L_l=(1-m^2)D^2+(1+m^2)D-l(l+1)+\rho^2 G_0
+\]
+the three equations are
+\begin{align*}
+ \mathcal L_2 u&=\rho^2a_0+\rho(D+2)c_0,\\
+ \mathcal L_3 h&=\rho^2c_0+\rho(D+2)g_0=:s_h,\qquad
+ \mathcal L_1 v=\tfrac25s_h=:s_v .
+\end{align*}
+Let $V_r=v+3h/5$ and $J=(D-1)v+3(D+4)h/5$. The four amplitudes selected by the harmonic prescription \citep{22}, Secs.~III--IV, are
+\begin{align*}
+ A_0&=a_0-mG_0' V_r/\rho+G_0(J/\rho-u),\\
+ B_2&=\tfrac13\left[g_0+(3-m^2)u+
+  \big((1-m^2)J+2m^2(D+1)V_r\big)/\rho\right],\\
+ C_3&=c_0+\big(2u-(1-m^2)Du\big)/\rho-G_0 h,\\
+ E_4&=g_0-m^2u+
+ \big[m^2(4V_r-2h-J)-2(1-m^2)Dh+6h\big]/\rho .
+\end{align*}
+Here $G_0'=\dd G_0/\dd m$. The slots are $00$, spatial trace divided by three, orbital degree three in $0i$ and degree four in the trace-free spatial field. Their orbital degrees are $2,2,3,4$.
+
+\parh{Finite parts}Now put $t=\log\rho$ and $\eta=\log(pr_0)$. If $f=\sum_j\rho^j f_j(t)$ at a given mass order, the row of degree $l$ is
+\[
+ W_l f=\left.\sum_{k\ge0}\alpha_k
+ \frac{(2j+1) f_{-1-j}-\partial_t f_{-1-j}}{2l+1}\right|_{t=\eta},
+ \quad j=l+2k,\quad
+ \alpha_{k+1}=\frac{\alpha_k}{2(k+1)(2l+2k+3)},\quad\alpha_0=1.
+\]
+This is the Wronskian with the flat regular wave. Differentiate before taking the finite part. The required vector of row values is $e=(-6,0,0,0)^T$.
+
+\clearpage
+\subsection*{\color{ink}The regular coordinate term and the four rows}
+Use one physical column and three homogeneous coordinate columns. The latter have singular coefficients one in $u,v,h$, respectively. In the physical column set the free singular coordinate coefficients to zero. At zero mass the outgoing flat quadrupole fixes $v_0=(6+\rho)\ee^{-\rho}/5$. At positive mass leave its first regular constant $V$ free, independent of the subtraction point $\eta$.
+
+\parh{The first factor of four}Write $v=\sum q^n v_n$. Substitution of the reconstructed metric gives the coefficients of $[q]s_v$ at powers $-3,-1,1$ of $\rho$ as $6/5,-23/5,101/20$. Solving the first two powers gives $3/10,43/20$ in $v_1$. At power one the indicial polynomial $(D-1)(D+2)$ vanishes. The forcing is
+\[
+ \frac{101}{20}+\frac{43}{20}+4\frac65=12,\qquad
+ [\rho^1]v_1=V+4t ,
+\]
+since $(D-1)(D+2)(\rho t)=3\rho$. The constant $V$ depends on outgoing matching. Its value drops out of the scale derivative.
+
+\parh{The second factor of four}A change $\delta v=q\rho\,\delta V$ has $\delta J=0$. To the required order the only surviving row change comes from $-mG_0' V_r/\rho$ in $A_0$. Indeed $-mG_0'=4m+14m^2+24m^3+\cdots$, so its $\rho^{-3}$ coefficient changes by $24q^4\delta V$. The flat physical entry is $-6$. Restoring that entry therefore multiplies the wave by $1+4q^4\delta V$. The shift $t\mapsto t+\eta$ in this regular term contributes $4\cdot4=16$ to the fourth logarithm.
+
+\parh{Full elimination}Let $W_n$ be the four-by-four row matrix at order $q^n$ and $\mathbf c_n$ the column weights. Direct substitution gives
+\[
+ W_0=\begin{pmatrix}-6&1&3&3/25\\0&1&-1&-1/25\\0&5&0&1\\0&0&0&14\end{pmatrix},
+ \quad \mathbf c_0=W_0^{-1}e,\quad \mathbf c_n=-W_0^{-1}\sum_{k=1}^n W_k \mathbf c_{n-k}.
+\]
+For the physical weight $P=\sum q^n(\mathbf c_n)_1$ this gives through fourth order
+\begin{align}
+ \log P={}&q^2\left(\frac{107077}{9800}+a\eta\right)-4q^3\nonumber\\
+ &+q^4\left(4V-\frac{353788460099}{7779240000}
+               +\frac{15131534}{1157625}\eta\right)+O(q^5).
+ \label{indep}
+\end{align}
+The scalar seed and the radiative clock are fixed as $\eta$ varies. Pure gauge columns carry no news. In particular the exact result can be regrouped as
+\[
+ [q^4]\log P=b_{\rm ext}\eta+4(V+4\eta)-\frac{353788460099}{7779240000}.
+\]
+Thus the regular coordinate term accounts for the entire excess over the exterior slope. The calculation uses the same definition of the harmonic input as \citep{22}, but no radial coefficients from that calculation.
+
+\clearpage
+\subsection*{\color{ink}What changes when the input changes}
+\parh{Why the finite calculation suffices}Assign the monomial $q^n\rho^j$ the grade $n+j$. Both $m$ and $D$ preserve it, and the shift $x=\rho+q$ preserves it term by term. The $\rho^2G_0$ term raises it by two. Through $n=4$ the four rows can see grades at most $1,1,0,-1$, respectively. The regular $Z$ branch starts at $x^3$ and its metric at grade two. The regular $u$ and $h$ branches likewise enter above the respective cutoffs. A regular $v$ at mass order $n$ can first enter the $00$ row at $n+3$. Its leading radial power is one, $(D-1)\rho=0$, and the cubic power of $m$ is needed to reach the row. Thus only orders zero and one of this regular datum matter. The homogeneous gauge weights start at $q^2$, since $\mathbf c_0=(1,0,0,0)^T$ and $\mathbf c_1=0$. Their regular data are immaterial. These observations justify using local representatives of the outgoing columns to this order.
+
+\parh{Reproducing the elimination}At each power $\rho^j$ move the nonflat terms of $\mathcal L_l$ and the term $-\rho^2$ to the right. Invert $(\partial_t+j-l)(\partial_t+j+l+1)$ on polynomials. For a nonzero shift $\alpha$, $(\partial_t+\alpha)^{-1} f=\sum_{k\ge0}(-1)^k f^{(k)}/\alpha^{k+1}$ terminates. For zero shift integrate and impose the stated constant. Expand each term of the metric at $x=\rho+q$ by Taylor's formula before forming the three sources. The four rows then determine the weight at each order.
+
+\parh{The matched input}For fixed sufficiently small $M/R>0$, let $H_\star$ denote the response to strain of the sphere in Sec.~\ref{sec:body}, divided by its static gain and $p^3$. Use dimensional $p$ here. Its low-frequency expansion \citep{23}, Eq.~(1) and Sec.~XV, has fourth logarithm $b_{\rm ext}$. For the same retarded clock and fixed scales, modulo terms analytic in $p$,
+\begin{equation}
+ \boxed{\log(H_\star/H_{\rm H})=-16q^4\log(pR)+O(q^5|\log(pR)|).}
+ \label{conversion}
+\end{equation}
+Here $H_{\rm H}=H$ of Sec.~\ref{sec:scalar}. The sign reverses for the inverse ratio. A nonvanishing analytic calibration has an analytic logarithm near zero and cannot remove this term. For a given wave the source moment changes inversely to its transfer. The measured news and its memory are unchanged.
+
+\parh{Which comparison this makes}The strict three-dimensional source-to-canonical relation of Blanchet, Faye and Larrouturou \citep{17}, Eq.~(1.1), contains hereditary terms involving a gauge monopole $W$, the mass and the source quadrupole. In the dimensionally regularized relation the direct and indirect cubic terms cancel at 4PN \citep{12}, Eqs.~(2.35)--(2.39). Trestini, Larrouturou and Blanchet \citep{18}, Eqs.~(5.4)--(5.5), compare the canonical moments in harmonic and radiative gauges. The pure mass terms through $M^2Q$ there are local in time. Equation~\eqref{conversion} instead compares a specified harmonic input with a material drive. Its $M^4Q$ logarithm is linear in the quadrupole and requires no independently prescribed gauge moment. We have not identified the sphere's command with a post-Newtonian source moment.
+\endgroup
+
+\sect{Isolating the fourth logarithm with two kernels}\label{sec:cal}
+\begingroup
+\linespread{1.12}\selectfont
+Put $K_n=[M^n]K_M$, $\ell_d=\log(2r_0/d)$ and $h_j=\sum_{k=1}^j1/k$. Allow the analytic coefficient $c_*$ of $q^2$ to take a general real value $c$, keeping the unit static normalization. On the upper bank of the cut with $q=My$, the logarithm of the product in Sec.~\ref{sec:scalar} is, through degree four,
+\[
+ 2i\pi q+[2(aL+c)+i\pi a]q^2+[2(bL+c_4)+i\pi b]q^4 .
+\]
+Analytic odd powers cancel. Exponentiate and use the mean of $L=\gamma_E+\log(2r_0 y)$ under $y^j\ee^{-dy}\dd y$, which is $h_j+\ell_d$. This gives
+\begin{align*}
+ A_d=\frac{d^{10}K_3}{9!}&=a(h_9+\ell_d)+c-\pi^2/3,\\
+ B_d=\frac{4d^{11}K_4}{10!}&=b+2a\big[a(h_{10}+\ell_d)+c-\pi^2\big].
+\end{align*}
+Since $h_{10}-h_9=1/10$, the combination
+\begin{equation}
+ \boxed{\mathcal I_{\rm lag}=B_d-2aA_d=b+\frac{a^2}{5}-\frac{4\pi^2a}{3}}
+ \label{invariant}
+\end{equation}
+is independent of $c$, $d$ and $r_0$. In particular the two values differ by exactly $16$. This distinguishes the conventions at fixed input. It cannot distinguish two descriptions of the same experiment when the drive is converted consistently.
+
+\parh{Comparing at common calibration}At $c=c_*$ both kernels have the form
+\[
+ d^{11}K_4=C-2465280\pi^2+\frac{52756992}{7}\ell_d,\qquad
+ \begin{array}{c|c}
+ b & C\\ \hline
+ b_{\rm ext}&1671092384/49\\
+ b_{\rm H}&2382337184/49
+ \end{array}
+\]
+Changing $c$ adds $5a\,\delta K_3/d$ to $K_4$. The exterior row therefore gives a calibrated comparison. An actual sphere has its own analytic dispersion.
+
+\parh{The fixed-body reading}Divide the power by the squared static gain. At fixed $M,R$, apply a smooth even frequency cutoff supported in the low-frequency expansion of \citep{23} and equal to one near zero. The displayed $M^3/d^{10}$ and $M^4/d^{11}$ terms then belong to the large-$d$ expansion, with analytic dispersion absorbed into $c$. Indeed the same inverse transform applies to each power and logarithm. The cutoff changes each such tail by a rapidly decreasing term, by repeated integration by parts away from zero. The omitted multiplier is $O(|\omega|^{11}(1+|\log|\omega||^2))$. The power-log expansion in \citep{23}, Sec.~XII, permits differentiation with one power lost per derivative. Split at $|\omega|=1/d$ and integrate by parts thirteen times above that scale to get $O(d^{-12}(1+\log^2(d/R)))$ at fixed $M,R$. This does not bound ringing outside the cutoff. Nor does it identify a fixed-radius mass coefficient, since tidal terms of order $M^2R^4p^6\log(pR)$ already occur \citep{23,24}.
+\endgroup
+
+\sect{Interference at fixed total energy}\label{sec:pulses}
 Take the input $\lambda A g_1+\mu B g_2$ with
 \[
  A=\frac{\operatorname{diag}(-1,-1,2)}{\sqrt6},\qquad
@@ -270,7 +439,7 @@ with plus along the first coordinate. In particular this experiment cannot be re
  \av{b_4\Delta\Phi_{12}^{E}}=
  \frac{\ell_0}{180} I_{12}+\frac1{45}\av{b_4\Delta m_{12}}.}\label{read}
 \end{equation}
-For canonical separated pulses the first term is exactly $\iint g(s)h(t)K_M(s+t)\dd s\dd t/45$ in geometric time. This recovers the original $20544$ in the mixed flux at $M^2QQ$. It also specifies how every higher tail enters the same measurement.
+For canonical separated pulses the first term is exactly $\iint g(s)h(t)K_M(s+t)\dd s\dd t/45$ in geometric time. This recovers the coefficient $20544$ of \citep{28} in the mixed flux at $M^2QQ$. It also specifies how every higher tail enters the same measurement.
 
 \parh{Interference bound}The first norm of the scalar correlation is fixed by a single-command energy. For $A:A=B:B=1$, equation \eqref{en} gives
 \[
@@ -281,8 +450,8 @@ In particular the original polar readout attains the two-input bound of Sec.~III
 
 For the sphere use $\ell_0=R$ and the matched $I_{12}$ derived next. A relative delay $\Delta$ means $g_2(u)=h(u-\Delta)$, hence $\widehat g_2(p)=\ee^{-p\Delta}\widehat h(p)$. The sign of the cross signal depends on this delay.
 
-\sect{The matched sphere and the work of a pulse}
-Let $\eps=GM_{\rm body}/(Rc^2)$, $u=ct_{\rm ret}/R$. Use the homogeneous sphere with bulk and shear ratios $k=1/4$, $s=1/8$, a free surface, regular center and outgoing vacuum exterior. Let $g$ be a real smooth compactly supported strain command in pattern $A$. The matched linear response in the conventions of the earlier calculation is
+\sect{The matched sphere and the work of a pulse}\label{sec:body}
+Let $\eps=GM_{\rm body}/(Rc^2)$, $u=ct_{\rm ret}/R$. Use the homogeneous sphere with bulk and shear ratios $k=1/4$, $s=1/8$, a free surface, regular center and outgoing vacuum exterior. Let $g$ be a real smooth compactly supported strain command in pattern $A$. The matched response in the conventions of \citep{23,24} is
 \[
  \widehat{\T_\eps g}=p^3q_*(\eps)H_\star(\eps,p)\widehat g,\qquad
  q_*=Q_*/R^3=\tfrac25\eps+O(\eps^2),\qquad H_\star(\eps,0)=1 .
@@ -336,7 +505,7 @@ Two scalar work measurements in a common pattern therefore suffice when the driv
 \]
 This bounded-kernel representation is useful even when a pointwise boundary value of the susceptibility fails to exist.
 
-\sect{Which energy never reaches infinity?}
+\sect{Which energy never reaches infinity?}\label{sec:trapped}
 Fourier transformation of the last formula yields the even work measure
 \begin{align*}
  \W_\eps(g,h)&=\int_{\RR}\Re[\widehat g(i\omega)
@@ -364,7 +533,7 @@ For real $g,h$ write $\Psi(p)=\widehat g(p)\widehat h(-p)$. Substitution of the 
 \end{equation}
 The sign follows from $\widehat {g'}(-p)=-p\widehat g(-p)$. This expression has no small width in the denominator on a fixed right line.
 
-\parh{A contour for taking derivatives}Use the linear estimates in Secs.~II and VII of the earlier weak-mode analysis. In detail, up to $X$ for $\eps(1+X)^K\le c$, the continued response has one possible simple pole in each of disjoint disks about $\pm ix_j$, at a distance from the center less than half the disk radius. The radii have inverse polynomial lower bounds. Use polynomial bounds for each required compactness derivative on their boundaries and in the gaps, polynomial counting growth, and regular integrable bounds at zero. These hypotheses are needed for the expansion below.
+\parh{A contour for taking derivatives}Use the linear estimates in Secs.~II and VII of the weak-mode analysis \citep{26}. In detail, up to $X$ for $\eps(1+X)^K\le c$, the continued response has one possible simple pole in each of disjoint disks about $\pm ix_j$, at a distance from the center less than half the disk radius. The radii have inverse polynomial lower bounds. Use polynomial bounds for each required compactness derivative on their boundaries and in the gaps, polynomial counting growth, and regular integrable bounds at zero. These hypotheses are needed for the expansion below.
 
 Indent the upward imaginary axis to the \emph{right} around the free frequencies using those semicircles. Call the resulting contour $\Gamma$. With $\chi_k=[\eps^k]\chi_\eps$ the endpoint coefficients are
 \begin{align}
@@ -424,7 +593,7 @@ For the crossed experiment the corresponding leading contribution to $\av{b_4\De
 \]
 At higher orders the complete answer uses \eqref{workend} or \eqref{exp}. Decomposing interference uniquely between nearby modes is unnecessary.
 
-\parh{A certified example from the input calculation}Theorem~6 of \emph{Energy and lifetime of almost nonradiating elastic modes} gives the following enclosures at longitudinal center index $16\,728\,799\,498$, in the survey through $x=4\cdot10^{10}$,
+\parh{A certified example from the input calculation}Theorem~6 of \citep{26} gives the following enclosures at longitudinal center index $16\,728\,799\,498$, in the survey through $x=4\cdot10^{10}$,
 \begin{align*}
  33924154139.3132316814451732&\le x_j\le33924154139.3132316814451733,\\
  2.2259980849983&\le 10^{82}\gamma_j\le2.2259980849984,\\
@@ -434,7 +603,7 @@ The coefficient of $-\eps(R/\ar)|\widehat g(ix_j)|^2$ in the equatorial plus str
 
 \parh{Exactly zero versus arbitrarily small}For a fixed analytic pole branch with $\gamma_j>0$, the exact width cannot vanish identically. Any zeros are isolated in its continuation window. The union over such branches is at most countable there. Extending that argument to every free mode uses the nonvanishing input of the prior exceptional-mode note, which invokes the complex Schanuel statement. The work formula with the defect retained needs no arithmetic nonvanishing theorem. It does not assume that the exceptional set is empty.
 
-\sect{When this gives the total permanent displacement}
+\sect{When this gives the total permanent displacement}\label{sec:total}
 In the chosen Bondi frame the complete electric answer at quadratic order is
 \begin{equation}
  \boxed{\displaystyle
@@ -443,7 +612,7 @@ In the chosen Bondi frame the complete electric answer at quadratic order is
 \end{equation}
 If both endpoints are stationary in the same rest frame, their mass aspects are constant on the sphere. The second term vanishes even if the final mass differs. A stationary single remnant initially at rest with recoil of order $Q^2$ gives the same conclusion at this order, since the first boost correction to a constant mass aspect is a dipole. In the pure quadrupolar sector the quadratic energy flux is even under antipodal reflection and carries no net momentum.
 
-\parh{A weaker, pointwise endpoint test}One can dispense with a static future if suitable projections are controlled. Start with zero shear and a constant mass aspect. Use geometric time $U$, and let $b$ be a real harmonic of degree $\ell\ge2$, $L=\ell(\ell+1)$. At quadratic order define $m_b=\av{b m_{QQ}}$, $n_b=\av{\E b:N^{(2)}}/4$, $f_b=\av{b\,N^{(1)}:N^{(1)}}/8$. For $J_b$ the projected divergence of the undressed angular momentum aspect, the two Bondi equations \citep{1} give
+\parh{A weaker, pointwise endpoint test}As in \citep{25}, one can dispense with a static future if suitable projections are controlled. Start with zero shear and a constant mass aspect. Use geometric time $U$, and let $b$ be a real harmonic of degree $\ell\ge2$, $L=\ell(\ell+1)$. At quadratic order define $m_b=\av{b m_{QQ}}$, $n_b=\av{\E b:N^{(2)}}/4$, $f_b=\av{b\,N^{(1)}:N^{(1)}}/8$. For $J_b$ the projected divergence of the undressed angular momentum aspect, the two Bondi equations \citep{9} give
 \[
  \dot m_b=n_b-f_b,\qquad \dot J_b=-L m_b+B_b .
 \]
@@ -467,14 +636,45 @@ Neither the mixed second news estimate nor the angular aspect bound follows from
 
 \parh{Order of limits}We compute the infinite-time limit of the quadratic flux coefficient. Equating it to a derivative of the endpoint of an exact finite-amplitude family also requires control of that family at late times. The results here do not prove a nonlinear settling theorem, a uniform interchange of those limits, or convergence of the full canonical mass series at finite mass.
 
-\parh{Computational checks}The accompanying \texttt{Permanent-memory-checks.py} checks the angular projection for general trace-free inputs, the harmonic decomposition and normalization, both observables, the sharp bound, the first four separated kernels and a solvable work identity. These checks test algebra. The frequency survey and the stellar energy and continuation estimates are inputs from the prior notes.
+\parh{What the fourth logarithm tests}At common analytic calibration the two fourth-order kernel constants in Sec.~\ref{sec:cal} differ by $16(10!)/4=14\,515\,200$. Under a change in the second-order calibration the third kernel shifts as well. Equation~\eqref{invariant} removes that ambiguity. Converting the source and transfer together leaves the physical endpoint unchanged.
 
-\parh{Sources}The following links give the external conventions and tail calculations.
-{\small
-\refitem{1}{https://arxiv.org/abs/2303.07732}{L. Blanchet, G. Comp\`ere, G. Faye, R. Oliveri and A. Seraj. \emph{Multipole expansion of gravitational waves: memory effects and Bondi aspects}. Eqs.~(3.23)--(3.24).}
-\refitem{2}{https://arxiv.org/abs/2007.11562}{K. Mitman et al. \emph{Computation of Displacement and Spin Gravitational Memory in Numerical Relativity}. Eqs.~(19)--(21).}
-\refitem{3}{https://arxiv.org/abs/1310.1528}{L. Blanchet. \emph{Post-Newtonian Theory for Gravitational Waves}. See the canonical iteration and harmonic completion.}
-\refitem{4}{https://arxiv.org/abs/1607.07601}{T. Marchand, L. Blanchet and G. Faye. \emph{Gravitational-wave tail effects to quartic non-linear order}. Eq.~(4.8).}
-}
-\parh{Model inputs}The model uses the earlier research notes \emph{A retarded generator for monopole-dressed quadrupole memory}, \emph{Interior matching and the quadrupole response}, \emph{Dynamic tides and the quadrupole response}, \emph{Gravitational memory without settling} and \emph{Energy and lifetime of almost nonradiating elastic modes}, especially Theorems~4 and 6. The estimates imported from those notes are stated where they enter the argument.
+\parh{Computational checks}The accompanying \texttt{Permanent-memory-checks.py} tests the angular law, energy bound, pulse kernels and a solvable work identity. The independent \texttt{reconstruct.py} starts from the scalar equation and reproduces \eqref{indep} without the harmonic radial tables. The script \texttt{audit\_kernel.py} checks the scalar logarithm, Eq.~\eqref{invariant} and the two calibrated fourth-order constants. The stellar estimates and frequency survey remain inputs from the supplementary papers.
+
+\parh{A further comparison}One could instead construct the source and gauge moments of the driven sphere, fix the same finite-part prescription, and carry the source-to-canonical recursion of \citep{17} to $M^4Q$. Such a calculation would locate the logarithm in that decomposition. The independent exterior reconstruction in Sec.~\ref{sec:derive} determines its net coefficient for the specified harmonic rows without assigning it to an individual source or gauge moment.
+
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{References}
+\section*{\color{ink}References}
+\begingroup\small\linespread{1.19}\selectfont\setlength{\parskip}{4pt}
+\refitem{1}{D. Christodoulou, \href{https://doi.org/10.1103/PhysRevLett.67.1486}{\emph{Nonlinear nature of gravitation and gravitational-wave experiments}}. Phys. Rev. Lett. 67, 1486 (1991).}
+\refitem{2}{A. G. Wiseman and C. M. Will, \href{https://doi.org/10.1103/PhysRevD.44.R2945}{\emph{Christodoulou's nonlinear gravitational-wave memory: evaluation in the quadrupole approximation}}. Phys. Rev. D 44, R2945 (1991).}
+\refitem{3}{L. Blanchet and T. Damour, \href{https://doi.org/10.1103/PhysRevD.46.4304}{\emph{Hereditary effects in gravitational radiation}}. Phys. Rev. D 46, 4304 (1992).}
+\refitem{4}{M. Favata, \href{https://arxiv.org/abs/0812.0069}{\emph{Post-Newtonian corrections to the gravitational-wave memory for quasicircular, inspiralling compact binaries}}. Phys. Rev. D 80, 024002 (2009).}
+\refitem{5}{A. Edison and M. Levi, \href{https://arxiv.org/abs/2310.20066}{\emph{Higher-order tails and RG flows due to scattering of gravitational radiation from binary inspirals}}. JHEP 08 (2024) 161.}
+\refitem{6}{A. Edison, \href{https://arxiv.org/abs/2409.17222}{\emph{Parting gravity's tail: quadrupole tails at fifth order and beyond via integer partitions}}. JHEP 02 (2025) 016.}
+\refitem{7}{M. M. Ivanov, Y.-Z. Li, J. Parra-Martinez and Z. Zhou, \href{https://arxiv.org/abs/2504.07862}{\emph{Resummation of universal tails in gravitational waveforms}}. arXiv:2504.07862.}
+\refitem{8}{A. Cipriani, A. Nagar, F. Fucito and J. F. Morales, \href{https://arxiv.org/abs/2602.08833}{\emph{From the confluent Heun equation to a new factorized and resummed gravitational waveform for circularized, nonspinning, compact binaries}}. arXiv:2602.08833.}
+\refitem{9}{L. Blanchet, G. Comp{\`e}re, G. Faye, R. Oliveri and A. Seraj \href{https://arxiv.org/abs/2303.07732}{\emph{Multipole expansion of gravitational waves: memory effects and Bondi aspects}}. arXiv:2303.07732.}
+\refitem{10}{K. Mitman et al., \href{https://arxiv.org/abs/2007.11562}{\emph{Computation of displacement and spin gravitational memory in numerical relativity}}. arXiv:2007.11562.}
+\refitem{11}{D. Trestini and L. Blanchet, \href{https://arxiv.org/abs/2301.09395}{\emph{Gravitational-wave tails of memory}}. arXiv:2301.09395.}
+\refitem{12}{L. Blanchet, G. Faye, Q. Henry, F. Larrouturou and D. Trestini, \href{https://arxiv.org/abs/2304.11186}{\emph{Gravitational wave flux and quadrupole modes from quasi-circular non-spinning compact binaries to the fourth post-Newtonian order}}. arXiv:2304.11186.}
+\refitem{13}{K. Cunningham et al., \href{https://arxiv.org/abs/2410.23950}{\emph{Gravitational memory: new results from post-Newtonian and self-force theory}}. arXiv:2410.23950.}
+\refitem{14}{S. Akhtar and R. Sturani, \href{https://arxiv.org/abs/2609.29895}{\emph{Classical soft theorems meet the post-Newtonian expansion}}. arXiv:2609.29895.}
+\clearpage\section*{\color{ink}References continued}
+\refitem{15}{L. Blanchet, \href{https://arxiv.org/abs/1310.1528}{\emph{Post-Newtonian theory for gravitational waves}}. arXiv:1310.1528.}
+\refitem{16}{T. Marchand, L. Blanchet and G. Faye, \href{https://arxiv.org/abs/1607.07601}{\emph{Gravitational-wave tail effects to quartic non-linear order}}. arXiv:1607.07601.}
+\refitem{17}{L. Blanchet, G. Faye and F. Larrouturou, \href{https://arxiv.org/abs/2204.11293}{\emph{The quadrupole moment of compact binaries to the fourth post-Newtonian order: from source to canonical moment}}. arXiv:2204.11293.}
+\refitem{18}{D. Trestini, F. Larrouturou and L. Blanchet, \href{https://arxiv.org/abs/2209.02719}{\emph{The quadrupole moment of compact binaries to the fourth post-Newtonian order: relating the harmonic and radiative metrics}}. arXiv:2209.02719.}
+\refitem{19}{J. Parra-Martinez and Z. Zhou, \href{https://arxiv.org/abs/2612.17318}{\emph{Priming black hole perturbations for the strong field}}. arXiv:2612.17318.}
+\refitem{20}{K. Martel and E. Poisson, \href{https://arxiv.org/abs/gr-qc/0502028}{\emph{Gravitational perturbations of the Schwarzschild spacetime: A practical covariant and gauge-invariant formalism}}. arXiv:gr-qc/0502028.}
+\refitem{21}{C. O. Lousto, \href{https://arxiv.org/abs/gr-qc/0501088}{\emph{Reconstruction of black hole metric perturbations from Weyl curvature II: the Regge--Wheeler gauge}}. arXiv:gr-qc/0501088.}
+\subsection*{\color{ink}Supplementary manuscripts in this collection}
+\refitem{22}{D. S. Filippi, \href{https://github.com/significant-podcast/math-research/blob/main/gravitational-radiation/Retarded-quadrupole.pdf}{\emph{A retarded generator for monopole-dressed quadrupole memory}}. 2026.}
+\refitem{23}{D. S. Filippi, \href{https://github.com/significant-podcast/math-research/blob/main/gravitational-radiation/Interior-matching.pdf}{\emph{Interior matching and the quadrupole response}}. 2026.}
+\refitem{24}{D. S. Filippi, \href{https://github.com/significant-podcast/math-research/blob/main/gravitational-radiation/Dynamic-tides.pdf}{\emph{Dynamic tides and the quadrupole response}}. 2026.}
+\refitem{25}{D. S. Filippi, \href{https://github.com/significant-podcast/math-research/blob/main/gravitational-radiation/Memory-without-settling.pdf}{\emph{Gravitational memory without settling}}. 2026.}
+\refitem{26}{D. S. Filippi, \href{https://github.com/significant-podcast/math-research/blob/main/gravitational-radiation/Weak-modes.pdf}{\emph{Energy and lifetime of almost nonradiating elastic modes}}. 2026.}
+\refitem{27}{D. S. Filippi, \href{https://github.com/significant-podcast/math-research/blob/main/gravitational-radiation/Global-continuation.pdf}{\emph{Global continuation of the canonical quadrupole}}. 2026.}
+\refitem{28}{D. S. Filippi, \href{https://github.com/significant-podcast/math-research/blob/main/gravitational-radiation/Quartic-memory.pdf}{\emph{Quartic gravitational memory}}. 2026.}
+\endgroup
 \end{document}

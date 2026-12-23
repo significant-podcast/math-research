@@ -1,0 +1,8 @@
+Zerilli scalar, diagonal coefficients: -214*t/105 22898*t**2/11025 + 3390466*t/1157625
+Transfer scale logarithm through q^4: -3390466*q**4*t/1157625 + 214*q**2*t/105
+K1 through K4, powers d^(7+n) removed: [2520, 20544, 362880*c + 739584*z - 120960*pi**2 + 73229088/35, 907200*b + 3697920*c + 52756992*z/7 - 3697920*pi**2 + 5408324416/245]
+I_lag = b - 856*pi**2/315 + 45796/55125
+Combined coefficient after eliminating c and the common scale: b
+Harmonic d^11 K4 = 52756992*z/7 - 2465280*pi**2 + 2382337184/49
+Exterior b with c fixed d^11 K4 = 52756992*z/7 - 2465280*pi**2 + 1671092384/49
+Equivalent transverse, trace-free angular coefficients verified.
